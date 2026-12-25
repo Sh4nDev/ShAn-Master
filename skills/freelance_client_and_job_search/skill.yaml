@@ -1,0 +1,43 @@
+name: freelance_client_and_job_search
+title: Freelance Profile, Client and Job Search
+description: Build a professional profile and resume from real proof, then find, rank, apply to and contact jobs or commissioning clients only after fit, freshness, competition and contact route are verified.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a2983d-fd0c-729f-aeb8-7ac15a54c193
+  - message:01a2983e-10f6-71ae-a81b-758ff9a73b6b
+  - message:01a29840-5c23-7784-b2ea-d286c1c2b20b
+  - message:01a29843-076d-7fb6-9fd6-14056f634c18
+  - message:01a29854-c735-7478-9628-86c73d9df878
+  - message:01a29855-65c6-7e03-ade8-4c402334ddca
+  - message:01a29855-9b60-7e17-9b3e-d75afebc1251
+  - message:01a2985d-b513-75a3-a528-1d9b431a594d
+  - message:01a2985e-98ee-7f8c-a9e9-2258698f83e7
+  - message:01a298d9-8e25-7f12-9e47-a735500e568b
+  - message:01a298dd-f34c-7587-9074-62657e299fe5
+  - message:01a298e0-13fc-7906-8a6f-f2d671eb7483
+  - message:01a298e3-48f1-750e-8bd0-bfb871384660
+  - message:01a298e5-0cb9-724a-bdad-b2d42bb9b120
+  - message:01a298e8-0d86-7e26-af26-0008cc8b2140
+  - message:01a298e9-39f9-7d4d-a1e7-e85ef7bd99d3
+  - message:01a29917-a532-7dfb-9d32-bc5d1d4205ca
+  - message:01a29917-f7e9-7aeb-8b4a-96cf2160231f
+  - message:01a29919-adc0-7135-b0fc-56455dab7970
+  - message:01a2991a-2609-7323-940c-6be4e2e46304
+  - message:01a29923-91ab-7ab3-8be4-f57f85079191
+  - message:01a2992a-dbd0-759d-b5ea-c391460613e9
+  - message:01a2992b-dd2a-7959-9bc5-d965f3b84bcc
+  - message:01a2992c-e8be-7058-9249-6283a841e76c
+  - message:01a29937-1ee1-7d71-af01-b848c78d0dbc
+  - message:01a29939-060c-7e52-9b96-9f11208fcd1c
+  measurement:
+    proxy_metric_id: freelance_client_job_search_correction_rate
+    success_criterion: Over the window, at least two profile, resume, job or client search rounds are handled and none requires a user correction for applying a profile draft before the whole draft was shown and pruned items were removed, a skill added from a badge template or from what that kind of app usually needs instead of evidence, unfinished work described as complete, proof offered that the user said cannot be shown, a public profile renamed for identity checks without approval, the wrong email or phone made primary, public or submitted without confirmation, a profile toggle changed without explaining who sees what, a company job and a commissioning client mixed in one recommendation, a listing called the best match before its required stack was checked, hours per task read as a deadline or daily requirement, unstated pay, benefits, budget or agreement terms presented as known, a stale, closed, already hired or heavily competed listing presented as a fresh lead, comments left unread before contact advice, a contact route that needs premium, credits or a new account discovered only after outreach was approved, a form requirement claimed from the listing instead of the real form fields, outreach sent before the exact draft, language and attachment were approved, an approval card appearing without naming the file and destination, or a lead contacted twice without checking for a reply. Fewer than two relevant rounds is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One day moved from building a professional profile and resume to applying for a remote contract and then hunting clients who would commission a website, and the same corrections repeated at each stage. The profile draft was pruned item by item for projects, links, headline languages and named skills, skills were taken from a badge wall that included templates, a contact button first pointed at a site with no contact route and then at the wrong primary email, and a notify toggle was turned off without explanation. The first recommended job turned out to need a stack the user does not use, an hours estimate was read as a deadline until corrected, public proof was debated before the real form fields were checked, and the phone number needed explicit confirmation before submission. Client leads then failed one by one on closed posts, premium direct messages, marketplace stars and logins, fifty competing comments, stale listings with many proposals and one already hired, while an outreach email nearly sent before its all English draft and resume attachment were approved and an upload card left the user asking what the file was. No shipped skill covers profile and resume proof, job versus client ranking by fit, freshness, competition and contact route, or approved exact outreach, so this skill adds that method without encoding the specific profile, listings, leads or contact details.
+  review_after: 2027-01-21T01:11:00+00:00
+  reviewed_at: 2026-12-22T01:11:00+00:00

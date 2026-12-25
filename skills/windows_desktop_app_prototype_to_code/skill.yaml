@@ -1,0 +1,79 @@
+name: windows_desktop_app_prototype_to_code
+title: Windows Desktop App From Prototype to Code
+description: Design a Windows desktop app through an approved interactive prototype, then build and statically verify the source project the user compiles, with real operating system effects and safe recovery.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a297b2-dc59-7f1e-bdec-16b81a9e02e8
+  - message:0c36a518-38f7-44e2-a666-f985dea28868
+  - message:01a29901-825d-7902-b079-dc714865c042
+  - message:01a29904-f5ee-7cb7-bd0a-a74fe691d195
+  - message:01a2997b-ed51-7c48-a782-6029a744b157
+  - message:01a2997c-b4ca-7f1f-95f1-46d9b93a1fc5
+  - message:01a29987-718b-76a5-8b61-986dffdb29ed
+  - message:01a29991-b43b-798c-be1c-caafc26fb25c
+  - message:01a29992-6f77-712a-b606-fa3ba59067f4
+  - message:01a29992-c092-7845-ae32-ef84ca8ea4e5
+  - message:af562433-ac0b-4176-b558-8cd70cf92836
+  - message:a289e6e2-01b3-47ec-9c84-b296711d2f5d
+  - message:e855eb6f-9ddb-4b78-a493-a397c106f0ab
+  - message:5b13d277-6ea2-47c7-b403-5c256c327174
+  - message:01a299ed-d55a-77a1-8a3a-076d620ee80a
+  - message:01a299f0-17ab-7348-85de-a042cc81f728
+  - message:01a299f2-98ce-718f-b28e-89dcd1ab0265
+  - message:01a299ff-0478-757a-9a88-97e29c289e9a
+  - message:01a29a01-5948-7661-bb7e-1bf0452600ad
+  - message:c8f40858-adfc-4ebc-86b8-046482fdd061
+  - message:9e5368b4-9a6f-421d-8786-9f2575bf3b3d
+  - message:a1513de5-bf70-48be-bf95-00255a6ec094
+  - message:5e0d97e9-7b24-4194-9683-d48fa1c87467
+  - message:01a29a29-ab55-700e-a061-a9626838531d
+  - message:a6b410d4-d409-48cb-9746-e6ea7eb6e346
+  - message:01a29a32-f008-7581-9738-722606b828b0
+  - message:01a29a33-032f-72a3-9040-1e9c1b4d720a
+  - message:01a29a42-e951-732d-bc71-118ccb335ff0
+  - message:01a29a44-7ce4-7776-8050-41e99d212dac
+  - message:01a29a49-8b89-792f-aafd-0586b1eeacfc
+  - message:01a29a58-1237-7689-9b47-51a5861ad6b7
+  - message:01a29a61-0f8a-7933-a30f-87775b0c7823
+  - message:01a29a6f-afe0-77a1-a541-ecd270421556
+  - message:01a29a70-776a-7e24-a634-5a1d6829d4cc
+  - message:01a29a7e-04c4-7aa1-b8d8-c2b897b36257
+  - message:01a29a7f-1b86-7bc3-b306-2e5a1f8ae3ca
+  - message:048cd89f-5c78-40b3-b01a-865b102676b1
+  - message:01a29ca1-94c9-7f36-ade6-9cb6116cd6e7
+  - message:bae59b23-53d3-4663-8c21-4afc4db36505
+  - message:5a8c0b70-d009-4e60-a602-93b7c37dbe2b
+  - message:9b7f36fb-132d-4201-b5b8-89f07c0654a3
+  - message:3c011306-49be-4987-97f6-bf5678bbe8a1
+  - message:f75d7f5e-bf0e-4f23-9559-3066045fae13
+  - message:de7a51d3-1be8-414f-8f6a-3b480b3108df
+  - message:84bbd049-067b-4272-a41f-b59b77583757
+  - message:fb4f1d63-e76f-4a8b-a397-c25da1364423
+  - message:7ecab006-9c19-48fb-a07e-00e61df1e5e3
+  - message:adf3abf5-39f2-4657-9b99-e68ad0afe18d
+  - message:01a2a496-1dd6-7c50-a955-fcfdf4a871ab
+  - message:01a2a49d-bd91-7e63-b923-a638316ef4ff
+  - message:01a2a6bd-b567-78a6-96cb-835a9f490295
+  - message:01a2a6be-26a8-7689-b891-8f6775617c2a
+  - message:01a2a6c3-fe54-79c6-a459-db62cb364b48
+  - message:01a2a6c4-5c4d-78b1-a158-050fc9bee2c9
+  - message:01a2a6ca-6ef8-7011-9188-689653160d79
+  - message:01a2a6ca-90f1-75f8-be72-1c8d6fc5fb61
+  - message:01a2a6cc-fe70-79f7-bc7f-880d1d1d10bc
+  measurement:
+    proxy_metric_id: windows_desktop_app_correction_rate
+    success_criterion: Over the window, at least two desktop app design or build rounds are handled and none requires a user correction for designing without studying the named reference, an improve round that repeats polish instead of naming a new dimension, a locked size, slot or behaviour drifting between previews, a panel redesigned before its real fit faults were audited, design tool calls spent before plan limits were checked, code built before the prototype was approved or built as a fresh interpretation that does not match it, a delivery claimed to compile or work when it was never compiled on the agent machine, a build error from an invented or misremembered framework member, a control name colliding with a framework property, composition or interop types mixed across namespaces, a manifest the validator rejects, a crash or silent no operation from an unguarded operating system object or unsubscribed event, a feature wired but defaulted off, fake sample data shipped as real, a duplicate
+      fake surface shipped instead of changing the real operating system surface, a separate helper project added against a one project lock, settings written where the shell cannot read them, transparency applied to icons and text instead of only the background, a preset hiding the surface before the user can see it applied, manual sliding that leaves the real surface stuck, single replacement files sent when the whole fixed project was asked for, the same error class fixed one occurrence per build round, or work continuing while the user said wait or testing, a nested scope name reuse or byte and int numeric overload ambiguity reaching the user's build, another guessed visual shell fix after repeated identical screenshots without diagnostic readback, a technique that violates a locked constraint such as solid icons shipped with the tradeoff disclosed after, preset or region state reset at startup or reveal, a hide that never reveals again on cursor approach, or a promise to move operating
+      system owned side elements into a clipped centre region, a framework member absent in the targeted SDK version reaching the build, a missing entry point, a hardcoded known folder path failing on a redirected folder, an archive with an extra wrapper folder or missing project files, the internal app version changed when only the archive name was to change, or a project rename left partial or misspelled, a voice feature claimed from a button while microphone access was never requested, an in-app Allow presented as overriding operating system permission, recognition timing out after a few seconds or acting on garbage text, a reference voice visual copied as a static or idle looping shape instead of live level driven motion, or an exact reply voice promised when only a closest voice exists. Fewer than two relevant rounds is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One desktop app went from repeated design previews to an approved interactive prototype and then many user compiled builds in a single day. Design rounds needed the named reference studied, a design tool monthly call limit discovered mid work, locked size and slot corrections, and panel fit faults audited before redesign. The first native build then matched the prototype so poorly that the user directed using web technology instead, and build rounds failed one at a time on a control name colliding with a framework property, composition types mixed across namespaces, an invented queue method, a misnamed notification enum, COM casts, leftover references, ambiguous type names and a manifest capability the validator rejected. Taskbar work repeatedly shipped a duplicate fake dock instead of changing the original taskbar, with inverted defaults, settings written where the shell could not read them, a separate helper project the user rejected, transparency taking the icons with the
+    background, a preset hiding the bar before it could be seen and manual sliding that left the taskbar not working. No shipped skill covers prototype locking, uncompiled delivery with a static compile safety sweep, or safe real surface customisation, so this skill adds that method without encoding the specific app, slots or feature list. Later build rounds then failed on a nested scope name reuse and byte and int numeric overload ambiguity that the claimed sweep missed, and a floating pill look went through many guessed fixes with identical full width screenshots, techniques that faded the icons the user had locked solid, preset and region resets at startup and reveal, side weather and notification controls clipped by a smaller pill, and a hide that would not reveal on cursor approach. The skill now names those compile patterns in the sweep, stops guessing after repeated identical screenshots until diagnostic readback settles the hypothesis, checks each technique against locked constraints
+    with the tradeoff stated first, traces state across startup and reveal, tests hide and reveal as one cycle, and states that a region clips but cannot relocate operating system owned side elements. A later assistant app build then failed on a nested scope name and a missing entry point, then on backdrop and presenter members absent in the targeted version, then on a hardcoded cloud synced pictures path, while the archive gained an extra wrapper folder and the internal version had to stay locked while archive names changed. The skill now checks members against the target version, the entry point, known folder resolution, archive root listing, internal version separation and complete exact renames. A later voice assistant build then shipped rounds where voice never requested microphone access, timed out after a few seconds, produced garbage text and used a card layout instead of the named reference orb, and the user directed an in-app Allow only with dots moving live while speaking. The
+    skill now traces the whole voice path, separates app consent from operating system permission, designs against session timeout and garbage text, drives reference visuals from live level and states voice likeness limits.
+  review_after: '2027-01-23T00:00:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'

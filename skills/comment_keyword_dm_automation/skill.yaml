@@ -1,0 +1,46 @@
+name: comment_keyword_dm_automation
+title: Comment Keyword DM Automation
+description: Compare, set up and end-to-end test a comment keyword to direct message automation on the user's social account within platform rules and least-privilege access.
+category: Communication
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:85b42cb3-746a-49dd-ad09-c4b2defbb007
+  - message:7edf73be-2fab-45ff-bfbf-9320a3ade85a
+  - message:6113f31c-2960-41c8-99d6-20e10fd068e0
+  - message:c8ff22de-201a-46b4-8d64-0e1dff29c3d2
+  - message:36dd6084-d7e6-4d80-85ad-e65de5e8535b
+  - message:01a288ff-52c0-7dd0-8538-566d7b3ba441
+  - message:01a28906-733a-7152-a193-b3a28ece0d54
+  - message:01a28908-9bd5-70f3-b280-8e9adbc03ad2
+  - message:01a28909-81fa-760b-b9f2-846fe0f0045f
+  - message:01a2890c-9942-72b5-adff-1a512d4044b7
+  - message:a72a7ca4-13ee-46ed-9e9a-31bf7599945c
+  - message:2b51cc34-f3e0-4765-9ef8-52eaf0c1b901
+  - message:36ec3e9c-60c4-40dc-b6f7-dbb00e524bdf
+  - message:5efd4614-561e-4863-9a7a-70016d1f25a8
+  - message:43217254-b651-403d-8f8b-f22ce5c9f077
+  - message:01a28918-1cd2-7259-83d5-5474075649c0
+  - message:01a28919-d2a8-7a6b-adae-642c51c1abbc
+  - message:01a288f8-44fd-7332-9b0a-08f5a8666d9b
+  - message:01a28914-1010-7ddb-b84a-4dd7f376c2d8
+  - message:2c34a9a6-bd6e-4c73-a232-525e6b56923c
+  - message:fba16b42-ae6b-453b-bc86-0c747505d595
+  - message:01a28d80-9dd8-72c1-83fb-aada52657767
+  - message:01a28d81-5a6f-7a34-bc9b-749957c1c325
+  - message:01a28d8b-8eaa-7233-b7c0-a187f378ec8c
+  - message:01a29249-a674-7f9b-af25-d7b1f9725377
+  - message:01a29249-cc49-7ccc-ac95-cdda1c745358
+  - message:01a2924f-fd84-7b46-92d2-3ed6543778d0
+  - message:01a29250-48b5-7c48-a780-fd8107ce3b07
+  measurement:
+    proxy_metric_id: comment_dm_automation_correction_rate
+    success_criterion: Over the window, at least two comment keyword automation comparisons or setups are handled and none requires a user correction for a provider feature, free limit unit or period, follow condition or specific post scope claimed before it was verified in the actual account, similar sounding provider names confused, a self hosted route called unlimited before app review and hosting were checked, an admin or advanced role granted beyond the agreed scope, an invite the user was sent to find before it was verified as sent, typing, saving, publishing or deleting treated as one approval, a browser closed while the user controlled it, a link or content added to the wrong surface, a disconnect and reconnect left unverified in the same portfolio, parallel work claimed running while stopped, or a post promising a direct message while the automation was unpublished or untested, a name the user entered being expanded or replaced without asking, an automation attached to a post after the user said not that post, a follower minimum discovered only after provider signup, or a promised comment reply that the plan does not include, an ambiguous transcribed verb read as pause when add was meant, or a path appended to the exact link the user named. Fewer than two relevant setups is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One comment keyword automation setup in the evidence window cycled through several providers and a self hosted route. Features, free limits, follow conditions and specific post scope were compared from general claims before the actual account plan was checked, similar sounding provider names looped for several turns, a follow condition turned out to need a paid plan after setup had started, and the self hosted route raised app review, hosting, invite and role questions the user had to ask one by one. During setup a name save, a closed browser the user was controlling, a link added to a Page instead of the intended surface, a disconnect and reconnect, and parallel work claimed running while stopped each needed correction, and the related video still promised a direct message while no automation was active. No shipped skill covers provider verification in the actual account, least privilege setup, surface naming or end to end trigger testing, so this skill adds that method without
+    encoding the specific account, keyword, link or provider choice. Later the same setup changed a short name the user had entered without asking, attached an automation to a post after the user said not that one, found a follower minimum only after signup, and left the user asking why no comment reply appeared. The skill now requires exact entered names, a no cancelling queued work with verification, minimums checked before signup and comment reply treated as its own plan feature. A later setup on a new post read a transcribed add instruction as wait, and the direct message link gained a page path the user never named before they set the main link as standing. The skill now echoes ambiguous add, pause or remove verbs and sends exactly the named link.
+  review_after: 2027-01-19T23:57:00+00:00
+  reviewed_at: 2026-12-20T23:57:00+00:00

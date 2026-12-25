@@ -1,0 +1,57 @@
+name: animated_explainer_video
+title: Animated Explainer Video
+description: Plan, voice, animate and self-check a reference-style animated educational explainer video with a consistent character and word-timed captions.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a27de9-8006-7188-bf68-08e54fc39b26
+  - message:01a27df7-1b26-7bd3-a939-a8f163f0792e
+  - message:01a27e11-c7d8-76ee-96d8-45eefd6cc8dc
+  - message:01a27e12-180f-78b9-bb0b-53f89a695300
+  - message:01a27e17-7803-7111-bd2c-c493ec42b1a3
+  - message:01a27e41-35b6-719f-a292-9b0bd5178dcd
+  - message:01a27e47-3262-7cea-b15f-a83be61db033
+  - message:01a27e47-669f-7f11-a3e6-d5cf8b27f66c
+  - message:01a27e49-7f2c-7ee9-a9d2-093bae9948fc
+  - message:0b4dfcec-08bb-471e-a5a2-5990290efd39
+  - message:01a27ea6-24ca-79ea-b597-f1081b7743d8
+  - message:48141bf5-143a-4b01-84da-7fa038b2f823
+  - message:b17a32ac-b524-4bd8-85cd-5479278567ee
+  - message:277da5eb-97ef-42ac-b269-cce4e87ee86a
+  - message:81eb235c-33b7-425e-aa5b-35b00f1872cd
+  - message:12d0592d-ebbe-4e75-9d00-6e673eb2ac92
+  - message:01a28824-2ebf-753e-b9cc-2c201293b62a
+  - message:01a288f9-0d63-7315-965f-2866013b8af7
+  - message:01a288fd-6228-7a5c-a5dd-0d40fb673268
+  - message:01a28904-108f-7be8-99dd-b216b17d82a5
+  - message:01a28910-c14d-77e0-978e-7de056e3f5cb
+  - message:01a28917-1465-75dd-8322-8e183b6ca984
+  - message:3d25fae0-7285-44d0-b5f3-000ee942d9ae
+  - message:79798e49-ee3d-4b86-937d-37d5e375fc32
+  - message:a19c9953-77b4-46e1-8e09-bd99ea5edd99
+  - message:01a29434-120c-7248-b97f-76c72a0ae439
+  - message:01a29434-5b25-76e7-a120-21c43e6f8ddb
+  - message:01a294a8-e713-7733-b5e3-a5602b36613b
+  - message:01a294a9-6cf8-7004-bd7e-aa19f256eccc
+  - message:01a294c9-f543-7a77-89d6-5565c2555f1d
+  - message:318d172f-c65b-4f20-9e76-b96525946553
+  - message:fb3868fc-d133-46d2-b6cc-78a819f05a20
+  - message:1a4f6003-ed3e-4165-8f04-44696160fbf2
+  - message:9f519c87-de19-4cca-9ce0-7ad9c0be2768
+  - message:ea327214-5499-4039-aebe-af928b77d636
+  - message:01a2a918-560f-78e2-835a-9e7330a94d67
+  - message:01a2a94a-03f1-7613-b3a4-0f8ff019dd62
+  measurement:
+    proxy_metric_id: animated_explainer_draft_correction_rate
+    success_criterion: Over the window, at least three animated explainer drafts or revisions are handled and none requires a user correction for carrying a previous genre into a new reference, building before the contents plan and whole script were approved, an invented amount or statistic, an unapproved card or subtopic, a voice in the wrong language or presented unlistened to, a named voice promised before its route and credit cost were checked, generation in the wrong browser or account, a character fault such as an added beard, a hand on a prop, detached arms, an extra limb, missing fingers, patch marks or a cut-off body that watching the draft would have caught, lip movement or expressions that do not match the narration, caption text jumping instead of a fixed block with a moving highlight, caption timing not aligned to real word timestamps, or a fault from an earlier draft returning after it was named, a short filler topic when a longer substantive video was asked for, a new account
+      or eligibility affirmation used to get around a voice credit limit without approval, a boxy code drawn character, a still image presented as animation, a character hidden behind a phone overlay or moving like dancing, background pattern showing through a phone or card, filler decoration in empty space, an on-screen state or spelling that contradicts the narration, or a fix round that makes the draft worse without a full re-review, a named background pattern left partly in place, key elements too small to read, a tap effect without its click sound or the reverse, or captions larger than the element they explain, a voice generated from an older or too short script presented for a locked minimum duration, or added lines left ungenerated while the old take was carried into the build. Fewer than three relevant drafts is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One animated educational explainer copied from a reference went through many drafts in the evidence window. The user corrected a previous motivational genre being carried into a new reference, building before being told to start, a script dripped out line by line, an invented loss amount, a voice in the wrong language presented without being listened to, a character unlike the reference with lip movement, beard, hand placement, detached arms and body faults named round by round, caption text moving instead of a fixed block with a word highlight, caption timing claimed fixed while it still did not match the voice, and an unapproved card added to the topic. No shipped skill covers reference-format locking, plan and whole-script approval, voice route checks, character consistency or word-timestamp caption alignment for animated explainers, and the beginner tutorial skill covers follow-along and product demo steps rather than a narrated character explainer, so this skill adds that
+    method without encoding the specific topic, voice or channel. A later character tutorial repeated the same class of fault in motion, with fingerless and detached hands, a third hand during gestures and patch marks behind the hand and head returning after patched frames, so the skill now requires counting limbs and fingers in motion frames, verifying a user-marked region in motion and rebuilding from clean source frames when a patch brings the fault back. A later one minute explainer cycled through many drafts with a boxy code drawn character, a polished still that did not move, a character hidden behind the phone, a code rigged figure whose movement read as dancing, background dots showing through the phone, filler in empty space and spelling faults, and the user asked for a detective style review, a full fix and a re-review before being shown the result. The skill now sets a character method quality bar proved on one scene, opaque screens and cards, no filler, state and spelling checks,
+    and a fix then re-review loop, plus real options instead of a new account when voice credits run short. A later explainer revision then needed the background changed with its dot pattern removed completely, key elements enlarged, a click effect with click sound and smaller captions. The skill now applies a named visual revision completely, pairs tap effect with sound and keeps captions subordinate to the element explained. A later explainer then had its script approved and extended while the generated voice stayed on the older short script under the locked minimum, so the video could not be built from that take. The skill now estimates duration before voice generation and regenerates the whole voice from the final script version with fresh caption timing.
+  review_after: '2027-01-23T00:00:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'

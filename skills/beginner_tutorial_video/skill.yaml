@@ -1,0 +1,57 @@
+name: beginner_tutorial_video
+title: Beginner Tutorial Video
+description: Script, record and self-check a beginner or product demo tutorial video with a real screen recording, approved voice and captions, and steps a first-time viewer can follow in order.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:12780f7f-1265-4c47-ade3-4db1586e1a75
+  - message:a56f3742-e7fc-458b-8c9c-e2141d5bbed3
+  - message:2ec17d3a-8ddb-4701-b954-f6bea19f044b
+  - message:01a26ecc-4c4d-72f9-a17d-9fc86dc4d0ff
+  - message:b29427b9-1e5c-4e2a-9f12-15d99755292d
+  - message:c82c199a-30a4-42ae-bd01-1c7e2a4647c6
+  - message:bb5cb387-4984-4bd1-bde6-e86c15cb3bf2
+  - message:01a287fd-fcfe-7641-9494-6b8ef797248a
+  - message:01a28800-8c84-7d65-a24e-883f33c49c4e
+  - message:01a28801-0a1f-781e-a4e0-b2a94e3eec33
+  - message:01a28802-7181-7de0-a41d-7bb205fe5b87
+  - message:01a28803-141a-7e77-9e22-0a11b79cfe08
+  - message:01a28803-3179-7930-9e78-36c4258a86ad
+  - message:01a28817-d1f7-7ce5-bef7-d090e0ae1e7d
+  - message:01a28819-f791-7279-9199-13bf54030ac5
+  - message:01a2881f-003e-7b89-bcd9-13ecfd00f25b
+  - message:01a28823-111c-7b71-9067-89371f82039a
+  - message:01a28825-a47d-7948-9695-4ac895aecd78
+  - message:01a28827-72f1-73f2-a28d-dbbcadd74916
+  - message:01a2882b-479b-7b1e-89f0-be1e65393944
+  - message:01a28917-67d9-7088-bcda-898d6aaaec30
+  - message:4704fc35-deaf-44d6-8bba-b544204b97c4
+  - message:ccf197b7-a6a9-481c-8481-a2cca01875d1
+  - message:01a2896e-3f7e-787e-bff9-f8ca7b4f3fdc
+  - message:01a28971-eef6-7c90-b165-6dbeed74d35b
+  - message:d8906c7e-28f0-4f1f-8779-d5f5642fd4c4
+  - message:1d8164d8-75f7-448e-819a-73fa167bed5b
+  - message:aec6abfb-a241-4f7b-b774-0f11fa485950
+  - message:8b875c52-49ab-4060-a9d0-9c2d85dc416a
+  - message:de2063b4-00bf-4175-85db-3916af245122
+  - message:ca6f52c5-c25c-4c7d-a2df-02afa692ac6f
+  - message:e1a2f07e-b15d-4744-8eba-429ee1a4d69d
+  - message:25cf9933-2d88-4e31-92dd-64c5b3461868
+  - message:7be873dd-659f-4dec-8f24-4d989e2f4781
+  - message:efea38ca-adaf-4200-af3d-8ed259527ab7
+  - message:57648cd4-6d63-4e7b-beba-26618afec396
+  - message:2c0439bb-c72e-4cac-bdf1-e22a25bcdd26
+  - message:444971c3-2695-4064-b71a-d42d900cc955
+  measurement:
+    proxy_metric_id: tutorial_beginner_followability_corrections
+    success_criterion: Over the window, at least two beginner or product demo tutorial drafts are handled and none requires a user correction for building before the idea, whole script or plan stage the user asked to approve, a feature or quality claim not inventoried from the live product, a call to action in the wrong place or repeated when it was placed once, spoken language confused with letter script, a silent draft or substitute voice presented as the named voice, fake graphics, screenshots or a wrong profile image presented as the real product, recording in the wrong browser or device class, a setup recorded after it was finished, cut off or unreadable screen text, a character fault, extra limb or patch mark that watching the whole draft would have caught, a removed character returning in a rebuild, a fault patched back in instead of rebuilt clean, work claimed running while stopped, a draft called final with faults the agent had not named, or posting a promise whose automation or
+      link was inactive., copying a reference the user had not confirmed, importing the reference duration, person, branding or website name, adding more than the named element to a reference formation, building before a new voice was heard and approved, changing an approved voice or script when only the plan was asked for, rebuilding without the fault audit and fix list the user asked to approve, effects covering titles, or overlapping labels and wrong tick glyphs with missing click movement or sound, Fewer than two relevant drafts is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One beginner deployment tutorial went through several drafts in the evidence window. The user corrected a tool being introduced at the start instead of at the step that needs it and restated the prerequisite order, then reported that even they had difficulty understanding the draft and asked whether a complete beginner could follow it, and separately had to ask for the audio to be checked. No shipped skill covers scripting a tutorial in beginner encounter order or following the draft literally as a first-time viewer before presenting it, so this skill adds that method without encoding the specific platform, project or channel. A later product demo tutorial then ran to many drafts in one day. The user corrected a silent first draft, fake graphics and a blurred profile image presented as the real site, a substitute voice while the named voice was blocked on the API route but available on the website, script tone and feature claims written before the site was inventoried, a quality
+    maximum they did not want claimed, call to action placement between description, comment and direct message, caption letter script confused with spoken language, character hands with no fingers, detached and extra hands and patch marks returning through patched frames, and building when they had asked to be told the idea in words first. The skill now covers destination and stage locking, live product inventory, exact script and call to action scope, real recording in the named browser, voice route checks, numbered visual previews, clean rebuilds and naming remaining faults, without encoding the specific product, voice, channel or frame design. A later tools demo copied from a reference video then needed the reference shown back for confirmation, its formation copied exactly with only captions added, length following the script rather than the reference, a new voice heard and approved before building, the plan told before rendering, and a fault audit plus full fix list approved before rebuilding, with a reference person, website name, sparkles over titles, a wrong tick glyph and an overlapping label each caught by the user. The skill now covers those stages and checks without encoding the specific tools, voice or reference.
+  review_after: 2027-01-19T00:05:00+00:00
+  reviewed_at: 2026-12-20T00:05:00+00:00

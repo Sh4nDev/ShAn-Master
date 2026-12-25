@@ -1,0 +1,102 @@
+name: website_audit_and_fix
+title: Website Audit, Fix, Tools, Redesign, Route Docs and Search
+description: Strictly test the user's own website, save an evidence-labelled plan, then fix, add approved tools, redesign from an approved design image, document every route, or handle ads approval, SEO and search indexing inside its existing structure, push and live-verify only the stage they approved.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a282d4-b461-7588-bc7e-feb837c22977
+  - message:01a282d4-f9b8-7efa-8ed9-1dcd4ce2386b
+  - message:01a282d9-02ac-7895-b5fe-52707673c421
+  - message:01a282da-50b1-7b7c-b420-89c540eaa772
+  - message:01a282ef-1493-7bf0-a416-c6a7eed23111
+  - message:01a28334-f8b7-744f-aa71-5d07ba2865b0
+  - message:01a2833e-ef63-7af1-8ec9-99b7b1d30d5a
+  - message:01a28340-bb33-7826-bd3a-e55213f44370
+  - message:01a28343-5e5b-7cfa-9389-a43898439a13
+  - message:01a28357-9157-7add-85bd-a90f924e66a1
+  - message:01a2835b-444b-7591-ae4b-40fe76fb1df8
+  - message:01a2835c-3b85-7b1e-8214-005e4ef52b35
+  - message:01a2836b-ffb2-74ed-9d55-007cd07e330b
+  - message:01a2836d-0c22-7a8a-919b-c67805754585
+  - message:01a28378-c14b-7705-91f6-a9f0599e2aad
+  - message:01a28379-93ab-733b-8b81-5ffa5102365b
+  - message:01a28395-713f-7266-ae8d-ac639fa03d1b
+  - message:01a28396-746d-78f5-bdcc-83a9db30b26b
+  - message:01a283ce-4db0-78ac-8900-eb23420c376f
+  - message:cf72fe67-d778-4201-8787-5677fe937581
+  - message:01a283db-a851-748c-8c4f-cb9609292eac
+  - message:01a283e2-6456-77c9-8fb5-f22fb811322a
+  - message:01a283e9-8da7-730b-a78f-68effada51d3
+  - message:01a283f1-a2f7-7745-a144-f28f72172c52
+  - message:01a283f2-1a8e-745e-a63d-ede83b8df037
+  - message:cdb6ae43-7f8d-4309-acb4-0938e482a608
+  - message:01a2842b-79f6-7ea2-a098-5529685f4fed
+  - message:01a2842b-a820-76f2-915a-fc9d8069e668
+  - message:01a2842c-14c6-7164-84df-d0791656b68a
+  - message:01a284d3-8551-78d5-b85d-6efde5ab3091
+  - message:512c8f2b-ae61-42c3-b36a-17e01af02cab
+  - message:01a2851f-4d35-7067-b34e-601cb5a427c0
+  - message:01a28520-4861-718f-a9a2-0f5abb9fe81e
+  - message:01a28525-0e76-796f-a075-198a9da77dd9
+  - message:01a28e36-ce70-7f2b-ade1-5688520a65c2
+  - message:01a28e37-2c23-73ce-803b-2b7f3956cc8e
+  - message:01a28e38-3bf2-7732-bf63-4409513e05d0
+  - message:01a28e38-bea0-7a25-8ebf-d04faef0956c
+  - message:01a28e3e-00ad-7441-a565-5f9166f4f100
+  - message:01a28e56-d345-782a-87de-56f2091039e8
+  - message:01a28e57-3c2c-7631-9201-cb0b22ce7938
+  - message:01a28e4e-92c8-7434-919c-1af3b3b69fa8
+  - message:01a28e07-3a3b-74b8-aa58-a182edbc5338
+  - message:01a28e07-dc8f-7645-af16-0b0540bbe217
+  - message:01a29251-dc2b-71c0-9ae9-6a99bf86d601
+  - message:01a29252-77b3-7c7a-b1b3-4e3cbde7b8fc
+  - message:01a2925c-933a-7789-a3cc-b214b58d41b2
+  - message:01a29261-898c-7361-91ec-cd90079860b6
+  - message:01a29262-2c09-743a-bd89-454caab09d71
+  - message:01a29266-f389-7cbd-8312-e3ee9028efd1
+  - message:0648bc48-a5a3-4b74-bba1-3b53ed4f9a46
+  - message:d492d1b5-ae22-4d47-9613-75ff3c95d7cb
+  - message:70502a88-845a-46b6-adf4-79e84e42b0ab
+  - message:01a297b7-e34f-71df-b5f4-b7222545c9f6
+  - message:01a297b9-af89-7502-a800-85fe09dd74ef
+  - message:01a297bb-08f4-77a6-acdc-3cbad9883e43
+  - message:01a297bd-9887-7889-90d7-c9e76285a3d8
+  - message:01a297bd-dd41-706f-b0b3-eff8313d1085
+  - message:01a297bf-67cc-7c39-9d9a-1a7119bb4ab6
+  - message:c94975ca-007a-4978-9f81-6d5b9a20a8c7
+  - message:97bbccb8-7e7a-4d7d-a52d-6de449ca3d35
+  - message:b43693df-9de5-414f-918f-ca33d5f7e23b
+  - message:0b8bc739-5b99-4fe9-bf73-4b3454bbe599
+  - message:caee5e38-bb1e-480f-a8e1-be43411a86c7
+  - message:def99086-9605-4762-bc84-cde7c0e12182
+  - message:01a29ce9-3134-7afd-beef-2d092c0fbd8d
+  - message:01a29ce9-83a9-7a24-87a2-0e9495e63dc8
+  - message:01a29cee-9c07-7d2a-bfcb-2fd94de58c8b
+  - message:01a29cf3-7f82-7589-b024-8bbd02a2554f
+  - message:01a29cf5-f1f2-786c-be89-27f358b90409
+  - message:01a29cf6-7914-74a8-b737-c0ce5d971d7d
+  - message:01a29cf6-bd0c-797b-8dbe-5144b78d966b
+  - message:2246fc4d-5c9b-4353-a217-0a5e6ea96b4e
+  - message:b3a7a1ec-db9a-4a3b-b347-e1db71a64b54
+  - message:88d36fd7-4aef-48a0-903e-357a400278fe
+  - message:0ebdebf7-c037-49ad-a6ca-767cf0c2a739
+  - message:118c94db-dcea-4fde-a270-4ff6234c5ab9
+  - message:6b6374ee-d090-4ccd-832f-60f6b3f7921a
+  measurement:
+    proxy_metric_id: website_audit_fix_correction_rate
+    success_criterion: Over the window, at least two website audit or fix cycles are handled and none requires a user correction for writing the plan before testing, presenting a user-reported or code-read finding as verified, fixing before the audit stage was approved, integrating an isolated build without permission, pushing to a new branch when main was named, adding a fallback or cache when direct use was named, confusing similar sounding service, route or branch names, deleting a file without naming the exact path and replacement flow, showing a hardcoded number of options instead of exactly what the backend suggests, verifying through an API or build instead of the live site interface, claiming a download works without checking the file saves to the device and opens or plays, missing a mobile or tablet view fault, claiming an ad fixed when it does not fill, covers content or overflows at mobile width, removing ads that were to be fixed or leaving removed scripts live, a secret being
+      asked for or pasted in chat for lack of a clear secure path, an approval appearing without a plain explanation, or the user having to chase progress during a long test, building a tool the user pruned from a numbered suggestion set, inventing a route namespace beside the existing structure, requiring both a link and an upload when either alone was named, placing a tool outside the named navigation or behind a second sign in gate, documenting interface support without real calls for each claimed platform, or building for an ambiguous transcribed term, building a redesign before the design image was approved, inventing a name, section, label or substitute photo in a mockup, regenerating the whole design for a one element change, changing existing content or navigation placement in a redesign, or calling a built page matched to the approved image without an element by element live comparison at a true phone width after deployment, a styling only preview that quietly changes the whole
+      design, a removal applied to the preview but not the main code when both were named, API documentation written from memory instead of the route files, a documented example left disagreeing with the live response, an access gate breaking the site's own docs loader or interface, an exact gate value or error body altered or recorded, or agent or product names put into saved test content, page changes for an ads approval fix started before the change list, routes and preview were approved, a generic rejection notice presented as a specific cause, approval or full policy compliance promised, a search verification tag added before explaining it, sitemap contents or login gated exclusions left for the user to ask about, a canonical host split left unchecked, or submitted and indexing requested presented as already appearing in search, a duplicate canonical fix pushed before both hosts and domain attachment were checked, a redirect that cannot fire presented as the fix, or Validate Fix and
+      Request Indexing presented as proof the duplicate is resolved. Fewer than two relevant cycles is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One day of strict testing and fixing the user's own website produced repeated corrections no shipped skill prevents. The plan file was started before testing was visible, user-reported download faults had to be separated from verified ones, and the user repeatedly redirected verification to the website interface with the file actually saving to the device and playing, across every named platform and quality and across mobile, tablet and desktop views after a banner that fit on desktop was cut off on mobile. Stage boundaries were corrected several times, from audit only to an isolated route proved before integration permission, direct use with no fallback or cache, the old extractor removed, and pushes to main rather than a new branch, with similar sounding service and route names confused along the way. The user also had to ask which file would be deleted and how the replacement would work, what an approval was for, and how far testing had got, and a session secret was pasted
+    into chat after no single clear secure path with the exact variable name and format was given up front. Ads added their own corrections, fixing versus removing, covering and overflow checks, and storing removed scripts while leaving only the named network. This skill adds that audit, staging and live verification method without encoding the specific site, repository, platforms or ad networks. The same site then gained several tools in one day. The user pruned numbered suggestions item by item, asked how many routes and which namespace, required a link or an upload with only one needed, named the navigation place and the existing sign in gate to reuse, asked for real interface response examples per platform, and corrected a transcribed search term several times. The skill is broadened from audit and fix to adding tools inside the existing structure, without encoding the specific tools, routes or site. A later redesign of the same site needed the design image approved before code, then
+    repeated corrections for invented names and sections, a substitute photo instead of the existing image address, navigation moved out of its named place, each mockup regenerated wholly different for a one element change, and a built page that only resembled the approved image in header, menu, badge, photo crop and title. The skill now covers redesign from an approved image with existing content locked, one fixed design edited per element, and element by element live comparison. A later page improvement then showed a preview claimed as styling only while the whole design had changed, a section had to be removed from both preview and main code, and the style had to match the home page. The same site then needed every route documented from the route files, an exact stylised gate value with a specified error body, and the gate first broke the docs loader, while feature testing needed ordinary content with no agent name saved. The skill now covers screenshot based styling previews, removal
+    scope, route file documentation with live tested examples, exact gates that must not break the site own pages, and clean test content. A later ads disapproval with a generic account notice then ran into page changes started before approval, a preview with wrong contact details, confusion over which page changes and what the new links would be, and questions about whether all provider conditions were now met. Search work that followed needed the verification tag explained, the sitemap contents and a login gated exclusion justified after the fact, and indexing separated from appearing in search. The skill now covers approval first compliance pages with checked previews, honest generic notice and approval risk language, and search console verification, sitemap inclusion and exclusion, canonical host and indexing states. A later duplicate canonical notice then led to a www redirect being pushed before anyone checked that the www host could attach to a platform subdomain deployment, so the
+    redirect could not fire and the outcome rested on recrawl. The skill now diagnoses both hosts and domain attachment before a redirect fix and separates a correct canonical awaiting recrawl from a resolved duplicate.
+  review_after: '2027-01-22T23:56:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'

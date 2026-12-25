@@ -1,0 +1,29 @@
+name: delegated_persona_message_replies
+title: Delegated Persona Message Replies
+description: Check a personal chat and reply as the agent under per-message draft approval, with exact name locks, speaker attribution and honest limit closing.
+category: Communication
+include_in_prompt: false
+amends:
+  skill: messaging
+  reviewed_revision: 71099f8a700b08f63172e6bf1ca91e11a98e502724e0c6bf9b15f1e31a0ee3ee
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a2a91b-7b43-73a3-a058-08960a6f9fa1
+  - message:ffa89433-13ef-4581-9ed7-86e8e614a60b
+  - message:077e6a84-e6b7-4a3c-a087-c53e878980b4
+  - message:9175a7af-ae36-470a-aafe-31e3e16a7160
+  - message:8af58c88-315f-417e-80db-d3e9d7dffb21
+  - message:1aec81ad-fbdb-4dd7-b731-ff9f5a4dbef9
+  - message:01a2a929-cf5c-76d7-b103-72b11e23d446
+  - message:01a2a947-9b67-742c-b04c-71e499d45669
+  - message:e1fa6e6d-646d-4058-92a8-0743912a1c3d
+  measurement:
+    proxy_metric_id: delegated_persona_reply_correction_rate
+    success_criterion: Over the window, at least three delegated persona reply rounds are handled and none requires a user correction for the contact words taken as the user words, a draft using a name the user told the agent not to use, a disliked nickname kept in use, a reply sent without the exact draft approved, work continued after a wait instruction, continuous checking assumed from earlier rounds or a reconnected account, or a limit closing promised without a way to observe the limit. Fewer than three relevant rounds is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One evening of check then reply rounds in a personal chat needed repeated correction. The contact wanting to give the agent a name was first read as the user wanting a name, drafts used the contact requested name after the user directed a different name to call her, a nickname the contact disliked had to be replaced from her offered names, and the user directed a closing message for when the chat limit ends. Draft approval per reply worked throughout. The shipped messaging skill covers sending as the user and delegated exchanges in general, but not replying as the agent persona under per-message draft approval with user-directed name locks and speaker attribution, so this amendment adds that method without encoding the specific contact, names or account.
+  review_after: '2027-01-24T00:00:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'

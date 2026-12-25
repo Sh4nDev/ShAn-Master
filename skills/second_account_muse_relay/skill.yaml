@@ -1,0 +1,32 @@
+name: second_account_muse_relay
+title: Second Account Muse Relay
+description: Relay a task, correction or question to the user's other Muse account or a specialist agent with permission, a complete packet and honest sent and reply status.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:82a45cbf-e128-451e-b329-51a3b6c39d35
+  - message:f1529da9-1714-4c0b-a84a-07ab2f9ba4ee
+  - message:01a2a242-c433-76c2-83c9-68a58d34b356
+  - message:01a2a244-333e-7f2a-9725-7414f6b5bd31
+  - message:01a2a245-9b45-7254-b6f4-601a6dacf200
+  - message:d831a02a-5c78-4af8-8d32-8893269fbde0
+  - message:825eead5-4991-478f-9584-62aa061c817a
+  - message:01a2a462-1a4c-781f-be2e-582c62387299
+  - message:01a2a6c4-bb00-75f5-95c6-b9a501700178
+  - message:01a2a939-802a-71c8-bdaf-e5aee59fce89
+  - message:01a2a93a-3029-7151-822e-b19749423071
+  - message:3fad1992-2dd1-41ec-9ad5-541f27ca296f
+  - message:a30c39a9-e0f7-47ae-ab24-894cc138e3b4
+  measurement:
+    proxy_metric_id: second_account_relay_correction_rate
+    success_criterion: Over the window, at least three relays to another Muse account or specialist agent are handled and none requires a user correction for sharing without the permission they set, a packet sent without full detail, locks or exact error text, a name or spelling relayed wrong or in the wrong script, hurry relayed after quality over speed was set, a send claimed before it was confirmed or a failed send hidden, a reply claimed or missed without checking the connection, a claimed change reported done without verifying the reply or file, or a returned file presented with a wrapper, version or naming fault the packet had locked, a partial against full choice re-asked after the user directed full detail, a split of who builds which part left ambiguous so both sides built the same core, an interface relayed without its whole contract, or superseded intermediate versions presented without naming the one latest to test. Fewer than three relevant relays is insufficient evidence rather
+      than success.
+    window_days: 30
+  needs_review: false
+  rationale: One day of building through the user's second Muse account needed repeated correction. The user kept asking for full detail to be sent, whether a reply had come and whether the message had been told at all, had to check the other account themselves, corrected a name spelling and script more than once, and replaced hurry with quality and detail over speed, while returned archives still missed structure and version locks. No shipped skill covers permission per share, complete relay packets, honest sent and reply status or inspecting returned files against the packet, so this skill adds that method without encoding the specific accounts, names or project. A later relay round then split one build between the two accounts mid flight, with the core moving to one side and only the talking part staying with the other, while the user repeatedly chose the full packet when offered partial and many intermediate versions arrived before any test. The skill now defaults to the full packet
+    without re-asking, names the ownership split and interface contract, and marks superseded versions as do not test.
+  review_after: '2027-01-23T00:00:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'

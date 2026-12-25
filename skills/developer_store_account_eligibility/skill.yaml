@@ -1,0 +1,28 @@
+name: developer_store_account_eligibility
+title: Developer Store Account Eligibility
+description: Verify developer store account types, legal entity and business identifier requirements, local documents and what each account may publish before recommending or setting one up.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a28dd2-c7bc-761f-90ee-23dddf9189cf
+  - message:01a28dd9-4598-7c0f-95f4-467ad6f75bc0
+  - message:01a28dd9-98bf-756f-a1c6-fa40934e4b43
+  - message:01a28ddb-67f5-731e-aecc-e7aff113b973
+  - message:01a28de0-fcfd-7af4-bb0b-5416bde9b1ac
+  - message:01a28de2-ea5f-745e-a00b-0e2196b50830
+  - message:01a28de6-a580-7e48-863f-d7beb8b132a2
+  - message:01a28de7-731a-7bb3-9d3d-f4c48b0bf524
+  - message:01a28de9-2765-7ac9-af62-6aa9d2ec5c86
+  - message:01a28df1-e8ff-70de-aa9d-e2dcea58bc45
+  - message:01a28df3-3a40-7f4d-9111-b048f2a185f2
+  measurement:
+    proxy_metric_id: developer_store_eligibility_correction_rate
+    success_criterion: Over the window, at least two developer store eligibility questions or account setups are handled and none requires a user correction for a transcribed identifier taken literally, eligibility checked for the wrong app kind such as a watch category instead of the phone app named, publishing tested on an account with the wrong signed in email or locked country, a repeated per app burden reported as once only, a business identifier treated as a registered legal entity or as proof for every store, a local document route claimed online or available without verification for the user area, a page claimed open in the user browser when it opened in the agent browser or the wrong browser assumed, or identity, payment or a commercial seller request submitted beyond the approved stage. Fewer than two relevant questions or setups is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One day of developer store research moved between several stores and account types. A transcribed business identifier first arrived as a dance number, a seller check looked at a watch category when the user wanted a phone app, the signed in account country turned out locked to another country, a repeated per app testing burden was first reported as once only until the user pushed back, and whether a sole proprietor document route could obtain the identifier needed a full recheck the user demanded. Local trade licence and tax routes, online availability for the user area, and opening a site in the user browser rather than the agent browser each needed correction, with the user browser turning out not to be the assumed one. No shipped skill covers store account type, legal entity, identifier, local document and publishable category verification, so this skill adds that method without encoding the specific stores, accounts, country or documents.
+  review_after: 2027-01-19T00:05:00+00:00
+  reviewed_at: 2026-12-20T00:05:00+00:00

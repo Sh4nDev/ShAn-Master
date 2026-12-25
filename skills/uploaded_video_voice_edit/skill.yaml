@@ -1,0 +1,23 @@
+name: uploaded_video_voice_edit
+title: Uploaded Video Voice Edit
+description: Edit an uploaded clip per speaker, muting, keeping or replacing named voices and fitting the named story or reel format, then listen-check before presenting.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a29d96-63f7-7256-a84b-aebbf9c42562
+  - message:01a29d96-9662-7b85-a42d-a45f0d04e18d
+  - message:01a29d96-d73a-7734-aa8f-1d7da39f1acb
+  - message:01a29d97-6da6-71a1-ac99-e6071d9739a1
+  - message:01a29d9a-ce75-7963-a448-b84f815848aa
+  - message:01a29d9a-fca9-75a6-a0c5-ba836308b254
+  measurement:
+    proxy_metric_id: uploaded_video_voice_edit_correction_rate
+    success_criterion: Over the window, at least two uploaded clip voice edits are handled and none requires a user correction for voice words taken as the agent's own voice or persona instead of the clip, an uploaded character or voice treated as a persona to adopt, the whole track muted or kept when only one named speaker was to change, a replacement voice promised without the lip movement mismatch, a format fit that cuts faces or text, or a clean one speaker removal claimed without listening to the whole edit and naming remaining traces. Fewer than two relevant edits is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One uploaded clip edit needed repeated correction in a single session. Voice words about the clip were first taken as the agent own speaking voice, the uploaded character and voice were then treated as a persona the user might want adopted, a replacement voice was considered before the lip movement mismatch was raised, and muting was scoped first to the whole track and only later to the user voice while keeping the other voice. No shipped skill covers per speaker edit locking, separation limits and listen checking for an uploaded clip, and the explainer and tutorial skills cover building new narrated videos rather than editing supplied footage, so this skill adds that method without encoding the specific clip, character or destination.
+  review_after: '2027-01-22T23:56:00+00:00'
+  reviewed_at: '2026-12-22T23:56:00+00:00'

@@ -1,0 +1,102 @@
+name: lyrics_video_revision_scope
+title: Lyrics Video Revision Scope
+description: Lock the style specification, rendered font and placement previews, named-editor, browser and template workflow, aspect conversion, publishing surface and revision scope when creating or revising a lyrics video for social publishing.
+category: Creation
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a26952-61fe-7af4-9eb4-880638645de1
+  - message:01a26959-a88d-78dc-bf81-bb60dcda7ca5
+  - message:01a269a8-4d5f-75e2-bed8-4a29d7bd6fe3
+  - message:01a269b3-1a98-7708-a676-53fbd0c2c791
+  - message:2a832c9a-f413-410c-895c-0aa09ee6511c
+  - message:c85be929-3c81-4153-b677-0172654bda8b
+  - message:3ad10d44-2639-4b09-834b-e572400f2180
+  - message:01a26bc4-3181-7cbd-9d7f-b07910278a19
+  - message:01a26bce-a515-7ec5-b997-33e0d36beaa1
+  - message:01a26e1f-2dd0-7024-83da-380c3125726a
+  - message:01a26e22-d38d-764a-b44a-cdc32483c10a
+  - message:e399f8ec-f2e8-4c8f-af7f-1d7d10e3d12c
+  - message:01a2710f-8678-7197-ba32-f873b663eed6
+  - message:0747cc60-b135-4e9a-9704-32c931261540
+  - message:fc8b9786-a759-45ab-afd1-deeba12c10a6
+  - message:01a27494-2d46-7aee-a94c-44785a374fbd
+  - message:01a274b5-cce6-7e39-9e3a-a22a79f3db5a
+  - message:01a274ca-e20b-7872-9f90-5d13013a62d5
+  - message:01a274cb-a4cd-7467-89fd-17d6a31572ee
+  - message:01a274cf-e814-73b0-8eea-407bcbd82d9f
+  - message:dbd038c9-2973-470f-a2b4-79a13a5dea14
+  - message:23e3355a-a879-4956-aac1-8a5516553fcc
+  - message:d91e98cf-d05d-4bc9-bdac-3303a2a1f3da
+  - message:9c65763d-2637-4f50-8170-a001f49aea0e
+  - message:ef1fefd5-b314-4b11-a7e2-ba9418d15857
+  - message:01a27904-919c-70d9-8031-36425f0618eb
+  - message:907cf2f9-fab0-4c6e-8c16-5355135e088c
+  - message:2f6269e6-1065-47bb-9166-8b0c9ebb0ebb
+  - message:d1450384-c42e-4404-bd26-ae7566c7200e
+  - message:0bb87dcd-aeff-46dd-af03-ce4d4e96e60a
+  - message:6120a97c-6c5c-4263-bea6-2e6d08545575
+  - message:cf0e66b0-8c0f-481e-81f9-6831357c25ae
+  - message:c8c15ac8-5ebe-48da-a0d0-cc2cf18b7f1b
+  - message:9e43a387-faf3-4d6b-b3c4-52b9bee04f46
+  - message:01a27d6f-9fdb-7f98-b7a8-bafe91a3f175
+  - message:6065ce11-6544-43ba-9d1d-f9dde469278d
+  - message:f807fc08-cc67-48ba-9915-53fb5000aeb5
+  - message:01a27d97-edbd-77df-9665-d7bc088ada96
+  - message:01a27dbc-d231-7699-982c-acf1ee107c06
+  - message:01a27dbe-1cd0-790e-bac7-0b399fa895c9
+  - message:01a27de9-8006-7188-bf68-08e54fc39b26
+  - message:01a28da1-f0ec-7c54-953f-f681e17eacaf
+  - message:01a28da9-39d0-7c2a-b96b-7c406e99ea94
+  - message:01a28da9-5640-7b76-9b20-0ca51245feee
+  - message:01a28da9-c285-772c-9d57-80c7c90c0dfe
+  - message:0ecbf02c-cddf-44c2-ae66-e844d4017e14
+  - message:01a2958d-6bfc-74be-bfe0-8f0e39e4ef50
+  - message:01a2958f-05b3-73ba-aca3-139cf40aecd5
+  - message:01a29591-25c0-7662-82f3-fed3994f40b8
+  - message:01a29591-9aef-7a9a-a982-cfc9968d8133
+  - message:01a29593-138d-7f74-88a6-10a6fa03c800
+  - message:01a29593-d467-7673-a588-c6dbdb28711b
+  - message:49afcf40-1645-4aea-ba82-0be430e72c78
+  - message:1e491a07-eef2-4e3e-9647-f07506244d87
+  - message:198bba55-b54c-430a-b830-5ea42273bc43
+  - message:ae5569fb-2e73-48c0-b191-0a1b8013695a
+  - message:e6b0e6ed-0890-4ea9-a85c-8af7ea3a67f7
+  - message:2bafa3cb-562b-4d45-89cf-006bb376d7ca
+  - message:2d6658da-4890-4b7e-af9e-6c9191c339a1
+  - message:c8a919dc-3a3a-4c0c-b2a7-d1acc5531b47
+  - message:3343b01a-3159-4a7c-92dc-d8ec7cb24528
+  - message:57b3945e-5733-4af9-b412-573870e9a700
+  - message:78a6b68c-2bcf-48dc-a262-b52e0abb45c8
+  - message:f0c8aca9-00c4-470d-9dc4-9240e8a60112
+  - message:01a2a38f-8f01-7350-8297-1782a9eff7e3
+  - message:01a2a397-f9bc-7ef0-9875-417e04af4512
+  - message:01a2a39c-1abb-734f-8ffc-518e3bd86140
+  - message:01a2a484-5858-701d-bbaa-a0ab56fd2b16
+  - message:01a2a485-5ed1-78b4-99ae-277961e9819a
+  - message:01a2a487-7475-7bdd-8e64-e6ff60a31637
+  - message:01a2a487-f05b-7b3c-b6cb-c1cb02632dc2
+  - message:01a2a48b-5a8f-7a20-9ea0-caae9cc28fc1
+  - message:aaeb6a53-a80b-4b06-b144-f16799a2783c
+  - message:01a2a949-81de-709c-91b9-bf933e636e51
+  - message:01a2a94a-03f1-7613-b3a4-0f8ff019dd62
+  measurement:
+    proxy_metric_id: lyrics_draft_scope_correction_rate
+    success_criterion: Over the window, at least three lyrics-video drafts or revisions are handled and none requires a user correction for changing an unnamed visual element, assuming a missing example or source, using the wrong song or script, mistimed lyrics, emoji overlap or a missing, static or orphaned watermark the agent could have caught by watching the draft, a false fault claimed without a coordinate check, building from an ambiguous transcribed word without confirming scope, font options shown as identical-looking chat text instead of a numbered rendered preview, a placement preview sent unchecked with a duplicated or misplaced element, work claimed in a named editor while done locally or presented as an edit when only added and exported, a new project started instead of editing the existing one, export without an in-editor preview, deletion from the editor account without explicit approval, work finished or presented after the user said wait, an approximate animation presented
+      as matching instead of a native element rebuild, the user's own editor changes reverted, a tiny-text padded aspect conversion published without approval of the converted draft, template menus guessed at without an eligibility check, a previous genre carried into a new reference format, an emoji font install read as placing something at the front of the video, an editor opened in the agent browser when the user asked for theirs, a Story upload redirected into a Reel flow and posted anyway, or publishing beyond the approved destinations and surfaces, a style copied from an earlier clip the user had not confirmed as the reference, or reference emoji copied into a new song instead of emoji matching that song at the reference count and placement, a sign in attempted to check channel status without permission or continued after a stop instruction, an artist name confused with a song title, lyrics reported not found without a real search, a centred line revealing from the left edge instead
+      of staying centred through the reveal, or a sung word argued over instead of verified against the recording and then displayed or removed as the user directs, a song supplied for a scheduled set built immediately instead of slotted, a planned song kept over the user's chosen song, a song sent as a social link slotted without identifying title and artist, a draft under a locked per destination and format duration presented as ready, or approved copy changed by the platform and published before the change was approved, a reference reveal or idle drift approximated instead of measured and matched frame by frame, lyrics wrapping to two lines when one line was locked or the font changed while shrinking text, a watermark animation differing from the lyrics caption animation, or a copyright claim, block and strike confused, credit presented as preventing a claim, or a blocked cut trimmed from the wrong end without rechecking the whole caption, a duration maximum for one destination format
+      carried onto another destination, or a draft presented before its section order and line offsets were checked so verse captions ran over the chorus. Fewer than three relevant drafts is insufficient evidence rather than success.
+    window_days: 21
+  needs_review: false
+  rationale: Repeated lyrics drafts needed user correction for scope drift the base social publishing skill does not prevent, namely unnamed visual elements changed, a style-only example read as a song source, the wrong song or script, mistimed captions, emoji overlap and excess animation against the reference, font options listed in chat text that all looked identical until rendered as a numbered image, a placement preview sent with a duplicated element, a missing then static watermark finished after the user said wait, approximate image animations presented as matching the lyrics text animation until the watermark was rebuilt as native text, and named-editor work in CapCut Web caught as a local build or as add-and-export rather than an edit in the existing project with an in-editor preview before export and no deletions to free storage. A padded 16:9 conversion with tiny text was also published before the converted draft was approved, template publishing was routed through guessed mobile
+    menus before creator, region and sync limits were checked, a previous motivational genre was carried into a new reference format, an emoji font install was read as a front-of-video placement, an editor was opened in the agent browser after the user asked for theirs, and a desktop Story upload redirected into a Reel flow the user had not approved. This amendment adds the locked specification, source, genre and ambiguous-word confirmation including font versus front, rendered visual and placement previews, named-editor and browser-ownership fidelity including stop handling, native elements and template eligibility, reference animation inventory, aspect re-layout, destination-surface verification, and a watch-it-yourself completeness, frame, anchor and timing check, without encoding personal identifiers or one-off style choices. A later lyrics draft copied a style from an earlier long video the user first wanted shown back to confirm, and reused reference emoji instead of emoji matching
+    the new song at the same count and placement, with timing and a plain straight font also corrected. The amendment now requires showing a position identified reference back and separating emoji content from count and placement. A later daily lyrics round started with a channel status check that turned into a sign in attempt without permission and continued after stop instructions, then an artist name was confused with a song title and lyrics were reported not found before a real search. The amendment now requires permission before account or sign in access for status checks with immediate stop handling, artist and title kept separate, and a real search with verified lines before reporting not found. A later draft then revealed centred lines from the left edge, and a disputed first word proved to be sung in the recording while the user still directed removing it from the displayed text. The amendment now requires centre anchored reveals checked mid animation and sung words verified against
+    the recording while display follows the user choice. A later scheduled three destination set then needed the user chosen song to override the plan, the song input slotted for the evening set instead of built at once, drafts fixed before posting, a locked minimum duration over one minute for every destination including Shorts, approved description copy changed during upload and disclosed after, and the next song identified from a social video link. The skill now covers scheduled slot inputs, song choice override, link identification, per destination and format duration locks verified on the render, fault first draft reporting, and stopping when a platform forces a copy change. A later reference animation round then needed the reveal and slight idle movement copied exactly, lyrics held to one line by shrinking text with the font unchanged, and the watermark animation made identical to the lyrics caption animation every time after a mismatched draft was accepted once. The same set then
+    had a longer cut globally blocked, replaced under one minute trimmed from the start with the first caption corrected, while credit and claim questions recurred. The skill now measures reference motion, locks line count, syncs watermark animation and separates claim, block and strike with trim end and caption recheck rules. A later daily set then presented lyrics drafts whose timing and order ran about half a minute ahead with verse lines over the chorus, found only when the user asked for verification, and a short format maximum was read across onto another destination. The skill now maps song sections and occurrences before rendering, measures line offsets, and locks duration per destination and format pair.
+  review_after: '2027-01-14T00:00:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'

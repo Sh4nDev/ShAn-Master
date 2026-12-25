@@ -1,0 +1,29 @@
+name: self_learning_chat_brain
+title: Self Learning Chat Brain
+description: Build a teachable chat brain that learns from normal conversation with or without an approval gate, publish its client contract, and verify learning live without claiming a trained model.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a2a92d-b2cb-7302-bf2c-5f1ae237de02
+  - message:01a2a92e-453e-7812-81d8-33d36b5a3306
+  - message:01a2a92e-d06e-7913-a5e3-3a0bd6bb9b73
+  - message:01a2a931-8df8-7251-8c03-b66ec0b81887
+  - message:01a2a934-f9b3-79b4-b922-ceb055148687
+  - message:01a2a935-4720-7a9c-baa6-1333b792b0eb
+  - message:01a2a93a-0b93-77a9-b1a1-80ba09b10904
+  - message:01a2a93a-3029-7151-822e-b19749423071
+  - message:01a2a93a-4c72-70f3-baee-0bbd08429490
+  - message:01a2a93b-40ba-7e3b-898b-4f4c5e353a80
+  - message:01a2a93b-4f7b-7683-98fe-eb4e0e947ea4
+  - message:01a2a93c-f339-7f7b-93e9-aec4d5e4640b
+  measurement:
+    proxy_metric_id: self_learning_chat_brain_correction_rate
+    success_criterion: Over the window, at least two teachable chat brain builds or revisions are handled and none requires a user correction for a teachable store presented as a trained model, an approval gate built after auto learn from normal conversation was directed or the reverse, the wrong builder owning the brain core, a client built without the whole contract, brain wording shown on a surface that was to stay plain talking only, an intentional display called a bug, a name or route spelling taken from transcription without confirmation, or learning claimed live without a disposable identity test of known, near, unknown and auto learned answers. Fewer than two relevant builds is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: One evening moved from how training data is formatted and whether a model answers from its own brain, to adding a learning brain inside an existing chat route and then into an app. The first design held unknown questions for approval until the user corrected it to auto-learn from normal text with no approval, split ownership so one side builds the brain and the other only the talking part, and directed that the website stay plain talking only with nothing said about the brain inside it. An intentional answer display was also first reported as a bug. No shipped skill covers teachable store against trained model honesty, auto-learn state design, script variant matching, ownership split or client contract for a learning chat feature, so this skill adds that method without encoding the specific site, route, model name or app.
+  review_after: '2027-01-24T00:00:00+00:00'
+  reviewed_at: '2026-12-25T00:00:00+00:00'
