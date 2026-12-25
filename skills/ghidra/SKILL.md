@@ -30,9 +30,9 @@ The skill searches common installation paths automatically. For a non-standard l
 
 ## The wrapper script
 
-```bash
+`bash
 ./scripts/ghidra-analyze.sh [options] <binary>
-```
+`
 
 It handles project creation and cleanup, presenting a simpler interface than raw `analyzeHeadless`.
 
@@ -59,23 +59,23 @@ The comprehensive export: runs every other export and writes a summary. Best fir
 
 **Outputs:** `{name}_summary.txt` (architecture, memory sections, function counts), `{name}_decompiled.c` (all functions as C), `{name}_functions.json` (signatures and calls), `{name}_strings.txt` (all strings found), `{name}_interesting.txt` (functions matching security-relevant patterns).
 
-```bash
+`bash
 ./scripts/ghidra-analyze.sh -s ExportAll.java -o ./analysis firmware.bin
-```
+`
 
 ### ExportDecompiled.java
 
 Decompiles every function to C pseudocode → `{name}_decompiled.c`.
 
-```bash
+`bash
 ./scripts/ghidra-analyze.sh -s ExportDecompiled.java -o ./output program.exe
-```
+`
 
 ### ExportFunctions.java
 
 Function list as JSON — addresses, signatures, parameters, call relationships → `{name}_functions.json`:
 
-```json
+`json
 {
   "program": "example.exe",
   "architecture": "x86",
@@ -94,15 +94,15 @@ Function list as JSON — addresses, signatures, parameters, call relationships 
     }
   ]
 }
-```
+`
 
 ### ExportStrings.java
 
 All strings, ASCII and Unicode, with addresses → `{name}_strings.json`.
 
-```bash
+`bash
 ./scripts/ghidra-analyze.sh -s ExportStrings.java -o ./output malware.exe
-```
+`
 
 ### ExportCalls.java
 
@@ -116,47 +116,47 @@ Every symbol — imports, exports, internal → `{name}_symbols.json`.
 
 **An unknown binary:**
 
-```bash
+`bash
 mkdir -p ./analysis
 ./scripts/ghidra-analyze.sh -s ExportAll.java -o ./analysis unknown_binary
 
 cat ./analysis/unknown_binary_summary.txt        # orient from the summary first
 cat ./analysis/unknown_binary_interesting.txt    # crypto, network, dangerous functions
 grep -A 50 "encrypt" ./analysis/unknown_binary_decompiled.c
-```
+`
 
 **Firmware** — name the architecture explicitly:
 
-```bash
+`bash
 ./scripts/ghidra-analyze.sh \
     -p "ARM:LE:32:v7" \
     -s ExportAll.java \
     -o ./firmware_analysis \
     firmware.bin
-```
+`
 
 **Quick function listing** — skip analysis for speed, parse with jq:
 
-```bash
+`bash
 ./scripts/ghidra-analyze.sh --no-analysis -s ExportFunctions.java -o . program
 cat program_functions.json | jq '.functions[] | "\(.address): \(.name)"'
-```
+`
 
 **Hunting patterns** in decompiled output:
 
-```bash
+`bash
 grep -n "password\|secret\|key" output_decompiled.c
 grep -n "strcpy\|sprintf\|gets" output_decompiled.c
-```
+`
 
 **Many binaries at once:**
 
-```bash
+`bash
 for bin in ./samples/*; do
     name=$(basename "$bin")
     ./scripts/ghidra-analyze.sh -s ExportAll.java -o "./results/$name" "$bin"
 done
-```
+`
 
 ## Processor IDs for `-p`
 
@@ -171,19 +171,19 @@ done
 
 List everything available:
 
-```bash
+`bash
 ls "$(dirname $(./scripts/find-ghidra.sh))/../Ghidra/Processors/"
-```
+`
 
 ## Troubleshooting
 
 **Ghidra not found:**
 
-```bash
+`bash
 ./scripts/find-ghidra.sh
 export GHIDRA_HOME=/path/to/ghidra_11.x_PUBLIC   # non-standard location
 ./scripts/ghidra-analyze.sh ...
-```
+`
 
 **Analysis too slow:** cap it with `--timeout 300`, or skip analysis for a quick export (`--no-analysis -s ExportSymbols.java`).
 

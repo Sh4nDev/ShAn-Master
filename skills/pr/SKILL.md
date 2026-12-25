@@ -7,7 +7,7 @@ description: "Use when composing the body of a pull request."
 
 Shape every PR body with this template:
 
-```markdown
+`markdown
 ## Summary
 
 <diagram, diff-sketch, or tree>
@@ -26,7 +26,7 @@ Shape every PR body with this template:
 **Blast Radius:** <one-word description>
 
 <optional: potential ramifications of merge>
-```
+`
 
 ## Writing the sections
 
@@ -38,45 +38,45 @@ Choose the smallest visual that carries the main point.
 
 Logic or an algorithm reads best as pseudocode:
 
-```text
+`text
 on(save)
   if content is unchanged
     return cached result
   write new content
   return fresh result
-```
+`
 
 Runtime control flow reads best as a call tree:
 
-```text
+`text
 submitForm
   createSession
     persistPrompt
     launchAgent
   navigateToSession
-```
+`
 
 UI structure reads best as a component tree, with the state and module boundaries that matter:
 
-```text
+`text
 <SessionPage> (apps/example/src/routes/session.tsx)
   useSessionEvents()
   <SessionToolbar>
     <RunSkillButton> (packages/ui)
-```
+`
 
 File responsibilities, or a broad refactor, read best as a shallow file tree:
 
-```text
+`text
 src/
 ├── commands/       # parses user actions
 ├── sessions/       # owns session state
 └── transport/      # sends API requests
-```
+`
 
 Interaction between components, control flow, or data flow suits Mermaid:
 
-```mermaid
+`mermaid
 sequenceDiagram
     participant User
     participant UI
@@ -84,24 +84,24 @@ sequenceDiagram
     User->>UI: choose command
     UI->>Daemon: send expanded prompt
     Daemon-->>UI: stream result
-```
+`
 
 Reach for `diff` when the point is what changes inside a shape that already exists, and match the diff's shape to the topic.
 
 A component change:
 
-```diff
+`diff
  <SessionPage>
    useSessionEvents()
    <SessionToolbar>
 +    <RunSkillButton />
    <SessionTimeline>
 +    <SkillResultCard />
-```
+`
 
 A file-layout change:
 
-```diff
+`diff
  src/
  ├── commands/
 +│   └── show-me.ts       # expands the slash command
@@ -110,11 +110,11 @@ A file-layout change:
 +└── transport/
 +    ├── client.ts
 +    └── stream.ts
-```
+`
 
 A call-tree or call-stack change:
 
-```diff
+`diff
  submitForm
    createSession
      persistPrompt
@@ -123,27 +123,27 @@ A call-tree or call-stack change:
 -  navigateToSession
 +  navigateToSession
 +    subscribeToEvents
-```
+`
 
 A state or control-flow change:
 
-```diff
+`diff
  on(save)
 -  write content
 +  if content is unchanged
 +    return cached result
 +  write new content
 +  invalidate cache
-```
+`
 
 Show a block whole when most of it is new, when trimming context would hide ownership or ordering, or when the reader needs a shape they can copy:
 
-```ts
+`ts
 function expandSkill(command: string): string {
   const skillName = command.slice(1);
   return `use the ${skillName} skill`;
 }
-```
+`
 
 #### Placing the visuals
 

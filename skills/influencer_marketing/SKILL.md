@@ -36,9 +36,9 @@ Moving down the table trades transaction for relationship: trust gets cheaper an
 
 Three specialised variants deserve their own references:
 
-- **Volume UGC creator program ("tech UGC"):** an in-house network posting disclosed native short-form from dedicated brand-affiliated accounts at test volume (10 creators × 3 posts/day ≈ 900 organic tests/month). The asset is content volume, not any creator's audience. See [references/ugc-creator-program.md](references/ugc-creator-program.md) for playbook-first concepts, the four formats, trial-week vetting, account warming, the review loop, the conversion ladder, and the compliance rewrite that makes the viral version of this playbook legal.
-- **Performance-paid creator program:** creators produce videos for your ad accounts and earn a share of the spend or revenue behind them, usually with a monthly minimum for hitting a video quota. A small coached cohort (start 4–5, cap around 40–60) beats hundreds of mercenaries, because near-identical videos get clustered and suppressed on Meta. See [references/paid-ads-creator-program.md](references/paid-ads-creator-program.md) for rate math, the guaranteed-minimum mechanic, recruiting, briefing, and stopping creators copying the leaderboard.
-- **Newsletter sponsorships:** a paid placement in someone else's newsletter with one tracked link per send. Before rebooking a list, check what its earlier placements did and skip angles run there in the last 30 days. See [references/newsletter-sponsorships.md](references/newsletter-sponsorships.md) for vetting, the past-results table, placement specs, writing to the list, and reporting.
+- **Volume UGC creator program ("tech UGC"):** an in-house network posting disclosed native short-form from dedicated brand-affiliated accounts at test volume (10 creators × 3 posts/day ≈ 900 organic tests/month). The asset is content volume, not any creator's audience. See ugc creator program for playbook-first concepts, the four formats, trial-week vetting, account warming, the review loop, the conversion ladder, and the compliance rewrite that makes the viral version of this playbook legal.
+- **Performance-paid creator program:** creators produce videos for your ad accounts and earn a share of the spend or revenue behind them, usually with a monthly minimum for hitting a video quota. A small coached cohort (start 4–5, cap around 40–60) beats hundreds of mercenaries, because near-identical videos get clustered and suppressed on Meta. See paid ads creator program for rate math, the guaranteed-minimum mechanic, recruiting, briefing, and stopping creators copying the leaderboard.
+- **Newsletter sponsorships:** a paid placement in someone else's newsletter with one tracked link per send. Before rebooking a list, check what its earlier placements did and skip angles run there in the last 30 days. See newsletter sponsorships for vetting, the past-results table, placement specs, writing to the list, and reporting.
 
 ## 1. Finding and vetting partners
 
@@ -57,7 +57,7 @@ For most brands, a portfolio of micro and nano partners out-converts one macro p
 Vetting checklist:
 
 - **Engagement rate over follower count.** Roughly 1–3% is healthy on IG/TikTok at scale, higher for nano. Suspiciously round numbers, comment pods, or comments that do not match the audience are red flags.
-- **Telegram channels** have no likes signal; use the view counter. Divide median views of week-old posts by subscribers and compare within size bands (median about 8% at 10K–20K subscribers, about 4% above 1M). Full checklist and per-view pricing: [references/telegram-channels.md](references/telegram-channels.md).
+- **Telegram channels** have no likes signal; use the view counter. Divide median views of week-old posts by subscribers and compare within size bands (median about 8% at 10K–20K subscribers, about 4% above 1M). Full checklist and per-view pricing: telegram channels.
 - **Fake followers:** sudden spikes, generic comments, engagement wildly out of line with reach. SparkToro helps; media kits overstate.
 - **Sponsored track record:** do their ads still engage, or does the audience tune promos out? Ask for past campaign results.
 - **Brand safety:** scroll the last ~3 months for controversy, competitor conflicts, off-brand content that would attach to you.
@@ -187,7 +187,7 @@ Hand the unpaid, community-led end to **community-marketing** and the payout rai
 
 ## Tools
 
-See the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). **SparkToro** covers audience intelligence — where the ICP actually pays attention, and what a creator's real audience looks like ([guide](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/sparktoro.md)). At scale, creator-discovery/CRM platforms (Modash, GRIN, Aspire, Upfluence) and sponsorship marketplaces (Passionfroot) are the category to adopt; register the specific one when chosen. Pull a creator's recent posts with `social-fetch`; analyse their style with `watch-video`. Telegram vetting options — public preview with manual reach check, admin statistics, Telegram Ads, analytics catalogs, TGScope — are compared in [references/telegram-channels.md](references/telegram-channels.md#tools).
+See the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). **SparkToro** covers audience intelligence — where the ICP actually pays attention, and what a creator's real audience looks like ([guide](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/sparktoro.md)). At scale, creator-discovery/CRM platforms (Modash, GRIN, Aspire, Upfluence) and sponsorship marketplaces (Passionfroot) are the category to adopt; register the specific one when chosen. Pull a creator's recent posts with `social-fetch`; analyse their style with `watch-video`. Telegram vetting options — public preview with manual reach check, admin statistics, Telegram Ads, analytics catalogs, TGScope — are compared in telegram channels.
 
 ## Related skills
 

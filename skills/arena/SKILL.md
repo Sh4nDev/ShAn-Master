@@ -45,7 +45,7 @@ Depth shapes the design. The main agent (depth 0) spawns **one coordinator subag
 
 Everything for a run lives in `~/workspace/arena/<run>/`, where `<run>` is `YYYYMMDD-HHMMSS-<slug>`:
 
-```
+`
 ~/workspace/arena/<run>/
   task.md          # the standalone task, identical for everyone
   baseline.md      # rejected answer verbatim, only if one exists
@@ -55,7 +55,7 @@ Everything for a run lives in `~/workspace/arena/<run>/`, where `<run>` is `YYYY
   r<round>/        # attacks, defenses, revised solutions, verdict JSON
   scratch/<agent>/ # per-agent scratch, if needed
   winner.md        # champion solution copy + report
-```
+`
 
 Competitors, attackers, defenders, and judges write **only inside the run folder**. They may read files the task points to, but nothing in the user's projects, their site repo, or elsewhere in the workspace is created, edited, or deleted. Code answers return as complete files or a diff inside the solution — never applied. If any subagent did write outside the run folder, the user is told plainly. Whether the winning solution gets applied is the user's call: ask first, with draft-first rules still in force.
 

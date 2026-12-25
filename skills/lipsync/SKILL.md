@@ -29,7 +29,7 @@ This skill drives a face's mouth from an audio track, routing across the lip-syn
 
 ## Setup: the RunComfy CLI
 
-```bash
+`bash
 # 1. Install (see the runcomfy-cli skill for details)
 npm i -g @runcomfy/cli      # or:  npx -y @runcomfy/cli --version
 
@@ -40,7 +40,7 @@ runcomfy login              # or in CI, set the RUNCOMFY_TOKEN env var
 runcomfy run <vendor>/<model> \
   --input '{"video_url": "...", "audio_url": "..."}' \
   --output-dir ./out
-```
+`
 
 CLI deep dive: the [`runcomfy-cli`](https://www.skills.sh/agentspace-so/runcomfy-agent-skills/runcomfy-cli) skill.
 
@@ -91,14 +91,14 @@ Arena #1 t2v/i2v with in-pass audio generated from the prompt; quote the spoken 
 **Model**: `sync/sync/lipsync/v2/pro` (or `sync/sync/lipsync/v2`)
 **Catalog**: [sync v2 Pro](https://www.runcomfy.com/models/sync/sync/lipsync/v2/pro?utm_source=skills.sh&utm_medium=skill&utm_campaign=lipsync) · [sync v2](https://www.runcomfy.com/models/sync/sync/lipsync/v2?utm_source=skills.sh&utm_medium=skill&utm_campaign=lipsync)
 
-```bash
+`bash
 runcomfy run sync/sync/lipsync/v2/pro \
   --input '{
     "video_url": "https://your-cdn.example/source-video.mp4",
     "audio_url": "https://your-cdn.example/voiceover.mp3"
   }' \
   --output-dir ./out
-```
+`
 
 - The source video supplies everything except the mouth — camera, lighting, background and body pose are all preserved.
 - Audio quality drives mouth quality: a clean voiceover with no music bed syncs cleaner, so isolate the voice stem if needed.
@@ -112,14 +112,14 @@ runcomfy run sync/sync/lipsync/v2/pro \
 **Model**: `bytedance/omnihuman/api`
 **Catalog**: [omnihuman](https://www.runcomfy.com/models/bytedance/omnihuman/api?utm_source=skills.sh&utm_medium=skill&utm_campaign=lipsync)
 
-```bash
+`bash
 runcomfy run bytedance/omnihuman/api \
   --input '{
     "image_url": "https://your-cdn.example/portrait.jpg",
     "audio_url": "https://your-cdn.example/voiceover.mp3"
   }' \
   --output-dir ./out
-```
+`
 
 - Portrait framing works best — head-and-shoulders or upper body.
 - There is no prompt; the model derives everything from image + audio. Do not fight that.
@@ -132,14 +132,14 @@ runcomfy run bytedance/omnihuman/api \
 **Model**: `kling/lipsync/audio-to-video` (existing video + audio) or `kling/lipsync/text-to-video` (script-only)
 **Catalog**: [Kling lipsync a2v](https://www.runcomfy.com/models/kling/lipsync/audio-to-video?utm_source=skills.sh&utm_medium=skill&utm_campaign=lipsync) · [Kling lipsync t2v](https://www.runcomfy.com/models/kling/lipsync/text-to-video?utm_source=skills.sh&utm_medium=skill&utm_campaign=lipsync)
 
-```bash
+`bash
 runcomfy run kling/lipsync/audio-to-video \
   --input '{
     "video_url": "https://your-cdn.example/source-video.mp4",
     "audio_url": "https://your-cdn.example/voiceover.mp3"
   }' \
   --output-dir ./out
-```
+`
 
 Schema details are on the model page.
 

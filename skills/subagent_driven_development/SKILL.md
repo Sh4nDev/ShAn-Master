@@ -23,7 +23,7 @@ Exactly four things stop you: an irreversible or destructive operation; a securi
 
 ## When this fits
 
-```dot
+`dot
 digraph when_to_use {
     "Have implementation plan?" [shape=diamond];
     "Tasks mostly independent?" [shape=diamond];
@@ -39,7 +39,7 @@ digraph when_to_use {
     "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
     "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
 }
-```
+`
 
 **Compared with executing plans inline:**
 - A fresh subagent per task (no context pollution) instead of one context doing everything.
@@ -49,7 +49,7 @@ digraph when_to_use {
 
 ## The process at a glance
 
-```dot
+`dot
 digraph process {
     rankdir=TB;
 
@@ -61,13 +61,13 @@ digraph process {
         "Implementer implements, tests, commits, self-reviews" [shape=box];
         "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" [shape=box];
         "Spec ✅ and quality approved?" [shape=diamond];
-        "Fix loop: read references/fix-loop.md before every round" [shape=box];
+        "Fix loop: read fix loop before every round" [shape=box];
         "Append completion to ledger, mark todo complete" [shape=box];
     }
 
     "Setup: worktree, ledger check, read plan, pre-flight review" [shape=box];
     "More tasks remain?" [shape=diamond];
-    "Final review and finish: read references/final-review.md" [shape=box];
+    "Final review and finish: read final review" [shape=box];
     "Final review clean: delete this plan's workspace" [shape=box];
     "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
@@ -79,33 +79,33 @@ digraph process {
     "Implementer implements, tests, commits, self-reviews" -> "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)";
     "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" -> "Spec ✅ and quality approved?";
     "Spec ✅ and quality approved?" -> "Append completion to ledger, mark todo complete" [label="yes"];
-    "Spec ✅ and quality approved?" -> "Fix loop: read references/fix-loop.md before every round" [label="no"];
-    "Fix loop: read references/fix-loop.md before every round" -> "Append completion to ledger, mark todo complete" [label="addressed, or parked at the cap"];
+    "Spec ✅ and quality approved?" -> "Fix loop: read fix loop before every round" [label="no"];
+    "Fix loop: read fix loop before every round" -> "Append completion to ledger, mark todo complete" [label="addressed, or parked at the cap"];
     "Append completion to ledger, mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
-    "More tasks remain?" -> "Final review and finish: read references/final-review.md" [label="no"];
-    "Final review and finish: read references/final-review.md" -> "Final review clean: delete this plan's workspace";
+    "More tasks remain?" -> "Final review and finish: read final review" [label="no"];
+    "Final review and finish: read final review" -> "Final review clean: delete this plan's workspace";
     "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
 }
-```
+`
 
 ## Setup
 
 Make sure the work happens in an isolated workspace: create one, or verify the existing one, with superpowers:using-git-worktrees. Never begin implementing on a main/master branch without your human partner's explicit consent.
 
-Before dispatching Task 1, read [references/branch-guard.md](references/branch-guard.md) and follow it.
+Before dispatching Task 1, read branch guard and follow it.
 
 Conversation memory does not survive compaction. In real sessions, controllers that lost their place have re-dispatched whole sequences of already-finished tasks — the single most expensive failure observed. So track progress in a ledger file, not only in todos.
 
 - Every plan owns a workspace. At skill start, run this skill's `bash scripts/sdd-workspace PLAN_FILE` by its absolute path, from the working tree you are executing in. It prints the plan's git-ignored directory (under `<repo-root>/.superpowers/sdd/`), which holds every artifact for THIS plan: ledger, briefs, reports, review packages. Another plan's directory is never yours to read or write.
-- Look for this plan's ledger at `<workspace>/progress.md`. If one exists, read [references/resuming.md](references/resuming.md) before anything else — it tells you whose ledger it is and where to resume.
+- Look for this plan's ledger at `<workspace>/progress.md`. If one exists, read resuming before anything else — it tells you whose ledger it is and where to resume.
 - Create the ledger with its identity as the first line: `# SDD ledger — plan: <plan file path>`.
 - Treat the ledger as your recovery map: the commits it names exist in git even when your context no longer remembers making them. After compaction, trust the ledger and `git log` over your own recollection.
 - Beware `git clean -fdx`: it will destroy the workspace, since that is git-ignored scratch. If that happens, recover completed tasks from `git log`. Rulings and deferred minors are not in git, so those are simply lost.
 
 Read the plan once, note its context and Global Constraints, and create one todo per task. If the plan names a Spec, read that too: the spec is the authority the plan argues from, and conflicts inside the plan resolve against it. If no spec is reachable, note that in the ledger — rulings made without one are provisional.
 
-Before dispatching Task 1, also read [references/preflight.md](references/preflight.md) and run the conflict scan it describes. Its table and rulings belong in the ledger.
+Before dispatching Task 1, also read preflight and run the conflict scan it describes. Its table and rulings belong in the ledger.
 
 ## Choosing models
 
@@ -132,7 +132,7 @@ For each role, use the least powerful model that can handle it — that conserve
 
 ## The task loop
 
-**Small, same-shape work:** if the plan lists several small edits of the same kind across files, read [references/batching.md](references/batching.md) before dispatching them.
+**Small, same-shape work:** if the plan lists several small edits of the same kind across files, read batching before dispatching them.
 
 Remember that everything you paste into a dispatch prompt — and everything a subagent prints back — stays resident in your context for the rest of the session and gets re-read on every later turn. Hand artifacts over as files instead.
 
@@ -150,7 +150,7 @@ Record BASE (`git rev-parse HEAD`) before dispatching — the review package and
 - Note the implementer's agent identity from the dispatch result — fix-loop rounds 1-3 resume that same agent.
 - Never run multiple implementation subagents in parallel; they will conflict.
 
-Template: [implementer-prompt.md](implementer-prompt.md)
+Template: implementer prompt
 
 ### 2. Handle the report
 
@@ -158,7 +158,7 @@ Implementers report one of four statuses; handle each as it deserves.
 
 **DONE:** generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD`, by absolute path, from the working tree you are executing in — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching, never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
 
-**Any other status** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): read [references/handling-reports.md](references/handling-reports.md) and follow it, every time one arrives.
+**Any other status** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): read handling reports and follow it, every time one arrives.
 
 If the implementer asks questions — before starting or mid-task — answer clearly and completely, supply extra context where needed, and do not rush it into implementing.
 
@@ -173,15 +173,15 @@ Per-task reviews are task-scoped gates; the broad review happens once, at the fi
 - Do not ask the reviewer to re-run tests the implementer already ran on the same code — the report carries that evidence.
 - Do not pre-judge findings. Never tell a reviewer to ignore or not flag a specific issue; if you suspect a finding would be a false positive, let the reviewer raise it and adjudicate it in the review loop. If the prompt you are writing contains "do not flag", "don't treat X as a defect", "at most Minor", or "the plan chose" — stop. You are pre-judging, usually to spare yourself a review loop.
 
-If the reviewer reports "⚠️ Cannot verify from diff" items, read [references/cannot-verify.md](references/cannot-verify.md) before marking the task complete.
+If the reviewer reports "⚠️ Cannot verify from diff" items, read cannot verify before marking the task complete.
 
-Template: [task-reviewer-prompt.md](task-reviewer-prompt.md)
+Template: task reviewer prompt
 
 ### 4. The fix loop
 
 The loop triggers when a review reports spec ❌, any Critical or Important finding, or a ⚠️ item you have confirmed is a real gap.
 
-When it triggers, read [references/fix-loop.md](references/fix-loop.md) and follow it — and read it again before every round, even if you read it earlier this session. It holds the round cap, the breaker, and the ledger line each round writes, and your memory of it does not survive compaction.
+When it triggers, read fix loop and follow it — and read it again before every round, even if you read it earlier this session. It holds the round cap, the breaker, and the ledger line each round writes, and your memory of it does not survive compaction.
 
 ### 5. Complete the task
 
@@ -194,7 +194,7 @@ Then mark the todo complete and move on. Never advance to the next task while th
 
 ## Final review
 
-With every task complete, read [references/final-review.md](references/final-review.md) and follow it. It covers the whole-branch review, its single fix wave, and how you finish.
+With every task complete, read final review and follow it. It covers the whole-branch review, its single fix wave, and how you finish.
 
 ## Rationalizations to watch for
 

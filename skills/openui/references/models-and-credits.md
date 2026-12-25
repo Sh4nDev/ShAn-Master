@@ -45,13 +45,13 @@ Show a short list grouped by provider, with the full list's link:
 - In a scaffold, read the paid ids in `src/lib/models.tsx`.
 - Otherwise, take them from the models page.
 
-```text
+`text
 Anthropic   Claude Sonnet 5.5   anthropic/claude-sonnet-5.5
             Claude Haiku 5.5    anthropic/claude-haiku-5.5
 OpenAI      GPT-6.2 Sol         openai/gpt-6.2-sol
 Google      Gemini 4 Hydrogen   google/gemini-4-hydrogen
 Full list: https://www.openui.com/cloud/gateway/models
-```
+`
 
 A paid model needs credits, or a BYOK key for its provider. Once the user has one, switch and send the test message. If it fails, see [below](#when-the-test-fails-after-a-switch).
 
@@ -114,7 +114,7 @@ An app on BYOK can still get this error, because inbuilt tools and Autofix API c
 
 ## Example: an existing app hits the free limit
 
-```text
+`text
 User:   My app's chat is showing an error.
 Claude: [reads the server log: 429, error.type = "promotion_blocked"]
         Gateway says: <its message, as it is>
@@ -128,4 +128,4 @@ User:   Saved it.
 Claude: [.env: OPENUI_MODEL=google/gemini-4-hydrogen-free → OPENUI_MODEL=openai/gpt-6.2-sol]
         [sends one test message: it rendered]
         Switched back to GPT-6.2 Sol. Calls bill to your OpenAI account. Web search and Autofix API calls still use Thesys credits.
-```
+`

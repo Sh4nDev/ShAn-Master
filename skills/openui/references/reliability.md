@@ -20,11 +20,11 @@ Reliability works in three parts:
 
 The Observability SDK tracks every render, including the ones that worked, so it gives the real failure rate. It can go next to Gateway or the Autofix API. Install `@openuidev/observability-cloud` in the app that renders OpenUI and initialize it once, before rendering:
 
-```ts
+`ts
 import * as Observability from "@openuidev/observability-cloud";
 
 Observability.init({ apiKey: process.env.NEXT_PUBLIC_OPENUI_CLIENT_KEY! });
-```
+`
 
 It takes a **client key**, made for the browser, which the user creates at https://console.thesys.dev/keys/create-client?from=agent. Never use `THESYS_API_KEY` here: it would give anyone who opens the page access to the whole organization. A frontend token doesn't work here either. [SKILL.md](../SKILL.md#use-the-right-credential-in-the-right-place) compares the three.
 

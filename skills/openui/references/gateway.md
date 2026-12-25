@@ -6,14 +6,14 @@ Use this when wiring a backend to OpenUI Gateway. Chat Completions is the defaul
 
 Gateway is OpenAI-compatible. Use the OpenAI SDK, or any framework model that accepts an OpenAI base URL.
 
-```ts
+`ts
 import OpenAI from "openai";
 
 export const gateway = new OpenAI({
   apiKey: process.env.THESYS_API_KEY,
   baseURL: "https://api.thesys.dev/v1",
 });
-```
+`
 
 - **Endpoint:** `POST https://api.thesys.dev/v1/chat/completions`. The request and response follow the OpenAI Chat Completions API.
 - **Deprecated base URL:** `https://api.thesys.dev/v1/embed` is deprecated. If the app uses it, change the base URL to `https://api.thesys.dev/v1`; nothing else changes. The same client then reaches Responses and Conversations too.
@@ -37,7 +37,7 @@ To use an OpenAI, Anthropic, or Google subscription through Gateway, an organiza
 
 Send the system prompt built from the library spec as the first message. It is the same prompt the app would send to any model provider; only the client changes:
 
-```ts
+`ts
 import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import library from "@/lib/openui.spec.json";
 import { promptOptions } from "@/lib/prompt-options";
@@ -53,7 +53,7 @@ const completion = await gateway.chat.completions.create({
   ],
   stream: true,
 });
-```
+`
 
 - Gateway reads the library from the prompt and validates and corrects the output against that library while it streams. The spec must come from the same library the browser renders; see [component-library.md](component-library.md).
 - **Prompt options.** `generateSystemPrompt({ library: spec })` uses the options the spec carries; pass `promptOptions` to override them; see [component-library.md](component-library.md#4-prompt-options).
@@ -74,7 +74,7 @@ Return the stream in the shape the chat UI already reads. Do not rewrite the eve
 
 - **Agent Interface or another `openAIAdapter()` client:** relay Chat Completions SSE.
 
-  ```ts
+  `ts
   const encoder = new TextEncoder();
   const body = new ReadableStream({
     async start(controller) {
@@ -86,12 +86,12 @@ Return the stream in the shape the chat UI already reads. Do not rewrite the eve
     },
   });
   return new Response(body, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
-  ```
+  `
 
   Or return `new Response(completion.toReadableStream())` and read it with `openAIReadableStreamAdapter()`. The adapter must match; see [agent-interface.md](agent-interface.md#match-the-stream-adapter).
 - **A hand-built chat that reads plain text:** stream only the text deltas, and read them in the browser:
 
-  ```ts
+  `ts
   // server
   const body = new ReadableStream({
     async start(controller) {
@@ -103,9 +103,9 @@ Return the stream in the shape the chat UI already reads. Do not rewrite the eve
     },
   });
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
-  ```
+  `
 
-  ```ts
+  `ts
   // browser
   const res = await fetch("/api/chat", { method: "POST", body: JSON.stringify({ messages }), signal });
   const reader = res.body!.getReader();
@@ -119,7 +119,7 @@ Return the stream in the shape the chat UI already reads. Do not rewrite the eve
     setContent(content); // <Renderer response={content} isStreaming={streaming} … />
   }
   setStreaming(false);
-  ```
+  `
 - **An agent framework:** keep the framework's own stream (LangGraph events, the AI SDK's UI message stream).
 - Pass the request's abort signal to the model call, so a cancelled request stops generation.
 
@@ -139,15 +139,15 @@ Three parts:
 1. **Browser:** `useOpenuiCloudStorage({ token: "/api/frontend-token" })` creates, lists, renames, and deletes threads, and reads their messages. The thread id it creates is the Gateway conversation id; the chat route receives it as `threadId`. See [agent-interface.md](agent-interface.md#choose-conversation-storage).
 2. **Frontend-token route:** the browser never holds `THESYS_API_KEY`. That key reaches every thread in the organization, so a server route mints a short-lived token scoped to one user instead. [SKILL.md](../SKILL.md#use-the-right-credential-in-the-right-place) compares the two. If the app also uses OpenUI Dashboards, use this same route for them, and add `groupIds` if they're shared with groups:
 
-   ```ts
+   `ts
    // lib/openui.ts: needs @openuidev/server 0.6.0 or later
    import { OpenUIClient } from "@openuidev/server";
 
    // Reads THESYS_API_KEY. The app id goes on the user's frontend tokens and on threads made for them.
    export const openui = new OpenUIClient({ appId: process.env.APP_ID || undefined });
-   ```
+   `
 
-   ```ts
+   `ts
    // app/api/frontend-token/route.ts
    import { openui } from "@/lib/openui";
 
@@ -161,14 +161,14 @@ Three parts:
        return Response.json({ error: "Token mint failed" }, { status: 502 });
      }
    }
-   ```
+   `
 
    - `userId` must be a stable account id, never a display name or an email that can change.
    - `appId` is optional. Give each product its own fixed value when one organization serves several. Never derive it from the API key: rotating the key would change it.
    - Conversation `metadata` is for app data, never for deciding who owns a thread.
 3. **Chat route:** the browser storage does not write messages. The chat route checks the thread is the signed-in user's, loads its earlier turns from the conversation, and after a turn completes saves the **new turn only** with `@openuidev/server`. It uses only the browser's last message, the new one: never the browser's copy of the history. Do not save a cancelled or failed turn. A route that relays Chat Completions SSE collects the text as it streams and saves after the last chunk:
 
-   ```ts
+   `ts
    import { openui } from "@/lib/openui";
 
    export async function POST(request: Request) {
@@ -205,7 +205,7 @@ Three parts:
      });
      return new Response(body, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
    }
-   ```
+   `
 
    - Pass the user message as the browser sent it (`openAIMessageFormat` already produces a Chat Completions message); content parts are fine.
    - If the app runs a tool loop, save the assistant tool-call message and every `role: "tool"` result of the turn too, in order. A tool call is saved only together with its result, so a turn stopped mid tool call leaves the thread valid.
@@ -222,7 +222,7 @@ The chat route sends the loaded history to Chat Completions on every turn.
 
 The chat route holds the organization key, and `openui.conversations` calls by id run as the organization: they read or write any thread in it. A `threadId` from the browser is not proof of ownership, so check the conversation's owner first.
 
-```ts
+`ts
 import { OpenUIApiError } from "@openuidev/server";
 import { openui } from "@/lib/openui";
 
@@ -233,7 +233,7 @@ export async function assertThreadOwner(userId: string, threadId: string) {
   });
   if (conversation?.userId !== userId) throw new HttpError(404, "Thread not found");
 }
-```
+`
 
 - The browser's storage creates each thread with the user as its owner, from their frontend token. A thread the server creates needs `openui.conversations.create(params, { userId })`.
 - Never take `userId` from the request body, and never decide ownership from conversation `metadata`.

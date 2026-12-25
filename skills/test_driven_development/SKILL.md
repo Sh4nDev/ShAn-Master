@@ -34,9 +34,9 @@ Breaking the letter of these rules breaks their spirit.
 
 ## The iron law
 
-```
+`
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-```
+`
 
 Wrote the code before the test? Delete it and start over.
 
@@ -51,7 +51,7 @@ Implement fresh, driven by the tests. Period.
 
 ## Red – green – refactor
 
-```dot
+`dot
 digraph tdd_cycle {
     rankdir=LR;
     red [label="RED\nWrite failing test", shape=box, style=filled, fillcolor="#ffcccc"];
@@ -71,14 +71,14 @@ digraph tdd_cycle {
     verify_green -> next;
     next -> red;
 }
-```
+`
 
 ### RED — write a failing test
 
 One minimal test showing what should happen.
 
 <Good>
-```typescript
+`typescript
 test('retries failed operations 3 times', async () => {
   let attempts = 0;
   const operation = () => {
@@ -92,12 +92,12 @@ test('retries failed operations 3 times', async () => {
   expect(result).toBe('success');
   expect(attempts).toBe(3);
 });
-```
+`
 Clear name, real behaviour, one thing.
 </Good>
 
 <Bad>
-```typescript
+`typescript
 test('retry works', async () => {
   const mock = jest.fn()
     .mockRejectedValueOnce(new Error())
@@ -106,7 +106,7 @@ test('retry works', async () => {
   await retryOperation(mock);
   expect(mock).toHaveBeenCalledTimes(3);
 });
-```
+`
 Vague name; tests the mock, not the code.
 </Bad>
 
@@ -116,9 +116,9 @@ Vague name; tests the mock, not the code.
 
 **Mandatory. Never skip.**
 
-```bash
+`bash
 npm test path/to/test.test.ts
-```
+`
 
 Confirm the test fails (rather than errors), the failure message is the expected one, and it fails because the feature is missing — not because of a typo.
 
@@ -130,7 +130,7 @@ Confirm the test fails (rather than errors), the failure message is the expected
 The simplest code that passes:
 
 <Good>
-```typescript
+`typescript
 async function retryOperation<T>(fn: () => Promise<T>): Promise<T> {
   for (let i = 0; i < 3; i++) {
     try {
@@ -141,12 +141,12 @@ async function retryOperation<T>(fn: () => Promise<T>): Promise<T> {
   }
   throw new Error('unreachable');
 }
-```
+`
 Just enough to pass.
 </Good>
 
 <Bad>
-```typescript
+`typescript
 async function retryOperation<T>(
   fn: () => Promise<T>,
   options?: {
@@ -157,7 +157,7 @@ async function retryOperation<T>(
 ): Promise<T> {
   // YAGNI
 }
-```
+`
 Over-engineered.
 </Bad>
 
@@ -167,9 +167,9 @@ No extra features, no refactoring other code, no "improvements" beyond the test.
 
 **Mandatory.**
 
-```bash
+`bash
 npm test path/to/test.test.ts
-```
+`
 
 Confirm: the test passes, the other tests still pass, and the output is pristine (no errors or warnings).
 
@@ -194,7 +194,7 @@ The next feature starts with its own failing test.
 | **Clear** | The name describes the behaviour | `test('test1')` |
 | **Shows intent** | Demonstrates the desired API | Obscures what the code should do |
 
-Before writing or changing a test, read [writing-good-tests.md](writing-good-tests.md) for the rules that keep tests honest:
+Before writing or changing a test, read writing good tests for the rules that keep tests honest:
 
 - Name, in advance, the production change that would make the test fail
 - Assert on real behaviour, never on mock behaviour
@@ -240,34 +240,34 @@ Before writing or changing a test, read [writing-good-tests.md](writing-good-tes
 **Bug:** empty email is accepted.
 
 **RED**
-```typescript
+`typescript
 test('rejects empty email', async () => {
   const result = await submitForm({ email: '' });
   expect(result.error).toBe('Email required');
 });
-```
+`
 
 **Verify RED**
-```bash
+`bash
 $ npm test
 FAIL: expected 'Email required', got undefined
-```
+`
 
 **GREEN**
-```typescript
+`typescript
 function submitForm(data: FormData) {
   if (!data.email?.trim()) {
     return { error: 'Email required' };
   }
   // ...
 }
-```
+`
 
 **Verify GREEN**
-```bash
+`bash
 $ npm test
 PASS
-```
+`
 
 **REFACTOR** — extract validation for multiple fields if needed.
 
@@ -301,9 +301,9 @@ Found a bug? Write a failing test that reproduces it, then follow the cycle. The
 
 ## The final rule
 
-```
+`
 Production code → a test exists and failed first
 Otherwise → not TDD
-```
+`
 
 No exceptions without your human partner's permission.

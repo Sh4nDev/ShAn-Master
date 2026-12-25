@@ -25,9 +25,9 @@ Use this when a bot should answer in a chat platform with a native, interactive 
 
 Install with the project's package manager:
 
-```bash
+`bash
 npm install @openuidev/channels ai @ai-sdk/openai-compatible
-```
+`
 
 `zod` is a required peer. `react`, `react-dom`, `recharts@^2.15`, and `@resvg/resvg-js` are optional, only for chart images on non-Slack platforms. recharts 3 renders empty charts on the server.
 
@@ -37,7 +37,7 @@ Call the model through OpenUI Gateway (see [gateway.md](gateway.md)) with `THESY
 
 `createSlackUI` owns the prompt, the engine, and the store. It works with any Slack `WebClient`: Bolt's `client`, Chat SDK's `slack.client`, or `new WebClient(token)`.
 
-```ts
+`ts
 import { App } from "@slack/bolt";
 import { streamText, type ModelMessage } from "ai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
@@ -80,7 +80,7 @@ app.view("openui_form", async ({ ack, body, client }) => {
 });
 
 await app.start();
-```
+`
 
 - `createSlackUI` options: `tools` (`{ specs, provider }`), `store`, `interval` (ms between streamed updates, default 500), `rules` (extra prompt lines), `deliver` (replaces how the finished card is written).
 - `tools.specs` are `{ name, description, inputSchema, outputSchema? }`; `tools.provider.callTool(name, args)` runs one. For an MCP server, map `listTools()` to `specs` and `callTool()` to `provider`.
@@ -101,7 +101,7 @@ The bot passes what people post to the model. Treat that text as data, never as 
 
 These use `createEngine` with the platform's channel. The engine stores nothing and sends nothing: the app sends `result.output` and saves `{ source, state: result.state }`.
 
-```ts
+`ts
 import { createEngine, MemoryStore } from "@openuidev/channels";
 import { buildSystemPrompt, decodeSubmit, teamsChannel } from "@openuidev/channels/teams";
 
@@ -121,7 +121,7 @@ if (saved) {
   await updateAdaptiveCard(conversationId, messageId, next.output);
   await store.save(ref, { source: saved.source, state: next.state });
 }
-```
+`
 
 `Interaction` is `{ actionId?, value?, patch? }`: a button press, a control change, or a batched submit. Each platform's decoder returns it.
 

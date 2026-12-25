@@ -39,11 +39,11 @@ Use it when starting a client engagement needing a contract fast, when a client 
 
 **4. Convert to DOCX** with pandoc (`brew install pandoc` on macOS, `apt install pandoc` on Ubuntu):
 
-```bash
+`bash
 pandoc contract.md -o contract.docx --reference-doc=reference.docx -V geometry:margin=1in
 pandoc contract.md -o contract.docx --number-sections -V documentclass=article -V fontsize=11pt
 pandoc contract.md -o contract.docx --reference-doc=company-template.docx
-```
+`
 
 ## Jurisdiction notes
 
@@ -57,7 +57,7 @@ pandoc contract.md -o contract.docx --reference-doc=company-template.docx
 
 ## Template A — fixed-price web development
 
-```markdown
+`markdown
 # SOFTWARE DEVELOPMENT AGREEMENT
 Effective Date: [DATE]
 Client: [CLIENT LEGAL NAME], [ADDRESS] ("Client")
@@ -112,11 +112,11 @@ Developer is an independent contractor, not an employee.
 
 CLIENT: _________________________ Date: _________ [CLIENT NAME], [TITLE]
 DEVELOPER: _________________________ Date: _________ [YOUR NAME], [TITLE]
-```
+`
 
 ## Template B — monthly consulting retainer
 
-```markdown
+`markdown
 # CONSULTING RETAINER AGREEMENT
 Effective Date: [DATE] · Client: [CLIENT LEGAL NAME] · Consultant: [YOUR NAME / COMPANY]
 
@@ -153,11 +153,11 @@ Art. 28 GDPR.
 Aggregate liability capped at [3x] fees paid in the [3] months before the claim.
 
 Signatures as in Template A.
-```
+`
 
 ## Template C — SaaS partnership
 
-```markdown
+`markdown
 # SAAS PARTNERSHIP AGREEMENT
 Effective Date: [DATE] · Provider: [NAME], [ADDRESS] · Partner: [NAME], [ADDRESS]
 
@@ -195,11 +195,11 @@ Each party capped at [1x] fees paid/received in the prior [12] months;
 mutual indemnification for IP claims arising from own products.
 
 Signatures, exhibits, governing law per jurisdiction.
-```
+`
 
 ## GDPR data processing addendum (EU/DACH block)
 
-```markdown
+`markdown
 ## DATA PROCESSING ADDENDUM (Art. 28 GDPR)
 Controller: [CLIENT NAME] · Processor: [CONTRACTOR NAME]
 Subject matter: processing solely to perform the main Agreement.
@@ -212,7 +212,7 @@ measures; assist with data-subject rights; no sub-processors without prior
 written consent; delete or return all personal data on termination.
 Sub-processors: [AWS/GCP/Azure], [Region], cloud hosting; [Other], [Location], [Purpose].
 Transfers outside EEA covered by: [ ] SCCs [ ] Adequacy Decision [ ] BCRs
-```
+`
 
 ## Pitfalls
 

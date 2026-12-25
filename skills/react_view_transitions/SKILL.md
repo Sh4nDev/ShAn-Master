@@ -46,19 +46,19 @@ Directional slides are reserved for hierarchical navigation and ordered sequence
 
 ## Implementation workflow
 
-Adding view transitions to an existing app means following [references/implementation.md](references/implementation.md) step by step, starting with its audit — do not skip that. Take the CSS from [references/css-recipes.md](references/css-recipes.md) and adapt it to the app.
+Adding view transitions to an existing app means following implementation step by step, starting with its audit — do not skip that. Take the CSS from css recipes and adapt it to the app.
 
 ## Core concepts
 
 ### The `<ViewTransition>` component
 
-```jsx
+`jsx
 import { ViewTransition } from 'react';
 
 <ViewTransition>
   <Component />
 </ViewTransition>
-```
+`
 
 React assigns a unique `view-transition-name` automatically and calls `document.startViewTransition` behind the scenes. Never call `startViewTransition` yourself.
 
@@ -77,7 +77,7 @@ Only `startTransition`, `useDeferredValue`, and `Suspense` activate view transit
 
 Enter and exit activate only when `<ViewTransition>` appears **before any DOM nodes**:
 
-```jsx
+`jsx
 // Works
 <ViewTransition enter="auto" exit="auto">
   <div>Content</div>
@@ -89,7 +89,7 @@ Enter and exit activate only when `<ViewTransition>` appears **before any DOM no
     <div>Content</div>
   </ViewTransition>
 </div>
-```
+`
 
 ## Styling with classes
 
@@ -97,9 +97,9 @@ Enter and exit activate only when `<ViewTransition>` appears **before any DOM no
 
 Each prop takes `"auto"` (the browser cross-fade), `"none"` (disabled), a `"class-name"` for custom CSS, or a `{ [type]: value }` map for type-specific animation:
 
-```jsx
+`jsx
 <ViewTransition default="none" enter="slide-in" exit="slide-out" share="morph" />
-```
+`
 
 With `default="none"`, every trigger is off unless explicitly listed.
 
@@ -110,23 +110,23 @@ With `default="none"`, every trigger is off unless explicitly listed.
 - `::view-transition-group(.class)` — the container
 - `::view-transition-image-pair(.class)` — the old/new pair
 
-Ready-made recipes are in [references/css-recipes.md](references/css-recipes.md).
+Ready-made recipes are in css recipes.
 
 ## Transition types
 
 Tag a transition with `addTransitionType` so boundaries can choose animations by context. Calls stack — different VTs in the tree react to different types:
 
-```jsx
+`jsx
 startTransition(() => {
   addTransitionType('nav-forward');
   addTransitionType('select-item');
   router.push('/detail/1');
 });
-```
+`
 
 An object maps types to CSS classes, and works on `enter`, `exit`, **and** `share`:
 
-```jsx
+`jsx
 <ViewTransition
   enter={{ 'nav-forward': 'slide-from-right', 'nav-back': 'slide-from-left', default: 'none' }}
   exit={{ 'nav-forward': 'slide-to-left', 'nav-back': 'slide-to-right', default: 'none' }}
@@ -135,21 +135,21 @@ An object maps types to CSS classes, and works on `enter`, `exit`, **and** `shar
 >
   <Page />
 </ViewTransition>
-```
+`
 
 Enter and exit need not mirror each other — fade in, slide out directionally:
 
-```jsx
+`jsx
 <ViewTransition
   enter={{ 'nav-forward': 'fade-in', 'nav-back': 'fade-in', default: 'none' }}
   exit={{ 'nav-forward': 'nav-forward', 'nav-back': 'nav-back', default: 'none' }}
   default="none"
 >
-```
+`
 
 In TypeScript, `ViewTransitionClassPerType` requires a `default` key in the object. In multi-page apps, extract the type-keyed boundary into a reusable wrapper:
 
-```jsx
+`jsx
 export function DirectionalTransition({ children }: { children: React.ReactNode }) {
   return (
     <ViewTransition
@@ -161,7 +161,7 @@ export function DirectionalTransition({ children }: { children: React.ReactNode 
     </ViewTransition>
   );
 }
-```
+`
 
 ### Back navigation carries no types
 
@@ -179,7 +179,7 @@ A shared-element transition can pair elements only when old and new views render
 
 The same `name` on two boundaries — one unmounting, one mounting — produces a morph:
 
-```jsx
+`jsx
 <ViewTransition name="hero-image">
   <img src="/thumb.jpg" onClick={() => startTransition(() => onSelect())} />
 </ViewTransition>
@@ -188,7 +188,7 @@ The same `name` on two boundaries — one unmounting, one mounting — produces 
 <ViewTransition name="hero-image">
   <img src="/full.jpg" />
 </ViewTransition>
-```
+`
 
 - Only one VT with a given `name` may be mounted at once, so names are unique (`photo-${id}`). Beware reusable components: a named VT rendered in both a modal or popover *and* a page mounts twice and breaks the morph. Make the name conditional via a prop, or move the named VT out of the shared component into the specific consumer.
 - `share` outranks `enter`/`exit`. Walk each navigation path: where no pair forms — the target page lacks the name, say — `enter`/`exit` fires instead, so consider whether a fallback animation is needed there.
@@ -199,31 +199,31 @@ The same `name` on two boundaries — one unmounting, one mounting — produces 
 
 ### Enter and exit
 
-```jsx
+`jsx
 {show && (
   <ViewTransition enter="fade-in" exit="fade-out"><Panel /></ViewTransition>
 )}
-```
+`
 
 ### List reorder
 
-```jsx
+`jsx
 {items.map(item => (
   <ViewTransition key={item.id}><ItemCard item={item} /></ViewTransition>
 ))}
-```
+`
 
 Trigger the change inside `startTransition`, and keep wrapper `<div>`s out from between the list and the VT.
 
 ### Layout displacement
 
-Only content inside an activated boundary animates to its new position; everything else teleports. Wrap the sibling content below a growing or shrinking list in a bare `<ViewTransition>` so it glides instead of jumping. See [Layout Displacement Morph](references/patterns.md#layout-displacement-morph).
+Only content inside an activated boundary animates to its new position; everything else teleports. Wrap the sibling content below a growing or shrinking list in a bare `<ViewTransition>` so it glides instead of jumping. See Layout Displacement Morph.
 
 ### Shared elements inside lists
 
 List identity and shared elements are independent concerns. When a list item contains a shared element — an image morphing into a detail view — nest two boundaries:
 
-```jsx
+`jsx
 {items.map(item => (
   <ViewTransition key={item.id}>                                      {/* list identity */}
     <Link href={`/items/${item.id}`}>
@@ -234,17 +234,17 @@ List identity and shared elements are independent concerns. When a list item con
     </Link>
   </ViewTransition>
 ))}
-```
+`
 
 The outer boundary handles reorder and enter; the inner handles the cross-route morph. Omit either layer and that animation silently does not happen.
 
 ### Forcing re-entry with `key`
 
-```jsx
+`jsx
 <ViewTransition key={searchParams.toString()} enter="slide-up" default="none">
   <ResultsGrid />
 </ViewTransition>
-```
+`
 
 **Caution:** wrapping `<Suspense>` this way remounts the boundary on key change and refetches.
 
@@ -252,21 +252,21 @@ The outer boundary handles reorder and enter; the inner handles the cross-route 
 
 A simple cross-fade:
 
-```jsx
+`jsx
 <ViewTransition>
   <Suspense fallback={<Skeleton />}><Content /></Suspense>
 </ViewTransition>
-```
+`
 
 A directional reveal:
 
-```jsx
+`jsx
 <Suspense fallback={<ViewTransition exit="slide-down"><Skeleton /></ViewTransition>}>
   <ViewTransition enter="slide-up" default="none"><Content /></ViewTransition>
 </Suspense>
-```
+`
 
-More patterns are in [references/patterns.md](references/patterns.md).
+More patterns are in patterns.
 
 ## How multiple boundaries interact
 
@@ -284,22 +284,22 @@ But it also disables `update` (layout and reflow morphs) and `share` (a named pa
 
 ### The nested-boundary limitation
 
-When a parent VT mounts or unmounts **as one unit** with nested VTs inside, the nested ones do not fire their own enter/exit; only the outermost animates. A child VT mounted inside a *persistent* parent fires normally. Per-item staggered animation during page navigation is not currently available in Next.js; [troubleshooting](references/troubleshooting.md) covers the upstream experimental status.
+When a parent VT mounts or unmounts **as one unit** with nested VTs inside, the nested ones do not fire their own enter/exit; only the outermost animates. A child VT mounted inside a *persistent* parent fires normally. Per-item staggered animation during page navigation is not currently available in Next.js; troubleshooting covers the upstream experimental status.
 
 ## Next.js integration
 
-`transitionTypes` on `next/link` and `useRouter`, App Router patterns, and Server Components are covered in [references/nextjs.md](references/nextjs.md).
+`transitionTypes` on `next/link` and `useRouter`, App Router patterns, and Server Components are covered in nextjs.
 
 ## Accessibility
 
-Always include the reduced-motion CSS from [references/css-recipes.md](references/css-recipes.md#reduced-motion) in the global stylesheet.
+Always include the reduced-motion CSS from css recipes in the global stylesheet.
 
 ## Reference files
 
-- **[references/implementation.md](references/implementation.md)** — the step-by-step implementation workflow.
-- **[references/patterns.md](references/patterns.md)** — patterns, animation timing, and the events API.
-- **[references/troubleshooting.md](references/troubleshooting.md)** — symptom-driven debugging and runtime limitations.
-- **[references/css-recipes.md](references/css-recipes.md)** — ready-to-use CSS animation recipes.
-- **[references/nextjs.md](references/nextjs.md)** — Next.js App Router patterns and Server Component details.
+- **implementation** — the step-by-step implementation workflow.
+- **patterns** — patterns, animation timing, and the events API.
+- **troubleshooting** — symptom-driven debugging and runtime limitations.
+- **css recipes** — ready-to-use CSS animation recipes.
+- **nextjs** — Next.js App Router patterns and Server Component details.
 
 Everything expanded into one document: `REFERENCE.md`.

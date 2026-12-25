@@ -26,7 +26,7 @@ With a plain Chat Completions route, artifacts do not work. Run the tool loop in
 
 With the Vercel AI SDK, the tool's return value is the result the renderer receives:
 
-```ts
+`ts
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, tool, toUIMessageStream, createUIMessageStreamResponse } from "ai";
 import { z } from "zod";
@@ -52,13 +52,13 @@ const result = streamText({
 });
 
 return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
-```
+`
 
 The browser reads it with `vercelAIAdapter()` and `vercelAIMessageFormat`, and the renderer below matches `toolName: "create_artifact"`.
 
 ## Write the renderer
 
-```tsx
+`tsx
 import type { ReactNode } from "react";
 import { defineArtifactRenderer } from "@openuidev/react-ui";
 
@@ -98,15 +98,15 @@ export function createArtifactRenderer(renderContent: (artifact: ArtifactData) =
     actual: (data) => renderContent(data),
   });
 }
-```
+`
 
 Create the renderer array once, outside React render:
 
-```tsx
+`tsx
 const artifactRenderers = [createArtifactRenderer(renderDocument)];
 
 <AgentInterface llm={llm} artifactRenderers={artifactRenderers} />;
-```
+`
 
 - `toolName` matches tool calls. `type` is the app's own label, used for stored artifacts and categories.
 - Renderers are captured when the interface mounts; changing the array later has no effect.
@@ -141,12 +141,12 @@ There is no `create`: the tool that makes the artifact writes it. Store the comp
 - With Gateway conversations, `useOpenuiCloudStorage` includes artifact storage by default (`features.artifact`); the scaffold turns it off with `features: { artifact: false }`.
 - For artifacts that the app's own tools create, implement `ChatStorage.artifact` against the app's backend, and combine it with the thread storage:
 
-```ts
+`ts
 const storage = useMemo(
   () => ({ thread: cloudStorage.thread, artifact: appArtifactStorage }),
   [cloudStorage],
 );
-```
+`
 
 ## Generated HTML
 

@@ -45,7 +45,7 @@ Last non-direct is a last-touch variant that skips the junk drawer, not a separa
 
 Google Ads and GA4 retired first-click, linear, time-decay, and position-based as selectable reporting models in 2023; those UIs offer data-driven and last-click (plus GA4's paid-channels last-click). Teach the full table as concepts computable on your own event path, CRM, or warehouse — not as Google dropdown options.
 
-Rules of thumb: never report one model alone for a long cycle — show first-touch and last-touch side by side, since the gap is the insight. Data-driven attribution needs volume: Google historically gated it near 3,000 ad interactions and 300 conversions in 30 days; hard minimums are gone and it is now default, but roughly 200 conversions and 2,000 ad interactions in 30 days are still recommended for quality. Below that it collapses toward last-click priors. On thin Google/GA4 data prefer last-click; elsewhere compute position-based or first+last. Consistency plus an out-of-model sanity check (self-reported) matters more than model choice. Maths, one journey scored six ways, and Shapley explained: `references/attribution-models.md`.
+Rules of thumb: never report one model alone for a long cycle — show first-touch and last-touch side by side, since the gap is the insight. Data-driven attribution needs volume: Google historically gated it near 3,000 ad interactions and 300 conversions in 30 days; hard minimums are gone and it is now default, but roughly 200 conversions and 2,000 ad interactions in 30 days are still recommended for quality. Below that it collapses toward last-click priors. On thin Google/GA4 data prefer last-click; elsewhere compute position-based or first+last. Consistency plus an out-of-model sanity check (self-reported) matters more than model choice. Maths, one journey scored six ways, and Shapley explained: `attribution models`.
 
 ### Three measurement paradigms
 
@@ -57,11 +57,11 @@ Models split credit within tracked data; paradigms pursue causality at rising ri
 | MMM | Top-down regression of spend vs outcomes over time | Each channel's aggregate contribution incl. offline/brand | 2–3 years weekly data, spend variation | Correlational, slow, needs real budget swings |
 | Incrementality | Controlled experiment: exposed vs withheld (geo holdout, PSA, ghost ads, on/off) | Did the channel cause lift that would not otherwise happen? | Ability to withhold, volume for significance | Gold standard, but only a few tests at a time |
 
-Choosing: small budget/short cycle — good UTMs, last-non-direct, and a self-reported survey beat fancy models. Mid budget, several channels — MTA day to day plus periodic incrementality on the biggest lines. Large budget with offline/brand spend — MMM for the portfolio, incrementality validating its coefficients. Incrementality breaks ties when two channels claim the same conversions. Budget × cycle × channel decision table and reading geo/PSA tests: `references/measurement-paradigms.md`.
+Choosing: small budget/short cycle — good UTMs, last-non-direct, and a self-reported survey beat fancy models. Mid budget, several channels — MTA day to day plus periodic incrementality on the biggest lines. Large budget with offline/brand spend — MMM for the portfolio, incrementality validating its coefficients. Incrementality breaks ties when two channels claim the same conversions. Budget × cycle × channel decision table and reading geo/PSA tests: `measurement paradigms`.
 
 ### Self-reported attribution
 
-A post-conversion "How did you hear about us?" catches what tracking structurally misses: podcasts, word of mouth, Slack communities, a founder's post, a friend's recommendation. It beats tracking with long consideration, high word-of-mouth, brand/community-led growth, or heavy dark social; a large "direct" slice signals a self-reported-shaped hole. Ask at conversion (signup, first purchase, demo request) while recall is fresh. Open-ended wording captures dark social; a pick-list quantifies but pre-biases — best is known channels plus free-text "other/tell us more". Treat answers as triangulation, not gospel: people credit the memorable touch, so discount survey share before turning it into credit (22% recalling YouTube evidences awareness, not a 22% conversion claim) and pair with incrementality or platform deltas before writing allocation rules. On the build side it is a form field stored as a person property (Pillar B, `references/first-party-tracking.md`).
+A post-conversion "How did you hear about us?" catches what tracking structurally misses: podcasts, word of mouth, Slack communities, a founder's post, a friend's recommendation. It beats tracking with long consideration, high word-of-mouth, brand/community-led growth, or heavy dark social; a large "direct" slice signals a self-reported-shaped hole. Ask at conversion (signup, first purchase, demo request) while recall is fresh. Open-ended wording captures dark social; a pick-list quantifies but pre-biases — best is known channels plus free-text "other/tell us more". Treat answers as triangulation, not gospel: people credit the memorable touch, so discount survey share before turning it into credit (22% recalling YouTube evidences awareness, not a 22% conversion claim) and pair with incrementality or platform deltas before writing allocation rules. On the build side it is a form field stored as a person property (Pillar B, `first party tracking`).
 
 ### Reconciling conflicting sources
 
@@ -74,7 +74,7 @@ Triangulate:
 3. Read directional agreement, not absolute match. Consistent trends across sources are trustworthy even when numbers differ.
 4. Use self-reported as tiebreaker when platforms fight, incrementality when stakes justify a test. Never convert a platform-vs-GA gap into a multiplier ("Meta claims 2× GA" does not mean double Meta); investigate windows and view-through, ground overrides in incrementality.
 5. Budget for the gap: "platforms claim N; we verify M; the delta is over-claiming, view-through, and untracked — here is our best allocation."
-6. Operationalise as rules where possible: with a holdout or trusted survey band, apply a documented channel-level override (shifting credit from Direct/branded to the under-credited channel for the test window) instead of pretending raw MTA is truth. Detail: `references/measurement-paradigms.md`.
+6. Operationalise as rules where possible: with a holdout or trusted survey band, apply a documented channel-level override (shifting credit from Direct/branded to the under-credited channel for the test window) instead of pretending raw MTA is truth. Detail: `measurement paradigms`.
 
 Output is an honest allocation with confidence levels, not decimal-place false reconciliation.
 
@@ -86,11 +86,11 @@ When direct and branded dominate, often the top of funnel works while attributio
 
 ### By business type
 
-Full playbooks: `references/by-business-type.md`. **B2B SaaS** (long, sales-assisted, multi-person): single-touch misleads; anchor on CRM truth, first-touch plus position-based side by side, self-reported at demo/signup, pipeline/revenue attribution via **revops** as scoreboard; offline touches make MTA weakest and self-reported strongest. **Ecommerce/DTC** (short, self-serve, paid social + search): anchor on platform ROAS but distrust it (iOS/CAPI inflation), validate with MMM once spend is material and incrementality/geo-holdouts on major channels, post-purchase survey for pixel gaps; last-touch is defensible for quick-turn SKUs, MMM plus incrementality allocates real budget.
+Full playbooks: `by business type`. **B2B SaaS** (long, sales-assisted, multi-person): single-touch misleads; anchor on CRM truth, first-touch plus position-based side by side, self-reported at demo/signup, pipeline/revenue attribution via **revops** as scoreboard; offline touches make MTA weakest and self-reported strongest. **Ecommerce/DTC** (short, self-serve, paid social + search): anchor on platform ROAS but distrust it (iOS/CAPI inflation), validate with MMM once spend is material and incrementality/geo-holdouts on major channels, post-purchase survey for pixel gaps; last-touch is defensible for quick-turn SKUs, MMM plus incrementality allocates real budget.
 
 ## Pillar B — own it first-party
 
-For users controlling the site/app, especially conversions on domains they do not own (SavvyCal/Calendly/Cal.com booking, Stripe Checkout). Full runbook with code: `references/first-party-tracking.md`.
+For users controlling the site/app, especially conversions on domains they do not own (SavvyCal/Calendly/Cal.com booking, Stripe Checkout). Full runbook with code: `first party tracking`.
 
 **Identity graph.** Join anonymous browsing to conversion: analytics assigns an anonymous `distinct_id` and stamps first-touch properties (`$initial_referrer`, `$initial_utm_*`); at conversion, `identify()` with a stable id (email or user UUID) merges anonymous history into a known person; conversion events then break down by first-touch channel.
 
@@ -104,7 +104,7 @@ For users controlling the site/app, especially conversions on domains they do no
 
 ## Output: attribution readout
 
-```markdown
+`markdown
 # Attribution Readout — [date]
 ## The question
 [Decision this informs]
@@ -119,7 +119,7 @@ For users controlling the site/app, especially conversions on domains they do no
 [Gap, blind spots, what cannot be seen]
 ## Recommendation
 [Allocation call with confidence; tiebreaker test worth running]
-```
+`
 
 ## Tools
 

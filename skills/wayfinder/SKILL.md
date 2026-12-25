@@ -30,7 +30,7 @@ Think of the map as an **index**, not a store. It lists the decisions already ma
 
 The whole map at low resolution, loaded once per session. Open tickets are **not** listed in it — they are open child issues, found by query.
 
-```markdown
+`markdown
 ## Destination
 
 <what reaching the end of this map looks like: the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.>
@@ -43,7 +43,7 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 <!-- the index: one line per closed ticket, enough to judge relevance, then zoom the link for the detail the ticket holds -->
 
-- [<closed ticket title>](link): <one-line gist of the answer>
+- <closed ticket title>: <one-line gist of the answer>
 
 ## Not yet specified
 
@@ -52,17 +52,17 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 ## Out of scope
 
 <!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
-```
+`
 
 ### Tickets
 
 Every ticket is a **child issue** of the map, identified by the tracker's issue id. Its body states the question, sized to fit one 100K token agent session:
 
-```markdown
+`markdown
 ## Question
 
 <the decision or investigation this ticket resolves>
-```
+`
 
 Each ticket carries a `wayfinder:<type>` label — one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). Those `wayfinder:` labels are the only labels maps and tickets ever carry; never a triage label such as `ready-for-agent`, because these are decisions, not implementation work.
 

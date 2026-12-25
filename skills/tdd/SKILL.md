@@ -15,7 +15,7 @@ While exploring the codebase, read `GLOSSARY.md` if one exists, so test names an
 
 A good test checks behaviour through a public interface and knows nothing about implementation details. The code underneath can be rewritten wholesale; the test should not care. It reads like a specification — "user can checkout with valid cart" states exactly which capability exists — and it survives refactors precisely because internal structure is none of its business.
 
-Examples live in [tests.md](tests.md); mocking guidance in [mocking.md](mocking.md).
+Examples live in tests; mocking guidance in mocking.
 
 ## Seams: deciding where tests attach
 

@@ -29,7 +29,7 @@ Without Gateway conversations, the app stores threads itself, usually behind `re
 
 A Chat Completions route collects the reply as it relays the stream, then saves:
 
-```ts
+`ts
 let assistantText = "";
 for await (const chunk of completion) {          // throws if the request is cancelled: nothing is saved
   assistantText += chunk.choices[0]?.delta?.content ?? "";
@@ -38,13 +38,13 @@ for await (const chunk of completion) {          // throws if the request is can
 controller.enqueue(encoder.encode("data: [DONE]\n\n"));
 controller.close();
 await threadStore.append(userId, threadId, [messages.at(-1), { role: "assistant", content: assistantText }]);
-```
+`
 
 In the LangGraph scaffold, replace the `afterAgent` middleware that saves to Gateway with one that writes the same turn (`state.messages.slice(state.turnStart)`) to the app's store, converted to the browser's `messageFormat`. `threadStore` stands for the app's own store; check that the signed-in user owns the thread on every read and write.
 
 ## Build the system prompt
 
-```ts
+`ts
 import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import library from "@/lib/openui.spec.json";
 import { promptOptions } from "@/lib/prompt-options";
@@ -53,7 +53,7 @@ const systemPrompt = generateSystemPrompt({
   library: library as LibrarySpec,
   promptOptions: { ...promptOptions, preamble: appPrompt }, // the app's own instructions go in preamble
 });
-```
+`
 
 - This is the same prompt the app sends through Gateway; the app sends it as the first `system` message on every request.
 - Every prompt option works, including `tools`, `toolCalls`, and `bindings` (see [component-library.md](component-library.md#4-prompt-options)).
@@ -61,7 +61,7 @@ const systemPrompt = generateSystemPrompt({
 
 ## Call the provider
 
-```ts
+`ts
 import OpenAI from "openai";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -70,7 +70,7 @@ const completion = await openai.chat.completions.create(
   { model: "gpt-6.2-sol", messages: [{ role: "system", content: systemPrompt }, ...messages], stream: true },
   { signal: request.signal },
 );
-```
+`
 
 Relay the stream exactly as in [gateway.md](gateway.md#stream-to-the-browser). Keep the provider key on the server.
 
@@ -78,9 +78,9 @@ Relay the stream exactly as in [gateway.md](gateway.md#stream-to-the-browser). K
 
 `create` scaffolds the Gateway app. Scaffold it, then swap the pieces. There is no CLI option or template for this setup; never invent one.
 
-```bash
+`bash
 npx @openuidev/cli@latest create --name my-app
-```
+`
 
 In the default (LangGraph) scaffold:
 

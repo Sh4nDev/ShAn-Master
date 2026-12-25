@@ -76,7 +76,7 @@ A **phase** is a chunk of work inside a session: the grilling, the implementatio
 - **Subagent**: a tightly-scoped task goes to its own window and returns a report.
 - **`/compact`** compresses this context and seeds a fresh session with it. This is the **default**, at the bottom of the tree rather than the first reach.
 
-[PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) holds the ordered tree: the five questions, the reasoning behind each branch, and why the primary-source cost makes **Continue** the one to rule out first. Decide **at** a boundary; mid-phase, continue or split the rest into subagents.
+PHASE BOUNDARIES holds the ordered tree: the five questions, the reasoning behind each branch, and why the primary-source cost makes **Continue** the one to rule out first. Decide **at** a boundary; mid-phase, continue or split the rest into subagents.
 
 ## Standalone
 

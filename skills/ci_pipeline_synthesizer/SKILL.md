@@ -89,37 +89,37 @@ Confirm the generated workflow:
 
 **Coverage reporting:**
 
-```yaml
+`yaml
 - name: Upload coverage to Codecov
   uses: codecov/codecov-action@v3
   with:
     file: ./coverage.xml
-```
+`
 
 **A lint step:**
 
-```yaml
+`yaml
 - name: Run linter
   run: npm run lint  # or: pylint, golangci-lint, cargo clippy
-```
+`
 
 **Limiting branches:**
 
-```yaml
+`yaml
 on:
   push:
     branches: [main, develop]
   pull_request:
     branches: [main]
-```
+`
 
 **Scheduled runs:**
 
-```yaml
+`yaml
 on:
   schedule:
     - cron: '0 0 * * 0'  # weekly, on Sunday
-```
+`
 
 ## Practical tips
 

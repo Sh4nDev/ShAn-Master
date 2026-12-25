@@ -33,23 +33,23 @@ Then establish: which decisions this data must inform and what the key conversio
 
 Keep one table as the source of truth:
 
-```text
+`text
 Event Name | Category | Properties | Trigger | Notes
-```
+`
 
-Event families: pageviews (automatic, enriched with metadata); user actions (clicks, form submissions, feature use); system events (signup completed, purchase, subscription changed); custom conversions (goal completions, funnel stages). A fuller catalogue is in [references/event-library.md](references/event-library.md).
+Event families: pageviews (automatic, enriched with metadata); user actions (clicks, form submissions, feature use); system events (signup completed, purchase, subscription changed); custom conversions (goal completions, funnel stages). A fuller catalogue is in event library.
 
 ## Naming events
 
 Use object-action, lowercase with underscores:
 
-```text
+`text
 signup_completed
 button_clicked
 form_submitted
 article_read
 checkout_payment_completed
-```
+`
 
 Be specific (`cta_hero_clicked`, not just `button_clicked`), carry context in properties rather than the name, avoid spaces and special characters, and document decisions. Keep provider-defined names for automatic or recommended events (GA4 `click`, `view_search_results`, `purchase`) and map internal business names explicitly — inventing a custom name does not make a provider collect it.
 
@@ -59,7 +59,7 @@ Marketing site: `cta_clicked` (button_text, location), `form_submitted` (form_ty
 
 Product/app: `onboarding_step_completed` (step_number, step_name), `feature_used` (feature_name), `purchase_completed` (plan, value), `subscription_cancelled` (reason).
 
-See [references/event-library.md](references/event-library.md) for libraries by business type.
+See event library for libraries by business type.
 
 ## Properties
 
@@ -75,28 +75,28 @@ Keep property names consistent, include relevant context, do not duplicate autom
 4. Configure custom events.
 5. Mark conversions in Admin.
 
-```javascript
+`javascript
 gtag('event', 'signup_completed', {
   'method': 'email',
   'plan': 'free'
 });
-```
+`
 
-Detail: [references/ga4-implementation.md](references/ga4-implementation.md).
+Detail: ga4 implementation.
 
 ## Google Tag Manager
 
 Tags are the code that runs (GA4, pixels); triggers decide when they fire (page view, click); variables supply dynamic values (click text, data layer). Push structured events to the data layer:
 
-```javascript
+`javascript
 dataLayer.push({
   'event': 'form_submitted',
   'form_name': 'contact',
   'form_location': 'footer'
 });
-```
+`
 
-Detail: [references/gtm-implementation.md](references/gtm-implementation.md).
+Detail: gtm implementation.
 
 ## UTM parameters
 
@@ -149,7 +149,7 @@ Cookie consent is required in the EU/UK/CA. Keep PII out of properties, set data
 
 ## Output: tracking plan document
 
-```markdown
+`markdown
 # [Site/Product] Tracking Plan
 ## Overview
 - Tools: GA4, GTM
@@ -163,7 +163,7 @@ Cookie consent is required in the EU/UK/CA. Keep PII out of properties, set data
 ## Conversions
 | Conversion | Event | Counting |
 | Signup | signup_completed | Once per session |
-```
+`
 
 ## Questions to ask
 

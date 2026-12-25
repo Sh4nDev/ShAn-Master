@@ -38,8 +38,8 @@ description: Turn a page's claim into something visible — a time trace, compar
    reveals must also appear on focus and click. No pointer tracking, no drag-only
    controls, no autoplay. When a control changes the readout, drive it with `--m-state`
    and `--m-ease`, and show the still version under reduced motion.
-6. **Finish against the craft references** — `references/craft.md` (Data pictures) and
-   `assets/craft/pairs/data-picture.html`. **Direct labels:** every series named at its
+6. **Finish against the craft references** — `craft` (Data pictures) and
+   `data picture`. **Direct labels:** every series named at its
    end with its value, no legend. **One emphasised series:** 2.5–3px in the accent, the
    rest under 2px in grey. **Annotate the point:** a leader note on the one or two points
    carrying the claim, with the finding as a headline figure above the plot. The plot

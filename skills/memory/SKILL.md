@@ -28,14 +28,14 @@ A durable fact gets appended or updated in the same turn it appears:
 
 Format: dated bullets, latest wins, deduplicated.
 
-```markdown
+`markdown
 ## Global memory (user-level)
 - 2026-10-21: User Hinglish me baat karta hai; raat ko autonomous
   overnight runs chalta hai; free-only models; no GPU PC.
 
 ## Project memory
 - 2026-10-21: Stack = Node + Postgres. Auth = custom JWT. Deploy = Vercel.
-```
+`
 
 Rules:
 

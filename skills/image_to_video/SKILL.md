@@ -26,9 +26,9 @@ metadata:
 
 No single model wins every job, so this skill routes by intent instead of locking you in: portrait animation, custom-voiceover lip-sync, or multi-modal composition each go to the model built for them.
 
-```bash
+`bash
 npx skills add agentspace-so/runcomfy-skills --skill image-to-video -g
-```
+`
 
 ## Choosing the model
 
@@ -73,14 +73,14 @@ The output keeps the input's aspect ratio; there is no independent reframing.
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run happyhorse/happyhorse-1-0/image-to-video \
   --input '{
     "image_url": "https://.../portrait.jpg",
     "prompt": "Gentle camera drift around the subject'\''s face, subtle breathing motion, identity-stable features, soft natural light."
   }' \
   --output-dir <absolute/path>
-```
+`
 
 ### Prompting
 
@@ -112,7 +112,7 @@ Wan 2.7's primary i2v animation has no dedicated endpoint here, so for pure i2v 
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run wan-ai/wan-2-7/text-to-video \
   --input '{
     "prompt": "Medium close-up of a confident spokesperson in a softly-lit recording booth, leaning slightly toward the camera, locked tripod, shallow DOF, warm key light from camera-left.",
@@ -121,7 +121,7 @@ runcomfy run wan-ai/wan-2-7/text-to-video \
     "aspect_ratio": "9:16"
   }' \
   --output-dir <absolute/path>
-```
+`
 
 ### Prompting
 
@@ -154,7 +154,7 @@ Use it when one clip must combine a **subject image**, a **scene from a referenc
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run bytedance/seedance-v2/pro \
   --input '{
     "prompt": "Subject from image 1 walks through the café in video 1, voice tone matches audio 1. Medium close-up, slow push-in, warm light, gentle ambience.",
@@ -164,7 +164,7 @@ runcomfy run bytedance/seedance-v2/pro \
     "duration": 8
   }' \
   --output-dir <absolute/path>
-```
+`
 
 ### Prompting
 

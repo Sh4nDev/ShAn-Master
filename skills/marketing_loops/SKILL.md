@@ -19,12 +19,12 @@ Think of it as the operational cousin of `marketing-ideas`: ideas say what to tr
 Read `.agents/product-marketing.md` first if it exists (or `.claude/product-marketing.md`, or legacy `product-marketing-context.md`), asking only for what is missing. Then:
 
 1. **Clarify the job** — which outcome does the loop protect or grow: rankings, ad efficiency, activation, retention, revenue, referrals?
-2. **Pick a loop** from `references/loop-catalog.md`, or adapt the closest match.
+2. **Pick a loop** from `loop catalog`, or adapt the closest match.
 3. **Tune cadence** to how fast the signal actually moves (rule below).
-4. **Fix the human checkpoint** — what runs autonomously versus what gets staged for approval before publishing or spending (`references/loop-guardrails.md`).
+4. **Fix the human checkpoint** — what runs autonomously versus what gets staged for approval before publishing or spending (`loop guardrails`).
 5. **Schedule it.**
 
-Building several loops, or a whole marketing operating system? `references/loop-orchestration.md` covers composition and adoption order: start with tracking plus a weekly review, never everything at once.
+Building several loops, or a whole marketing operating system? `loop orchestration` covers composition and adoption order: start with tracking plus a weekly review, never everything at once.
 
 ## Anatomy: nine required parts
 
@@ -38,7 +38,7 @@ Every catalog loop has all nine. Author or adapt one and fill every part — a l
 | Skills used | Which marketing skills each iteration orchestrates |
 | Loop body | The ordered steps of an iteration |
 | Self-check | Verification before acting, so noise, seasonality or a tracking bug triggers nothing |
-| State / idempotency | What it remembers between runs — last-run marker, dedupe key, cooldown, "already handled" set. Without this, loops double-act, re-nag and re-alert. Non-negotiable for anything scheduled; patterns in `references/loop-state.md` |
+| State / idempotency | What it remembers between runs — last-run marker, dedupe key, cooldown, "already handled" set. Without this, loops double-act, re-nag and re-alert. Non-negotiable for anything scheduled; patterns in `loop state` |
 | Stop / bail-out | When it skips, halts, escalates or disables itself, and what happens on error. Every loop needs one, heartbeat loops included — theirs is "manual disable + error-halt", never "n/a" |
 | Output | Where results land: file, PR, staged draft, notification, report |
 
@@ -64,7 +64,7 @@ Over-frequent loops are the commonest failure: busywork, burned budget, and outp
 
 Skip the loop, or mandate a human checkpoint, when: **strategy or creative direction is the real work** (loops maintain and optimise; they do not set positioning, invent campaigns or make brand calls); **the action publishes or spends unreviewed** (auto-drafting an ad, email or post is fine; auto-publishing or auto-shifting budget needs a checkpoint unless autonomous action was explicitly authorised with caps and allowlists); **the signal is too sparse** (a weekly conversion-rate loop on 40 visitors measures noise); or **it is a vanity loop** — if nobody acts on the output, delete it, because a dashboard email nobody reads is worse than nothing.
 
-Anything that sends, spends, publishes or touches personal data gets `references/loop-guardrails.md`: the two-tier action model (autonomous-safe versus gated), spend/send caps, CAN-SPAM/GDPR/FTC/ToS rules, the always-escalate list, and a required kill switch.
+Anything that sends, spends, publishes or touches personal data gets `loop guardrails`: the two-tier action model (autonomous-safe versus gated), spend/send caps, CAN-SPAM/GDPR/FTC/ToS rules, the always-escalate list, and a required kill switch.
 
 ## Scheduling
 
@@ -72,11 +72,11 @@ Loop bodies are agent-agnostic; scheduling depends on environment. In **Claude C
 
 ## The catalog and the operators
 
-`references/loop-catalog.md` holds 58 complete, adaptable loop specs across SEO & Content, Paid, Earned/Social/Partnerships, Outbound, Activation, Retention, Revenue, Referral & Advocacy, and Ongoing Ops. Start there and tune the closest match to product, stage and tooling.
+`loop catalog` holds 58 complete, adaptable loop specs across SEO & Content, Paid, Earned/Social/Partnerships, Outbound, Activation, Retention, Revenue, Referral & Advocacy, and Ongoing Ops. Start there and tune the closest match to product, stage and tooling.
 
-Two bundles cover whole channels. The **SEO operator** (`references/seo-operator.md`) combines the SEO loops — site health, claim drift, striking-distance push, AI-answer check, keyword gap, content decay, competitor watch and more — into one schedule with shared memory in `.agents/seo/`, a first-run checklist, operating rules, a writing gate and a one-screen weekly report. The **outbound operator** (`references/outbound-operator.md`) runs day-to-day outbound — signal sweeps, staged outreach, reply triage, sending-domain health, weekly sequence retros — with a brief, approved claims, tiered approval rules, shared memory in `.agents/outbound/`, and a weekly report.
+Two bundles cover whole channels. The **SEO operator** (`seo operator`) combines the SEO loops — site health, claim drift, striking-distance push, AI-answer check, keyword gap, content decay, competitor watch and more — into one schedule with shared memory in `.agents/seo/`, a first-run checklist, operating rules, a writing gate and a one-screen weekly report. The **outbound operator** (`outbound operator`) runs day-to-day outbound — signal sweeps, staged outreach, reply triage, sending-domain health, weekly sequence retros — with a brief, approved claims, tiered approval rules, shared memory in `.agents/outbound/`, and a weekly report.
 
-When nothing fits, author from `references/loop-template.md`: fill-in prompts, a worked before/after, a ship checklist. Fill all nine parts; if the self-check, state/idempotency and stop/bail-out cannot be answered concretely, the loop is not ready.
+When nothing fits, author from `loop template`: fill-in prompts, a worked before/after, a ship checklist. Fill all nine parts; if the self-check, state/idempotency and stop/bail-out cannot be answered concretely, the loop is not ready.
 
 ## Anti-patterns and honest language
 

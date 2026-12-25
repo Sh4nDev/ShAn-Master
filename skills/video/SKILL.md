@@ -41,11 +41,11 @@ Best when the same shape of video repeats with different data.
 
 Open source under Apache 2.0, from HeyGen. Compositions are plain HTML/CSS/JS with no framework DSL to learn, and language models write better HTML than React components, which is why agents take to it.
 
-```bash
+`bash
 npx hyperframes init my-video && cd my-video
 npx hyperframes preview               # live preview
 npx hyperframes render -o output.mp4  # render index.html
-```
+`
 
 The model: one HTML file per composition. The root element declares canvas and length (`data-composition-id`, `data-duration`, `data-width`, `data-height`); everything on screen is a clip (`class="clip"` with `data-start`, `data-duration`, `data-track-index`); a paused GSAP timeline registered in `window.__timelines` drives animation. The `hyperframes` package is CLI-only — rendering from code means `@hyperframes/producer` (`createRenderJob` plus `executeRenderJob`). Full syntax and a worked example: [Hyperframes integration guide](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hyperframes.md).
 
@@ -55,13 +55,13 @@ Good fits: product announcements, changelogs, data-driven reports, personalised 
 
 The mature option. More powerful than Hyperframes, but it expects React fluency.
 
-```bash
+`bash
 npx create-video@latest
-```
+`
 
 React components are frames; props carry the content; render locally or on Remotion Lambda (AWS) when volume demands it.
 
-```tsx
+`tsx
 export const ProductDemo: React.FC<{ title: string; features: string[] }> = ({
   title, features
 }) => {
@@ -77,7 +77,7 @@ export const ProductDemo: React.FC<{ title: string; features: string[] }> = ({
     </AbsoluteFill>
   );
 };
-```
+`
 
 Good fits: complex animation, interactive previews, large batch renders on Lambda.
 
@@ -111,14 +111,14 @@ Quick picks: highest quality with audio → Veo 3. Volume and cost → Kling or 
 
 A working video prompt names five things: **subject + action + camera + style + mood**.
 
-```
+`
 A close-up shot of hands typing on a laptop keyboard,
 shallow depth of field, warm office lighting,
 camera slowly pulls back to reveal a modern workspace,
 cinematic color grading, 4K
-```
+`
 
-Failure modes: vagueness ("a person working" — add specifics), no camera direction (say dolly, pan, or static), no style ("cinematic", "documentary", "commercial"), and asking for readable text, which models still fumble. Deeper guidance: [references/ai-video-prompting.md](references/ai-video-prompting.md).
+Failure modes: vagueness ("a person working" — add specifics), no camera direction (say dolly, pan, or static), no style ("cinematic", "documentary", "commercial"), and asking for readable text, which models still fumble. Deeper guidance: ai video prompting.
 
 ### Generation versus stock
 
@@ -161,11 +161,11 @@ The standard pipeline: long-form content (podcast, webinar, demo) → Descript t
 
 ### Copying an edit's style, not its footage
 
-To replicate how an admired video is edited — cut rhythm, caption treatment, punch-ins, on-screen text, sound design — decompose it into a reusable edit spec: a beat sheet you then apply to your own footage. Pull the reference with **watch-video** (its visual/multimodal mode extracts frames at cut points) or **social-fetch**, break the edit down beat by beat, and produce a per-beat table plus the 3–5 signature moves that make it recognisable. Review that beat sheet once before executing in Remotion/Hyperframes, CapCut, or an AI restyle tool. What transfers is the editing grammar — never the reference's footage, script, or music. Full method: [references/edit-anatomy.md](references/edit-anatomy.md).
+To replicate how an admired video is edited — cut rhythm, caption treatment, punch-ins, on-screen text, sound design — decompose it into a reusable edit spec: a beat sheet you then apply to your own footage. Pull the reference with **watch-video** (its visual/multimodal mode extracts frames at cut points) or **social-fetch**, break the edit down beat by beat, and produce a per-beat table plus the 3–5 signature moves that make it recognisable. Review that beat sheet once before executing in Remotion/Hyperframes, CapCut, or an AI restyle tool. What transfers is the editing grammar — never the reference's footage, script, or music. Full method: edit anatomy.
 
 ## Production workflows
 
-**Product demo.** Script the key features and value props (copywriting skill helps) → screen-record the product flow → add programmatic titles, callouts, and transitions in Hyperframes/Remotion → generate establishing or lifestyle B-roll with Veo/Runway → voiceover recorded yourself or via avatar → export at platform specs. For a repeatable in-app demo re-recorded each release against a local build, drive the app with Playwright and layer on subtitles, a visible cursor, and optional TTS narration; see [references/product-demo-recording.md](references/product-demo-recording.md) for step modes and local-app gotchas.
+**Product demo.** Script the key features and value props (copywriting skill helps) → screen-record the product flow → add programmatic titles, callouts, and transitions in Hyperframes/Remotion → generate establishing or lifestyle B-roll with Veo/Runway → voiceover recorded yourself or via avatar → export at platform specs. For a repeatable in-app demo re-recorded each release against a local build, drive the app with Playwright and layer on subtitles, a visible cursor, and optional TTS narration; see product demo recording for step modes and local-app gotchas.
 
 **Explainer.** Script the problem → solution → CTA arc → choose presenter (HeyGen avatar, or voiceover over visuals) → build visuals from programmatic slides, screen recordings, and generated scenes → always add captions, for accessibility and engagement → export landscape for YouTube/website, vertical for social.
 
@@ -175,7 +175,7 @@ To replicate how an admired video is edited — cut rhythm, caption treatment, p
 
 The strongest setup chains tools an agent can drive directly:
 
-```
+`
 Agent writes script (from product context)
     ↓
 Hyperframes: templated video (HTML → MP4)
@@ -187,7 +187,7 @@ Veo/Runway API: B-roll footage
 Agent assembles final cut
     ↓
 Ready to publish
-```
+`
 
 It works because every link is agent-controllable: Hyperframes speaks HTML, HeyGen exposes an MCP server, video models are plain HTTP APIs, and no manual editing step sits in the middle.
 

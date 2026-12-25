@@ -17,7 +17,7 @@ Skip it for pure backend logic, API and database design, non-visual performance 
 
 ## Rule categories, in priority order
 
-Work from priority 1 down to 10 when deciding where to focus first, and query full details with `--domain <Domain>`. The complete rule text for every category lives in `references/quick-reference.md`; read it on demand rather than loading it every time.
+Work from priority 1 down to 10 when deciding where to focus first, and query full details with `--domain <Domain>`. The complete rule text for every category lives in `quick reference`; read it on demand rather than loading it every time.
 
 | Priority | Category | Impact | Domain | Key checks (must have) | Anti-patterns (avoid) |
 | --- | --- | --- | --- | --- | --- |
@@ -32,15 +32,15 @@ Work from priority 1 down to 10 when deciding where to focus first, and query fu
 | 9 | Navigation Patterns | HIGH | `ux` | Predictable back behaviour, bottom nav of 5 or fewer, deep linking | Overloaded navigation, broken back behaviour, no deep links |
 | 10 | Charts & Data | LOW | `chart` | Legends, tooltips, accessible colours | Colour alone carrying the meaning |
 
-For the full rule list per category — all 119 UX guidelines with their rationale — read `references/quick-reference.md`. App-specific polish (icons, touch feedback, dark-mode contrast, safe areas) and the canonical pre-delivery checklist live in `references/pro-rules.md`.
+For the full rule list per category — all 119 UX guidelines with their rationale — read `quick reference`. App-specific polish (icons, touch feedback, dark-mode contrast, safe areas) and the canonical pre-delivery checklist live in `pro rules`.
 
 ## Running the search tool
 
 The search script lives inside this skill's own directory, not the project's. Always invoke it by full path rather than assuming a working directory:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<query>" --domain <domain>
-```
+`
 
 If `python` is missing, try `python3`, then `py -3`. Python 3.x is required, with no external dependencies; the README covers installing Python if it is absent.
 
@@ -73,25 +73,25 @@ Extract from what the user asked:
 
 Required for new pages and projects. When the task needs coherent product-wide visual direction:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]
-```
+`
 
 This aggregates product, style, colour, landing, and typography matches, applies the reasoning rules from `ui-reasoning.csv`, and returns the pattern, style, colours, typography, effects, and anti-patterns to avoid.
 
 Example:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "beauty spa wellness service" --design-system -p "Serenity Spa"
-```
+`
 
 ### Step 2b: Persist it (master plus overrides)
 
 To keep the design system retrievable across sessions, add `--persist` and **always pass `--output-dir` pointing at the project root**; without it, files land relative to whatever directory the tool happens to run from:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<query>" --design-system --persist -p "Project Name" --output-dir "<project-root>"
-```
+`
 
 That creates `design-system/<project-slug>/MASTER.md`, the global source of truth, and a `design-system/<project-slug>/pages/` folder for page-specific overrides. Adding `--page "dashboard"` also creates `design-system/<project-slug>/pages/dashboard.md`. When a Master already exists, a new page file is created without touching it, and an existing page file is skipped unless `--force` is explicitly authorised.
 
@@ -107,9 +107,9 @@ Retrieving it while building a specific page:
 
 Three optional 1–10 sliders tune `--design-system` output without changing the query; add any combination to the same command:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<query>" --design-system --variance <1-10> --motion <1-10> --density <1-10>
-```
+`
 
 | Dial | Low (1–3) | Mid (4–7) | High (8–10) |
 | --- | --- | --- | --- |
@@ -123,17 +123,17 @@ python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<
 
 Example:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "internal analytics dashboard" --design-system --variance 8 --motion 7 --density 8 -p "Ops Console"
-```
+`
 
 ### Step 3: Supplement with detailed searches
 
 As needed:
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<keyword>" --domain <domain> [-n <max_results>]
-```
+`
 
 | Need | Domain | Example |
 | --- | --- | --- |
@@ -154,9 +154,9 @@ Omitting `--domain` auto-detects it from the query, but auto-detection misroutes
 
 ### Step 4: Stack guidelines
 
-```bash
+`bash
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "<keyword>" --stack <stack>
-```
+`
 
 Available stacks: `react`, `nextjs`, `vue`, `svelte`, `astro`, `nuxtjs`, `nuxt-ui`, `angular`, `laravel`, `swiftui`, `react-native`, `flutter`, `jetpack-compose`, `html-tailwind`, `shadcn`, `threejs`, `javafx`, `wpf`, `winui`, `avalonia`, `uno`, `uwp`. Use the stack detected in Step 1.
 
@@ -172,7 +172,7 @@ Never fabricate output. Instead:
 
 Request: "Make an AI search homepage", with Next.js detected from `package.json`.
 
-```bash
+`bash
 # Step 2: design system
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "AI search tool modern minimal" --design-system -p "AI Search"
 
@@ -181,7 +181,7 @@ python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "k
 
 # Step 4: stack guidelines
 python "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py" "suspense streaming bundle" --stack nextjs
-```
+`
 
 Then synthesise the design system with the detailed searches and implement.
 
@@ -199,13 +199,13 @@ Then synthesise the design system with the detailed searches and implement.
 | Problem | What to do |
 | --- | --- |
 | Style or colour undecided | Re-run `--design-system` with different keywords |
-| Dark-mode contrast trouble | `references/quick-reference.md` §6: `color-dark-mode` and `color-accessible-pairs` |
-| Unnatural-feeling animation | `references/quick-reference.md` §7: `spring-physics`, `easing`, `exit-faster-than-enter` |
-| Poor form UX | `references/quick-reference.md` §8: `inline-validation`, `error-clarity`, `focus-management` |
-| Confusing navigation | `references/quick-reference.md` §9: `nav-hierarchy`, `bottom-nav-limit`, `back-behavior` |
-| Layout breaking on small screens | `references/quick-reference.md` §5: `mobile-first`, `breakpoint-consistency` |
-| Performance problems and jank | `references/quick-reference.md` §3: `virtualize-lists`, `main-thread-budget`, `debounce-throttle` |
+| Dark-mode contrast trouble | `quick reference` §6: `color-dark-mode` and `color-accessible-pairs` |
+| Unnatural-feeling animation | `quick reference` §7: `spring-physics`, `easing`, `exit-faster-than-enter` |
+| Poor form UX | `quick reference` §8: `inline-validation`, `error-clarity`, `focus-management` |
+| Confusing navigation | `quick reference` §9: `nav-hierarchy`, `bottom-nav-limit`, `back-behavior` |
+| Layout breaking on small screens | `quick reference` §5: `mobile-first`, `breakpoint-consistency` |
+| Performance problems and jank | `quick reference` §3: `virtualize-lists`, `main-thread-budget`, `debounce-throttle` |
 
 ## Before delivering app UI
 
-Read `references/pro-rules.md` and work through its canonical Pre-Delivery Checklist: icon and visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility, scoped to native and mobile app UI (iOS, Android, React Native, Flutter).
+Read `pro rules` and work through its canonical Pre-Delivery Checklist: icon and visual-element discipline, interaction feedback, light/dark contrast, safe-area layout, and accessibility, scoped to native and mobile app UI (iOS, Android, React Native, Flutter).

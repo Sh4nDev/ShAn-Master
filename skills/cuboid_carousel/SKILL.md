@@ -22,14 +22,14 @@ Composition id: `cuboid-carousel`. Duration 6.666666666666667 s at
 ## Files
 
 - `cuboid-carousel.html` (38 KB)
-- `assets/Three-LICENSE.txt` (1 KB)
-- `assets/addons/environments/RoomEnvironment.js` (5 KB)
-- `assets/addons/utils/BufferGeometryUtils.js` (36 KB)
-- `assets/cuboid-motion.js` (593 KB)
-- `assets/gsap-3.14.2.min.js` (128 KB)
-- `assets/GSAP-NOTICE.txt` (1 KB)
-- `assets/three.core.min.js` (554 KB)
-- `assets/three.module.min.js` (468 KB)
+- `Three LICENSE` (1 KB)
+- `RoomEnvironment` (5 KB)
+- `BufferGeometryUtils` (36 KB)
+- `cuboid motion` (593 KB)
+- `gsap 3.14.2.min` (128 KB)
+- `GSAP NOTICE` (1 KB)
+- `three.core.min` (554 KB)
+- `three.module.min` (468 KB)
 
 ## Installing and mounting
 
@@ -43,7 +43,7 @@ Install with `npx hyperframes add cuboid-carousel`; the files above land
 under `compositions/cuboid-carousel/` by default. Mount the block from
 the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="cuboid-carousel"
   data-composition-src="compositions/cuboid-carousel/cuboid-carousel.html"
@@ -53,13 +53,13 @@ the host `index.html`:
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 Custom values render by targeting the composition file directly:
 
-```sh
+`sh
 npx hyperframes render 'compositions/cuboid-carousel/cuboid-carousel.html' --variables '{"cardsJson":"","heroCard":4}'
-```
+`
 
 ## Variables
 

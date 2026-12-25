@@ -18,7 +18,7 @@ Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `
 
 1. **Analyse existing assets** — transcripts, surveys, reviews, tickets already in hand; extract signal.
 2. **Mine public signal online** — Reddit, G2, forums, communities, review sites where customers speak unprompted; know where to look and what to extract.
-3. **Go ask** — primary interviews and surveys when no signal exists or only customers can answer. Full playbook in `references/interviews-and-surveys.md`.
+3. **Go ask** — primary interviews and surveys when no signal exists or only customers can answer. Full playbook in `interviews and surveys`.
 
 Most work combines modes. Mine public sources before asking: it reveals what to ask and in whose words. Establish applicable modes first.
 
@@ -46,7 +46,7 @@ Label confidence: **high** — theme in 3+ independent sources, unprompted, cons
 
 ## Mode 2 — digital watering holes
 
-Communities hold unfiltered language. Choose sources by ICP, then use `references/source-guides.md` for playbooks, search operators, and extraction tips.
+Communities hold unfiltered language. Choose sources by ICP, then use `source guides` for playbooks, search operators, and extraction tips.
 
 | ICP | Primary sources |
 |---|---|
@@ -64,7 +64,7 @@ Synthesise themes ranked by frequency × intensity, each with a 1–2 sentence s
 
 ## Mode 3 — interviews and surveys
 
-Highest-signal first-party research; weight it above scraped sources in conflicts. Load `references/interviews-and-surveys.md` before running any. It covers: the first rule — do not talk about customer research, keep calls casual for real rather than performed answers; proving yourself wrong, not right (disconfirmation, with the Dropbox sync-speed example); Amy Hoy's Sales Safari, passively mining pains, jargon, recommendations, and worldview where the audience gathers; recruiting best customers by segmenting CRM on deal size, short sales cycle, low churn, asking sales/CS for referrals, closing with "who else should we talk to?"; outreach templates and incentives ($50/call, $5/survey; aim for 10 calls, be happy with 5); 5-why laddering from a churn answer down to NRR, pain points vs passion points; and the Sean Ellis/Superhuman PMF survey — "How would you feel if you could no longer use [product]?" with the 40% "very disappointed" benchmark (Superhuman reached 58%). Analyse results through the Mode 1 framework and confidence guardrails.
+Highest-signal first-party research; weight it above scraped sources in conflicts. Load `interviews and surveys` before running any. It covers: the first rule — do not talk about customer research, keep calls casual for real rather than performed answers; proving yourself wrong, not right (disconfirmation, with the Dropbox sync-speed example); Amy Hoy's Sales Safari, passively mining pains, jargon, recommendations, and worldview where the audience gathers; recruiting best customers by segmenting CRM on deal size, short sales cycle, low churn, asking sales/CS for referrals, closing with "who else should we talk to?"; outreach templates and incentives ($50/call, $5/survey; aim for 10 calls, be happy with 5); 5-why laddering from a churn answer down to NRR, pain points vs passion points; and the Sean Ellis/Superhuman PMF survey — "How would you feel if you could no longer use [product]?" with the 40% "very disappointed" benchmark (Superhuman reached 58%). Analyse results through the Mode 1 framework and confidence guardrails.
 
 ## Personas
 

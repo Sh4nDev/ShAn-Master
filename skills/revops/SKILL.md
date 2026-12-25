@@ -49,7 +49,7 @@ If the user has already named a problem area, begin there. Missing inputs are a 
 | Customer | Deal closes won | Expands, renews or churns | CS / Account Mgmt |
 | Evangelist | Strong NPS, referrals or a case study | Keeps taking part in advocacy programmes | CS / Marketing |
 
-Outbound prospects need their own track — targeted, in sequence, replied, positive reply, meeting booked, meeting held, opportunity — with fields for the triggering signal, tier, sequence and channel so booked meetings can be attributed. Detail: [references/lifecycle-definitions.md](references/lifecycle-definitions.md#outbound-stages).
+Outbound prospects need their own track — targeted, in sequence, replied, positive reply, meeting booked, meeting held, opportunity — with fields for the triggering signal, tier, sequence and channel so booked meetings can be attributed. Detail: lifecycle definitions.
 
 ### What makes an MQL
 
@@ -69,7 +69,7 @@ Write the timings down and hold them:
 - Qualify-or-reject decision within **48 hours**
 - Rejections return to nurture carrying a reason code, so recycling is informed rather than blind
 
-Full stage templates and SLA examples: [references/lifecycle-definitions.md](references/lifecycle-definitions.md).
+Full stage templates and SLA examples: lifecycle definitions.
 
 ## Lead scoring
 
@@ -95,7 +95,7 @@ Score three different things, and keep them separate in your head:
 - Setting the model once and never recalibrating — buyer behaviour shifts, so review quarterly
 - Treating every page view alike; a pricing visit and a blog read are not the same signal
 
-Templates and worked models: [references/scoring-models.md](references/scoring-models.md).
+Templates and worked models: scoring models.
 
 ## Lead routing
 
@@ -119,7 +119,7 @@ Rules that keep routing sane:
 - By **30 minutes**, conversion has dropped sharply (around 10x)
 - By **24 hours**, treat the lead as cold
 
-So routing should optimise for speed: alert reps immediately and escalate when the SLA is missed. For enrichment on form submit, booking branches, missing-data fallbacks and late-arriving results, load [the inbound-routing playbook](references/inbound-routing.md) alongside the ownership rules above. Decision trees and platform setup: [references/routing-rules.md](references/routing-rules.md).
+So routing should optimise for speed: alert reps immediately and escalate when the SLA is missed. For enrichment on form submit, booking branches, missing-data fallbacks and late-arriving results, load the inbound-routing playbook alongside the ownership rules above. Decision trees and platform setup: routing rules.
 
 ## Pipeline stages
 
@@ -165,7 +165,7 @@ Scheduling integration:
 - Enrich the CRM record before the call, not after
 - Automatic follow-up when a prospect no-shows
 
-Platform recipes: [references/automation-playbooks.md](references/automation-playbooks.md).
+Platform recipes: automation playbooks.
 
 ## Deal desk
 

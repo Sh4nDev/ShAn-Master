@@ -50,15 +50,15 @@ Reviewing a PR, commit, or diff through a security lens — what changed, what i
 
 ## Workflow at a glance
 
-```
+`
 Pre-Analysis → Phase 0: Triage → Phase 1: Code Analysis → Phase 2: Test Coverage
     ↓              ↓                    ↓                        ↓
 Phase 3: Blast Radius → Phase 4: Deep Context → Phase 5: Adversarial → Phase 6: Report
-```
+`
 
 ## Where to read next
 
-```
+`
 Starting a review?
 ├─ Need the detailed phase-by-phase methodology?
 │  └─ methodology.md — Pre-Analysis + Phases 0–4 (triage, code analysis,
@@ -74,7 +74,7 @@ Starting a review?
 │  └─ patterns.md — regressions, reentrancy, access control, overflow, …
 └─ Quick triage only?
    └─ Use the Quick Reference above and skip the detailed docs
-```
+`
 
 ## The adversarial-modeler agent
 
@@ -132,9 +132,9 @@ Don't: skip git history; file generic findings without evidence; claim full anal
 
 ## Supporting documents
 
-- **[methodology.md](methodology.md)** — the detailed phase-by-phase workflow (Phases 0–4)
-- **[adversarial.md](adversarial.md)** — attacker modeling and exploit scenarios (Phase 5)
-- **[reporting.md](reporting.md)** — report structure and formatting (Phase 6)
-- **[patterns.md](patterns.md)** — common vulnerability patterns
+- **methodology** — the detailed phase-by-phase workflow (Phases 0–4)
+- **adversarial** — attacker modeling and exploit scenarios (Phase 5)
+- **reporting** — report structure and formatting (Phase 6)
+- **patterns** — common vulnerability patterns
 
-First time here? Start with [methodology.md](methodology.md) for the complete workflow. Experienced users can navigate from this page's Quick Reference and decision tree.
+First time here? Start with methodology for the complete workflow. Experienced users can navigate from this page's Quick Reference and decision tree.

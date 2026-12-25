@@ -28,10 +28,10 @@ An audit means looking at the real listing, not the owner's memory of it. Pull t
 
 URL shapes give the store away:
 
-```
+`
 Apple:  apps.apple.com/{country}/app/{name}/id{digits}
 Google: play.google.com/store/apps/details?id={package}
-```
+`
 
 Given only an app name, search `site:apps.apple.com "{app name}"` or `site:play.google.com "{app name}"`.
 
@@ -76,7 +76,7 @@ The governing question before docking points: is this a mistake, or a deliberate
 
 ## Phase 2 — Score six dimensions
 
-Score each dimension 0–10 using `references/scoring-criteria.md`, applying the tier adjustments above. Supporting references: `references/apple-specs.md` (Apple limits, screenshot/video specs, CPP/PPO rules, rejection triggers), `references/google-play-specs.md` (Play limits, screenshot specs, Android Vitals thresholds, policies), and `references/benchmarks.md` (conversion data, rating impact, video lift, screenshot behaviour, CPP/event benchmarks).
+Score each dimension 0–10 using `scoring criteria`, applying the tier adjustments above. Supporting references: `apple specs` (Apple limits, screenshot/video specs, CPP/PPO rules, rejection triggers), `google play specs` (Play limits, screenshot specs, Android Vitals thresholds, policies), and `benchmarks` (conversion data, rating impact, video lift, screenshot behaviour, CPP/event benchmarks).
 
 | # | Dimension | Weight | Covers |
 |---|-----------|--------|--------|
@@ -103,7 +103,7 @@ Fetch 2–3 leading competitors in the category, score them the same way, and bu
 
 ## Phase 4 — The report
 
-Structure it with `references/report-template.md`. It must contain:
+Structure it with `report template`. It must contain:
 
 1. **Score card** — all six dimensions, scores, and the grade
 2. **Top 3 quick wins** — under an hour each, highest impact first
@@ -131,7 +131,7 @@ Report discipline: every recommendation is specific enough to execute ("change s
 - Up to 3 preview videos, 15–30 seconds each, autoplaying muted, worth roughly +20–40% conversion.
 - `SKStoreReviewController` allows at most 3 prompts per 365 days.
 - Human editorial curation means quality and design genuinely matter.
-- Full specs, dimensions, and rejection triggers: `references/apple-specs.md`.
+- Full specs, dimensions, and rejection triggers: `apple specs`.
 
 ### Google Play
 
@@ -147,7 +147,7 @@ Report discipline: every recommendation is specific enough to execute ("change s
 - Promotional Content needs submission 14 days ahead for featuring; participating apps see about 2× explore acquisitions.
 - Custom Store Listings run to 50 and can target churned users, specific countries, or ad campaigns.
 - Store Listing Experiments test up to 3 variants, run 7+ days, one experiment at a time.
-- Full specs and policy detail: `references/google-play-specs.md`.
+- Full specs and policy detail: `google play specs`.
 
 ### Indexing compared
 

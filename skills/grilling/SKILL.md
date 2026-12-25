@@ -11,7 +11,7 @@ Work the tree in **rounds**. The **frontier** is the set of decisions whose prer
 
 A round is formatted like this:
 
-```
+`
 ❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
 ➡️ <your recommended answer>
@@ -21,7 +21,7 @@ A round is formatted like this:
 ❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
 ➡️ <your recommended answer>
-```
+`
 
 Phrase each question so that "yes" accepts the recommended answer.
 

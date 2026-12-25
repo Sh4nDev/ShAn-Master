@@ -13,7 +13,7 @@ Search needs `THESYS_API_KEY` on the server, created by the user (see [SKILL.md]
 
 The endpoints take plain JSON over HTTP. They are not OpenAI-compatible, so use `fetch` or any HTTP client, not the OpenAI SDK.
 
-```ts
+`ts
 async function search(kind: "web" | "images", body: Record<string, unknown>) {
   const res = await fetch(`https://api.thesys.dev/v1/search/${kind}`, {
     method: "POST",
@@ -32,7 +32,7 @@ async function search(kind: "web" | "images", body: Record<string, unknown>) {
 
 const web = await search("web", { query: "nestjs 11 release notes", num_results: 5 });
 const images = await search("images", { query: "golden gate bridge at night", num_results: 3 });
-```
+`
 
 Request fields:
 
@@ -57,7 +57,7 @@ Errors look like `{ error: { message, type, param } }`:
 
 Declare a function tool and run it with `search()` when the model calls it:
 
-```ts
+`ts
 const searchWebTool = {
   type: "function",
   function: {
@@ -77,7 +77,7 @@ async function runSearchWeb({ query }: { query: string }) {
     results.map(({ title, url, text }) => ({ title, url, text: text?.slice(0, 1500) })),
   );
 }
-```
+`
 
 - Run the tool in the app's tool loop; with Gateway Chat Completions, see [gateway.md](gateway.md#run-function-tools).
 - Return `title`, `url`, and trimmed `text`, and tell the model to cite the URLs it uses.

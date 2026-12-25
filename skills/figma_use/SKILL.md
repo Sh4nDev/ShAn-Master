@@ -26,7 +26,7 @@ via an MCP resource? Prefix it: `resource:figma-use`. The parameter only logs sk
 round trip beats six.
 
 **Visible design changes require a companion skill.** Before the first mutating
-`use_figma` call, load [figma-generate-design](../figma-generate-design/SKILL.md)
+`use_figma` call, load figma-generate-design
 alongside this one and include both names in every mutating call's `skillNames` — from a
 single visible property or element up to a full page, screen or composed multi-section
 view, even when the user calls that view a component. `figma-use` supplies Plugin API
@@ -36,19 +36,19 @@ rules; `figma-generate-design` supplies design-system discovery via
 **Reusable library exception:** when the deliverable is primarily a reusable component,
 component set, variant system, variable/token collection, style foundation or other
 library asset for reuse or publication, load
-[figma-generate-library](../figma-generate-library/SKILL.md) instead — it carries the
+figma-generate-library instead — it carries the
 component-creation workflow (variable foundations, variant sets, design-token bindings)
 this skill doesn't. Library assets plus a composed design using them → both companions.
 Read-only calls need neither.
 
-Start with [plugin-api-standalone.index.md](references/plugin-api-standalone.index.md) for
+Start with plugin api standalone.index for
 what's possible. Writing Plugin API code, grep
-[plugin-api-standalone.d.ts](references/plugin-api-standalone.d.ts) for the relevant
+plugin-api-standalone.d.ts for the relevant
 types, methods and properties — the definitive API surface, and a large typings file, so
 grep sections rather than loading it whole.
 
 Design-system work always begins with
-[working-with-design-systems/wwds.md](references/working-with-design-systems/wwds.md) for
+wwds for
 the key concepts, processes and guidelines, then the specific references for components,
 variables, text styles and effect styles as needed.
 
@@ -94,13 +94,13 @@ variables, text styles and effect styles as needed.
    across every relevant mode loaded before `setBoundVariable("fontFamily", …)`,
    `setValueForMode` or `setExplicitVariableModeForCollection`. `lineHeight` and
    `letterSpacing` take `{unit, value}`, not bare numbers. See
-   [Canonical text-edit recipe](references/gotchas.md#canonical-text-edit-recipe-font-load--await--mutate--return-ids).
+   Canonical text-edit recipe.
 9. **Pages load incrementally:** `await figma.setCurrentPageAsync(page)` switches and loads.
    The sync setter `figma.currentPage = page` **throws** `"Setting figma.currentPage is
    not supported"`. Context resets to the **first page** at every call's start, so
    re-switch each call, **at most once per call**, fanning multi-page work out in parallel
    — see [Page rules](#2-page-rules-critical) and
-   [gotchas.md](references/gotchas.md#set-current-page-once-per-use_figma-call--split-multi-page-work-into-parallel-calls).
+   gotchas.
 10. `setBoundVariableForPaint` returns a **new** paint — capture and reassign it.
 11. `createVariable` takes a collection **object or ID string**; object preferred.
 12. **`layoutSizingHorizontal/Vertical` values are restricted by structure — `FIXED` always
@@ -110,7 +110,7 @@ variables, text styles and effect styles as needed.
     append to an auto-layout parent **first**, then set `HUG`/`FILL` — a new or unparented
     node can't satisfy the rule. The property exists on every `SceneNode`; failures are
     value rejection, not missing property. See
-    [Gotchas](references/gotchas.md#layoutsizinghorizontallayoutsizingvertical-value-rules-fixed-hug-fill).
+    Gotchas.
 12a. **Related children live in auto-layout.** Stacked, side-by-side, aligned, gapped or
     hugged children belong in `figma.createAutoLayout()`, not `figma.createFrame()` with
     absolute `x`/`y`. Absolute coordinates place a container on the canvas; auto-layout
@@ -126,7 +126,7 @@ variables, text styles and effect styles as needed.
     set_layoutSizingHorizontal: FILL can only be set on children of auto-layout frames`
     both mean no auto-layout context yet — **make the parent auto-layout
     (`figma.createAutoLayout()`) and `appendChild` first** (Rule 12). See
-    [Gotchas](references/gotchas.md#layoutsizing-vs-axissizingmode-two-different-sizing-enums).
+    Gotchas.
 12c. **`resize()` resets sizing modes to `FIXED` — call it before setting
     `layoutSizing*`.** A wrapping **TEXT** block needs `textAutoResize = 'HEIGHT'` plus an
     explicit FIXED width via `resize()`, not `FILL` alone: default `WIDTH_AND_HEIGHT`
@@ -135,7 +135,7 @@ variables, text styles and effect styles as needed.
 13. **New top-level nodes go away from (0,0)** — page-appended nodes default there. Scan
     `figma.currentPage.children` for clear space (right of the rightmost node, say).
     Page-level only; nested nodes are positioned by their parent. See
-    [Gotchas](references/gotchas.md).
+    Gotchas.
 14. **Errors obey `safeToRetryWithoutCanvasRead`.** `true` → fix and retry. `false` → read
     the canvas, work out what changed, then change things. See
     [Error recovery](#7-error-recovery--self-correction).
@@ -144,11 +144,11 @@ variables, text styles and effect styles as needed.
     (`return { createdNodeIds: [...], mutatedNodeIds: [...] }`) for later reference,
     validation or cleanup. No state persists between calls, so IDs from earlier calls pass
     as **string literals**, not variables. Worked multi-step examples:
-    [common-patterns.md](references/common-patterns.md).
+    common patterns.
 16. **`variable.scopes` always set explicitly.** Default `ALL_SCOPES` pollutes every
     property picker. Specific scopes instead: `["FRAME_FILL", "SHAPE_FILL"]` backgrounds,
     `["TEXT_FILL"]` text colours, `["GAP"]` spacing. Full list:
-    [variable-patterns.md](references/variable-patterns.md).
+    variable patterns.
 17. **Every Promise `await`ed.** Unawaited async calls (`figma.loadFontAsync(...)`,
     `figma.setCurrentPageAsync(page)`) fire-and-forget into silent failures and races; the
     script can return before completion, losing data or half-applying changes.
@@ -156,9 +156,9 @@ variables, text styles and effect styles as needed.
     owner: the node itself if `COMPONENT_SET`; a `COMPONENT` only when its parent isn't a
     `COMPONENT_SET`; otherwise promote the variant to its parent set. Optional chaining
     doesn't make the getter safe. See
-    [Component-property owner narrowing](references/component-patterns.md#component-property-owner-narrowing).
+    Component-property owner narrowing.
 
-> WRONG/CORRECT examples per rule: [Gotchas & Common Mistakes](references/gotchas.md).
+> WRONG/CORRECT examples per rule: Gotchas & Common Mistakes.
 
 ## 2. Page rules (critical)
 
@@ -172,7 +172,7 @@ holding N tool-use blocks, run concurrently, each script setting `currentPage` o
 > **Explicitly:** the N calls go in **one message**. Not across turns, not awaiting one
 > before issuing the next — sequential per-page calls waste the entire benefit.
 
-```js
+`js
 // AVOID — N switches in one script, file reloaded each time
 for (const page of figma.root.children) {
   await figma.setCurrentPageAsync(page);
@@ -181,11 +181,11 @@ for (const page of figma.root.children) {
 
 // PREFER — read-only discovery for page IDs, then in the NEXT message
 // N parallel use_figma calls (one per page), each setting currentPage once.
-```
+`
 
 Parallel fan-out is the default for multi-page work, reads and writes alike. Incremental
 building across calls is also fine (return metadata, modify in a later script). Rationale:
-[gotchas.md → Set current page once per `use_figma` call](references/gotchas.md#set-current-page-once-per-use_figma-call--split-multi-page-work-into-parallel-calls).
+gotchas.md → Set current page once per `use_figma` call.
 
 ## 3. `return` is the output channel
 
@@ -220,7 +220,7 @@ global object` — never emitted in those workflows.
 
 > **Slides:** no dedicated read tool yet. Inspection via read-only `use_figma` scripts
 > (Section 6 "Inspect first"), visual context via `get_screenshot` / `await
-> node.screenshot()`. Slides API guidance: [figma-use-slides](../figma-use-slides/SKILL.md).
+> node.screenshot()`. Slides API guidance: figma-use-slides.
 
 ## 5. Efficient APIs over verbose alternatives
 
@@ -230,10 +230,10 @@ Less boilerplate, fewer ordering errors, compressed output. **Always preferred.*
 
 Subtree search with CSS-like selectors, replacing `findAll` + filter loops:
 
-```js
+`js
 const texts = frame.findAll(n => n.type === 'TEXT' && n.name === 'Title') // verbose
 const texts = frame.query('TEXT[name=Title]')                              // one line
-```
+`
 
 **Selector syntax:**
 
@@ -270,7 +270,7 @@ const texts = frame.query('TEXT[name=Title]')                              // on
 **Scope:** a node's subtree. Whole page: `figma.currentPage.query('...')`. No global
 `figma.query()` exists.
 
-```js
+`js
 // Recolour all text inside cards
 figma.currentPage.query('FRAME[name^=Card] TEXT').set({
   fills: [{type: 'SOLID', color: {r: 0.2, g: 0.2, b: 0.8}}]
@@ -287,19 +287,19 @@ figma.currentPage.query(`INSTANCE[mainComponent=${compId}]`)
 
 // Solid fills via dot-path
 figma.currentPage.query('[fills.0.type=SOLID]')
-```
+`
 
 ### `node.set(props)` — batch updates
 
 Many properties, one call, returns `this` for chaining:
 
-```js
+`js
 frame.opacity = 0.5          // one line each…
 frame.cornerRadius = 8
 frame.name = "Card"
 
 frame.set({ opacity: 0.5, cornerRadius: 8, name: "Card" })  // …or one call
-```
+`
 
 **Priority ordering:** `layoutMode` applies before everything else (width/height included)
 regardless of key order, preventing the bug where `resize()` behaves differently depending
@@ -310,19 +310,19 @@ on whether `layoutMode` is set.
 
 **Chained with query:**
 
-```js
+`js
 figma.currentPage.query('RECTANGLE[name=Divider]').set({
   fills: [{type: 'SOLID', color: {r: 0.9, g: 0.9, b: 0.9}}],
   cornerRadius: 2
 })
-```
+`
 
 ### `figma.createAutoLayout(direction?, props?)`
 
 An auto-layout frame, both axes hugging content — **the default container for structurally
 related children (Rule 12a)**:
 
-```js
+`js
 const frame = figma.createFrame()              // manual, ordering-prone
 frame.layoutMode = 'VERTICAL'
 frame.primaryAxisSizingMode = 'AUTO'
@@ -331,26 +331,26 @@ frame.layoutSizingHorizontal = 'HUG'
 frame.layoutSizingVertical = 'HUG'
 
 const frame = figma.createAutoLayout('VERTICAL')  // one call, layout ready
-```
+`
 
 Appended children can take `layoutSizingHorizontal/Vertical = 'FILL'` immediately; no
 manual sizing modes. Optional props as first or second argument:
 
-```js
+`js
 figma.createAutoLayout({ name: 'Card', itemSpacing: 12 })               // HORIZONTAL + props
 figma.createAutoLayout('VERTICAL', { name: 'Column', itemSpacing: 8 })  // VERTICAL + props
-```
+`
 
 ### `node.placeholder` — in-progress shimmer
 
 A shimmer overlay marking work in progress. **Always removed when done** — leftovers read
 as incomplete work:
 
-```js
+`js
 frame.placeholder = true
 // ... build the content ...
 frame.placeholder = false   // never leave shimmers on finished nodes
-```
+`
 
 Complex layouts: `placeholder = true` on sections before populating, `false` per section
 as each completes.
@@ -359,11 +359,11 @@ as each completes.
 
 PNG capture returned inline; no separate `get_screenshot` call:
 
-```js
+`js
 await frame.screenshot()                          // inline in the response
 await frame.screenshot({ scale: 2 })              // default auto: 0.5x, max dimension ≤ 1024px
 await frame.screenshot({ contentsOnly: false })   // include overlapping siblings
-```
+`
 
 **When:** per Rule 5 — a composition screenshot when visual evidence is needed, one
 post-fix screenshot if a fix follows, that passing shot final, no extra unchanged "final".
@@ -385,7 +385,7 @@ retried safely. **Rule 5's safe-retry, evidence-based contract governs.**
   override:** slides are isolated subtrees, so the limit is complexity per slide, not
   total nodes. Building 3–5 new slides in one call is safe, as is one edit (footer added,
   heading recoloured) across every slide at once. Deck workflow:
-  [figma-use-slides](../figma-use-slides/SKILL.md).
+  figma-use-slides.
 - **Top-down, placeholders first.** Outer structure created with `placeholder = true` per
   section; real content replaces placeholders in later calls.
 
@@ -405,14 +405,14 @@ retried safely. **Rule 5's safe-retry, evidence-based contract governs.**
 
 ### Step order for complex tasks
 
-```
+`
 Step 1: Inspect file — pages, components, variables, conventions
 Step 2: Tokens/variables if needed → collection, variable, mode counts
 Step 3: Individual components → component IDs, child/variant counts
 Step 4: Layouts composed from instances → layout IDs/bounds + composition screenshot
 Step 5: Targeted visual fix if needed → one post-fix screenshot, final
 Step 6: Stop if nothing relevant changed
-```
+`
 
 ### Validating each step
 
@@ -449,7 +449,7 @@ The rest:
 and easy to miss. Decide structural vs visual, then a **targeted** fix script touching
 only the broken parts; never recreate everything.
 
-> Full workflow: [Validation & Error Recovery](references/validation-and-recovery.md).
+> Full workflow: Validation & Error Recovery.
 
 ## 8. Pre-flight checklist
 
@@ -482,34 +482,34 @@ Figma file first, then the user's codebase; common patterns only when neither ex
 
 **Pages and top-level nodes:**
 
-```js
+`js
 const pages = figma.root.children.map(p => `${p.name} id=${p.id} children=${p.children.length}`);
 return pages.join('\n');
-```
+`
 
 **Components across all pages** — `search_design_system` covers published components;
 on-canvas ones use the two-step fan-out, **never a page loop in one script**:
 
 Step 1, page IDs:
 
-```js
+`js
 return figma.root.children.map(p => ({ id: p.id, name: p.name }));
-```
+`
 
 Step 2, **next turn, one `use_figma` per page in parallel** (N blocks, one message), each:
 
-```js
+`js
 const page = await figma.getNodeByIdAsync(PAGE_ID);
 await figma.setCurrentPageAsync(page);
 // findAllWithCriteria: indexed type lookup, hundreds of times faster than
 // the findAll(n => n.type === '…') side-effect-in-predicate antipattern
 const matches = page.findAllWithCriteria({ types: ['COMPONENT', 'COMPONENT_SET'] });
 return matches.map(n => ({ page: page.name, name: n.name, type: n.type, id: n.id }));
-```
+`
 
 **Variable collections and conventions:**
 
-```js
+`js
 const collections = await figma.variables.getLocalVariableCollectionsAsync();
 const results = collections.map(c => ({
   name: c.name, id: c.id,
@@ -517,7 +517,7 @@ const results = collections.map(c => ({
   modes: c.modes.map(m => m.name)
 }));
 return results;
-```
+`
 
 ## 10. Reference docs
 
@@ -525,17 +525,17 @@ Loaded as the task demands:
 
 | Doc | Load when | Covers |
 |-----|-----------|--------|
-| [gotchas.md](references/gotchas.md) | Before any `use_figma` | Every known pitfall, WRONG/CORRECT code; start with the [canonical text-edit recipe](references/gotchas.md#canonical-text-edit-recipe-font-load--await--mutate--return-ids) |
-| [common-patterns.md](references/common-patterns.md) | Working examples needed | Script scaffolds: shapes, text, auto-layout, variables, components, multi-step workflows |
-| [plugin-api-patterns.md](references/plugin-api-patterns.md) | Creating/editing nodes | Fills, strokes, auto layout, effects, grouping, cloning, styles |
-| [api-reference.md](references/api-reference.md) | Exact API surface needed | Node creation, variables API, core properties, what works |
-| [validation-and-recovery.md](references/validation-and-recovery.md) | Multi-step writes, error recovery | `get_metadata` vs `get_screenshot`, mandatory recovery steps |
-| [component-patterns.md](references/component-patterns.md) | Components/variants | combineAsVariants, component properties, INSTANCE_SWAP, variant layout, discovering components, metadata traversal |
-| [variable-patterns.md](references/variable-patterns.md) | Creating/binding variables | Collections, modes, scopes, aliasing, binding, discovering variables |
-| [text-style-patterns.md](references/text-style-patterns.md) | Text styles | Type ramps, font discovery via `listAvailableFontsAsync`, listing/applying styles |
-| [effect-style-patterns.md](references/effect-style-patterns.md) | Effect styles | Drop shadows, listing/applying styles |
-| [plugin-api-standalone.index.md](references/plugin-api-standalone.index.md) | Full API surface | Index of all Plugin API types, methods, properties |
-| [plugin-api-standalone.d.ts](references/plugin-api-standalone.d.ts) | Exact type signatures | Full typings — grep symbols, never load whole |
+| gotchas | Before any `use_figma` | Every known pitfall, WRONG/CORRECT code; start with the canonical text-edit recipe |
+| common patterns | Working examples needed | Script scaffolds: shapes, text, auto-layout, variables, components, multi-step workflows |
+| plugin api patterns | Creating/editing nodes | Fills, strokes, auto layout, effects, grouping, cloning, styles |
+| api reference | Exact API surface needed | Node creation, variables API, core properties, what works |
+| validation and recovery | Multi-step writes, error recovery | `get_metadata` vs `get_screenshot`, mandatory recovery steps |
+| component patterns | Components/variants | combineAsVariants, component properties, INSTANCE_SWAP, variant layout, discovering components, metadata traversal |
+| variable patterns | Creating/binding variables | Collections, modes, scopes, aliasing, binding, discovering variables |
+| text style patterns | Text styles | Type ramps, font discovery via `listAvailableFontsAsync`, listing/applying styles |
+| effect style patterns | Effect styles | Drop shadows, listing/applying styles |
+| plugin api standalone.index | Full API surface | Index of all Plugin API types, methods, properties |
+| plugin-api-standalone.d.ts | Exact type signatures | Full typings — grep symbols, never load whole |
 
 ## 11. Snippets
 

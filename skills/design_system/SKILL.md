@@ -24,19 +24,19 @@ metadata:
 
 ## Token architecture
 
-Detail: `references/token-architecture.md`
+Detail: `token architecture`
 
 Tokens stack in three layers, each pointing at the one below:
 
-```
+`
 Primitive (raw values)
        ↓
 Semantic (purpose aliases)
        ↓
 Component (component-specific)
-```
+`
 
-```css
+`css
 /* Primitive */
 --color-blue-600: #2563EB;
 
@@ -45,7 +45,7 @@ Component (component-specific)
 
 /* Component */
 --button-bg: var(--color-primary);
-```
+`
 
 ## Where scripts live
 
@@ -54,33 +54,33 @@ SKILL.md, not to the project: `scripts/<file>` is this skill's own `scripts/` fo
 `../<skill>/scripts/<file>` is a sibling sub-skill installed beside it. Build the full
 path from that directory (Claude Code reports it as the skill's base directory on load)
 and keep the working directory at the project root — the scripts read and write project
-files like `docs/brand-guidelines.md`, `assets/design-tokens.json` and `src/` relative to it.
+files like `docs/brand-guidelines.md`, `design tokens` and `src/` relative to it.
 
 ## Quick start
 
 **Generate tokens:**
 
-```bash
-node scripts/generate-tokens.cjs --config tokens.json -o tokens.css
-```
+`bash
+node generate tokens --config tokens.json -o tokens.css
+`
 
 **Validate usage:**
 
-```bash
-node scripts/validate-tokens.cjs --dir src/
-```
+`bash
+node validate tokens --dir src/
+`
 
 ## Reference files
 
 | Topic | File |
 |-------|------|
-| Token Architecture | `references/token-architecture.md` |
-| Primitive Tokens | `references/primitive-tokens.md` |
-| Semantic Tokens | `references/semantic-tokens.md` |
-| Component Tokens | `references/component-tokens.md` |
-| Component Specs | `references/component-specs.md` |
-| States & Variants | `references/states-and-variants.md` |
-| Tailwind Integration | `references/tailwind-integration.md` |
+| Token Architecture | `token architecture` |
+| Primitive Tokens | `primitive tokens` |
+| Semantic Tokens | `semantic tokens` |
+| Component Tokens | `component tokens` |
+| Component Specs | `component specs` |
+| States & Variants | `states and variants` |
+| Tailwind Integration | `tailwind integration` |
 
 ## Specifying a component
 
@@ -126,24 +126,24 @@ Brand-compliant decks built from design tokens, Chart.js and a contextual decisi
 | File | Purpose |
 |------|---------|
 | `docs/brand-guidelines.md` | Brand identity, voice, colours |
-| `assets/design-tokens.json` | Token definitions (primitive→semantic→component) |
-| `assets/design-tokens.css` | CSS variables, imported by slides |
-| `assets/css/slide-animations.css` | CSS animation library |
+| `design tokens` | Token definitions (primitive→semantic→component) |
+| `design tokens` | CSS variables, imported by slides |
+| `slide animations` | CSS animation library |
 
 ### Searching slides (BM25)
 
-```bash
+`bash
 # Basic search (domain auto-detected)
-python scripts/search-slides.py "investor pitch"
+python search slides "investor pitch"
 
 # Domain-specific search
-python scripts/search-slides.py "problem agitation" -d copy
-python scripts/search-slides.py "revenue growth" -d chart
+python search slides "problem agitation" -d copy
+python search slides "revenue growth" -d chart
 
 # Contextual search (premium system)
-python scripts/search-slides.py "problem slide" --context --position 2 --total 9
-python scripts/search-slides.py "cta" --context --position 9 --prev-emotion frustration
-```
+python search slides "problem slide" --context --position 2 --total 9
+python search slides "cta" --context --position 9 --prev-emotion frustration
+`
 
 ### Decision-system CSVs
 
@@ -160,7 +160,7 @@ python scripts/search-slides.py "cta" --context --position 9 --prev-emotion frus
 
 ### Contextual decision flow
 
-```
+`
 1. Parse goal/context
         ↓
 2. Search slide-strategies.csv → strategy + emotion beats
@@ -175,21 +175,21 @@ python scripts/search-slides.py "cta" --context --position 9 --prev-emotion frus
 4. Generate HTML with design tokens
         ↓
 5. Validate with slide-token-validator.py
-```
+`
 
 ### Pattern breaking (Duarte sparkline)
 
 Premium decks keep engagement by alternating emotional poles:
 
-```
+`
 "What Is" (frustration) ↔ "What Could Be" (hope)
-```
+`
 
 The system places pattern breaks at the 1/3 and 2/3 positions.
 
 ### Non-negotiables for slides
 
-1. Import `assets/design-tokens.css` — the single source of truth
+1. Import `design tokens` — the single source of truth
 2. Style through CSS variables: `var(--color-primary)`, `var(--slide-bg)`, and so on
 3. Charts in Chart.js, never CSS-only bars
 4. Navigation included: keyboard arrows, click, progress bar
@@ -198,7 +198,7 @@ The system places pattern breaks at the 1/3 and 2/3 positions.
 
 ### Chart.js wiring
 
-```html
+`html
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <canvas id="revenueChart"></canvas>
@@ -217,11 +217,11 @@ new Chart(document.getElementById('revenueChart'), {
     }
 });
 </script>
-```
+`
 
 ### Token compliance
 
-```css
+`css
 /* CORRECT — token-driven */
 background: var(--slide-bg);
 color: var(--color-primary);
@@ -231,18 +231,18 @@ font-family: var(--typography-font-heading);
 background: #0D0D0D;
 color: #FF6B6B;
 font-family: 'Space Grotesk';
-```
+`
 
 ### Reference implementation
 
 A working example with every feature:
-`assets/designs/slides/claudekit-pitch-251223.html`
+`claudekit pitch 251223`
 
 ### Command
 
-```bash
+`bash
 /slides:create "10-slide investor pitch for ClaudeKit Marketing"
-```
+`
 
 ## Best practices
 

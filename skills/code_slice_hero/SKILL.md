@@ -22,10 +22,10 @@ Composition id: `code-slice-hero`. Runs 8 s at 30 fps, 1920×1080.
 ## Files
 
 - `code-slice-hero.html` (24 KB)
-- `assets/Geist-Bold.ttf` (65 KB)
-- `assets/Geist-OFL.txt` (4 KB)
-- `assets/gsap-3.14.2.min.js` (128 KB)
-- `assets/GSAP-NOTICE.txt` (1 KB)
+- `Geist Bold` (65 KB)
+- `Geist OFL` (4 KB)
+- `gsap 3.14.2.min` (128 KB)
+- `GSAP NOTICE` (1 KB)
 - `shadows.js` (10 KB)
 - `surface.js` (8 KB)
 
@@ -41,7 +41,7 @@ Install with `npx hyperframes add code-slice-hero`; the files above
 land under `compositions/code-slice-hero/` by default. Mount the block
 from the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="code-slice-hero"
   data-composition-src="compositions/code-slice-hero/code-slice-hero.html"
@@ -51,13 +51,13 @@ from the host `index.html`:
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 To render with custom values, target the composition file directly:
 
-```sh
+`sh
 npx hyperframes render 'compositions/code-slice-hero/code-slice-hero.html' --variables '{"headline":"MAKE IT","reverseHeadline":"MATTER."}'
-```
+`
 
 ## Variables
 
@@ -94,7 +94,7 @@ a single-quoted attribute holding plain JSON.
   function of time — seeded PRNG only, no rAF loops, no Date.now.
 - Renderer: GSAP, Canvas 2D, seeded PRNG.
 - No external runtime dependencies; everything is served locally.
-- Local font: assets/Geist-Bold.ttf.
+- Local font: Geist Bold.
 
 ## Editing rules
 

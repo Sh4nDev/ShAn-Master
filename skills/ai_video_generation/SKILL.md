@@ -32,7 +32,7 @@ One CLI reaches the whole RunComfy video-model catalog — text-to-video, image-
 
 ## Powered by the RunComfy CLI
 
-```bash
+`bash
 # 1. Install (see runcomfy-cli skill for details)
 npm i -g @runcomfy/cli      # or:  npx -y @runcomfy/cli --version
 
@@ -43,15 +43,15 @@ runcomfy login              # or in CI: export RUNCOMFY_TOKEN=<token>
 runcomfy run <vendor>/<model>/<endpoint> \
   --input '{"prompt": "..."}' \
   --output-dir ./out
-```
+`
 
 CLI deep dive: the [`runcomfy-cli`](https://www.skills.sh/agentspace-so/runcomfy-agent-skills/runcomfy-cli) skill.
 
 ## Installing this skill
 
-```bash
+`bash
 npx skills add agentspace-so/runcomfy-agent-skills --skill ai-video-generation -g
-```
+`
 
 ---
 
@@ -174,7 +174,7 @@ Currently #1 on the [Artificial Analysis Video Arena](https://artificialanalysis
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run happyhorse/happyhorse-1-0/text-to-video \
   --input '{
     "prompt": "A red kite tumbles across a windy beach at golden hour, kids chasing it laughing, surf in the background. Audio: wind, gulls, distant laughter.",
@@ -183,7 +183,7 @@ runcomfy run happyhorse/happyhorse-1-0/text-to-video \
     "resolution": "1080p"
   }' \
   --output-dir ./out
-```
+`
 
 ### Prompting tips
 
@@ -205,7 +205,7 @@ Reach for Wan 2-7 with a specific voiceover or dialog file whose mouth movement 
 
 **With audio-driven lip-sync:**
 
-```bash
+`bash
 runcomfy run wan-ai/wan-2-7/text-to-video \
   --input '{
     "prompt": "Studio portrait of a woman in her 30s speaking confidently to camera, soft window light.",
@@ -213,15 +213,15 @@ runcomfy run wan-ai/wan-2-7/text-to-video \
     "duration": 6
   }' \
   --output-dir ./out
-```
+`
 
 **Plain t2v, no audio:**
 
-```bash
+`bash
 runcomfy run wan-ai/wan-2-7/text-to-video \
   --input '{"prompt": "Drone shot over forest canopy at sunrise, soft fog drifting between trees"}' \
   --output-dir ./out
-```
+`
 
 ### Prompting tips
 
@@ -239,7 +239,7 @@ Seedance v2 Pro is for **multi-modal conditioning**: up to **9 reference images,
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run bytedance/seedance-v2/pro \
   --input '{
     "prompt": "Anamorphic 35mm shot — a vintage car drives down a coastal road at dusk, lens flares from oncoming headlights, cinematic color grade.",
@@ -247,7 +247,7 @@ runcomfy run bytedance/seedance-v2/pro \
     "aspect_ratio": "21:9"
   }' \
   --output-dir ./out
-```
+`
 
 ### Prompting tips
 
@@ -264,7 +264,7 @@ runcomfy run bytedance/seedance-v2/pro \
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run happyhorse/happyhorse-1-0/image-to-video \
   --input '{
     "image_url": "https://your-cdn.example/portrait.jpg",
@@ -273,7 +273,7 @@ runcomfy run happyhorse/happyhorse-1-0/image-to-video \
     "aspect_ratio": "9:16"
   }' \
   --output-dir ./out
-```
+`
 
 ### Prompting tips
 
@@ -292,14 +292,14 @@ Choose Veo when physics, realism and object permanence matter most. It supports 
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run google-deepmind/veo-3-1/image-to-video \
   --input '{
     "image_url": "https://your-cdn.example/product.jpg",
     "prompt": "The bottle slowly rotates 180 degrees on a marble surface, soft daylight, no other motion."
   }' \
   --output-dir ./out
-```
+`
 
 ### Prompting tips
 
@@ -324,14 +324,14 @@ Three tiers, chosen on the quality/cost trade-off:
 
 ### Invoke
 
-```bash
+`bash
 runcomfy run kling/kling-3.0/pro/image-to-video \
   --input '{
     "image_url": "https://your-cdn.example/character.jpg",
     "prompt": "The character walks toward the camera, soft handheld feel, end on a medium close-up."
   }' \
   --output-dir ./out
-```
+`
 
 ### Prompting tips
 

@@ -32,75 +32,75 @@ Everything goes through the `sentry` CLI, which handles authentication, org/proj
 
 ### 1) List issues, most recent first
 
-```bash
+`bash
 sentry issue list \
   --query "is:unresolved environment:production" \
   --period 24h \
   --limit 20 \
   --json --fields shortId,title,priority,level,status
-```
+`
 
 When auto-detection cannot resolve the org/project, pass them explicitly:
 
-```bash
+`bash
 sentry issue list {your-org}/{your-project} \
   --query "is:unresolved environment:production" \
   --period 24h \
   --limit 20 \
   --json
-```
+`
 
 ### 2) From a short ID to the issue
 
-```bash
+`bash
 sentry issue view {ABC-123} --json
-```
+`
 
 Use the short ID form (`ABC-123`), not the numeric ID.
 
 ### 3) Issue detail, human-readable
 
-```bash
+`bash
 sentry issue view {ABC-123}
-```
+`
 
 ### 4) Events for an issue
 
-```bash
+`bash
 sentry issue events {ABC-123} --limit 20 --json
-```
+`
 
 ### 5) One event in detail
 
-```bash
+`bash
 sentry event view {your-org}/{your-project}/{event_id} --json
-```
+`
 
 ### 6) AI root-cause analysis
 
-```bash
+`bash
 sentry issue explain {ABC-123}
-```
+`
 
 ### 7) AI fix plan
 
-```bash
+`bash
 sentry issue plan {ABC-123}
-```
+`
 
 ## Reaching endpoints the CLI does not wrap
 
 `sentry api` covers the rest:
 
-```bash
+`bash
 sentry api /api/0/organizations/{your-org}/ --method GET
-```
+`
 
 And `sentry schema` discovers what exists:
 
-```bash
+`bash
 sentry schema issues
-```
+`
 
 ## Inputs and their defaults
 

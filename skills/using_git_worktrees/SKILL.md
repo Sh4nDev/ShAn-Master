@@ -15,22 +15,22 @@ Open by announcing: "I'm using the using-git-worktrees skill to set up an isolat
 
 Check before creating anything:
 
-```bash
+`bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 BRANCH=$(git branch --show-current)
 START_HEAD=$(git rev-parse --verify HEAD 2>/dev/null || echo unborn)
 printf 'GIT_DIR=%s\nGIT_COMMON=%s\nBRANCH=%s\nSTART_HEAD=%s\n' "$GIT_DIR" "$GIT_COMMON" "$BRANCH" "$START_HEAD"
-```
+`
 
 Note the printed `START_HEAD`; Step 1a may need it if a native tool creates the worktree.
 
 Guard against submodules, which mimic worktrees:
 
-```bash
+`bash
 # A path here means submodule, not worktree — treat as a normal repo
 git rev-parse --show-superproject-working-tree 2>/dev/null
-```
+`
 
 **`GIT_DIR != GIT_COMMON` and not a submodule:** you are already in a linked worktree. Create nothing; go straight to Step 2. Report the branch state: "Already in isolated workspace at `<path>` on branch `<name>`." — or, for a detached HEAD, "Already in isolated workspace at `<path>` (detached HEAD, externally managed). Branch creation needed at finish time."
 
@@ -46,7 +46,7 @@ Mind where the session ends up: some tools move you into the new worktree, other
 
 **Verify the base commit** (skip when `<START_HEAD>` is `unborn`). Native tools sometimes start from the remote default branch, stranding unpushed local commits such as a freshly written plan. In the new worktree:
 
-```bash
+`bash
 if [ "$(git rev-parse HEAD)" != "<START_HEAD>" ]; then
     if git merge-base --is-ancestor HEAD "<START_HEAD>"; then
         git merge --ff-only "<START_HEAD>"
@@ -54,7 +54,7 @@ if [ "$(git rev-parse HEAD)" != "<START_HEAD>" ]; then
         echo "DIVERGED: worktree=$(git rev-parse --short HEAD) start=<START_HEAD>"
     fi
 fi
-```
+`
 
 A `DIVERGED:` line, or a failed fast-forward, means stop and ask which commit to build on before resetting anything. Otherwise proceed to Step 2. Step 1b is only for when no native tool exists at all.
 
@@ -65,28 +65,28 @@ A `DIVERGED:` line, or a failed fast-forward, means stop and ask which commit to
 1. A worktree directory declared in your instructions: use it, no questions.
 2. An existing project-local directory: `.worktrees/` (preferred) or `worktrees/`; if both exist, `.worktrees/` wins.
 
-   ```bash
+   `bash
    ls -d .worktrees 2>/dev/null
    ls -d worktrees 2>/dev/null
-   ```
+   `
 
 3. No guidance at all: default to `.worktrees/` at the project root.
 
 **Ignore check (project-local directories only).** Skip it for paths outside the repo, where `git check-ignore` exits 128. Inside the repo, the directory must be ignored before you create anything in it, or the whole worktree can be committed by accident:
 
-```bash
+`bash
 git check-ignore -q "<project-local-worktree-dir>/"
-```
+`
 
 Exit 1 means not ignored: add it to `.gitignore`, commit that change, then continue.
 
 **Create it:**
 
-```bash
+`bash
 worktree_path="$LOCATION/$BRANCH_NAME"
 git worktree add "$worktree_path" -b "$BRANCH_NAME"
 cd "$worktree_path"
-```
+`
 
 If creation fails on permissions (a sandbox denial), tell the user the sandbox blocked it and that you are working in the current directory instead; run setup and baseline tests in place.
 
@@ -94,23 +94,23 @@ If creation fails on permissions (a sandbox denial), tell the user the sandbox b
 
 Detect the stack and install accordingly:
 
-```bash
+`bash
 if [ -f package.json ]; then npm install; fi                                     # Node.js
 if [ -f Cargo.toml ]; then cargo build; fi                                         # Rust
 if [ -f requirements.txt ]; then pip install -r requirements.txt; fi              # Python
 if [ -f poetry.lock ] || grep -q '\[tool\.poetry\]' pyproject.toml 2>/dev/null; then poetry install; fi
 if [ -f go.mod ]; then go mod download; fi                                         # Go
-```
+`
 
 ## Step 3 — Clean baseline
 
 Run the project's tests (`npm test`, `cargo test`, `pytest`, `go test ./...`, as appropriate) so later failures are attributable to your changes. Failures: report them and ask whether to proceed or investigate. Passing: report ready:
 
-```
+`
 Worktree ready at <full-path>
 Tests passing (<N> tests, 0 failures)
 Ready to implement <feature-name>
-```
+`
 
 ## Quick reference
 

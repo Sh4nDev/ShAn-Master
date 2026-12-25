@@ -10,7 +10,7 @@ description: Draw a product, its output, or a game's world for a drawn page (gam
 This is only for drawn pages — a game world, a mascot app, an illustrated brand — marked
 `data-drawn`. A photographic page takes no drawing beside its photographs and none in a
 photograph's place (house rule 6); missing client photos mean showing the product's UI,
-type-led sections, or a library photograph of the right subject (`references/photos.md`).
+type-led sections, or a library photograph of the right subject (`photos`).
 The pairs for product views, devices, charts and type-led heroes remain the standard on
 every page.
 
@@ -46,7 +46,7 @@ every page.
    legible in the exported card. Choose the phone crop separately. Check all four edges
    for blank bands and keep both ends of the action visible. One meaningful state change
    is allowed — day/night, a thermal palette. On a lively page the same parts may cross a
-   section edge or step as a sprite strip (`references/expressive.md`,
+   section edge or step as a sprite strip (`expressive`,
    `assets/expressive`). Controls are native with text labels. Art arrives finished in
    HTML; movement animates transform or opacity via `--dur` and `--ease` (fallback 180ms,
    ease-out), with a still supplied under reduced motion.
@@ -56,7 +56,7 @@ frame, a single line weight for everything, mixed clip-art styles, gadgets float
 unconnected near a phone, scenery with no sign of play, a colour change that hides the
 subject, or noisy texture papering over empty geometry.
 
-6. **Finish against the craft material** — `references/craft.md` plus the pair matching
+6. **Finish against the craft material** — `craft` plus the pair matching
    your kind in `assets/craft/pairs/`: `camera.html` hardware, `bun.html` food,
    `quay.html` place, `floor-plan.html` plan, `route-map.html` map, `iso-object.html`
    isometric blocks, `shop-front.html` front, `game-hero.html` pixel art, `callout.html`

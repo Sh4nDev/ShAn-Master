@@ -131,7 +131,7 @@ Write these into the DESIGN.md as explicit "NEVER DO" rules:
 
 ## The DESIGN.md structure
 
-```markdown
+`markdown
 # Design System: [Project Title]
 
 ## 1. Visual Theme & Atmosphere
@@ -176,7 +176,7 @@ transforms only. CPU-heavy animation isolated in client components.)
 (The explicit forbidden list: no emojis, no Inter, no pure black, no neon
 glows, no three-column equal grids, no AI copywriting clichés, no generic
 placeholder names, no broken image links.)
-```
+`
 
 ## Writing it well
 

@@ -42,7 +42,7 @@ audit or repair.
 
 Run the checks in this sequence:
 
-```bash
+`bash
 # axe-core rules through pinned @axe-core/cli (the axe-core package ships no CLI)
 npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit
 
@@ -51,10 +51,10 @@ npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save
 
 # Pinned pa11y for HTML validation (WCAG2AA rules via HTML_CodeSniffer)
 npx --yes pa11y@9.1.1 http://localhost:3000
-```
+`
 
 For one combined report, resolve
-[scripts/audit-a11y.sh](scripts/audit-a11y.sh) against this skill's own
+audit a11y against this skill's own
 directory, then run
 `bash "<absolute-skill-directory>/scripts/audit-a11y.sh" url <url> --json`.
 Substitute the absolute path of the folder holding this loaded
@@ -120,7 +120,7 @@ Handle each confirmed finding in this order:
    check that exposed it
 
 Treat the accessibility checklist
-(`references/shared/accessibility-checklist.md`) as the floor, not the
+(`accessibility checklist`) as the floor, not the
 ceiling.
 
 ## Excuses that do not hold
@@ -152,7 +152,7 @@ ceiling.
 
 ## Related material
 
-- `references/shared/accessibility-checklist.md` — quick WCAG 2.2 AA
+- `accessibility checklist` — quick WCAG 2.2 AA
   reference
 - `../frontend-ui-engineering/SKILL.md` — building components accessibly
   from the outset

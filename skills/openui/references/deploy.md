@@ -12,9 +12,9 @@ Use this to put an OpenUI app on a URL. `npx @openuidev/cli@latest deploy` deplo
 
 From the app directory:
 
-```bash
+`bash
 npx @openuidev/cli@latest deploy
-```
+`
 
 - To deploy another directory: `npx @openuidev/cli@latest deploy ./my-app`.
 

@@ -36,7 +36,7 @@ Co-marketing is one of five; route requests to the right play instead of default
 | Co-marketing | Joint content/campaigns with a peer | Borrowed audience, brand halo |
 | App store / marketplace | Listing inside a platform ecosystem | Built-in distribution, effective CAC |
 
-Proof points: HubSpot's partner programme reached $100M ARR, about 40% of revenue, 3,400+ partners; mature programmes average roughly 28% of revenue and 2× growth. Standout moves include integrations as a decision factor for 83% of enterprise buyers, Calendly's staged ladder (calendar → sales → marketing), affiliate power law (20% of affiliates drive 80% of revenue) with buyout clauses around 12× monthly commission, permissionless co-marketing (Notion templates for Airbnb/Amazon/Tesla riding their brands with no contract), and app-store distribution (Grammarly 0→10M). Full taxonomy, economics, and where to start: [references/partnership-types.md](references/partnership-types.md). Affiliate mechanics live in **referrals**; here affiliate stays at strategy level.
+Proof points: HubSpot's partner programme reached $100M ARR, about 40% of revenue, 3,400+ partners; mature programmes average roughly 28% of revenue and 2× growth. Standout moves include integrations as a decision factor for 83% of enterprise buyers, Calendly's staged ladder (calendar → sales → marketing), affiliate power law (20% of affiliates drive 80% of revenue) with buyout clauses around 12× monthly commission, permissionless co-marketing (Notion templates for Airbnb/Amazon/Tesla riding their brands with no contract), and app-store distribution (Grammarly 0→10M). Full taxonomy, economics, and where to start: partnership types. Affiliate mechanics live in **referrals**; here affiliate stays at strategy level.
 
 ## Campaign formats
 
@@ -58,7 +58,7 @@ Prompts that generate ideas: what would we launch if forced to ship in two weeks
 
 Cold outreach shape:
 
-```text
+`text
 Subject: [Your Company] + [Their Company] co-marketing idea
 
 Hey [Name],
@@ -67,7 +67,7 @@ I noticed we share much of the same audience — [specific overlap observation].
 Idea: [specific campaign type] that could work for both of us: [one-sentence pitch].
 Open to a quick call to explore?
 [Your name]
-```
+`
 
 Prepare for the call: account-overlap data (Crossbeam/Reveal) if available, 2–3 specific campaign ideas rather than "let's do something", your audience metrics (list size, traffic, engagement), past partnership examples proving execution, and a clear ask stating what you want and what you provide.
 

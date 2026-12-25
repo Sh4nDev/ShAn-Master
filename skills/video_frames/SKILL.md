@@ -13,14 +13,14 @@ Vision models cannot watch video, but they can look at stills. This skill conver
 
 ffmpeg and ffprobe installed and on PATH:
 
-```bash
+`bash
 brew install ffmpeg  # macOS
-```
+`
 
 ## Workflow
 
 1. Get the video file path from the user.
-2. Run `scripts/extract_frames.py`.
+2. Run `extract frames`.
 3. Parse its JSON output for frame paths, resolution, and token estimates.
 4. Read the frames as image attachments and analyse them.
 5. Answer the user's question about the content.
@@ -30,15 +30,15 @@ brew install ffmpeg  # macOS
 
 The plainest invocation extracts one frame per second at balanced quality:
 
-```bash
-python3 scripts/extract_frames.py video.mp4
-```
+`bash
+python3 extract frames video.mp4
+`
 
 Usually better: state how many frames you want and let the script work out the rate.
 
-```bash
-python3 scripts/extract_frames.py video.mp4 --max-frames 30
-```
+`bash
+python3 extract frames video.mp4 --max-frames 30
+`
 
 `--max-frames` is preferred over hand-setting `--fps` because it adapts to any length and keeps the count predictable.
 
@@ -53,40 +53,40 @@ A preset bundles maximum dimension, JPEG quality, and extra processing:
 | `detailed` | 1568px | 2 | — | Fine detail, small objects |
 | `ocr` | 1568px | 1 | Grayscale, high contrast, sharpening | Reading text and documents |
 
-```bash
+`bash
 # Long video, keep costs low
-python3 scripts/extract_frames.py long_video.mp4 --max-frames 20 --preset efficient
+python3 extract frames long_video.mp4 --max-frames 20 --preset efficient
 
 # Text in a screencast
-python3 scripts/extract_frames.py screencast.mp4 --max-frames 40 --preset ocr
-```
+python3 extract frames screencast.mp4 --max-frames 40 --preset ocr
+`
 
 Quality (1 is best, 31 worst) and max dimension can each be overridden on top of a preset:
 
-```bash
-python3 scripts/extract_frames.py video.mp4 --preset balanced --quality 1 --max-dimension 1568
-```
+`bash
+python3 extract frames video.mp4 --preset balanced --quality 1 --max-dimension 1568
+`
 
 ## Scene-change detection
 
 Instead of sampling at a fixed rate, detect visual scene changes and take one frame per scene. Ideal for material with distinct segments — presentations, edited footage, tutorials.
 
-```bash
-python3 scripts/extract_frames.py video.mp4 --scene-threshold 0.3
-```
+`bash
+python3 extract frames video.mp4 --scene-threshold 0.3
+`
 
 - `--scene-threshold` (0.0–1.0): sensitivity. Lower means more sensitive, catching smaller changes. Start at `0.3`, the default when the flag is used.
 - `--min-scene-interval` (default 1.0): minimum seconds between detected scenes, preventing bursts during rapid cuts.
 
 `--fps` and `--scene-threshold` exclude each other, and `--max-frames` works only with `--fps` mode, not scene detection.
 
-```bash
+`bash
 # Presentation with clear slide transitions
-python3 scripts/extract_frames.py presentation.mp4 --scene-threshold 0.2
+python3 extract frames presentation.mp4 --scene-threshold 0.2
 
 # Action footage: less sensitive, at least 2s apart
-python3 scripts/extract_frames.py action.mp4 --scene-threshold 0.5 --min-scene-interval 2.0
-```
+python3 extract frames action.mp4 --scene-threshold 0.5 --min-scene-interval 2.0
+`
 
 ## Sizing for a specific model
 
@@ -99,27 +99,27 @@ python3 scripts/extract_frames.py action.mp4 --scene-threshold 0.5 --min-scene-i
 | `gemini` | 768px | Aligned to 768px tile boundaries |
 | `universal` | 768px | Sweet spot across models (default) |
 
-```bash
+`bash
 # Maximum detail for Claude
-python3 scripts/extract_frames.py video.mp4 --max-frames 30 --target-model claude
+python3 extract frames video.mp4 --max-frames 30 --target-model claude
 
 # Efficient tile packing for GPT-4o
-python3 scripts/extract_frames.py video.mp4 --max-frames 30 --target-model openai
-```
+python3 extract frames video.mp4 --max-frames 30 --target-model openai
+`
 
-`--target-model` sets the max dimension unless `--max-dimension` is given explicitly; the explicit override wins. Token formulas, tile calculations, and optimal-dimension tables per model live in `references/llm-image-specs.md`.
+`--target-model` sets the max dimension unless `--max-dimension` is given explicitly; the explicit override wins. Token formulas, tile calculations, and optimal-dimension tables per model live in `llm image specs`.
 
 ## OCR and grayscale
 
 For videos containing text — screencasts, presentations, documents, terminal recordings:
 
-```bash
+`bash
 # The whole OCR pipeline via preset
-python3 scripts/extract_frames.py screencast.mp4 --preset ocr --max-frames 40
+python3 extract frames screencast.mp4 --preset ocr --max-frames 40
 
 # Manual flags, combinable with any preset
-python3 scripts/extract_frames.py video.mp4 --grayscale --high-contrast
-```
+python3 extract frames video.mp4 --grayscale --high-contrast
+`
 
 - `--grayscale` shrinks files by roughly 60% with no OCR accuracy loss.
 - `--high-contrast` applies `contrast=1.3, brightness=0.05` to separate text from background.
@@ -140,9 +140,9 @@ Keep the total under about 50 frames for sensible context usage; frame count is 
 
 ## Timestamp overlay
 
-```bash
-python3 scripts/extract_frames.py video.mp4 --timestamps --max-frames 30
-```
+`bash
+python3 extract frames video.mp4 --timestamps --max-frames 30
+`
 
 Each frame gets the source filename and an `hh:mm:ss` timestamp in the bottom-right corner, white text on a semi-transparent black box. Use it when specific moments need referencing.
 
@@ -168,7 +168,7 @@ Each frame gets the source filename and an `hh:mm:ss` timestamp in the bottom-ri
 
 The script prints JSON to stdout:
 
-```json
+`json
 {
   "output_dir": "/tmp/video_frames_abc123/",
   "frames": ["/tmp/video_frames_abc123/frame_00001.jpg", "..."],
@@ -205,9 +205,9 @@ The script prints JSON to stdout:
     }
   }
 }
-```
+`
 
-Check `token_estimate.total` against the model's context limits before attaching frames. Note that `openai_high` and `openai_low` describe legacy models (GPT-4o, GPT-4.1), while `openai_patch` covers newer ones (gpt-5.4+, gpt-5-mini, o4-mini); see `references/llm-image-specs.md`. On error, JSON with an `"error"` key goes to stderr and the exit code is 1.
+Check `token_estimate.total` against the model's context limits before attaching frames. Note that `openai_high` and `openai_low` describe legacy models (GPT-4o, GPT-4.1), while `openai_patch` covers newer ones (gpt-5.4+, gpt-5-mini, o4-mini); see `llm image specs`. On error, JSON with an `"error"` key goes to stderr and the exit code is 1.
 
 ## After extraction
 

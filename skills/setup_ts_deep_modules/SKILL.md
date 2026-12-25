@@ -14,14 +14,14 @@ When you need the underlying vocabulary (depth, seam, interface, deep module), l
 
 ## The layout being enforced
 
-```
+`
 src/packages/
   <name>/
     index.ts        ← public entry point; outsiders import this
     client.ts       ← a second entry point is perfectly normal
     lib/            ← private implementation; files here may import each other
     tests/          ← private too, because it is a subfolder
-```
+`
 
 Notice that publicity comes from position, not from a special filename. Every root-level file is reachable from outside; no subfolder content is. The `lib/` + `tests/` pairing is a convention for consistency, but the rule does not name those folders — any subfolder is private, so inventing a new one never requires a config edit.
 
@@ -54,7 +54,7 @@ Install `dependency-cruiser` as a devDependency using the detected manager.
 
 ### 3. Install the rules
 
-Copy [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) into the repo root under the name `.dependency-cruiser.cjs`, and set `PACKAGES_ROOT` to the root found in step 1. Because the rules key off path depth and ignore file extensions, nothing else needs tailoring.
+Copy `dependency-cruiser.config.cjs` into the repo root under the name `.dependency-cruiser.cjs`, and set `PACKAGES_ROOT` to the root found in step 1. Because the rules key off path depth and ignore file extensions, nothing else needs tailoring.
 
 **Checkpoint:** `.dependency-cruiser.cjs` exists, points at the right root, and contains all four forbidden rules.
 
@@ -92,7 +92,7 @@ A boundary config that never fails is decoration. This step is the real completi
 
 Place a `README.md` inside the packages folder itself (`<packages-root>/README.md`), beside the code it governs. Cover the `src/packages/<name>/` layout, the rule "import only through root-level entry points", and how to run `lint:boundaries`. Say plainly that barrel files are discouraged in favour of several small entry points. A copy-me snippet plus one short paragraph per rule is enough.
 
-Then leave a pointer where agents will find it: one line in `CLAUDE.md` if present, else `AGENTS.md`, creating `AGENTS.md` when neither exists — for example, `Packages are deep modules: see [src/packages/README.md](./src/packages/README.md) before adding or importing one.` That pointer is what stops the next agent from tripping over the boundary blind.
+Then leave a pointer where agents will find it: one line in `CLAUDE.md` if present, else `AGENTS.md`, creating `AGENTS.md` when neither exists — for example, `Packages are deep modules: see README before adding or importing one.` That pointer is what stops the next agent from tripping over the boundary blind.
 
 **Checkpoint:** the packages README exists and warns against barrels, and the agent-instructions file links to it.
 

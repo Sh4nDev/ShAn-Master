@@ -11,9 +11,9 @@ Evidence before claims, every time. Bending the wording bends nothing: the spiri
 
 ## The rule with no exceptions
 
-```
+`
 NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-```
+`
 
 No verification run in this message, no claim that anything passes.
 

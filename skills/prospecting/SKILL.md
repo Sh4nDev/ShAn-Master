@@ -25,7 +25,7 @@ The motions differ enough that the workflow forks immediately:
 
 Hybrid motions take the dominant branch plus qualification signals borrowed from the other. Early-stage users needing first customers or design partners — evidence of demand over list coverage — belong in demand-signal.
 
-Branch deep dives: [references/saas-prospecting.md](references/saas-prospecting.md), [references/b2b-prospecting.md](references/b2b-prospecting.md), [references/local-prospecting.md](references/local-prospecting.md), [references/demand-signals.md](references/demand-signals.md).
+Branch deep dives: saas prospecting, b2b prospecting, local prospecting, demand signals.
 
 ## The shared five phases
 
@@ -39,19 +39,19 @@ From `product-marketing.md` where available, otherwise gather: firmographic fit 
 
 Source two to three times more candidates than the final list needs; qualification culls hard. SaaS and B2B combine two or three sources for cross-verification — Apollo or ZoomInfo for firmographics, Clay or a waterfall aggregator (FullEnrich, LeadMagic) for enrichment, Sales Navigator for decision-maker mapping. Local SMB starts with browser-assisted Google Maps research for the category and area, cross-checked against Yelp, the business website, social pages and public directories. Where the quality bar is high, smaller wins: 25 verified leads beat 250 mostly-junk ones.
 
-LinkedIn audiences are defined by filters in Sales Navigator and contacts pulled from a licensed database — never scraped. Legitimate non-LinkedIn sources, AI list builders, lookalikes and the enrichment waterfall: [references/sourcing-and-enrichment.md](references/sourcing-and-enrichment.md). Finding accounts by what just happened to them — hiring, job changes, product usage, funding: [references/signal-plays.md](references/signal-plays.md).
+LinkedIn audiences are defined by filters in Sales Navigator and contacts pulled from a licensed database — never scraped. Legitimate non-LinkedIn sources, AI list builders, lookalikes and the enrichment waterfall: sourcing and enrichment. Finding accounts by what just happened to them — hiring, job changes, product usage, funding: signal plays.
 
 ### Phase 3 — Qualify with evidence
 
 Score each candidate against the ICP checklist and attach evidence — a source URL or two — to every qualification. Never assert without backing. Confidence is **high** when two independent sources or an official business page confirm, **medium** with one credible source plus consistent search evidence, **low** when evidence is incomplete or ambiguous, with the uncertainty flagged.
 
-Email contacts are always verified for deliverability before joining the final list, and re-verified within 7 days of sending if the list sat. Catch-all domains need a set policy; verification actions, catch-all handling and the suppression list live in [references/sourcing-and-enrichment.md](references/sourcing-and-enrichment.md). Invalid or risky emails never ship.
+Email contacts are always verified for deliverability before joining the final list, and re-verified within 7 days of sending if the list sat. Catch-all domains need a set policy; verification actions, catch-all handling and the suppression list live in sourcing and enrichment. Invalid or risky emails never ship.
 
 ### Phase 4 — Score, prioritise, tier
 
-For SaaS, B2B and Local SMB: **Hot** means strong ICP fit, a clear buying signal, an accessible decision-maker and a verified contact; **Warm** means ICP fit with a softer or older signal and a verifiable contact; **Cold** means loose fit, no clear signal, or an unverified contact; **Skip** means a disqualifier was hit. Demand-signal scores differently, 0–100 on demand fit rather than Hot/Warm/Cold ([references/demand-signals.md](references/demand-signals.md)). A sensible default mix is roughly 20% Hot, 30% Warm, the rest Cold or Skip, refined by branch-specific signals.
+For SaaS, B2B and Local SMB: **Hot** means strong ICP fit, a clear buying signal, an accessible decision-maker and a verified contact; **Warm** means ICP fit with a softer or older signal and a verifiable contact; **Cold** means loose fit, no clear signal, or an unverified contact; **Skip** means a disqualifier was hit. Demand-signal scores differently, 0–100 on demand fit rather than Hot/Warm/Cold (demand signals). A sensible default mix is roughly 20% Hot, 30% Warm, the rest Cold or Skip, refined by branch-specific signals.
 
-Then assign an **account tier** setting research depth and channel count: Tier 1 (1:1, the top 25–50), Tier 2 (1:few, segments of 20–200 sharing one pain), Tier 3 (1:many). Tier 1 accounts get a sourced research brief before any outreach — tiers in [references/signal-plays.md](references/signal-plays.md), the brief and agent-research rules in [references/account-research.md](references/account-research.md).
+Then assign an **account tier** setting research depth and channel count: Tier 1 (1:1, the top 25–50), Tier 2 (1:few, segments of 20–200 sharing one pain), Tier 3 (1:many). Tier 1 accounts get a sourced research brief before any outreach — tiers in signal plays, the brief and agent-research rules in account research.
 
 ### Phase 5 — Output the lead sheet
 
@@ -68,43 +68,43 @@ Demand-signal ships an evidence report instead. Otherwise default to a markdown 
 7. **No breached, leaked or unprovenanced data** — no breached datasets, scraped-contact marketplaces or brokers without source lineage. Licensed providers (Apollo, ZoomInfo, Clay) used within their terms and with a lawful basis are fine; the ban targets illicit data, not legitimate enrichment.
 8. **Never target or infer sensitive traits** — health, financial hardship, political belief, sexuality, religion or other protected attributes — even when a public post reveals them.
 
-Full reference: [references/compliance.md](references/compliance.md).
+Full reference: compliance.
 
 ## Inputs, enrichment and tools
 
 Ask once for what is missing, then infer defaults: branch; ICP (or pull from product-marketing context); target count (default 25 for SaaS/B2B, 15 for Local SMB); geography (essential locally, useful for B2B, less critical for SaaS); available tools (Apollo, Clay, ZoomInfo, Hunter, Truelist — otherwise free tools plus browser); output format; preferred buying signals.
 
-Multi-provider lookups, cache reuse and per-credit budgets follow [the enrichment playbook](references/enrichment-playbook.md): define accepted results first, stop the waterfall once satisfied, and keep lookup errors distinct from no-match records.
+Multi-provider lookups, cache reuse and per-credit budgets follow the enrichment playbook: define accepted results first, stop the waterfall once satisfied, and keep lookup errors distinct from no-match records.
 
-Quick tool picks (full breakdown in [references/data-sources.md](references/data-sources.md)): **Apollo** for B2B/SaaS firmographics and contacts; **Clay** for multi-source enrichment, waterfalls and custom scoring; **FullEnrich or LeadMagic** for waterfall email and phone enrichment via one API; **TheirStack** for hiring signals and tech stacks from job posts; **ZoomInfo** for enterprise contact and intent data; **Hunter or Snov** for email patterns and verification; **Truelist** for deliverability validation before outreach; **Sales Navigator** for manual decision-maker mapping; **BuiltWith/Wappalyzer** for tech-stack qualification; **Crunchbase** for funding signals; **GitHub** stargazers and forks for dev-tool intent; **Google Maps plus browser** for local discovery; **Firecrawl/Browserbase** for extraction from individual prospect websites — never from platforms. With no enrichment tools, browser-assisted research on public sources (company site, About page, LinkedIn company page, news) is slower but works.
+Quick tool picks (full breakdown in data sources): **Apollo** for B2B/SaaS firmographics and contacts; **Clay** for multi-source enrichment, waterfalls and custom scoring; **FullEnrich or LeadMagic** for waterfall email and phone enrichment via one API; **TheirStack** for hiring signals and tech stacks from job posts; **ZoomInfo** for enterprise contact and intent data; **Hunter or Snov** for email patterns and verification; **Truelist** for deliverability validation before outreach; **Sales Navigator** for manual decision-maker mapping; **BuiltWith/Wappalyzer** for tech-stack qualification; **Crunchbase** for funding signals; **GitHub** stargazers and forks for dev-tool intent; **Google Maps plus browser** for local discovery; **Firecrawl/Browserbase** for extraction from individual prospect websites — never from platforms. With no enrichment tools, browser-assisted research on public sources (company site, About page, LinkedIn company page, news) is slower but works.
 
 ## Output formats
 
 Chat tables — SaaS/B2B up to 25 rows:
 
-```
+`
 | Score | Company | Industry | Size | Signal | Contact | Email status | Source | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-```
+`
 
 Local SMB up to 15 rows:
 
-```
+`
 | Score | Business | Category | Area | Website status | Website/Social | Phone | Why it's a prospect | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-```
+`
 
 CSV beyond 25 rows or on request. SaaS/B2B columns:
 
-```csv
+`csv
 score,company,domain,industry,size_band,country,signal,contact_name,contact_title,contact_email,email_status,linkedin,source_urls,why_prospect,confidence,verified_date,notes
-```
+`
 
 Local SMB columns:
 
-```csv
+`csv
 score,business,category,area,distance_km,website_status,website_url,social_urls,phone,email,source_urls,why_prospect,confidence,verified_date,notes
-```
+`
 
 After any table, always add top outreach targets, the search parameters (branch, ICP, location/radius, target count, date generated), and open questions the user should verify.
 
@@ -126,4 +126,4 @@ See the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/m
 
 ## Related skills
 
-**cold-email** (sequences against the qualified list) · **customer-research** (why current customers buy, informing the ICP) · **competitor-profiling** (competitors; account research lives in [references/account-research.md](references/account-research.md)) · **revops** (routing, lifecycle, CRM handoff) · **sales-enablement** (battle cards and one-pagers) · **directory-submissions** (inbound surfaces where prospects find you back) · **product-marketing** (the anchoring ICP)
+**cold-email** (sequences against the qualified list) · **customer-research** (why current customers buy, informing the ICP) · **competitor-profiling** (competitors; account research lives in account research) · **revops** (routing, lifecycle, CRM handoff) · **sales-enablement** (battle cards and one-pagers) · **directory-submissions** (inbound surfaces where prospects find you back) · **product-marketing** (the anchoring ICP)

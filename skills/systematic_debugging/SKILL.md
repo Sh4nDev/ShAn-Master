@@ -15,9 +15,9 @@ Breaking the letter of this process breaks its spirit too.
 
 ## The iron law
 
-```
+`
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
-```
+`
 
 Until Phase 1 is complete, proposing fixes is not allowed.
 
@@ -76,7 +76,7 @@ Complete each phase before starting the next.
 
    When the system has several components (CI → build → signing, API → service → database), instrument the boundaries before proposing anything:
 
-   ```
+   `
    For EACH component boundary:
      - Log what data enters the component
      - Log what data leaves it
@@ -86,11 +86,11 @@ Complete each phase before starting the next.
    Run once to see WHERE it breaks
    THEN analyse the evidence to find the failing component
    THEN investigate that component specifically
-   ```
+   `
 
    Example, across layers:
 
-   ```bash
+   `bash
    # Layer 1: Workflow
    echo "=== Secrets available in workflow: ==="
    echo "IDENTITY: $([ -n "${IDENTITY:-}" ] && echo SET || echo UNSET)"
@@ -106,7 +106,7 @@ Complete each phase before starting the next.
 
    # Layer 4: Actual signing
    codesign --sign "$IDENTITY" --verbose=4 "$APP"
-   ```
+   `
 
    This pinpoints the failing layer (secrets → workflow ✓, workflow → build ✗).
 

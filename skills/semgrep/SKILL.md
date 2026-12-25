@@ -3,7 +3,7 @@ name: semgrep
 description: >-
   Runs a Semgrep security scan over a codebase: works out which languages are present,
   selects rulesets, presents the plan for explicit approval, then runs every approved
-  ruleset through scripts/run-scans.sh, which batches the semgrep processes, writes
+  ruleset through run scans, which batches the semgrep processes, writes
   scans.json, and merges the output to SARIF. Two modes: "run all" for full ruleset
   coverage, and "important only" for security findings at medium-to-high confidence and
   impact. Uses Semgrep Pro for cross-file taint analysis when available. Use it when
@@ -24,7 +24,7 @@ A Semgrep scan with automatic language detection, parallel execution, and one me
 1. **Every command carries `--metrics=off`.** Semgrep sends telemetry by default, and `--config auto` phones home as well. During a security audit, no `semgrep` invocation goes out without `--metrics=off`.
 2. **The user approves the scan plan; Step 3 is a hard gate.** The original "scan this codebase" request is not approval. Present the exact rulesets, target, engine, and mode, and wait for an explicit "yes" or "proceed" before spawning any scanner.
 3. **Third-party rulesets are required, not optional.** Trail of Bits, 0xdea, and Decurity rules catch vulnerabilities the official registry misses. Include them whenever the detected language matches.
-4. **`scripts/run-scans.sh` generates the commands; you do not write them.** It builds every `semgrep` line from the approved list, which is what turns `--metrics=off`, the `--include` scoping rule, and the parallel dispatch into properties of the code rather than instructions someone might drop. Hand it the approved rulesets and let it run.
+4. **`run scans` generates the commands; you do not write them.** It builds every `semgrep` line from the approved list, which is what turns `--metrics=off`, the `--include` scoping rule, and the parallel dispatch into properties of the code rather than instructions someone might drop. Hand it the approved rulesets and let it run.
 5. **Check for Semgrep Pro before scanning, every time.** Pro enables cross-file taint tracking and catches roughly 250% more true positives. Skipping the check means silently missing critical inter-file vulnerabilities.
 6. **Report what did not run.** `scans.json` carries `failed` and `skipped` alongside `scans`. A ruleset whose repo would not clone, or whose scan exited non-zero, belongs in the report. A partial scan presented as a complete one is worse than no scan.
 
@@ -52,7 +52,7 @@ Everything — results, SARIF files, temporary data — lives in one output dire
 
 Either way, create it with `mkdir -p` before writing anything:
 
-```bash
+`bash
 # Resolve output directory
 if [ -n "$USER_SPECIFIED_DIR" ]; then
   OUTPUT_DIR="$USER_SPECIFIED_DIR"
@@ -65,11 +65,11 @@ else
   OUTPUT_DIR="${BASE}_${N}"
 fi
 mkdir -p "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results"
-```
+`
 
 Resolve the directory once, at the start of Step 1, and use it throughout:
 
-```
+`
 $OUTPUT_DIR/
 ├── rulesets.json                # The approved plan (Step 3), read by run-scans.sh (Step 4)
 ├── scans.json                   # What ran, failed, skipped, and covered nothing (Step 4)
@@ -83,7 +83,7 @@ $OUTPUT_DIR/
 │   └── ...
 └── results/                     # Final merged output
     └── results.sarif
-```
+`
 
 ## Prerequisites
 
@@ -91,7 +91,7 @@ $OUTPUT_DIR/
 
 **Optional:** Semgrep Pro, which adds cross-file taint tracking, inter-procedural analysis, and extra languages (Apex, C#, Elixir). Check for it like this:
 
-```bash
+`bash
 # --metrics=off because Principle 1 has no exceptions, and this is the first semgrep command
 # of a run. stderr is kept because "OSS only" has several causes (logged out, no subscription,
 # registry blocked) and the run downgrades silently for all of them.
@@ -101,7 +101,7 @@ else
   echo "OSS only"
   echo "  reason: $(printf '%s' "$PRO_ERR" | tail -n 3)"
 fi
-```
+`
 
 **Limitations:** OSS mode cannot track data flow across files. Pro mode runs with `-j 1` for cross-file analysis — slower per ruleset, compensated by running rulesets in parallel.
 
@@ -119,23 +119,23 @@ Mode is chosen in Step 2 and shapes both the scan flags and the post-processing:
 1. **Before the scan:** `--severity WARNING --severity ERROR` on the command line.
 2. **After it:** JSON metadata, keeping only `category=security` with `confidence` and `impact` each in {MEDIUM, HIGH}.
 
-Metadata criteria and the jq filter commands are in [scan-modes.md](references/scan-modes.md).
+Metadata criteria and the jq filter commands are in scan modes.
 
 ## How the pieces fit together
 
-```
+`
 ┌──────────────────────────────────────────────────────────────────┐
 │ MAIN SESSION (this skill)                                        │
 │ Step 1: Detect languages + check Pro availability                │
 │ Step 2: Select scan mode + rulesets (ref: rulesets.md)           │
 │ Step 3: Present plan + rulesets, get approval [⛔ HARD GATE]     │
-│ Step 4: Run scripts/run-scans.sh with the approved rulesets      │
+│ Step 4: Run run scans with the approved rulesets      │
 │ Step 5: Post-filter, merge, report, delete repos/                │
 └──────────────────────────────────────────────────────────────────┘
          │ Step 4: Bash
          ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│ scripts/run-scans.sh                                             │
+│ run scans                                             │
 │   clone       each third-party repo once, into repos/            │
 │   generate    one semgrep command per ruleset                    │
 │                ├── python     p/python, p/django   --include=*.py│
@@ -146,7 +146,7 @@ Metadata criteria and the jq filter commands are in [scan-modes.md](references/s
 │   run         in batches of --jobs, exit code read per process   │
 │   write       scans.json — scans, failed, skipped                │
 └──────────────────────────────────────────────────────────────────┘
-```
+`
 
 The approval gate stays in the session; the script only executes and asks nothing. The approved list reaches it as a JSON file, so the scan cannot wander into a ruleset the user declined.
 
@@ -154,11 +154,11 @@ Cross-language rulesets run as one shared unit instead of once per language. `p/
 
 ## Running it as a workflow instead
 
-This plugin also ships `/static-analysis:semgrep-scan`, which runs the whole scan end to end: detect languages and Pro, select rulesets from [rulesets.md](references/rulesets.md), run `scripts/run-scans.sh`, merge, and report. Pass it a JSON object, not prose:
+This plugin also ships `/static-analysis:semgrep-scan`, which runs the whole scan end to end: detect languages and Pro, select rulesets from rulesets, run `run scans`, merge, and report. Pass it a JSON object, not prose:
 
-```
+`
 /static-analysis:semgrep-scan {"target": "/abs/path", "mode": "run-all"}
-```
+`
 
 **It does not stop for ruleset approval.** Invoking it with a target is the opt-in, the same way `/variant-analysis:variants` works. That is safe because the scan is read-only over the target — no `--autofix`, every write inside the output directory — so the approval gate below is a scope confirmation rather than a safety one. Either way, what ran is recorded in `rulesets.json` and `scans.json`.
 
@@ -166,21 +166,21 @@ Use the workflow when you simply want the scan run. Work the five steps below wh
 
 ## The five steps
 
-**Follow the detailed workflow in [scan-workflow.md](workflows/scan-workflow.md).** In summary:
+**Follow the detailed workflow in scan workflow.** In summary:
 
 | Step | Action | Gate | Key reference |
 |------|--------|------|---------------|
 | 1 | Resolve output dir, detect languages and Pro availability | — | Use Glob, not Bash |
-| 2 | Select scan mode and rulesets | — | [rulesets.md](references/rulesets.md) |
+| 2 | Select scan mode and rulesets | — | rulesets |
 | 3 | Present the plan, get explicit approval | ⛔ HARD | AskUserQuestion |
-| 4 | Run the scans | — | `scripts/run-scans.sh` |
+| 4 | Run the scans | — | `run scans` |
 | 5 | Post-filter, merge, report, clean up | — | Merge script (below) |
 
 **Task enforcement:** on invocation, create five tasks with blockedBy dependencies, each step blocking the previous. Step 3 is a HARD GATE — mark it complete only after the user explicitly approves.
 
 **Merging in Step 5:**
 
-```bash
+`bash
 # run-all
 uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
   --scans "$OUTPUT_DIR/scans.json"
@@ -188,7 +188,7 @@ uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_
 # important-only, once the JSON post-filter has run over every file in raw/
 uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
   --important --scans "$OUTPUT_DIR/scans.json"
-```
+`
 
 `--scans` drops the output of scans listed under `.failed`. A scan that died part-way may still have written a `.sarif`, and under `--important` that file has no post-filter beside it, which is an error rather than an empty filter. Without the flag, one dead scan denies every healthy scan a merged result. The excluded files are named on stdout so they can go in the report.
 
@@ -198,7 +198,7 @@ The post-filter reads metadata SARIF does not carry, so it cannot be re-run agai
 
 | Component | Purpose |
 |-----------|---------|
-| `scripts/run-scans.sh` | Builds every scan command from the approved rulesets, runs them in batches, and writes `scans.json` |
+| `run scans` | Builds every scan command from the approved rulesets, runs them in batches, and writes `scans.json` |
 
 Step 4 is a Bash call. No subagent runs any part of the scan: exit codes and finding counts are read from the processes and the JSON they wrote.
 
@@ -226,13 +226,13 @@ Step 4 is a Bash call. No subagent runs any part of the scan: exit codes and fin
 
 | File | Contents |
 |------|----------|
-| [rulesets.md](references/rulesets.md) | The full ruleset catalog and the selection algorithm |
-| [scan-modes.md](references/scan-modes.md) | Pre/post-filter criteria and jq commands |
+| rulesets | The full ruleset catalog and the selection algorithm |
+| scan modes | Pre/post-filter criteria and jq commands |
 
 | Workflow | Purpose |
 |----------|---------|
-| [scan-workflow.md](workflows/scan-workflow.md) | The complete five-step scan execution process |
-| `scripts/run-scans.sh` | The scan runner Step 4 calls |
+| scan workflow | The complete five-step scan execution process |
+| `run scans` | The scan runner Step 4 calls |
 
 ## Done means
 

@@ -7,7 +7,7 @@ description: Writing documents that agents consume. Use when creating or editing
 
 A reference for any document an agent reads: a skill, an `AGENTS.md` or `CLAUDE.md`, a doc reached through a pointer. Packaging differs between them; the writing does not. The same levers make each predictable, because predictability means the agent follows the same process on every run, not that it produces identical output.
 
-When the document is a skill, also read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
+When the document is a skill, also read `SKILL-MECHANICS.md` for frontmatter, invocation choice, and router skills.
 
 ## Context pointers
 
@@ -57,7 +57,7 @@ The strongest criteria are both checkable and exhaustive.
 
 ## When to split
 
-Splitting one document into two spends one of the two loads, so split only when the cut earns it. **By sequence:** split a run of steps where the post-completion steps tempt the agent to rush the one in front of it; keeping them out of view drives more legwork on the current task. Beware the reverse — merging sequences exposes each step's later steps to what follows, inviting premature completion. **By invocation** is skill-specific; see [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md).
+Splitting one document into two spends one of the two loads, so split only when the cut earns it. **By sequence:** split a run of steps where the post-completion steps tempt the agent to rush the one in front of it; keeping them out of view drives more legwork on the current task. Beware the reverse — merging sequences exposes each step's later steps to what follows, inviting premature completion. **By invocation** is skill-specific; see `SKILL-MECHANICS.md`.
 
 ## Leading words
 

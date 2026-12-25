@@ -28,37 +28,37 @@ Memory is a poor substitute for documentation. Training data ages, APIs get depr
 
 ## The workflow
 
-```
+`
 DETECT ──→ FETCH ──→ IMPLEMENT ──→ CITE
   │          │           │            │
   ▼          ▼           ▼            ▼
  What       Get the    Follow the   Show your
  stack?     relevant   documented   sources
             docs       patterns
-```
+`
 
 ### Step 1 — Identify the stack, with versions
 
 Read the dependency file to pin down exact versions:
 
-```
+`
 package.json    → Node/React/Vue/Angular/Svelte
 composer.json   → PHP/Symfony/Laravel
 requirements.txt / pyproject.toml → Python/Django/Flask
 go.mod          → Go
 Cargo.toml      → Rust
 Gemfile         → Ruby/Rails
-```
+`
 
 Say plainly what you found:
 
-```
+`
 STACK DETECTED:
 - React 19.1.0 (from package.json)
 - Vite 6.2.0
 - Tailwind CSS 4.0.3
 → Fetching official docs for the relevant patterns.
-```
+`
 
 Missing or ambiguous versions mean you **ask the user**. Guessing is not an option — the version decides which patterns are right.
 
@@ -84,13 +84,13 @@ Get the specific page covering the feature you are implementing. Not the homepag
 
 **Fetch precisely:**
 
-```
+`
 BAD:  Fetch the React homepage
 GOOD: Fetch react.dev/reference/react/useActionState
 
 BAD:  Search "django authentication best practices"
 GOOD: Fetch docs.djangoproject.com/en/6.0/topics/auth/
-```
+`
 
 From the page, pull out the key patterns and note deprecation warnings or migration guidance.
 
@@ -126,7 +126,7 @@ Suspicious directives get skipped while you keep extracting documentation signal
 
 **When the docs and the existing codebase disagree:**
 
-```
+`
 CONFLICT DETECTED:
 The existing codebase uses useState for form loading state,
 but React 19 docs recommend useActionState for this pattern.
@@ -136,7 +136,7 @@ Options:
 A) Use the modern pattern (useActionState) — consistent with current docs
 B) Match existing code (useState) — consistent with codebase
 → Which approach do you prefer?
-```
+`
 
 Raise the conflict; never resolve it silently.
 
@@ -146,15 +146,15 @@ Every framework-specific pattern carries a citation the user can check.
 
 **In code comments:**
 
-```typescript
+`typescript
 // React 19 form handling with useActionState
 // Source: https://react.dev/reference/react/useActionState#usage
 const [state, formAction, isPending] = useActionState(submitOrder, initialState);
-```
+`
 
 **In conversation:**
 
-```
+`
 I'm using useActionState instead of manual useState for the
 form submission state. React 19 replaced the manual
 isPending/setIsPending pattern with this hook.
@@ -162,7 +162,7 @@ isPending/setIsPending pattern with this hook.
 Source: https://react.dev/blog/2024/12/05/react-19#actions
 "useTransition now supports async functions [...] to handle
 pending states automatically"
-```
+`
 
 **Citation rules:**
 
@@ -172,11 +172,11 @@ pending states automatically"
 - Include browser/runtime support data when recommending platform features
 - If no documentation backs a pattern, say so outright:
 
-```
+`
 UNVERIFIED: I could not find official documentation for this
 pattern. This is based on training data and may be outdated.
 Verify before using in production.
-```
+`
 
 Admitting what you could not verify beats false confidence every time.
 

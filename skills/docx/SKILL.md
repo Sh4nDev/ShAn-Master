@@ -38,33 +38,33 @@ Script paths below are relative to this skill's directory.
 
 After writing a `.docx`, render it and actually inspect the pages:
 
-```bash
-python scripts/office/soffice.py --headless --convert-to pdf output.docx
+`bash
+python soffice --headless --convert-to pdf output.docx
 pdftoppm -jpeg -r 100 output.pdf page
 ls page-*.jpg   # then Read the images
-```
+`
 
 `pdftoppm` zero-pads page numbers to the width of the page count (`page-01.jpg` … `page-12.jpg`).
 
 ## Editing existing documents
 
-Legacy `.doc` files convert first: `python scripts/office/soffice.py --headless --convert-to docx file.doc`.
+Legacy `.doc` files convert first: `python soffice --headless --convert-to docx file.doc`.
 
-```bash
+`bash
 unzip -q doc.docx -d unpacked/
 find unpacked -type l -delete   # strip symlinks — a docx from outside is untrusted input
-python scripts/merge_runs.py unpacked/   # coalesce fragmented runs so text is findable
+python merge runs unpacked/   # coalesce fragmented runs so text is findable
 # edit unpacked/word/document.xml in place — do NOT reformat or pretty-print it
 (cd unpacked && rm -f ../out.docx && zip -Xr ../out.docx .)
-python scripts/office/validate.py out.docx --original doc.docx   # XSD checks; --auto-repair fixes common issues
+python validate out.docx --original doc.docx   # XSD checks; --auto-repair fixes common issues
 # redlining? add --author "<the name you redlined under>" to verify every edit is tracked
-```
+`
 
-Word fragments text across many `<w:r>` runs (revision ids, spell-check markers), so a phrase plainly visible in the document often doesn't exist as one contiguous string in the XML. `merge_runs.py` merges adjacent identically-formatted runs in `word/document.xml` without changing content or rendering, and it also accepts a `.docx` directly: `python scripts/merge_runs.py doc.docx -o merged.docx`.
+Word fragments text across many `<w:r>` runs (revision ids, spell-check markers), so a phrase plainly visible in the document often doesn't exist as one contiguous string in the XML. `merge_runs.py` merges adjacent identically-formatted runs in `word/document.xml` without changing content or rendering, and it also accepts a `.docx` directly: `python merge runs doc.docx -o merged.docx`.
 
 **Tracked changes:** when redlining, validate with `--author "<the name you redlined under>"` (which needs `--original`) — it reports any text changed without a `<w:ins>`/`<w:del>` wrapper, an easy accident that's invisible in the accepted view. Wrap runs in `<w:ins>`/`<w:del>` carrying `w:id`, `w:author`, and `w:date` attributes. Inside `<w:del>` the text element is `<w:delText>`, not `<w:t>`. A deleted paragraph mark (`<w:pPr><w:rPr><w:del w:id=".." w:author=".." w:date=".."/></w:rPr></w:pPr>`) means "merge this paragraph into the next", so deleting a paragraph outright takes that plus a `<w:del>` around every run. The `<w:del/>` must precede the rPr's other children; their order is schema-enforced.
 
-For a clean copy with all tracked changes accepted: `python scripts/accept_changes.py in.docx out.docx`.
+For a clean copy with all tracked changes accepted: `python accept changes in.docx out.docx`.
 
 Accepting a deleted paragraph mark should join that paragraph to the one below, making a paragraph whose runs are *all* deleted vanish entirely. Word does this; `accept_changes.py` and `pandoc --track-changes=accept` don't always. Both fail identically — deleted text stripped, emptied paragraph left behind, reading as a stray empty bullet if it was auto-numbered:
 
@@ -77,14 +77,14 @@ An empty bullet in either view is an artifact of that view, not a document defec
 
 Comments span six cross-linked files, so use the helper — directory mode when you'll also be editing `document.xml` (saving an unzip/rezip cycle), `.docx`-direct mode otherwise:
 
-```bash
+`bash
 # Against an already-unpacked directory (preferred when also placing markers)
-python scripts/comment.py unpacked/ "Fees & expenses cap is too low"
-python scripts/comment.py unpacked/ "Agreed" --parent 0
+python comment unpacked/ "Fees & expenses cap is too low"
+python comment unpacked/ "Agreed" --parent 0
 
 # Against a .docx directly
-python scripts/comment.py contract.docx "This cap is too low" -o annotated.docx
-```
+python comment contract.docx "This cap is too low" -o annotated.docx
+`
 
 The script writes `comments.xml`, `commentsExtended.xml`, `commentsIds.xml`, `commentsExtensible.xml`, the relationships, and the content-type overrides, auto-assigning comment IDs. It then prints the `<w:commentRangeStart>`/`<w:commentRangeEnd>`/`<w:commentReference>` snippet to insert into `word/document.xml` so the comment anchors to specific text — until those markers are placed, the comment exists but isn't visible.
 

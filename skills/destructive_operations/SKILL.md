@@ -18,7 +18,7 @@ Two failure shapes keep recurring, and both yield to the same fix:
 
 When a destructive operation finds its precondition violated, it should error out and change nothing. Warnings get ignored, and a `--force` escape hatch quietly converts the guard into documentation.
 
-```go
+`go
 // This rebuild does `checkout --orphan` then `rm -rf --ignore-unmatch .`,
 // keeping only the state files it rewrites. Fine in a dedicated mirror repo
 // whose ONLY tracked content is `.state/`. Run it where source code also
@@ -29,7 +29,7 @@ func (e *Engine) rebuild() error {
     }
     ...
 }
-```
+`
 
 Why no override is the honest design: there is no real situation where the operator wants this command to delete unrelated tracked files. If such a situation ever appears, it deserves its own differently-named command, not a boolean bolted onto this one.
 
@@ -37,7 +37,7 @@ Why no override is the honest design: there is no real situation where the opera
 
 "Refuses" only means something if the refusal happens before anything changed. Walk the function and find the *first* statement with an effect — often it isn't the obvious deletion. Clearing in-memory state, checking out a branch, and read-then-rewriting the very files you're preserving all count.
 
-```go
+`go
 // Safe ordering:
 //   1. reject detached HEAD / ambiguous state
 //   2. ensureDedicatedRepo()          <-- guard here; nothing mutated yet
@@ -45,7 +45,7 @@ Why no override is the honest design: there is no real situation where the opera
 //   4. CheckoutOrphan()
 //   5. RemoveAllTrackedFiles()
 //   6. ClearAllProgressCounts()
-```
+`
 
 Step 3 doesn't mutate, but it's where the "what to preserve" snapshot is taken, so a guard placed after it has already committed you to a shape. Put the guard at step 2 and a rejected run leaves the working tree byte-identical.
 
@@ -55,7 +55,7 @@ Ambiguous state gets refused too: a history rewrite that assumes a named branch 
 
 The guard must answer "is every tracked path inside the directory this command owns?" A `HasPrefix`/`startswith` test on the bare directory name answers a different question — and passes every test you'd naturally write.
 
-```go
+`go
 // Bad — `.state-backup/notes.md` and `.stateful.txt` both pass, so a repo
 // full of unrelated content sails through the guard and gets deleted.
 func owned(path string) bool {
@@ -66,7 +66,7 @@ func owned(path string) bool {
 func owned(path string) bool {
     return path == ".state" || strings.HasPrefix(path, ".state/")
 }
-```
+`
 
 Python equivalent: `Path(p) == base or base in Path(p).parents`, not `p.startswith(str(base))`. Whenever paths are compared as strings, ask what a sibling with a longer name does to the check.
 
@@ -74,7 +74,7 @@ Python equivalent: `Path(p) == base or base in Path(p).parents`, not `p.startswi
 
 When a public argument picks a file — a baseline name, template id, report slug — run both checks, in this order:
 
-```python
+`python
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 def _validate_name(name: str) -> str:
@@ -87,7 +87,7 @@ def _resolve(name: str, base: Path) -> Path:
     if not candidate.is_relative_to(base.resolve()):
         raise ValueError(f"name escapes {base}: {name!r}")
     return candidate
-```
+`
 
 The containment half is **not** redundant with the regex. The regex blocks `..` segments and absolute paths; only `resolve()` plus containment blocks a *symlink inside the directory pointing out of it* — a name matching `^[A-Za-z0-9]` throughout can still resolve anywhere. Route every entry point through both checks: loader, saver, and any path-building helper a public method calls directly. One unrouted helper reopens the whole hole.
 
@@ -106,12 +106,12 @@ State which you chose in the PR description; from the diff alone, a reviewer can
 
 Tighter validation only helps if the new error reaches somebody. A broad `except Exception` a couple of frames up converts a hard refusal into an ordinary result:
 
-```python
+`python
 try:
     features = self._load(baseline)
 except Exception as e:                       # pre-existing; catches your ValueError
     return {"error": f"Analysis failed: {e}", "features": {}, "flags": {...}}
-```
+`
 
 Often that's fine — an API boundary that never raises is a real contract, and the refusal surfaces as a normal error-shaped response instead of a protocol error. But verify it deliberately: if that shape is what callers see, the integration test should assert on `result["error"]`, not `pytest.raises`.
 

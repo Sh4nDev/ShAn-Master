@@ -28,7 +28,7 @@ The implementation target is **LaurieWired/GhidraMCP**, which consists of:
 6. Optionally set the Ghidra-side HTTP port via `Edit` → `Tool Options` → `GhidraMCP HTTP Server`.
 7. Point Codex at the bridge:
 
-```toml
+`toml
 [mcp_servers.ghidra]
 command = "python3"
 args = [
@@ -36,7 +36,7 @@ args = [
   "--ghidra-server",
   "http://127.0.0.1:8080/"
 ]
-```
+`
 
 Restart Codex and confirm the `ghidra` MCP server shows under `/mcp` before attempting live analysis.
 
@@ -66,4 +66,4 @@ Restart Codex and confirm the `ghidra` MCP server shows under `/mcp` before atte
 
 ## Reference loading
 
-`references/workflow.md` holds the LaurieWired/GhidraMCP transport details, tool recipes, and output templates.
+`workflow` holds the LaurieWired/GhidraMCP transport details, tool recipes, and output templates.

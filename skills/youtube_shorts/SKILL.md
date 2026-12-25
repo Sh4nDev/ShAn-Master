@@ -23,11 +23,11 @@ Shorts are a discovery engine that, since late 2025, runs **fully decoupled from
 
 ## The one rule: reach is earned by not being skipped
 
-Shorts have **no thumbnail and no click**, so CTR is irrelevant. The algorithm watches **Viewed vs Swiped Away** above all, then retention. Each Short is tested on a small interest-based **seed audience**, and the **first 30–60 minutes decide** whether it spreads or dies. Write every Short backwards from the swipe. Full mechanics: `references/shorts-algorithm-2026.md`.
+Shorts have **no thumbnail and no click**, so CTR is irrelevant. The algorithm watches **Viewed vs Swiped Away** above all, then retention. Each Short is tested on a small interest-based **seed audience**, and the **first 30–60 minutes decide** whether it spreads or dies. Write every Short backwards from the swipe. Full mechanics: `shorts algorithm 2026`.
 
 ## The Retention Ladder
 
-Four rungs, climbed in order (depth in `references/the-retention-ladder.md`):
+Four rungs, climbed in order (depth in `the retention ladder`):
 
 - **Stop (0–3s):** beat the swipe with on-screen text and a striking first frame, readable on mute. Target roughly 75%+ viewed. (hook-writer.)
 - **Hold (~70%+ average % viewed):** one idea, relentless pacing, burned-in captions, and an intentional loop — chase over 100% for replays.
@@ -36,11 +36,11 @@ Four rungs, climbed in order (depth in `references/the-retention-ladder.md`):
 
 ## Length and cadence (verify quarterly)
 
-Shorts run up to 3 minutes, but performance is bimodal: **under 30s** for completion, **~50–60s** for total views. Design the idea first, then choose the shortest complete length. Post **~3–7 per week** — consistency over spam — and note that "The Flattening" deprioritises Shorts after roughly 28–30 days, so keep shipping. The output is a shootable script (on-screen text, voiceover, shots), captioned, with a keyword-rich title. Hook patterns, caption specs, and worked scripts: `references/hooks-retention-and-captions.md`.
+Shorts run up to 3 minutes, but performance is bimodal: **under 30s** for completion, **~50–60s** for total views. Design the idea first, then choose the shortest complete length. Post **~3–7 per week** — consistency over spam — and note that "The Flattening" deprioritises Shorts after roughly 28–30 days, so keep shipping. The output is a shootable script (on-screen text, voiceover, shots), captioned, with a keyword-rich title. Hook patterns, caption specs, and worked scripts: `hooks retention and captions`.
 
 ## Publishing and tools
 
-This skill drafts; it **does not publish directly**. Full wiring: `references/publishing-funnel-and-tools.md`.
+This skill drafts; it **does not publish directly**. Full wiring: `publishing funnel and tools`.
 
 - **Publishing** goes through scheduling-and-queue → WoopSocial (`tools/integrations/woopsocial.md`; MCP `…/mcp`, REST `…/v1`). YouTube is supported. Validate before publishing; there is no edit — delete and recreate.
 - **Assets:** B-roll via **veo-3** / **ai-video**; captions and long-to-Short clipping via **captions-and-clipping**.

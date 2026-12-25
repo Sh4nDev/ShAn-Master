@@ -11,7 +11,7 @@ An MCP server puts tools in front of an LLM client — Claude Desktop, Claude Co
 
 ## A minimal FastMCP server
 
-```python
+`python
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("my-server")
@@ -28,7 +28,7 @@ def read_config(path: str) -> dict:
 
 if __name__ == "__main__":
     mcp.run()
-```
+`
 
 ## Errors: return them, in one consistent shape
 
@@ -37,7 +37,7 @@ An uncaught exception reaches the model as an opaque protocol error it cannot re
 - **Choose a single error shape and never deviate.** A dict carrying an `"error"` key is the usual convention; document that callers must test for it.
 - **Batch tools report what they skipped.** The classic inconsistency: a single-item tool collects per-item errors while its "run across a directory" sibling silently `continue`s past files that fail to load. To automation that is invisible data loss. Every batch tool returns its results *and* a per-item `skipped` or `errors` list.
 
-```python
+`python
 @mcp.tool()
 def validate_dir(path: str) -> dict:
     results, skipped = {}, []
@@ -47,7 +47,7 @@ def validate_dir(path: str) -> dict:
         except Exception as e:
             skipped.append({"file": f.name, "error": str(e)})  # never silently continue
     return {"results": results, "skipped": skipped}
-```
+`
 
 > A type trap worth knowing: YAML parses an unquoted ISO date (`date: 2025-06-15`) into a `datetime.date` — not a `str`, not a `datetime.datetime`. A validator handling only `str` and `datetime` will false-positive on native YAML dates. When validating parsed values, enumerate every type the parser can actually produce.
 
@@ -57,7 +57,7 @@ A large share of MCP servers shell out to another tool, and three failures repea
 
 **1. Never throw stdout away on a non-zero exit.** Plenty of CLIs exit non-zero *by design* — a linter or mutation tester reporting findings — writing their real output to **stdout** while stderr stays empty. A wrapper that answers `f"Error: {result.stderr}"` whenever `returncode != 0` presents a successful run to the model as an empty `"Error: "`.
 
-```python
+`python
 def run_tool(args: list[str]) -> dict:
     r = subprocess.run(args, capture_output=True, text=True)
     return {                       # give the model BOTH streams and let it judge
@@ -65,7 +65,7 @@ def run_tool(args: list[str]) -> dict:
         "stdout": r.stdout,
         "stderr": r.stderr,
     }
-```
+`
 
 **2. Match the version you actually wrap, and confirm subcommands exist.** A server written against a tool's 2.x CLI while the project pins 3.x will invoke subcommands and flags that no longer exist, breaking every wrapped tool at runtime. Read the *installed* version's `--help`, not your memory of it.
 
@@ -75,7 +75,7 @@ def run_tool(args: list[str]) -> dict:
 
 Parsing CLI arguments at import time into module globals (`WORKING_DIR`, `MAKEFILE_PATH`, caches, and so on) forces every test to `del sys.modules["server"]` and re-import under a patched `sys.argv` merely to reset state. That is brittle and easy to get wrong. Keep configuration in an object, pass it through, and build tools from a factory:
 
-```python
+`python
 def build_server(config: Config) -> FastMCP:
     mcp = FastMCP("my-server")
 
@@ -84,7 +84,7 @@ def build_server(config: Config) -> FastMCP:
         return {"result": _work(x, config)}   # config captured, not global
 
     return mcp
-```
+`
 
 This also prevents **double registration**. A module-level "create all tools" loop *plus* the same loop inside `main()` registers everything twice when the file runs directly (`uv run server.py`, as Claude Desktop launches it) rather than through a console entry point. Register in exactly one place.
 
@@ -94,20 +94,20 @@ Do not assume the framework moves synchronous tool functions onto a worker threa
 
 Make the tool async and move only the blocking boundary into a thread:
 
-```python
+`python
 import asyncio
 
 @mcp.tool()
 async def find_dependents(item_id: int) -> dict:
     rows = await asyncio.to_thread(repository.find_dependents, item_id)
     return {"items": [row.to_dict() for row in rows]}
-```
+`
 
 Mind connection ownership while doing so. A SQLite connection created on the event-loop thread must not be handed to the worker: open and close it inside `repository.find_dependents`, or use a pool or driver whose concurrency contract explicitly allows the handoff. Wrapping a shared, thread-affine connection in a thread merely trades event-loop starvation for intermittent database errors.
 
 Test responsiveness, not just the slow tool's result. Start a deliberately blocked repository call, fire a lightweight tool (or a protocol ping) before releasing it, and require the lightweight request to finish first:
 
-```python
+`python
 slow = asyncio.create_task(call_tool("find_dependents", {"item_id": 42}))
 await entered_worker.wait()
 
@@ -116,7 +116,7 @@ assert healthy == {"ok": True}
 
 release_worker.set()
 await slow
-```
+`
 
 Timing the slow call alone cannot detect starvation. The regression to catch is independent protocol traffic ceasing to make progress.
 
@@ -126,14 +126,14 @@ A tool being called successfully does not guarantee `ctx.sample(...)` will work.
 
 Catch the exception at the sampling boundary **inside the tool** and convert it into the server's normal error shape. Relying on the framework's outer exception wrapper means the caller receives an opaque protocol or tool error instead of your documented contract.
 
-```python
+`python
 async def sample_or_error(ctx: Context, prompt: str) -> dict:
     try:
         response = await ctx.sample(prompt)
     except Exception as exc:
         return {"error": f"sampling failed: {exc}"}
     return {"result": response.text or ""}
-```
+`
 
 Keep the `try` block narrow, so unrelated programming errors are not mislabelled as sampling failures. Test both boundaries explicitly — a client without sampling support, and a configured handler that raises — plus the empty-response case if the tool promises an empty string or another fallback.
 
@@ -160,7 +160,7 @@ Tool inputs, file contents, and above all **other tools' descriptions** can be a
 
 ## Checklist
 
-```
+`
 Contract:
 - [ ] One error shape everywhere; callers documented as checking it
 - [ ] Batch tools return per-item skipped/errors (never a silent continue)
@@ -182,14 +182,14 @@ Distribution and tests:
 - [ ] No server.py / server/ collision; the build includes the whole package
 - [ ] PEP 723 header dependencies pinned and in sync with pyproject
 - [ ] An integration test exercises a real tool, not merely mocked argv
-```
+`
 
 ## How this maps onto the ffmpeg-skill repository
 
 There, `mcp/server.py` is a hand-rolled stdio JSON-RPC server, not FastMCP, so the `@mcp.tool()` examples do not apply literally. Most of the *principles* transfer almost exactly, though, because that server's whole job is wrapping 42 subprocess-based CLI tools:
 
 - The subprocess guidance — stdout/stderr handling, argv lists only, no `shell=True` — matches its actual design: `execution.shell: false` and `arbitrary_executables: false` are load-bearing guarantees in `contract --json`, not mere documentation.
-- "No module-level global state" and "register in exactly one place" already hold by construction: `tools/list` is derived from `scripts/_contract.py` at call time rather than from a hand-written table (see `test_mcp_tools_match_contract` and `test_mcp_schema_drift_follows_the_scripts` in `tests/test_contract.py`).
+- "No module-level global state" and "register in exactly one place" already hold by construction: `tools/list` is derived from ` contract` at call time rather than from a hand-written table (see `test_mcp_tools_match_contract` and `test_mcp_schema_drift_follows_the_scripts` in `tests/test_contract.py`).
 - "Prove the tools actually work" is already the norm: `test_mcp_tool_call_round_trip` and the contract tests build real JSON-RPC requests and check real tool output, not mocked argv.
 - The event-loop section does not apply: the server is synchronous stdio, not an async framework sharing one loop.
 - The prompt-injection section deserves taking seriously as written: any tool whose input includes a caller-supplied path — nearly all of them — should be read with exactly that wariness.

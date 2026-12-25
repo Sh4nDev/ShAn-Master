@@ -25,7 +25,7 @@ Frame rate usually lands between 10 and 30 fps; the lower end shrinks files fast
 
 The pattern is always the same: create a builder, draw each frame as a Pillow image, hand frames over, then save with optimisation flags.
 
-```python
+`python
 from core.gif_builder import GIFBuilder
 from PIL import Image, ImageDraw
 
@@ -38,7 +38,7 @@ for i in range(12):
     builder.add_frame(frame)
 
 builder.save('output.gif', num_colors=48, optimize_for_emoji=True)
-```
+`
 
 Twelve frames at 10 fps gives a 1.2-second loop — a sensible default for an emoji reaction.
 
@@ -46,19 +46,19 @@ Twelve frames at 10 fps gives a 1.2-second loop — a sensible default for an em
 
 First decide what an uploaded image means. Sometimes the person wants that exact picture animated or sliced into frames; sometimes it is only a mood reference for colours and style. The wording usually tells you: "animate this" versus "something like this". Either way, load it with Pillow and work from there:
 
-```python
+`python
 from PIL import Image
 uploaded = Image.open('file.png')
-```
+`
 
 When drawing from nothing, Pillow's `ImageDraw` primitives are the toolbox — ellipses, polygons (stars and triangles are just point lists), lines, and rectangles, each taking fill, outline, and width:
 
-```python
+`python
 draw.ellipse([x1, y1, x2, y2], fill=(r, g, b), outline=(r, g, b), width=3)
 draw.polygon([(x1, y1), (x2, y2), (x3, y3)], fill=(r, g, b), outline=(r, g, b), width=3)
 draw.line([(x1, y1), (x2, y2)], fill=(r, g, b), width=5)
 draw.rectangle([x1, y1, x2, y2], fill=(r, g, b), outline=(r, g, b), width=3)
-```
+`
 
 Two things to avoid: emoji fonts, which render inconsistently across platforms, and assuming any ready-made artwork ships with this skill. It does not.
 
@@ -101,9 +101,9 @@ Recipes combine well — a pulsing shape that also slides, a spinning star that 
 
 Only optimise hard when size is actually a problem. In rough order of impact: fewer frames (drop fps or shorten the loop), fewer colours (`num_colors=48` rather than 128), smaller canvas (128 rather than 480), `remove_duplicates=True`, and `optimize_for_emoji=True`, which bundles sensible defaults:
 
-```python
+`python
 builder.save('emoji.gif', num_colors=48, optimize_for_emoji=True, remove_duplicates=True)
-```
+`
 
 ## What this skill is and is not
 
@@ -111,6 +111,6 @@ It provides the constraints, the builder/validator/easing utilities, and the mot
 
 ## Dependencies
 
-```bash
+`bash
 pip install pillow imageio numpy
-```
+`

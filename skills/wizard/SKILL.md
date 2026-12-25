@@ -9,7 +9,7 @@ description: Generate an interactive bash wizard guiding a human through steps o
 
 A wizard is a bash script that walks a person through a manual procedure that is tedious to perform and tedious to re-explain to an AI each time. It opens each URL, says precisely what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage and shows how many stages remain. Configuring third-party services, one-off migrations and state transitions are typical subjects.
 
-The interaction design already exists in [template.sh](template.sh): stage progress, confirmation gates, cross-platform URL opening (WSL included), hidden secret entry, idempotent `.env` upserts, `gh secret`/`gh variable` writes, closing summary. Your job is scoping the procedure and authoring its stages — nothing more. The library above the `STAGES` marker is identical in every wizard, and that consistency is the point: never hand-edit it.
+The interaction design already exists in template: stage progress, confirmation gates, cross-platform URL opening (WSL included), hidden secret entry, idempotent `.env` upserts, `gh secret`/`gh variable` writes, closing summary. Your job is scoping the procedure and authoring its stages — nothing more. The library above the `STAGES` marker is identical in every wizard, and that consistency is the point: never hand-edit it.
 
 Wizards are ephemeral by default: one run, saved to a scratch or `scripts/` path, deleted when done. Commit one only when the user wants a repeatable setup path living in the repo.
 

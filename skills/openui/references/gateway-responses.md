@@ -6,7 +6,7 @@ Use this only when the app already calls the Responses API. For new work, use Ch
 
 Same client and base URL as Chat Completions. The OpenUI prompt goes in `instructions`:
 
-```ts
+`ts
 import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import library from "@/lib/openui.spec.json";
 import { promptOptions } from "@/lib/prompt-options";
@@ -17,7 +17,7 @@ const response = await gateway.responses.create({
   instructions: generateSystemPrompt({ library: library as LibrarySpec, promptOptions }),
   stream: true,
 });
-```
+`
 
 **Endpoint:** `POST https://api.thesys.dev/v1/responses`. Relay the event stream unchanged. In Agent Interface, read it with `openAIResponsesAdapter()`.
 
@@ -47,7 +47,7 @@ With `conversation`, Gateway reads and appends the thread's items itself, so the
 
 To detect a match, store the number of messages the response covered (the request's messages plus the reply). Chain only when the browser's history has grown by exactly one user message since then. A regenerate, an edit, or a cancelled turn changes the count, so the route falls back by itself:
 
-```ts
+`ts
 const key = `${userId}:${threadId}`;
 const chain = await db.responseChains.get(key);
 await db.responseChains.delete(key); // a cancelled or failed turn leaves no chain behind
@@ -74,7 +74,7 @@ for await (const event of stream) {
   }
   // relay the event to the browser unchanged
 }
-```
+`
 
 `db.responseChains` stands for the app's own store, keyed by signed-in user and thread. An in-memory map loses chains on restart, which only costs one full-history request.
 
@@ -89,7 +89,7 @@ Gateway can run some tools itself, inside the request:
 | Remote MCP server | `{ type: "mcp", server_label, server_url }` | Gateway |
 | Application function | `{ type: "function", name, parameters }` | The app's server |
 
-```ts
+`ts
 import type { Tool } from "openai/resources/responses/responses";
 
 tools: [
@@ -97,7 +97,7 @@ tools: [
   { type: "image_search" } as unknown as Tool,
   { type: "mcp", server_label: "docs", server_url: "https://mcp.example.com/mcp" } as unknown as Tool,
 ],
-```
+`
 
 The casts are needed while image search and MCP are missing from the OpenAI SDK's tool types.
 

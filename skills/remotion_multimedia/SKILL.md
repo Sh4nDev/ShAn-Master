@@ -14,6 +14,6 @@ Mediabunny is the library for handling audio and video in the browser. A compact
 
 ## Common lookups
 
-- **Audio duration** in seconds: [get-audio-duration.md](get-audio-duration.md)
-- **Video dimensions** (width and height): [get-video-dimensions.md](get-video-dimensions.md)
-- **Video duration** in seconds: [get-video-duration.md](get-video-duration.md)
+- **Audio duration** in seconds: get audio duration
+- **Video dimensions** (width and height): get video dimensions
+- **Video duration** in seconds: get video duration

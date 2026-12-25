@@ -16,11 +16,11 @@ Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `
 
 ## Roles
 
-Hosting owns the audience end to end; depth here plus [webinar-funnel.md](references/webinar-funnel.md) for the flagship format. Sponsoring/exhibiting buys access to another audience — evaluate, negotiate, work the floor, follow up ([sponsorship-roi.md](references/sponsorship-roi.md)). Speaking trades expertise for stage time — get booked, design the talk, compound the recording ([speaking.md](references/speaking.md)). Attending engineers meetings without booth or stage. Mixed roles are normal; plan each motion separately over a shared follow-up system.
+Hosting owns the audience end to end; depth here plus webinar funnel for the flagship format. Sponsoring/exhibiting buys access to another audience — evaluate, negotiate, work the floor, follow up (sponsorship roi). Speaking trades expertise for stage time — get booked, design the talk, compound the recording (speaking). Attending engineers meetings without booth or stage. Mixed roles are normal; plan each motion separately over a shared follow-up system.
 
 ## Selection before tactics
 
-Events are the most expensive, riskiest, hardest-to-measure channel, so leverage sits in selection. Never write off events from one bad conference; each is its own ecosystem, like judging paid media on a single Google Ads test. Framework, three types, and cost benchmarks: [event-portfolio-strategy.md](references/event-portfolio-strategy.md).
+Events are the most expensive, riskiest, hardest-to-measure channel, so leverage sits in selection. Never write off events from one bad conference; each is its own ecosystem, like judging paid media on a single Google Ads test. Framework, three types, and cost benchmarks: event portfolio strategy.
 
 In-person earns its cost mainly for high-trust, high-ACV motions: enterprise/multi-stakeholder deals, regulated buyers (health, finance, government), heavy customisation, conservative industries, 6+ month cycles. If the ICP is not there, spend digitally first. A handful of events generate most event pipeline — find them, double down with speaking slots, side events, more people, better placement, and cut the tail. Bigger is not better: mega-conferences add noise, cost, and dilution (students, press, vendors, tourists), while niche/regional events of 50–200 often yield more qualified leads per dollar. Three types: owned (maximum control and risk — roadshows, summits, user conferences), trade shows (someone else's arena, where 120 days of prep beats 4 days on the floor), and community (compound interest from small regular gatherings, judged by the "Saturday Test").
 
@@ -48,7 +48,7 @@ Record everything permitted — talks, webinars, panels; the recording is the du
 
 ## Measurement: pipeline, not applause
 
-Vanity metrics — registrations, badge scans, foot traffic, impressions — are tracked but never optimised for or reported as success. Real metrics are qualified conversations, meetings booked, opportunities created, and pipeline influenced. Decisive metrics are cost per qualified meeting, cost per opportunity, and closed-won influenced, which determine repetition. Compare cost-per-qualified-meeting against ads and outbound for the go/no-go maths ([sponsorship-roi.md](references/sponsorship-roi.md)). Events are multi-touch: use source tagging, self-reported attribution ("heard us at X"), and influence windows, never claiming last-click credit for a deal merely touched (**attribution**). Judge recurring programmes on 2–3 event trends, since first runs underperform steady state.
+Vanity metrics — registrations, badge scans, foot traffic, impressions — are tracked but never optimised for or reported as success. Real metrics are qualified conversations, meetings booked, opportunities created, and pipeline influenced. Decisive metrics are cost per qualified meeting, cost per opportunity, and closed-won influenced, which determine repetition. Compare cost-per-qualified-meeting against ads and outbound for the go/no-go maths (sponsorship roi). Events are multi-touch: use source tagging, self-reported attribution ("heard us at X"), and influence windows, never claiming last-click credit for a deal merely touched (**attribution**). Judge recurring programmes on 2–3 event trends, since first runs underperform steady state.
 
 ## Common mistakes
 

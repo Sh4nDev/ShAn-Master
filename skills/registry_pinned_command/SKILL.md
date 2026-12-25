@@ -4,6 +4,6 @@
 
 Run the pinned HyperFrames release to render:
 
-```sh
+`sh
 npx --yes hyperframes@0.8.12 render
-```
+`

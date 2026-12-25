@@ -8,44 +8,44 @@ license: Complete terms in LICENSE.txt
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-Write native Python Playwright scripts. The helper `scripts/with_server.py` manages server lifecycle, including several servers at once.
+Write native Python Playwright scripts. The helper `with server` manages server lifecycle, including several servers at once.
 
 Treat helper scripts as black boxes: always run `--help` first to learn usage, and do not read the source unless running it shows a custom solution is truly necessary. They can be large enough to pollute the context window; they exist to be invoked, not ingested.
 
 ## Choosing an approach
 
-```
+`
 Static HTML?
 ├─ Yes → read the file to find selectors
 │        ├─ selectors found → Playwright script using them
 │        └─ missing/incomplete → treat as dynamic
 └─ No (dynamic app) → server already running?
-         ├─ No → python scripts/with_server.py --help, then helper + script
+         ├─ No → python with server --help, then helper + script
          └─ Yes → reconnaissance, then action:
                   1. navigate, wait for networkidle
                   2. screenshot or inspect the DOM
                   3. pick selectors from the rendered state
                   4. act using those selectors
-```
+`
 
 ## Using with_server.py
 
 `--help` first, then:
 
-```bash
+`bash
 # One server
-python scripts/with_server.py --server "npm run dev" --port 5173 -- python your_automation.py
+python with server --server "npm run dev" --port 5173 -- python your_automation.py
 
 # Backend plus frontend
-python scripts/with_server.py \
+python with server \
   --server "cd backend && python server.py" --port 3000 \
   --server "cd frontend && npm run dev" --port 5173 \
   -- python your_automation.py
-```
+`
 
 The automation script contains Playwright logic only; servers are managed for you:
 
-```python
+`python
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
@@ -55,17 +55,17 @@ with sync_playwright() as p:
     page.wait_for_load_state('networkidle')     # let the JS run — critical
     # ... automation logic
     browser.close()
-```
+`
 
 ## Reconnaissance, then action
 
 Inspect the rendered DOM first:
 
-```python
+`python
 page.screenshot(path='/tmp/inspect.png', full_page=True)
 content = page.content()
 page.locator('button').all()
-```
+`
 
 Identify selectors from what inspection returns, then execute with them.
 

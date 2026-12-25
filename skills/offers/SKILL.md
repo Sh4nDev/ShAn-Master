@@ -24,11 +24,11 @@ Where `pricing` does more work: self-serve SaaS with tiered subscriptions, where
 
 The most useful frame in offer design, from Alex Hormozi's *$100M Offers* and since absorbed across direct-response and creator-economy training:
 
-```
+`
               Dream Outcome  ×  Perceived Likelihood of Achievement
   Value  =  ─────────────────────────────────────────────────────────
               Time Delay     ×   Effort & Sacrifice
-```
+`
 
 Four levers, four ways to raise value:
 
@@ -39,7 +39,7 @@ Four levers, four ways to raise value:
 | Time delay ↓ | How long until the result | Faster onboarding, faster first win, faster end-to-end timeline |
 | Effort & sacrifice ↓ | Non-money cost in time, work and risk | Done-for-you delivery, simpler process, fewer decisions, gentler learning curve |
 
-The implication: most "lower the price" requests are really "raise the numerator or lower the denominator". Price is the comparison, not the value. Full framework, examples and lever diagnosis: [references/value-equation.md](references/value-equation.md).
+The implication: most "lower the price" requests are really "raise the numerator or lower the denominator". Price is the comparison, not the value. Full framework, examples and lever diagnosis: value equation.
 
 ## Anatomy of a complete offer
 
@@ -54,20 +54,20 @@ Six components; skip one and conversion suffers.
 | 5 | Name | What is this thing called? |
 | 6 | Price + payment structure | What do they pay, and how? |
 
-Weak offers typically fail on missing bonuses, missing or wrong-type guarantees, or absent/fake scarcity. Cringe-aggressive offers fail on over-promising guarantees or fake countdown timers. Worked examples: [references/offer-anatomy.md](references/offer-anatomy.md).
+Weak offers typically fail on missing bonuses, missing or wrong-type guarantees, or absent/fake scarcity. Cringe-aggressive offers fail on over-promising guarantees or fake countdown timers. Worked examples: offer anatomy.
 
 ## Reference library
 
 | Reference | Read it when |
 |---|---|
-| [value-equation.md](references/value-equation.md) | Diagnosing which lever is broken on a stuck offer |
-| [offer-anatomy.md](references/offer-anatomy.md) | Building a complete offer from scratch |
-| [guarantee-design.md](references/guarantee-design.md) | Choosing the right guarantee type for the business model |
-| [bonus-stacking.md](references/bonus-stacking.md) | Adding bonuses that raise perceived value without devaluing the core |
-| [scarcity-urgency.md](references/scarcity-urgency.md) | Creating real scarcity and avoiding trust-destroying fakes |
-| [offer-formats.md](references/offer-formats.md) | Format playbooks by type: service, course, coaching, info product, SaaS lead magnet, agency retainer, high-ticket B2B |
-| [saas-offers.md](references/saas-offers.md) | SaaS specifics — the discount trap, plus four worked offers (AudienceTap, SaberSim, Teachable, Kit) |
-| [examples.md](references/examples.md) | Anonymised before/after examples per business type |
+| value equation | Diagnosing which lever is broken on a stuck offer |
+| offer anatomy | Building a complete offer from scratch |
+| guarantee design | Choosing the right guarantee type for the business model |
+| bonus stacking | Adding bonuses that raise perceived value without devaluing the core |
+| scarcity urgency | Creating real scarcity and avoiding trust-destroying fakes |
+| offer formats | Format playbooks by type: service, course, coaching, info product, SaaS lead magnet, agency retainer, high-ticket B2B |
+| saas offers | SaaS specifics — the discount trap, plus four worked offers (AudienceTap, SaberSim, Teachable, Kit) |
+| examples | Anonymised before/after examples per business type |
 
 ## Diagnosing a stuck offer
 
@@ -85,7 +85,7 @@ Weak offers typically fail on missing bonuses, missing or wrong-type guarantees,
 - **Over-promising guarantees** — "double your revenue or refund + $1,000". Refund risk eats margin, and the failures damage reputation publicly.
 - **Bonus inflation** — $50K of "bonuses" stacked on a $497 product. Sophisticated buyers see through it; bonuses should be additive, not exaggerated.
 - **Course-bro aesthetic on a serious product** — gold logos, "secret method", fake urgency. It pattern-matches to scam; wrong room.
-- **Discounting to acquire** — discount-askers churn at roughly 2× the rate of full-price customers, and a coupon anchors the product as cheap. Discount only to reward existing customers (upgrades, cross-sells) or in genuine seasonal windows; raise value with the offer instead. See [saas-offers.md](references/saas-offers.md).
+- **Discounting to acquire** — discount-askers churn at roughly 2× the rate of full-price customers, and a coupon anchors the product as cheap. Discount only to reward existing customers (upgrades, cross-sells) or in genuine seasonal windows; raise value with the offer instead. See saas offers.
 
 The voice throughout: opinionated but honest. Building offers well is not building them loud.
 

@@ -15,7 +15,7 @@ Analyse marketing pages and give actionable recommendations that lift conversion
 
 ## Routing
 
-Load the matching reference before recommending in its area: lead/contact/demo/quote form abandonment, fields, validation, and mobile forms go to [form.md](references/form.md) (field decisions, layouts, errors, trust, measurement, form experiments); experiment ideas by page type go to [experiments.md](references/experiments.md), with **ab-testing** for test design and measurement. Use the analysis below for initial diagnosis.
+Load the matching reference before recommending in its area: lead/contact/demo/quote form abandonment, fields, validation, and mobile forms go to form (field decisions, layouts, errors, trust, measurement, form experiments); experiment ideas by page type go to experiments, with **ab-testing** for test design and measurement. Use the analysis below for initial diagnosis.
 
 Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `product-marketing-context.md`) before asking. Identify page type (homepage, landing, pricing, feature, blog, about), primary conversion goal (signup, demo, purchase, subscribe, download, contact sales), and traffic context (organic, paid, email, social).
 
@@ -43,7 +43,7 @@ Quick wins to implement now (easy, likely immediate impact); high-impact changes
 
 Homepage: clear positioning for cold visitors, quick path to the commonest conversion, serving both ready-to-buy and still-researching. Landing page: message match with source, single CTA with navigation removed if possible, complete argument on one page. Pricing: clear plan comparison, recommended plan indicated, "which plan is right for me" anxiety answered. Feature page: feature connected to benefit, use cases and examples, clear path to try or buy. Blog post: contextual CTAs matching the topic, inline at natural stopping points.
 
-Experiment candidates: hero (headline, visual, CTA), trust-signal placement, pricing presentation, form optimisation, navigation and UX — comprehensive ideas in [references/experiments.md](references/experiments.md).
+Experiment candidates: hero (headline, visual, CTA), trust-signal placement, pricing presentation, form optimisation, navigation and UX — comprehensive ideas in experiments.
 
 ## Questions to ask
 
@@ -51,7 +51,7 @@ Current conversion rate and goal? Traffic sources? What follows this page in the
 
 ## Forms
 
-When enrichment controls the step after a lead form, use the [revops inbound-routing playbook](https://github.com/coreyhaines31/marketingskills/blob/main/skills/revops/references/inbound-routing.md): preserve valid submissions, bound the lookup wait, and provide a useful fallback when qualification is unknown. Detailed form guidance — field optimisation, multi-step forms, error handling, experiments — is in [references/form.md](references/form.md).
+When enrichment controls the step after a lead form, use the [revops inbound-routing playbook](https://github.com/coreyhaines31/marketingskills/blob/main/skills/revops/references/inbound-routing.md): preserve valid submissions, bound the lookup wait, and provide a useful fallback when qualification is unknown. Detailed form guidance — field optimisation, multi-step forms, error handling, experiments — is in form.
 
 ## Related skills
 

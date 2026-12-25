@@ -22,13 +22,13 @@ The table applies to calls made as a user. The browser hooks always are, because
 
 ## List saved dashboards
 
-```tsx
+`tsx
 import { useArtifactList } from "@openuidev/react-ui/cloud";
 
 const { artifacts, isLoading, error, hasMore, loadMore, refresh } = useArtifactList({
   filter: { kind: "dashboard" }, // also name, pinned, isOwner, limit
 });
-```
+`
 
 Each item has `id`, `name`, `kind`, `updatedAt`, `pinned` (by this user), `isOwner`, and `isEditable`; editors also get `shares`. The list holds the user's own dashboards and the ones shared with them: `isOwner: true` keeps only theirs, `false` only shared ones. Open one with `<LiveArtifactRenderer id={id} … />`. A dashboard joins the list as soon as its build starts, and shows there by itself once a renderer opens it. If the build fails, the dashboard is deleted and leaves the list on the next refresh. Pins are per user.
 
@@ -47,7 +47,7 @@ The actions update every list and renderer right away and revert if the request 
 
 A dashboard's owner, and users it's shared with to edit, can share it with a user (`{ type: "user", id }`, the id passed as `userId`) or a group (`{ type: "group", id }`: every user whose `groupIds` include it), at `view` or `edit` access. Groups are the app's own: OpenUI Cloud never stores who is in one, so it only knows a user's groups from what the app sends. Pass the user's groups as `groupIds` next to `userId` on the frontend token and in every server call, for example `{ userId: session.user.id, groupIds: session.user.teamIds }`. There's no "everyone" share: share with a group everyone is in.
 
-```tsx
+`tsx
 import { useArtifactShare, useArtifactShares, useArtifactUnshare } from "@openuidev/react-ui/cloud";
 
 const { shares, isLoading, error, refresh } = useArtifactShares(id);
@@ -56,7 +56,7 @@ const { unshare } = useArtifactUnshare();
 
 await share(id, { type: "group", id: "team:sales", access: "view" });
 await unshare(id, { type: "group", id: "team:sales" });
-```
+`
 
 - Sharing a dashboard shares its layout and queries, never the sharer's data. Data tools run with the viewer's own `context`, so each viewer sees their own data.
 - A user gets the highest access any of their shares gives, so an `edit` share to one of their groups beats a `view` share to them.
@@ -77,7 +77,7 @@ await unshare(id, { type: "group", id: "team:sales" });
 
 Use `openui.artifacts` where there's no browser: a route handler, a background job, an admin tool.
 
-```ts title="app/api/dashboards/route.ts"
+`ts title="app/api/dashboards/route.ts"
 import { openui } from "@/lib/openui";
 import { getSession } from "@/lib/auth"; // your session lookup
 
@@ -93,7 +93,7 @@ export async function GET(request: Request) {
   });
   return Response.json(page.data.map(({ id, name, updatedAt }) => ({ id, name, updatedAt })));
 }
-```
+`
 
 - `openui.artifacts` has `list`, `get`, `update`, `delete`, `pin`, `unpin`, `share`, and `unshare`.
 - **With `userId`** (and the user's `groupIds`), a call acts as that user and gets what their frontend token would. The client also sends its `appId`.

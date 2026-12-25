@@ -52,7 +52,7 @@ Test before deploying, monitor Search Console afterwards, and fix errors promptl
 | LocalBusiness | Local business pages | name, address |
 | Event | Events, webinars | name, startDate, location |
 
-Complete JSON-LD examples live in [references/schema-examples.md](references/schema-examples.md).
+Complete JSON-LD examples live in schema examples.
 
 ### Valid vocabulary is not the same as a live Google feature
 
@@ -85,7 +85,7 @@ Required: itemListElement, an array carrying position, name, and item for each c
 
 Combine them under `@graph`:
 
-```json
+`json
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -94,7 +94,7 @@ Combine them under `@graph`:
     { "@type": "BreadcrumbList", ... }
   ]
 }
-```
+`
 
 ## Validation and testing
 
@@ -120,12 +120,12 @@ The errors that come up again and again:
 
 The full JSON-LD in a code block:
 
-```json
+`json
 {
   "@context": "https://schema.org",
   "@type": "..."
 }
-```
+`
 
 Plus a testing checklist:
 

@@ -11,7 +11,7 @@ The essential PDF operations, using Python libraries and command-line tools. REF
 
 ## First steps
 
-```python
+`python
 from pypdf import PdfReader, PdfWriter
 
 # Open a PDF
@@ -22,13 +22,13 @@ print(f"Pages: {len(reader.pages)}")
 text = ""
 for page in reader.pages:
     text += page.extract_text()
-```
+`
 
 ## pypdf — everyday operations
 
 ### Merging several PDFs into one
 
-```python
+`python
 from pypdf import PdfWriter, PdfReader
 
 writer = PdfWriter()
@@ -39,33 +39,33 @@ for pdf_file in ["doc1.pdf", "doc2.pdf", "doc3.pdf"]:
 
 with open("merged.pdf", "wb") as output:
     writer.write(output)
-```
+`
 
 ### Splitting into one file per page
 
-```python
+`python
 reader = PdfReader("input.pdf")
 for i, page in enumerate(reader.pages):
     writer = PdfWriter()
     writer.add_page(page)
     with open(f"page_{i+1}.pdf", "wb") as output:
         writer.write(output)
-```
+`
 
 ### Reading metadata
 
-```python
+`python
 reader = PdfReader("document.pdf")
 meta = reader.metadata
 print(f"Title: {meta.title}")
 print(f"Author: {meta.author}")
 print(f"Subject: {meta.subject}")
 print(f"Creator: {meta.creator}")
-```
+`
 
 ### Rotating pages
 
-```python
+`python
 reader = PdfReader("input.pdf")
 writer = PdfWriter()
 
@@ -75,24 +75,24 @@ writer.add_page(page)
 
 with open("rotated.pdf", "wb") as output:
     writer.write(output)
-```
+`
 
 ## pdfplumber — text and tables
 
 ### Text, with layout respected
 
-```python
+`python
 import pdfplumber
 
 with pdfplumber.open("document.pdf") as pdf:
     for page in pdf.pages:
         text = page.extract_text()
         print(text)
-```
+`
 
 ### Tables
 
-```python
+`python
 with pdfplumber.open("document.pdf") as pdf:
     for i, page in enumerate(pdf.pages):
         tables = page.extract_tables()
@@ -100,11 +100,11 @@ with pdfplumber.open("document.pdf") as pdf:
             print(f"Table {j+1} on page {i+1}:")
             for row in table:
                 print(row)
-```
+`
 
 ### Tables into a spreadsheet
 
-```python
+`python
 import pandas as pd
 
 with pdfplumber.open("document.pdf") as pdf:
@@ -120,13 +120,13 @@ with pdfplumber.open("document.pdf") as pdf:
 if all_tables:
     combined_df = pd.concat(all_tables, ignore_index=True)
     combined_df.to_excel("extracted_tables.xlsx", index=False)
-```
+`
 
 ## reportlab — creating PDFs
 
 ### Drawing directly on a canvas
 
-```python
+`python
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
@@ -139,11 +139,11 @@ c.drawString(100, height - 120, "This is a PDF created with reportlab")
 c.line(100, height - 140, 400, height - 140)
 
 c.save()
-```
+`
 
 ### Flowing content over multiple pages
 
-```python
+`python
 from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet
@@ -164,7 +164,7 @@ story.append(Paragraph("Page 2", styles['Heading1']))
 story.append(Paragraph("Content for page 2", styles['Normal']))
 
 doc.build(story)
-```
+`
 
 ### Subscripts and superscripts — a real trap
 
@@ -172,7 +172,7 @@ doc.build(story)
 
 Use ReportLab's XML markup inside Paragraph objects instead:
 
-```python
+`python
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import getSampleStyleSheet
 
@@ -183,7 +183,7 @@ chemical = Paragraph("H<sub>2</sub>O", styles['Normal'])
 
 # Superscript via the <super> tag
 squared = Paragraph("x<super>2</super> + y<super>2</super>", styles['Normal'])
-```
+`
 
 For text drawn on a canvas rather than in a Paragraph, adjust the font size and position by hand instead of reaching for Unicode sub/superscripts.
 
@@ -191,7 +191,7 @@ For text drawn on a canvas rather than in a Paragraph, adjust the font size and 
 
 ### pdftotext (poppler-utils)
 
-```bash
+`bash
 # Plain text extraction
 pdftotext input.pdf output.txt
 
@@ -200,11 +200,11 @@ pdftotext -layout input.pdf output.txt
 
 # Only some pages
 pdftotext -f 1 -l 5 input.pdf output.txt  # pages 1-5
-```
+`
 
 ### qpdf
 
-```bash
+`bash
 # Merge
 qpdf --empty --pages file1.pdf file2.pdf -- merged.pdf
 
@@ -217,11 +217,11 @@ qpdf input.pdf output.pdf --rotate=+90:1  # page 1, by 90 degrees
 
 # Remove a password
 qpdf --password=YOURPASSWORD --decrypt input.pdf output.pdf
-```
+`
 
 ### pdftk, where available
 
-```bash
+`bash
 # Merge
 pdftk file1.pdf file2.pdf cat output merged.pdf
 
@@ -230,13 +230,13 @@ pdftk input.pdf burst
 
 # Rotate
 pdftk input.pdf rotate 1east output rotated.pdf
-```
+`
 
 ## Recipes for common jobs
 
 ### OCR over a scanned PDF
 
-```python
+`python
 # Requires: pip install pytesseract pdf2image
 import pytesseract
 from pdf2image import convert_from_path
@@ -252,11 +252,11 @@ for i, image in enumerate(images):
     text += "\n\n"
 
 print(text)
-```
+`
 
 ### Watermarking every page
 
-```python
+`python
 from pypdf import PdfReader, PdfWriter
 
 # The watermark page, created beforehand or loaded from a file
@@ -271,20 +271,20 @@ for page in reader.pages:
 
 with open("watermarked.pdf", "wb") as output:
     writer.write(output)
-```
+`
 
 ### Extracting embedded images
 
-```bash
+`bash
 # pdfimages comes with poppler-utils
 pdfimages -j input.pdf output_prefix
 
 # Produces output_prefix-000.jpg, output_prefix-001.jpg, and so on
-```
+`
 
 ### Password-protecting a PDF
 
-```python
+`python
 from pypdf import PdfReader, PdfWriter
 
 reader = PdfReader("input.pdf")
@@ -297,7 +297,7 @@ writer.encrypt("userpassword", "ownerpassword")
 
 with open("encrypted.pdf", "wb") as output:
     writer.write(output)
-```
+`
 
 ## Which tool for which job
 

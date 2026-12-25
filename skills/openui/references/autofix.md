@@ -19,37 +19,37 @@ Install `@openuidev/server` with the project's package manager.
 
 Without Gateway, the app sends the full OpenUI prompt itself:
 
-```ts
+`ts
 import { generateSystemPrompt } from "@openuidev/lang-core";
 import { library } from "@/lib/openui";
 import { promptOptions } from "@/lib/prompt-options";
 
 const systemPrompt = generateSystemPrompt({ library: library.toSpec(), promptOptions });
-```
+`
 
 ## Wrap the stream with `@openuidev/server`
 
 `createAutofix` comes from `@openuidev/server/openai` for the OpenAI SDK (Chat Completions) and from `@openuidev/server/vercel` for the Vercel AI SDK. Create it once:
 
-```ts
+`ts
 import { createAutofix } from "@openuidev/server/openai";
 import library from "@/lib/openui.spec.json";
 
 export const autofix = createAutofix({ apiKey: process.env.THESYS_API_KEY!, library });
-```
+`
 
 `stream()` passes the provider's events through. If the finished program is invalid, it inserts the repaired program before the stream ends.
 
-```ts
+`ts
 // OpenAI SDK route; the browser reads it with openAIAdapter()
 const source = await openai.chat.completions.create(
   { model: "gpt-5.5", messages: [{ role: "system", content: systemPrompt }, ...messages], stream: true },
   { signal: request.signal },
 );
 return autofix.completions.stream({ stream: source, messages, signal: request.signal }).toResponse();
-```
+`
 
-```ts
+`ts
 // Vercel AI SDK route; the browser reads it with useChat or vercelAIAdapter()
 import { streamText, toUIMessageStream } from "ai";
 import { createAutofix } from "@openuidev/server/vercel";
@@ -58,7 +58,7 @@ const result = streamText({ model, system: systemPrompt, messages, abortSignal: 
 return autofix.ai
   .stream({ stream: toUIMessageStream({ stream: result.stream }), signal: request.signal })
   .toResponse();
-```
+`
 
 - Consume either `chunks` or `toResponse()`, once.
 - `result` settles afterwards. It is `null` when no repair ran. Otherwise, persist `result.content`, not the joined stream text.
@@ -67,20 +67,20 @@ return autofix.ai
 
 For text that is already complete, use `fix()`:
 
-```ts
+`ts
 const result = await autofix.completions.fix({ generation, messages, signal });
 if (result.content !== null) {
   // "already_valid" or "fixed": render or store result.content
 } else {
   // "fix_failed": show the app's fallback; result.unfixedErrors lists the problems
 }
-```
+`
 
 ## Call the API directly
 
 For other stacks, parse first and call Autofix only when the finished program is invalid:
 
-```ts
+`ts
 import { createParser, type ParseResult } from "@openuidev/lang-core";
 
 function isValid({ root, meta }: ParseResult) {
@@ -89,7 +89,7 @@ function isValid({ root, meta }: ParseResult) {
 }
 
 const parsed = createParser(spec.schema, spec.root).parse(generation);
-```
+`
 
 Then `POST https://api.thesys.dev/v1/autofix`. It is OpenAI-compatible: an OpenAI client with base URL `https://api.thesys.dev/v1/autofix` posts to `/v1/autofix/chat/completions`, which works too. Send:
 

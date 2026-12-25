@@ -9,7 +9,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-The scripts sit in `scripts/` beside this file; run them as `python3 <skill-dir>/scripts/<name>.py`, with delivery templates in `templates/`. This file alone is enough to do a job: the table below routes the request, and `--help` on the script you are about to run is the cheapest complete flag list. A reference file costs as much as this one, so open one only for a question you actually have — `references/scripts.md` (every flag of all 42 scripts), `references/devices.md` (iPhone HDR, GoPro, DJI, screen recordings, Zoom), `references/gotchas.md` (the long form of the one-line rules at the end). Over MCP, `tools/list` shows only the core 12 by default; the other 30 from this table remain callable by name through `tools/call`, described by `contract --json`; set `FFMPEG_SKILL_MCP_FULL=1` for all 42.
+The scripts sit in `scripts/` beside this file; run them as `python3 <skill-dir>/scripts/<name>.py`, with delivery templates in `templates/`. This file alone is enough to do a job: the table below routes the request, and `--help` on the script you are about to run is the cheapest complete flag list. A reference file costs as much as this one, so open one only for a question you actually have — `scripts` (every flag of all 42 scripts), `devices` (iPhone HDR, GoPro, DJI, screen recordings, Zoom), `gotchas` (the long form of the one-line rules at the end). Over MCP, `tools/list` shows only the core 12 by default; the other 30 from this table remain callable by name through `tools/call`, described by `contract --json`; set `FFMPEG_SKILL_MCP_FULL=1` for all 42.
 
 Flags shared by every script: `--dry-run`; `--json` (output path, its probe, the commands run); `--json-brief` (status/output/verified plus a `summary` — prefer it on writing steps); `--fast` (preview quality); `--progress` (percent/ETA); `--timeout SECONDS` (`kind: timeout`, default 1800); `--overwrite` (step 7); `--plan FILE` (a dry run that `render.py FILE` executes later, refusing if an input changed). Re-encoding tools additionally take `--hw` (Apple Silicon GPU for big files; `FFMPEG_SKILL_HW=1` makes it the default, not for export), `--codec h264|hevc|av1|prores` and `--quality N`. Unset, SDR encodes x264 (`cut.py --keep-hevc` keeps an HEVC source HEVC) and HDR x265 Main10; `prores` needs `-o NAME.mov`, and `h264` refuses HDR (run `color.py --to-sdr` first).
 
@@ -159,7 +159,7 @@ Timestamp flags (`--start`, `--end`, `--at`, `--from`, `--duration`, `--offset`,
 
 ## Audio-only files
 
-Audio is a first-class input. `probe`, `cut`, `silence`, `loudness`, `audio`, `sync`, `check --platform podcast` and `render --template podcast` accept WAV, FLAC, MP3, M4A/AAC, OGG and Opus, with the output extension picking the format. Scripts needing a picture (`fit`, `caption`, `overlay`, `graphics`, `color`, `export`, `scenes`, `look`) refuse audio with "input has no video stream" — do not force a video wrapper. Recipes: `references/gotchas.md#audio-only-files`.
+Audio is a first-class input. `probe`, `cut`, `silence`, `loudness`, `audio`, `sync`, `check --platform podcast` and `render --template podcast` accept WAV, FLAC, MP3, M4A/AAC, OGG and Opus, with the output extension picking the format. Scripts needing a picture (`fit`, `caption`, `overlay`, `graphics`, `color`, `export`, `scenes`, `look`) refuse audio with "input has no video stream" — do not force a video wrapper. Recipes: `gotchas#audio-only-files`.
 
 ## Report format
 
@@ -167,35 +167,35 @@ Reply in the language the request is written in; subtitles in another language a
 
 Finish every job in this shape, numbers from `--json` or `probe.py`/`check.py`, not memory:
 
-```
+`
 Done: final.mp4 — 59.98 s, 1080x1920, 30 fps, H.264, AAC stereo, -14.1 LUFS
 Steps: cut 0:12-1:12 (lossless) -> fit 9:16 crop -> captions (pop, karaoke) -> loudness -14 -> export reels
 Check: reels — all 12 checks pass (verified: true)
 Look: final_sheet.png (captions inside the safe area, logo top-right)
 Notes: source was VFR, conformed to 30 fps; audio was mono, made stereo
-```
+`
 
 The same five lines for a Japanese request:
 
-```
+`
 Done: final.mp4 — 59.98 秒、1080x1920、30 fps、H.264、AAC ステレオ、-14.1 LUFS
 Steps: 0:12-1:12 をカット（無劣化）-> 9:16 にクロップ -> 字幕（ポップ、カラオケ）-> ラウドネス -14 -> Reels 書き出し
 Check: reels — 12 項目すべて合格（verified: true）
 Look: final_sheet.png（字幕はセーフエリア内、ロゴは右上）
 Notes: 元は VFR だったので 30 fps に揃えた。音声はモノラルだったのでステレオにした
-```
+`
 
 Keep it to those five lines plus anything the user must decide. Never report success without the output probe; never describe a fix you did not run.
 
 When a step fails, `Done:` becomes `Failed:` and the rest stays honest:
 
-```
+`
 Failed: color.py --lut grade.cube exited 1 — ffmpeg: "Unable to parse LUT file" (the .cube is not a valid LUT)
 Steps: probe -> color (failed); nothing written
 Check: nothing to verify
 Look: not needed
 Notes: send a valid .cube, or say if you want the clip left as is
-```
+`
 
 Those filler lines are sentences, not labels: the same report in Japanese ends `Check: 検証するものなし` / `Look: 不要`.
 
@@ -205,18 +205,18 @@ A failure's `--json` is `status: failed` plus `error.kind` and `error.message`; 
 
 ## Things that look right but are wrong
 
-One line each; open the linked `references/gotchas.md` section when the job sits in that area.
+One line each; open the linked `gotchas` section when the job sits in that area.
 
-- HDR (iPhone, HDR10) pushed through an SDR path goes flat; the scripts preserve HDR. `hdr: true` is a real PQ/HLG/DV signal; `bt2020_or_hdr: true` also covers BT.2020 SDR. → [#hdr-and-colour](references/gotchas.md#hdr-and-colour)
-- Log footage (S-Log/V-Log/C-Log) is tagged SDR and looks grey: `probe.py --analyze`, then `color.py --lut` first. → [#log-footage](references/gotchas.md#log-footage)
-- A `-c copy` cut can start on a wrong or frozen frame; `cut.py` re-encodes past a 0.5 s snap, so respect it; `--edit-list` hides an .mp4's pre-roll. → [#keyframe-cuts](references/gotchas.md#keyframe-cuts)
-- VFR phone and screen clips: re-encodes go CFR; `cut.py` re-encodes (`--vfr-guard sampled` limits that to measured VFR); odd rates take `fit.py --fps`. → [#variable-frame-rate](references/gotchas.md#variable-frame-rate)
-- Sync/multicam `confidence` under 0.3, or a huge offset, is suspect — check every camera. These align audio, never lip sync. → [#sync-multicam-and-drift](references/gotchas.md#sync-multicam-and-drift)
-- "Normalised" audio can still clip, so check true peak; ambience at -40 LUFS or below must never be raised to a speech target. → [#loudness-and-ambience](references/gotchas.md#loudness-and-ambience)
-- Captions burned before a crop or resize land off-frame; burned small then upscaled by `export.py`, they come out soft. → [#captions-fonts-and-text-order](references/gotchas.md#captions-fonts-and-text-order)
-- Colour emoji need `--emoji-assets DIR` (a PNG per glyph); without it they render monochrome, and that is reported. → [#emoji](references/gotchas.md#emoji)
-- Non-Latin text picks a font by script (`graphics.py` shapes Devanagari, Bengali, Tamil and Thai via libass; drawtext cannot); no font means a failed job. → [#fonts-by-script](references/gotchas.md#fonts-by-script)
-- `--fit crop` from 16:9 to 9:16 throws away 70% of the width; "60 seconds" by speed and by trim are different answers — say which, and why. → [#reframing-fps-and-duration](references/gotchas.md#reframing-fps-and-duration)
-- TikTok and Reels cover the bottom fifth and right column with their own UI; templates keep text out of those zones, and `look.py --safe tiktok` shows them. → [#platform-safe-zones](references/gotchas.md#platform-safe-zones)
-- `scenes.py --highlights` ranks by loudness (or duration), never meaning: check the sheet before trusting its picks. → [#highlights](references/gotchas.md#highlights)
-- CPU re-encodes use x264 `medium`; chain 3+ steps in one `render.py` project. → [#chaining-and-speed](references/gotchas.md#chaining-and-speed)
+- HDR (iPhone, HDR10) pushed through an SDR path goes flat; the scripts preserve HDR. `hdr: true` is a real PQ/HLG/DV signal; `bt2020_or_hdr: true` also covers BT.2020 SDR. → #hdr-and-colour
+- Log footage (S-Log/V-Log/C-Log) is tagged SDR and looks grey: `probe.py --analyze`, then `color.py --lut` first. → #log-footage
+- A `-c copy` cut can start on a wrong or frozen frame; `cut.py` re-encodes past a 0.5 s snap, so respect it; `--edit-list` hides an .mp4's pre-roll. → #keyframe-cuts
+- VFR phone and screen clips: re-encodes go CFR; `cut.py` re-encodes (`--vfr-guard sampled` limits that to measured VFR); odd rates take `fit.py --fps`. → #variable-frame-rate
+- Sync/multicam `confidence` under 0.3, or a huge offset, is suspect — check every camera. These align audio, never lip sync. → #sync-multicam-and-drift
+- "Normalised" audio can still clip, so check true peak; ambience at -40 LUFS or below must never be raised to a speech target. → #loudness-and-ambience
+- Captions burned before a crop or resize land off-frame; burned small then upscaled by `export.py`, they come out soft. → #captions-fonts-and-text-order
+- Colour emoji need `--emoji-assets DIR` (a PNG per glyph); without it they render monochrome, and that is reported. → #emoji
+- Non-Latin text picks a font by script (`graphics.py` shapes Devanagari, Bengali, Tamil and Thai via libass; drawtext cannot); no font means a failed job. → #fonts-by-script
+- `--fit crop` from 16:9 to 9:16 throws away 70% of the width; "60 seconds" by speed and by trim are different answers — say which, and why. → #reframing-fps-and-duration
+- TikTok and Reels cover the bottom fifth and right column with their own UI; templates keep text out of those zones, and `look.py --safe tiktok` shows them. → #platform-safe-zones
+- `scenes.py --highlights` ranks by loudness (or duration), never meaning: check the sheet before trusting its picks. → #highlights
+- CPU re-encodes use x264 `medium`; chain 3+ steps in one `render.py` project. → #chaining-and-speed

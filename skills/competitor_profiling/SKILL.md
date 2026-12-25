@@ -18,7 +18,7 @@ Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `
 
 ## Tool stacks
 
-Check active MCPs first. Primary stack: Firecrawl MCP for scraping plus DataForSEO MCP for SEO/market data — richer data, site mapping, structured extraction. Alternative: built-in WebFetch plus whatever SEO source is connected (Ahrefs, Semrush, Ubersuggest, similar). If Firecrawl/DataForSEO are missing but another SEO source exists, use the alternative; most cover the core fields. With no SEO source, mark those metrics unavailable — never estimate them — and proceed qualitatively. Full tool documentation, execution order, and error handling: [references/tool-reference.md](references/tool-reference.md).
+Check active MCPs first. Primary stack: Firecrawl MCP for scraping plus DataForSEO MCP for SEO/market data — richer data, site mapping, structured extraction. Alternative: built-in WebFetch plus whatever SEO source is connected (Ahrefs, Semrush, Ubersuggest, similar). If Firecrawl/DataForSEO are missing but another SEO source exists, use the alternative; most cover the core fields. With no SEO source, mark those metrics unavailable — never estimate them — and proceed qualitatively. Full tool documentation, execution order, and error handling: tool reference.
 
 ## Principles
 
@@ -32,7 +32,7 @@ Not observed is not absent: write "not observed on [pages checked], as of [date]
 
 Persist all raw scrape, SEO, and review data before synthesis, so it can be re-read or audited without re-running expensive calls:
 
-```text
+`text
 competitor-profiles/
 ├── raw/
 │   └── <competitor-slug>/
@@ -42,7 +42,7 @@ competitor-profiles/
 │           └── reviews/    one .md/.json per review source (g2.md, capterra.md, ...)
 ├── <competitor-slug>.md    final profile
 └── _summary.md             cross-competitor summary
-```
+`
 
 Slugs are lowercase and hyphenated; the date folder supports re-runs and diffing; always create it fresh, never overwrite a prior date. Save Firecrawl scrapes as raw markdown, DataForSEO responses as raw JSON, reviews as cleaned text or raw JSON. Each profile references its raw folder under Raw Data Sources.
 
@@ -50,7 +50,7 @@ Slugs are lowercase and hyphenated; the date folder supports re-runs and diffing
 
 ### Phase 1 — site scraping
 
-Without Firecrawl, substitute WebFetch throughout, skip site mapping, probe common paths manually (see the alternative stack in [references/tool-reference.md](references/tool-reference.md)), and fetch the homepage first — its navigation reveals real pricing/features/about paths.
+Without Firecrawl, substitute WebFetch throughout, skip site mapping, probe common paths manually (see the alternative stack in tool reference), and fetch the homepage first — its navigation reveals real pricing/features/about paths.
 
 Map the site with `firecrawl_map`, then prioritise homepage, pricing, features/product, about/company, blog top level, customers/case studies, integrations, and changelog. Scrape each with `firecrawl_scrape`, saving to `scrapes/<page-name>.md` before extracting.
 
@@ -60,7 +60,7 @@ Reviews (optional, high value): find G2, Capterra, Product Hunt, TrustRadius pag
 
 ### Phase 2 — SEO and market data
 
-Use DataForSEO, or the connected alternative (Ahrefs/Semrush/Ubersuggest — the reference maps Ubersuggest as a worked example), saving each raw response to `seo/<endpoint-name>.json` before parsing. `backlinks_summary` gives domain rank/authority, total backlinks, referring domains, spam score; `backlinks_referring_domains` gives top referring domains and acquisition patterns. `dataforseo_labs_google_ranked_keywords` gives total ranking keywords, top 3/10/100 counts, estimated organic traffic. `dataforseo_labs_google_domain_rank_overview` gives domain organic metrics, traffic value, top keywords. `dataforseo_labs_google_keywords_for_site` reveals targeted keywords and content gaps vs your site. `dataforseo_labs_google_competitors_domain` finds closest organic competitors and market overlap. `dataforseo_labs_google_relevant_pages` finds highest-traffic pages. Full tool list and example calls: [references/tool-reference.md](references/tool-reference.md).
+Use DataForSEO, or the connected alternative (Ahrefs/Semrush/Ubersuggest — the reference maps Ubersuggest as a worked example), saving each raw response to `seo/<endpoint-name>.json` before parsing. `backlinks_summary` gives domain rank/authority, total backlinks, referring domains, spam score; `backlinks_referring_domains` gives top referring domains and acquisition patterns. `dataforseo_labs_google_ranked_keywords` gives total ranking keywords, top 3/10/100 counts, estimated organic traffic. `dataforseo_labs_google_domain_rank_overview` gives domain organic metrics, traffic value, top keywords. `dataforseo_labs_google_keywords_for_site` reveals targeted keywords and content gaps vs your site. `dataforseo_labs_google_competitors_domain` finds closest organic competitors and market overlap. `dataforseo_labs_google_relevant_pages` finds highest-traffic pages. Full tool list and example calls: tool reference.
 
 ### Phase 3 — synthesis
 
@@ -68,7 +68,7 @@ Combine scraped content with SEO data, cross-referencing claims — a "10,000 cu
 
 ## Output
 
-One markdown file per competitor at `competitor-profiles/[competitor-name].md`; full templates in [references/templates.md](references/templates.md). Structure: title, URL, generated date, depth; At a Glance table (tagline, founded, headquarters, team size, funding, domain rank, estimated organic traffic, referring domains, organic keywords); Positioning & Messaging (value proposition, target audience, positioning angle, key themes with source pages); Product & Features (core capabilities, differentiators, integration count and top 5–10, direction signals); Pricing table by tier with inclusions, billing terms, free trial, quirks such as per-seat/usage/hidden costs; Customers & Social Proof (named customers, industries, case-study themes, G2/Capterra ratings with counts); SEO & Content Strategy (traffic, top-10 keywords, traffic value, top organic pages with keyword and estimated traffic, blog frequency, content types and focus, referring domains, top referring sites, link pattern); Strengths & Weaknesses with evidence sources; Competitive Implications for your product (where they are strong vs you, where you are strong vs them citing customer/win-loss/review evidence or labelled hypotheses, opportunities, threats); Raw Data Sources with scrape/pull dates.
+One markdown file per competitor at `competitor-profiles/[competitor-name].md`; full templates in templates. Structure: title, URL, generated date, depth; At a Glance table (tagline, founded, headquarters, team size, funding, domain rank, estimated organic traffic, referring domains, organic keywords); Positioning & Messaging (value proposition, target audience, positioning angle, key themes with source pages); Product & Features (core capabilities, differentiators, integration count and top 5–10, direction signals); Pricing table by tier with inclusions, billing terms, free trial, quirks such as per-seat/usage/hidden costs; Customers & Social Proof (named customers, industries, case-study themes, G2/Capterra ratings with counts); SEO & Content Strategy (traffic, top-10 keywords, traffic value, top organic pages with keyword and estimated traffic, blog frequency, content types and focus, referring domains, top referring sites, link pattern); Strengths & Weaknesses with evidence sources; Competitive Implications for your product (where they are strong vs you, where you are strong vs them citing customer/win-loss/review evidence or labelled hypotheses, opportunities, threats); Raw Data Sources with scrape/pull dates.
 
 Then `competitor-profiles/_summary.md`: landscape overview paragraph, side-by-side comparison table, positioning map (e.g. simple↔complex, cheap↔premium), 3–5 strategic takeaways, gaps and opportunities.
 

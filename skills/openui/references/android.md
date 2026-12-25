@@ -19,7 +19,7 @@ Use this when the app is native Android with Jetpack Compose. The OpenUI Kotlin 
 
 All are on Maven Central. Add `mavenCentral()` to the plugin repositories:
 
-```kotlin
+`kotlin
 // settings.gradle.kts
 pluginManagement {
     repositories {
@@ -34,17 +34,17 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-```
+`
 
-```kotlin
+`kotlin
 // build.gradle.kts (root)
 plugins {
     id("com.android.application") version "9.5.3" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
 }
-```
+`
 
-```kotlin
+`kotlin
 // app/build.gradle.kts
 plugins {
     id("com.android.application")
@@ -55,7 +55,7 @@ openui {
     library = "AppLibrary"                                  // the library openuiExportSpec writes
     specFile = rootProject.file("backend/openui-spec.json") // where it writes the spec
 }
-```
+`
 
 - Packages: `com.openui.annotations` (annotations), `com.openui.compose` (runtime), `com.openui.lang` (value types `OpenUIValue`, `OpenUIObject`, `OpenUIError`, `OpenUIErrorCode`).
 - With the plugin, add no KSP plugin and no `openui-compose` or `openui-ksp` dependency. Without it, apply KSP 2.3.14 and add `implementation("com.openui:openui-compose:1.3.0")`, `ksp("com.openui:openui-ksp:1.3.0")`, and `ksp("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21")` (your Kotlin version).
@@ -79,7 +79,7 @@ Generated names stay red in the IDE until the first build.
 
 A component's parameters, in order, are its props; `modifier: Modifier` is the only non-prop parameter. The KDoc summary (first paragraph) is the description the model reads. `@param` and `@property` text goes into the spec's JSON schema, not the prompt: put what the model must know ("from and to are airport codes such as DEL") in the summary or in `additionalRules` (section 7). Put each `@param` on its own line, or its text joins the summary.
 
-```kotlin
+`kotlin
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -116,7 +116,7 @@ fun Screen(title: String, children: OpenUIChildren, modifier: Modifier = Modifie
         children.forEach { it.Content() }
     }
 }
-```
+`
 
 | Kotlin | The model sees |
 | --- | --- |
@@ -140,7 +140,7 @@ fun Screen(title: String, children: OpenUIChildren, modifier: Modifier = Modifie
 
 ### Models and unions
 
-```kotlin
+`kotlin
 /** One series of a chart. values align with the chart's labels. */
 @OpenUIModel data class Series(val name: String, val values: List<Double>)
 
@@ -173,7 +173,7 @@ fun ListRow(leading: Leading, title: String, modifier: Modifier = Modifier) {
         Text(title)
     }
 }
-```
+`
 
 The prompt lists `Series(name: string, values: number[])`, `LineChart(labels: string[], series: Series[])`, and `ListRow(leading: string | {src: string, alt?: string} | FlightCard, title: string)`.
 
@@ -184,7 +184,7 @@ The prompt lists `Series(name: string, values: number[])`, `LineChart(labels: st
 
 ### Children
 
-```kotlin
+`kotlin
 @OpenUIComponent @Composable
 fun Section(title: String, children: OpenUIChildren, modifier: Modifier = Modifier) {
     Column(modifier) {
@@ -194,7 +194,7 @@ fun Section(title: String, children: OpenUIChildren, modifier: Modifier = Modifi
         }
     }
 }
-```
+`
 
 `child.typeName` names the component; `child.value` is a non-component item. `OpenUIValueContent(value)` renders an `OpenUIValue`. Children are keyed by position; do not re-key them by a prop.
 
@@ -207,16 +207,16 @@ Call an `OpenUIActionPlan?` from the control: `onBook?.invoke()`. Its steps (`@T
 
 A library action is a data class with a handler:
 
-```kotlin
+`kotlin
 /** Copy text to the clipboard. */
 @OpenUIAction data class CopyToClipboard(val text: String)
 
 val appActions: OpenUIActionHandlers = openUIActions { on(CopyToClipboardAction) { clipboard.setText(AnnotatedString(it.text)) } }   // a ClipboardManager
-```
+`
 
 A handled action skips `onAction`. Everything else arrives as an `OpenUIActionEvent`:
 
-```kotlin
+`kotlin
 onAction = { event ->
     when (event) {
         is OpenUIActionEvent.ContinueConversation ->
@@ -225,7 +225,7 @@ onAction = { event ->
         is OpenUIActionEvent.Custom -> log(event.name, event.params)
     }
 }
-```
+`
 
 - `ContinueConversation(message, context, formName, formState, item)`: send `message` as the next user turn with `context` and `formState`. `context` is the second argument of `@ToAssistant("Book this flight", {id: f.id})`, the only record of which item was pressed. Write the turn as `message`, then `Context: <context JSON>` and `Form state: <formState JSON>` on their own lines when present.
 - The renderer opens no link: open `OpenUrl` (http and https only) in `onAction`.
@@ -234,7 +234,7 @@ onAction = { event ->
 
 A field takes `name`, `rules: OpenUIRules? = null`, and a binding, and calls `rememberOpenUIField`, which returns an `OpenUIField<T>` (`value`, `error`, `enabled`, `focusChanged(focused)`, `validate()`). Read and write only the field, never the raw binding:
 
-```kotlin
+`kotlin
 /** Passenger email. */
 @OpenUIComponent @Composable
 fun EmailField(name: String, rules: OpenUIRules? = null, value: OpenUIBinding<String?>, modifier: Modifier = Modifier) {
@@ -247,7 +247,7 @@ fun EmailField(name: String, rules: OpenUIRules? = null, value: OpenUIBinding<St
         supportingText = field.error?.let { { Text(it) } },
     )
 }
-```
+`
 
 - Rules: `required`, `email`, `url`, `numeric`, `min`, `max`, `minLength`, `maxLength`, `pattern`.
 - Pass every focus event; blur validates. Choice controls call `field.validate()` after each pick. One `rememberOpenUIField` per field.
@@ -256,7 +256,7 @@ fun EmailField(name: String, rules: OpenUIRules? = null, value: OpenUIBinding<St
 
 Material owns `Button`, so name the functions differently and give the model the usual names with `@OpenUIName`. The handle follows the function name: register `AppFormComponent` and `AppButtonComponent`.
 
-```kotlin
+`kotlin
 /** A form. Put its fields and its submit Button in children. */
 @OpenUIName("Form")
 @OpenUIComponent @Composable
@@ -277,13 +277,13 @@ fun AppButton(label: String, action: OpenUIActionPlan? = null, modifier: Modifie
         enabled = !LocalOpenUIIsStreaming.current,
     ) { Text(label) }
 }
-```
+`
 
 The model writes `root = Form("booking", [EmailField("email", {required: true, email: true}), Button("Book", Action([@ToAssistant("Book it")]))])`. A press validates the fields, then reaches `onAction` as `ContinueConversation` with `formName` `"booking"` and the fields in `formState`.
 
 ## 5. Functions and tools
 
-```kotlin
+`kotlin
 /** Format an amount with its currency code. */
 @OpenUIFunction fun formatPrice(amount: Double, currency: String = "EUR"): String = "$currency $amount"
 
@@ -293,7 +293,7 @@ data class Flight(val id: String, val from: String, val to: String, val price: D
 @OpenUITool data class SearchFlights(val from: String, val to: String, val date: String? = null) : OpenUITool.Returns<List<Flight>>
 
 val appTools = openUITools { on(SearchFlightsTool) { args -> api.searchFlights(args.from, args.to, args.date) } }
-```
+`
 
 - A function is pure, synchronous, and top-level. A throw gives a null result and a `runtime-error`.
 - The tool name is the class name in snake_case (`search_flights`) or `@OpenUIName`. `Returns<Unit>` has no result. Argument and result types are plain data classes, not `@OpenUIModel`s.
@@ -303,7 +303,7 @@ val appTools = openUITools { on(SearchFlightsTool) { args -> api.searchFlights(a
 
 ## 6. Assemble the library
 
-```kotlin
+`kotlin
 val AppLibrary = OpenUILibrary(
     root = ScreenComponent,
     components = listOf(ScreenComponent, FlightCardComponent, EmailFieldComponent, AppFormComponent, AppButtonComponent),
@@ -312,7 +312,7 @@ val AppLibrary = OpenUILibrary(
     actions = listOf(CopyToClipboardAction),
     tools = listOf(SearchFlightsTool),
 )
-```
+`
 
 - Or everything the module declares, in source order: `OpenUILibrary(AppOpenUI, root = ScreenComponent)`.
 - Register generated values only (`FlightCardComponent`, not `::FlightCard`). Build it once, as a top-level `val`.
@@ -323,15 +323,15 @@ val AppLibrary = OpenUILibrary(
 
 `openuiExportSpec` loads the file that declares `AppLibrary` on the JVM, not on Android: keep `val AppLibrary` in its own file (`AppLibrary.kt`) with no Android-only declarations, or the export fails with `NoClassDefFoundError: android/...`.
 
-```sh
+`sh
 ./gradlew openuiExportSpec
-```
+`
 
 It writes the file `openui { specFile }` names; without it, `app/build/openui/openui-spec.json`. `-Popenui.specFile=<path>` (relative to the root project) overrides it for one run. `-Popenui.variant=<variant>` picks the Android variant. Export again after every component change. In code, the same JSON is `library.specJson`.
 
 The spec is lang-core's `LibrarySpec` plus `tools`. Build the prompt with `@openuidev/lang-core`:
 
-```ts
+`ts
 import { readFileSync } from "node:fs";
 import { generateSystemPrompt } from "@openuidev/lang-core";
 
@@ -358,7 +358,7 @@ confirm = Button("Confirm booking", @ToAssistant("Confirm booking for BA-304"))`
     ],
   },
 });
-```
+`
 
 - Always pass examples and `additionalRules`. With tools, the prompt's `## Forms` and `## Interactive Filters` sections use react-ui's `FormControl`, `Input`, `Select`, and `Form(name, button, [fields])`; the rule above, naming your own field components, keeps the model off them.
 - A library with `OpenUIBinding` props and no tools needs `bindings: true` in `promptOptions`, and an example that declares a `$variable`.
@@ -373,7 +373,7 @@ confirm = Button("Confirm booking", @ToAssistant("Confirm booking for BA-304"))`
 
 One `OpenUIView` per assistant message. Pass the whole text so far on every chunk, and `isStreaming = false` when the reply ends; queries then run and errors are reported. The app owns the transport, for example a ViewModel reading SSE with OkHttp:
 
-```kotlin
+`kotlin
 data class ChatMessage(val id: String, val text: String, val isStreaming: Boolean, val savedState: String? = null)
 
 class ChatViewModel(private val http: OkHttpClient) : ViewModel() {
@@ -428,26 +428,26 @@ fun AssistantMessage(message: ChatMessage, vm: ChatViewModel) {
 }
 
 LazyColumn { items(messages, key = { it.id }) { AssistantMessage(it, vm) } }
-```
+`
 
 Reaching a local backend: the emulator reaches the host at `10.0.2.2`; on a device, run `adb reverse tcp:3000 tcp:3000` and use `localhost`. Declare the `INTERNET` permission. With targetSdk 37, reaching `10.0.2.2` or a LAN address needs the `ACCESS_LOCAL_NETWORK` permission, declared and requested at run time; `adb reverse` with `localhost` avoids it. Allow cleartext HTTP in debug builds only with `app/src/debug/AndroidManifest.xml`:
 
-```xml
+`xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:usesCleartextTraffic="true" />
 </manifest>
-```
+`
 
 ### Loading and failure UI
 
 The trailing lambda's receiver is `OpenUIViewScope`; `query` is an `OpenUIQueryState` (`isLoading`, `errors`, `isRetrying`, `retry()`):
 
-```kotlin
+`kotlin
 OpenUIView(message.text, message.isStreaming, AppLibrary) {
     Content()
     if (query.errors.isNotEmpty()) Button(onClick = query::retry) { Text(if (query.isRetrying) "Retrying" else "Retry") }
 }
-```
+`
 
 `Content()` is dimmed while a query loads and hidden after one fails. `DefaultContent()` is the default: a spinner while loading, defaults after a failure. Inside a component, `LocalOpenUIQuery.current` gives the same state.
 
@@ -462,11 +462,11 @@ OpenUIView(message.text, message.isStreaming, AppLibrary) {
 
 `onError(list)` fires after streaming and whenever the list changes; judge by the last call. Each `OpenUIError` has `code`, `message`, `hint`, `source`, `statementId`, `component`, `path`, `toolName`, and `severity`. Log `code.wire` (`type-mismatch`), not `code` (`TypeMismatch`). Send errors to the model to repair the reply, or log them:
 
-```kotlin
+`kotlin
 onError = { errors ->
     errors.forEach { Log.w("OpenUI", "${it.code.wire} ${it.statementId ?: "-"}: ${it.message} ${it.hint ?: ""}") }
 }
-```
+`
 
 ## Diagnostics and what to write instead
 
@@ -511,7 +511,7 @@ At run time:
 
 ### Test a view with Robolectric
 
-```kotlin
+`kotlin
 // app/build.gradle.kts
 android {
     testOptions { unitTests.isIncludeAndroidResources = true }
@@ -523,11 +523,11 @@ dependencies {
     testImplementation("androidx.compose.ui:ui-test-junit4:1.12.1")
     debugImplementation("androidx.compose.ui:ui-test-manifest:1.12.1")
 }
-```
+`
 
 Put `sdk=36` in `app/src/test/resources/robolectric.properties`: Robolectric 4.18 has no SDK 37.
 
-```kotlin
+`kotlin
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 
 @RunWith(AndroidJUnit4::class)
@@ -560,7 +560,7 @@ class RenderTest {
         rule.onNodeWithTag("input-name").assertTextContains("Ada")
     }
 }
-```
+`
 
 Wait with `rule.waitUntil` for anything a query, tool, or action produces.
 

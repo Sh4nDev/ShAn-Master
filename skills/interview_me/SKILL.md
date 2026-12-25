@@ -41,10 +41,10 @@ A live, responsive user is required. **Never invoke this in non-interactive cont
 
 Before asking anything, write your current best read of the want in **one sentence**, with an honest confidence number (0–100%):
 
-```
+`
 HYPOTHESIS: You want a way to answer "how are we doing?" in standup, and "dashboard" was the convention that came to mind.
 CONFIDENCE: ~30% — missing: who it's for, what "metrics" means in context, and what success looks like
-```
+`
 
 The number forces honesty: a high number you can't back by predicting the user's reactions to your next three questions is a wrong number. Start at the confidence you can defend.
 
@@ -54,10 +54,10 @@ Below ~70%, append a brief reason on the same line — what remains unresolved o
 
 Format:
 
-```
+`
 Q: <one focused question>
 GUESS: <your hypothesis for the answer, with the reasoning that produced it>
-```
+`
 
 Then wait for the reaction before the next question.
 
@@ -95,7 +95,7 @@ That one question often does more work than the previous five.
 
 At high confidence, write back what you now think the user wants. Keep it tight (5–8 lines), use their language where possible, and structure it for line-by-line confirmation or correction:
 
-```
+`
 Here's what I now think you want:
 
 - Outcome:      <one line>
@@ -106,7 +106,7 @@ Here's what I now think you want:
 - Out of scope: <one line — what we're explicitly not doing>
 
 Yes / no / refine?
-```
+`
 
 "Out of scope" is non-negotiable: half of misalignment is silent disagreement about what is *not* being built.
 
@@ -151,16 +151,16 @@ A short before-and-after.
 
 **Without `interview-me`:**
 
-```
+`
 User:  build me a dashboard for our metrics
 Agent: <starts proposing chart libraries and layouts>
-```
+`
 
 Assumed without being stated: who it's for, what metrics, what "for our team" means, what success looks like. Every assumption is a place the user can later say "that's not what I meant."
 
 **With `interview-me`:**
 
-```
+`
 User: build me a dashboard for our metrics
 
 Agent:
@@ -181,7 +181,7 @@ GUESS: the second one. You have a list of experiments somewhere, but their resul
 User: First one actually. I literally don't have a list. They're spread across different docs.
 
 Agent: <continues>
-```
+`
 
 Two questions in, the real ask is not "a dashboard" but "a list" — a different artifact, scope, and body of work. The dashboard would have been wrong.
 

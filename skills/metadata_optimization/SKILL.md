@@ -69,10 +69,10 @@ Pack maximum coverage into 100 characters:
 
 Output shape:
 
-```
+`
 keyword1,keyword2,keyword3,keyword4,...
 Characters used: [X]/100
-```
+`
 
 ### Description on iOS — pure conversion
 

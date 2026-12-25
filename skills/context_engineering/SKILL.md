@@ -21,7 +21,7 @@ Agent output quality turns, more than on anything else, on context: the right in
 
 ## Layers of context, persistent to transient
 
-```
+`
 ┌─────────────────────────────────────┐
 │  1. Rules Files (CLAUDE.md, etc.)   │ ← Always loaded, project-wide
 ├─────────────────────────────────────┤
@@ -33,14 +33,14 @@ Agent output quality turns, more than on anything else, on context: the right in
 ├─────────────────────────────────────┤
 │  5. Conversation History             │ ← Accumulates, compacts
 └─────────────────────────────────────┘
-```
+`
 
 ### Layer 1: rules files
 
 A rules file persists across sessions, which makes it the highest-leverage context available.
 
 **CLAUDE.md** (for Claude Code):
-```markdown
+`markdown
 # Project: [Name]
 
 ## Tech Stack
@@ -69,7 +69,7 @@ A rules file persists across sessions, which makes it the highest-leverage conte
 
 ## Patterns
 [One short example of a well-written component in your style]
-```
+`
 
 **Equivalents in other tools:**
 - `.cursorrules` or `.cursor/rules/*.md` (Cursor)
@@ -142,7 +142,7 @@ An external harness may automate exit and restart between these boundaries. That
 
 At session start, hand over everything needed in one structured block:
 
-```
+`
 PROJECT CONTEXT:
 - We're building [X] using [tech stack]
 - The relevant spec section is: [spec excerpt]
@@ -150,13 +150,13 @@ PROJECT CONTEXT:
 - Files involved: [list with brief descriptions]
 - Related patterns: [pointer to an example file]
 - Known gotchas: [list of things to watch out for]
-```
+`
 
 ### The selective include
 
 Only what the current task needs:
 
-```
+`
 TASK: Add email validation to the registration endpoint
 
 RELEVANT FILES:
@@ -169,13 +169,13 @@ PATTERN TO FOLLOW:
 
 CONSTRAINT:
 - Must use the existing ValidationError class, not throw raw errors
-```
+`
 
 ### The hierarchical summary
 
 Large projects keep a summary index:
 
-```markdown
+`markdown
 # Project Map
 
 ## Authentication (src/auth/)
@@ -191,7 +191,7 @@ Pattern: Optimistic updates via WebSocket, server reconciliation
 ## Shared (src/lib/)
 Validation, error handling, database utilities.
 Key files: validation.ts, errors.ts, db.ts
-```
+`
 
 Load only the section for the area being worked on.
 
@@ -221,11 +221,11 @@ The window is a working desk, not a filing cabinet. Conversation history, tool o
 
 Summarising beats deleting. A long stretch of exploration reduces to one sentence carrying the conclusion:
 
-```
+`
 Before: [8 messages debugging a failing import — various attempts, error logs, dead ends]
 After:  "Import issue traced to a circular dependency in src/lib/db.ts —
          resolved by moving the shared type to src/types/index.ts."
-```
+`
 
 The detail goes; the decision stays. If the detail matters later, the summary is a breadcrumb for re-investigation.
 
@@ -233,10 +233,10 @@ The detail goes; the decision stays. If the detail matters later, the summary is
 
 The most task-critical content goes **last**. Models recall the start and end of the window more reliably than the middle (the lost-in-the-middle effect — Liu et al., 2023), so stable rules and specs sit at the start and active task material last, nearest the generation point:
 
-```
+`
 ← session start                              generation point →
 [background: rules, specs, architecture]  [working: current file, error, task]
-```
+`
 
 ## MCP integrations
 
@@ -256,14 +256,14 @@ Ambiguity arrives even with good context; how it is handled decides outcome qual
 
 ### When context conflicts
 
-```
+`
 Spec says:         "Use REST for all endpoints"
 Existing code has: GraphQL for the user profile query
-```
+`
 
 Never silently pick one reading. Surface it:
 
-```
+`
 CONFUSION:
 The spec calls for REST endpoints, but the existing codebase uses GraphQL
 for user queries (src/graphql/user.ts).
@@ -274,7 +274,7 @@ B) Follow existing patterns — use GraphQL, update the spec
 C) Ask — this seems like an intentional decision I shouldn't override
 
 → Which approach should I take?
-```
+`
 
 ### When requirements are incomplete
 
@@ -284,7 +284,7 @@ If the spec doesn't cover a case you need to implement:
 2. With no precedent, **stop and ask**.
 3. Don't invent requirements — that is the human's job.
 
-```
+`
 MISSING REQUIREMENT:
 The spec defines task creation but doesn't specify what happens
 when a user creates a task with a duplicate title.
@@ -295,19 +295,19 @@ B) Reject with validation error (strictest)
 C) Append a number suffix like "Task (2)" (most user-friendly)
 
 → Which behavior do you want?
-```
+`
 
 ### The inline planning pattern
 
 Multi-step tasks get a lightweight plan before execution:
 
-```
+`
 PLAN:
 1. Add Zod schema for task creation — validates title (required) and description (optional)
 2. Wire schema into POST /api/tasks route handler
 3. Add test for validation error response
 → Executing unless you redirect.
-```
+`
 
 Wrong directions get caught before anything is built on them: a 30-second investment against 30-minute rework.
 

@@ -68,7 +68,7 @@ Record **every** cited domain in each answer that cites you, not just your own, 
 
 ## Deliverable: `GEO-MEASUREMENT-PANEL.md`
 
-```markdown
+`markdown
 # AI Visibility Panel: [Domain]
 
 **Panel Version:** [vN — prompts frozen at definition]
@@ -97,7 +97,7 @@ Record **every** cited domain in each answer that cites you, not just your own, 
 - Raw counts are NOT reported as performance; share-of-citation is the metric (SparkToro).
 - Position-1 citations carry ~4-5x position-5 CTR (⚠️ single vendor source).
 - Trends require 3+ consecutive runs before action.
-```
+`
 
 ## Neighbouring skills
 

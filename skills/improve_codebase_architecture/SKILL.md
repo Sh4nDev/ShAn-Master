@@ -57,7 +57,7 @@ Close the report with a **Top recommendation** section naming the candidate you 
 
 **When a candidate contradicts an ADR**, surface it only if the friction is serious enough to justify revisiting that decision, and mark it plainly on the card — for example a warning callout reading _"contradicts ADR-0007, but worth reopening because…"_. Do not catalogue every theoretical refactor an ADR happens to forbid.
 
-See [HTML-REPORT.md](HTML-REPORT.md) for the full scaffold, diagram patterns, and styling guidance.
+See HTML REPORT for the full scaffold, diagram patterns, and styling guidance.
 
 Do not propose interfaces at this stage. Once the file is written, ask the user: "Which of these would you like to explore?"
 

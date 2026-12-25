@@ -66,7 +66,7 @@ Whisper models are served in none of the three regions; use Nova or Flux STT the
 
 ## How the APIs fit together
 
-```
+`
                    ┌──────────────────────────────┐
                    │       api.deepgram.com        │
                    └──────────────────────────────┘
@@ -86,11 +86,11 @@ Whisper models are served in none of the three regions; use Nova or Flux STT the
                    WebSocket only
                    audio ──▶ STT ──▶ LLM ──▶ TTS ──▶ audio
                    (Deepgram orchestrates the full pipeline)
-```
+`
 
 ## Which API should I use?
 
-```
+`
 Audio → text (transcription)?
 ├─ General-purpose transcription (captions, batch, call logs, live streams with custom turn logic)
 │  └─ Nova models via /v1/listen
@@ -119,7 +119,7 @@ Full conversational voice agent (audio in, audio out)?
 Analyze text for insights?
 └─ REST POST /v1/read
    (summaries, sentiment, topics, intents)
-```
+`
 
 ## Speech-to-text: Nova (`/v1/listen`) versus Flux STT (`/v2/listen`)
 
@@ -191,16 +191,16 @@ Migrating from Aura? See [Migrating from Aura to Flux TTS](https://developers.de
 
 | Domain | REST | WebSocket | Reference |
 |--------|------|-----------|-----------|
-| Listen v1 — STT, Nova models | `POST /v1/listen` | `wss://api.deepgram.com/v1/listen` | [listen.md](references/listen.md) |
-| Listen v2 — STT, Flux STT (conversational) | — | `wss://api.deepgram.com/v2/listen` | [listen.md](references/listen.md) |
-| Speak v1 — TTS, Aura models | `POST /v1/speak` | `wss://api.deepgram.com/v1/speak` | [speak.md](references/speak.md) |
-| Speak v2 — TTS, Flux TTS (turn-based) | `POST /v2/speak` | `wss://api.deepgram.com/v2/speak` | [speak.md](references/speak.md) |
-| Voice Agent | `GET agent.deepgram.com/v1/agent/settings/think/models`; reusable agent configurations at `/v1/projects/{project_id}/agents` (`GET`, `POST`) and `/v1/projects/{project_id}/agents/{agent_id}` (`GET`, `PUT`, `DELETE`); agent variables at `/v1/projects/{project_id}/agent-variables` (`GET`, `POST`) and `/v1/projects/{project_id}/agent-variables/{variable_id}` (`GET`, `PATCH`, `DELETE`) | `wss://agent.deepgram.com/v1/agent/converse` | [agent.md](references/agent.md) |
-| Read (Intelligence) | `POST /v1/read` | — | [read.md](references/read.md) |
-| Models | `GET /v1/models`, `GET /v1/models/{model_id}`, `GET /v1/projects/{project_id}/models`, `GET /v1/projects/{project_id}/models/{model_id}`; `include_outdated=true` on either list call also returns non-latest model versions | none | [models.md](references/models.md) |
-| Projects | `/v1/projects/*` | — | [projects.md](references/projects.md) |
-| Auth | `POST /v1/auth/grant` | — | [auth.md](references/auth.md) |
-| Self-Hosted | `/v1/projects/*/self-hosted/*` | — | [self-hosted.md](references/self-hosted.md) |
+| Listen v1 — STT, Nova models | `POST /v1/listen` | `wss://api.deepgram.com/v1/listen` | listen |
+| Listen v2 — STT, Flux STT (conversational) | — | `wss://api.deepgram.com/v2/listen` | listen |
+| Speak v1 — TTS, Aura models | `POST /v1/speak` | `wss://api.deepgram.com/v1/speak` | speak |
+| Speak v2 — TTS, Flux TTS (turn-based) | `POST /v2/speak` | `wss://api.deepgram.com/v2/speak` | speak |
+| Voice Agent | `GET agent.deepgram.com/v1/agent/settings/think/models`; reusable agent configurations at `/v1/projects/{project_id}/agents` (`GET`, `POST`) and `/v1/projects/{project_id}/agents/{agent_id}` (`GET`, `PUT`, `DELETE`); agent variables at `/v1/projects/{project_id}/agent-variables` (`GET`, `POST`) and `/v1/projects/{project_id}/agent-variables/{variable_id}` (`GET`, `PATCH`, `DELETE`) | `wss://agent.deepgram.com/v1/agent/converse` | agent |
+| Read (Intelligence) | `POST /v1/read` | — | read |
+| Models | `GET /v1/models`, `GET /v1/models/{model_id}`, `GET /v1/projects/{project_id}/models`, `GET /v1/projects/{project_id}/models/{model_id}`; `include_outdated=true` on either list call also returns non-latest model versions | none | models |
+| Projects | `/v1/projects/*` | — | projects |
+| Auth | `POST /v1/auth/grant` | — | auth |
+| Self-Hosted | `/v1/projects/*/self-hosted/*` | — | self hosted |
 
 ## Mistakes to avoid
 
@@ -233,9 +233,9 @@ Migrating from Aura? See [Migrating from Aura to Flux TTS](https://developers.de
 13. **Send `Settings` before any audio.** The agent ignores everything until it receives and acknowledges the Settings configuration; message ordering is strictly required.
 14. **`agent.speak.provider.version` selects the TTS family — and omitting `agent.speak` now yields Flux TTS.** Set `version` to `v2` for Flux TTS or `v1` for Aura; specifying a provider while omitting `version` defaults to `v1`. Omit `agent.speak` entirely and the agent defaults to Flux TTS with the `flux-kit-en` voice. Switch families by changing `version` and `model` together — a `flux-*` model under `v1`, or an `aura-*` model under `v2`, is invalid:
 
-```json
+`json
     { "agent": { "speak": { "provider": { "type": "deepgram", "version": "v2", "model": "flux-alexis-en" } } } }
-    ```
+    `
 
 15. **`GET /v1/agent/settings/think/models` lives on `agent.deepgram.com`, not `api.deepgram.com`.** The list of LLMs nameable in `agent.think.provider` returns **404 on `api.deepgram.com`** and 200 on `agent.deepgram.com` — same key, same path, different host, so a client with one hardcoded base URL silently gets a 404 that looks like a missing feature. The three regional `api.*` hosts serve it too.
 
@@ -244,13 +244,13 @@ Migrating from Aura? See [Migrating from Aura to Flux TTS](https://developers.de
 16. **Use `/v2/listen` with a `flux-general-*` model.** Two are served: `flux-general-en` (English) and `flux-general-multi` (multilingual, and the only model accepting `language_hint` / `language_hints`). `/v1/listen` does not support Flux STT, and `model=flux` alone is not valid. Leave out `language` and `encoding` parameters for containerised audio.
 17. **`Configure` updates EOT thresholds, keyterms, language hints and `numerals` mid-session.** Unlike `/v1/listen`, Flux STT reconfigures live after connecting — no reconnect to change turn-detection sensitivity, boost new keyterms, re-bias language detection (`language_hints`, `flux-general-multi` only), or switch `numerals` on for a PIN or order number:
 
-```json
+`json
     { "type": "Configure", "thresholds": { "eot_threshold": 0.8, "eot_timeout_ms": 3000 }, "keyterms": ["Deepgram"] }
-    ```
+    `
 
 The server replies `ConfigureSuccess`, echoing the full active configuration including `numerals` rather than only the fields sent, or `ConfigureFailure` with `code` and `description` identifying the rejected configuration. Omitted threshold fields keep their current values.
 
-18. **`ForceEndTurn` outside a turn is a `Warning`, not an error, and the socket stays open.** Sending `{"type":"ForceEndTurn"}` with no turn in progress returns `{"type":"Warning","code":"FORCE_END_TURN_NO_ACTIVE_TURN","description":"Received ForceEndTurn while no turn was active; the request was ignored."}` and the connection continues; do not treat it as fatal or reconnect. `references/listen.md` shows the message shape (`ListenV2Warning`: `code`, `description`, `request_id`, `sequence_id`), where `code` is a free string, so individual codes such as `FORCE_END_TURN_NO_ACTIVE_TURN` come from the [Force End Turn](https://developers.deepgram.com/docs/flux/force-end-turn) docs. When `ForceEndTurn` does land mid-turn, the resulting `TurnInfo` carries `event: "EndOfTurn"` with `trigger: "manual"`. `trigger` is `model` | `manual` | `timeout`, appears on `EndOfTurn` and nowhere else, and is an open enum — tolerate unrecognised values.
+18. **`ForceEndTurn` outside a turn is a `Warning`, not an error, and the socket stays open.** Sending `{"type":"ForceEndTurn"}` with no turn in progress returns `{"type":"Warning","code":"FORCE_END_TURN_NO_ACTIVE_TURN","description":"Received ForceEndTurn while no turn was active; the request was ignored."}` and the connection continues; do not treat it as fatal or reconnect. `listen` shows the message shape (`ListenV2Warning`: `code`, `description`, `request_id`, `sequence_id`), where `code` is a free string, so individual codes such as `FORCE_END_TURN_NO_ACTIVE_TURN` come from the [Force End Turn](https://developers.deepgram.com/docs/flux/force-end-turn) docs. When `ForceEndTurn` does land mid-turn, the resulting `TurnInfo` carries `event: "EndOfTurn"` with `trigger: "manual"`. `trigger` is `model` | `manual` | `timeout`, appears on `EndOfTurn` and nowhere else, and is an open enum — tolerate unrecognised values.
 
 ### Nova diarization (`/v1/listen`)
 
@@ -269,7 +269,7 @@ The server replies `ConfigureSuccess`, echoing the full active configuration inc
 
 This `api` skill covers the product contracts — endpoints, query parameters, message shapes — identical across SDKs. For **language-idiomatic code** (imports, async patterns, builder APIs, common errors), install the SDK-specific skills. Each Deepgram SDK publishes 7 product skills named `deepgram-{lang}-{product}` (for example `deepgram-python-speech-to-text`, `deepgram-js-voice-agent`); the `deepgram-{lang}-` prefix avoids collisions when installing from several SDKs.
 
-```bash
+`bash
 # Install all skills from a specific SDK
 npx skills add deepgram/deepgram-python-sdk     # Python
 npx skills add deepgram/deepgram-js-sdk         # JavaScript / TypeScript
@@ -281,7 +281,7 @@ npx skills add deepgram/deepgram-dotnet-sdk     # C# / .NET
 # Or install a specific product skill from one SDK (note the deepgram-{lang}- prefix)
 npx skills add deepgram/deepgram-python-sdk --skill deepgram-python-speech-to-text
 npx skills add deepgram/deepgram-js-sdk     --skill deepgram-js-voice-agent
-```
+`
 
 Swift and Kotlin SDK skills are unlisted because those repositories are not public and `npx skills add` cannot reach them. For browser work, open the `browser-agent` skill, covering the four Browser Agent SDK packages on npm (`@deepgram/agents`, `@deepgram/react`, `@deepgram/ui`, `@deepgram/agents-widget`).
 

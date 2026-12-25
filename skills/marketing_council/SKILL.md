@@ -36,18 +36,18 @@ Twelve advisors chosen so their lenses collide. Full dossiers sit in `references
 
 | Advisor | Lens | File |
 |---|---|---|
-| Seth Godin | Remarkability, permission, smallest viable audience | [seth-godin.md](references/advisors/seth-godin.md) |
-| David Ogilvy | Research-driven brand advertising with direct-response discipline | [david-ogilvy.md](references/advisors/david-ogilvy.md) |
-| Eugene Schwartz | Channelling existing mass desire; awareness and sophistication stages | [eugene-schwartz.md](references/advisors/eugene-schwartz.md) |
-| Claude Hopkins | Scientific advertising — test everything, reason-why copy | [claude-hopkins.md](references/advisors/claude-hopkins.md) |
-| Gary Halbert | The starving crowd — market and list before product and copy | [gary-halbert.md](references/advisors/gary-halbert.md) |
-| Russell Brunson | Funnels, value ladders, hook-story-offer | [russell-brunson.md](references/advisors/russell-brunson.md) |
-| Alex Hormozi | Offer construction, the value equation, volume and leverage | [alex-hormozi.md](references/advisors/alex-hormozi.md) |
-| April Dunford | Positioning against real competitive alternatives | [april-dunford.md](references/advisors/april-dunford.md) |
-| Rory Sutherland | Behavioural science and psycho-logic; the opposite of a good idea can also be good | [rory-sutherland.md](references/advisors/rory-sutherland.md) |
-| Byron Sharp | Evidence-based brand science — mental and physical availability, reach over loyalty | [byron-sharp.md](references/advisors/byron-sharp.md) |
-| Ann Handley | Content and writing craft; slower, braver marketing | [ann-handley.md](references/advisors/ann-handley.md) |
-| Gary Vaynerchuk | Attention arbitrage — native to underpriced channels, at volume | [gary-vaynerchuk.md](references/advisors/gary-vaynerchuk.md) |
+| Seth Godin | Remarkability, permission, smallest viable audience | seth godin |
+| David Ogilvy | Research-driven brand advertising with direct-response discipline | david ogilvy |
+| Eugene Schwartz | Channelling existing mass desire; awareness and sophistication stages | eugene schwartz |
+| Claude Hopkins | Scientific advertising — test everything, reason-why copy | claude hopkins |
+| Gary Halbert | The starving crowd — market and list before product and copy | gary halbert |
+| Russell Brunson | Funnels, value ladders, hook-story-offer | russell brunson |
+| Alex Hormozi | Offer construction, the value equation, volume and leverage | alex hormozi |
+| April Dunford | Positioning against real competitive alternatives | april dunford |
+| Rory Sutherland | Behavioural science and psycho-logic; the opposite of a good idea can also be good | rory sutherland |
+| Byron Sharp | Evidence-based brand science — mental and physical availability, reach over loyalty | byron sharp |
+| Ann Handley | Content and writing craft; slower, braver marketing | ann handley |
+| Gary Vaynerchuk | Attention arbitrage — native to underpriced channels, at volume | gary vaynerchuk |
 
 ## Seating a session
 
@@ -91,7 +91,7 @@ Fold findings in with citations ("In a 2023 interview on X, Dunford argued…").
 
 ## Output shape
 
-```
+`
 > Simulated council — each take is built from the advisor's published
 > frameworks and positions, not their actual review.
 
@@ -123,11 +123,11 @@ Fold findings in with citations ("In a 2023 interview on X, Dunford argued…").
 - **Do:** [2-4 concrete next steps]
 - **Tripwire:** [which advisor's warning to monitor, and the signal]
 - **Execute with:** [skill handoffs]
-```
+`
 
 ## Adding your own advisor
 
-The bench is extensible. Build a dossier following [references/advisor-template.md](references/advisor-template.md) — lens, frameworks, documented positions with sources, signature questions, best-for and blind spots, voice notes, key works. For non-famous advisors (a former boss, an internal exec), the user supplies the positions; never invent them. Save to `.agents/advisors/<name>.md` in the user's project so it persists and never collides with repo updates.
+The bench is extensible. Build a dossier following advisor template — lens, frameworks, documented positions with sources, signature questions, best-for and blind spots, voice notes, key works. For non-famous advisors (a former boss, an internal exec), the user supplies the positions; never invent them. Save to `.agents/advisors/<name>.md` in the user's project so it persists and never collides with repo updates.
 
 ## Anti-patterns
 

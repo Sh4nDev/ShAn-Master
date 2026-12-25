@@ -37,7 +37,7 @@ API and feature reference comes from the hyperframes docs (`npx hyperframes docs
 
 Work from one project folder, roughly:
 
-```
+`
 your-project/
 ├── script.md            # approved script: beats/timestamps, supers, energy cues — THE SPINE
 ├── voiceover/           # provided voice / talking-head media (the A-roll)
@@ -46,7 +46,7 @@ your-project/
 │   ├── manifest.json    # gathered B-roll, per-beat asset map, rights notes
 │   └── ...              # the gathered media
 └── edit/                # your output, created by `npx hyperframes init edit`
-```
+`
 
 Read the script, the voice/avatar media, and the asset manifest without editing them. Choose the style pack the video will use.
 
@@ -102,15 +102,15 @@ Derive the visual identity from the style pack first: colours, type, motion pers
 7. **Preview and inspect.** Run preview in the background, open it in the browser, screenshot key beats, and confirm pacing, layout, text timing, and motion smoothness. Fix problems now, not after rendering.
 8. **Lint** with `npm run check` or `npx hyperframes lint --verbose`. Fix all errors; review warnings, noting known false positives such as WCAG-contrast warnings sampled at timestamps where a high-contrast card is hidden.
 9. **Render** with `npx hyperframes render`.
-10. **Verify with the gate script:** `node scripts/verify-render.mjs <path-to-mp4>` asserts 9:16, expected duration, h264/yuv420p, and audio present. Follow with `ffmpeg` frame spot-checks assembled into a contact sheet, eyeballed against the preview.
+10. **Verify with the gate script:** `node verify render <path-to-mp4>` asserts 9:16, expected duration, h264/yuv420p, and audio present. Follow with `ffmpeg` frame spot-checks assembled into a contact sheet, eyeballed against the preview.
 11. **Write `edit-report.md`**, set the disposition (done / in_review / blocked), and attach the MP4 and contact sheet.
 
-The gate script ships at `scripts/verify-render.mjs` beside this file:
+The gate script ships at `verify render` beside this file:
 
-```sh
-node scripts/verify-render.mjs path/to/edit/<file>.mp4
-node scripts/verify-render.mjs <file>.mp4 --duration 12 --tolerance 0.5
-```
+`sh
+node verify render path/to/edit/<file>.mp4
+node verify render <file>.mp4 --duration 12 --tolerance 0.5
+`
 
 ## When an asset is missing
 
@@ -147,13 +147,13 @@ The unifying idea: **frames are designed pages, not video with text on top.** Ty
 
 One headline, two voices: heavy sans carries the statement, italic serif carries the twist word, and a hand-drawn underline or highlight lands on the payoff.
 
-```
+`
 Claude Just *Changed*        ← serif italic on the verb
 SOCIAL MEDIA FOREVER         ← heavy grotesque, tight leading
 ━━━━━━━━━━━━                 ← accent underline
-```
+`
 
-```css
+`css
 .headline { text-align: center; line-height: 0.95; color: var(--fg); }
 .headline .sans  { font: 500 9cqw/0.96 "Space Grotesk"; letter-spacing: -0.32cqw; }
 .headline .serif { font: italic 400 9cqw/0.96 "Instrument Serif"; }
@@ -162,7 +162,7 @@ SOCIAL MEDIA FOREVER         ← heavy grotesque, tight leading
   background: var(--accent-strong); border-radius: 999px;
   transform-origin: left center;          /* animate scaleX 0→1, power3.out */
 }
-```
+`
 
 Serif italic goes on one or two words at most — the verb or the twist — never the whole line. The underline draws in with `scaleX` after the words land. Mixed-case serif against caps or title-case sans is the signature.
 
@@ -170,7 +170,7 @@ Serif italic goes on one or two words at most — the verb or the twist — neve
 
 A full-frame off-white "paper" with a faint grid; media and graphics sit on it as cards. Used for hooks, logo beats, and UI-stack beats.
 
-```css
+`css
 .paper {
   background:
     linear-gradient(var(--line-faint) 1px, transparent 1px),
@@ -179,7 +179,7 @@ A full-frame off-white "paper" with a faint grid; media and graphics sit on it a
   background-size: 6cqw 6cqw, 6cqw 6cqw, auto;
 }
 /* --line-faint: color-mix(in srgb, var(--fg) 7%, transparent) */
-```
+`
 
 Optional grain: a deterministic SVG `feTurbulence` data-URI at 4–6% opacity with a fixed seed, since renders must stay reproducible. Never a looping video texture.
 
@@ -187,7 +187,7 @@ Optional grain: a deterministic SVG `feTurbulence` data-URI at 4–6% opacity wi
 
 A full-frame ink wall with a visible grid, a centred mixed-type claim, and one lit accent cell — a typographic pattern interrupt between sections, held 0.6–1.2s.
 
-```css
+`css
 .grid-wall {
   background:
     linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
@@ -199,7 +199,7 @@ A full-frame ink wall with a visible grid, a centred mixed-type claim, and one l
   position: absolute; width: 4.5cqw; height: 4.5cqw;
   background: var(--accent-strong); filter: blur(0.15cqw);
 }
-```
+`
 
 Type follows pattern 1: small serif-italic line above, heavy sans claim, serif-italic tail below, ragged-right offset. A handful of grid cells may flicker brighter — animate `opacity` on 2–4 cells, staggered and deterministic.
 
@@ -207,15 +207,15 @@ Type follows pattern 1: small serif-italic line above, heavy sans claim, serif-i
 
 B-roll panel on top (about 52–56cqh), talking-head panel below, caption at the seam. This is the default A-roll/B-roll layout; full-frame B-roll cover is the exception.
 
-```html
+`html
 <div class="stack">
   <div class="panel top"><video class="fill" ...></video></div>
   <div class="seam-caption">For <em>13 years</em></div>
   <div class="panel bottom"><video class="fill" ...></video></div>
 </div>
-```
+`
 
-```css
+`css
 .stack .panel { position: absolute; left: 0; right: 0; overflow: hidden; }
 .stack .top    { top: 0;    height: 54cqh; }
 .stack .bottom { bottom: 0; height: 46cqh; }
@@ -223,16 +223,16 @@ B-roll panel on top (about 52–56cqh), talking-head panel below, caption at the
   position: absolute; top: 54cqh; left: 0; right: 0; z-index: 2;
   transform: translateY(-50%); text-align: center;
 }
-```
+`
 
 Moves into and out of full frame are deliberate: a panel grows into the full 9:16 (animate `height`/`y` on the panel wrapper, `power3.inOut`, 0.45–0.6s, whoosh on the move), or the top panel slides off and the bottom takes over. Panels can sit inside a dark grid frame, pattern 3's ground showing at the edges, for a mounted look.
 
 **Face-safe framing, required whenever a person is in a panel.** A panel crops the source, and the default crop (`object-position: 50% 50%`) cuts heads off or shoves the face into a corner. The face must sit centred in the panel's visible area, eyes in the upper third, never cropped by seam, caption, or panel edge.
 
-```css
+`css
 .panel video.fill { width: 100%; height: 100%; object-fit: cover; }
 .panel.bottom video.fill { object-position: 50% 22%; } /* bias crop toward the face */
-```
+`
 
 Procedure: find the face's position in the source clip (preview a frame; faces in 9:16 talking-head sources usually sit 20–35% from the top); set `object-position: 50% <face-y>%` per panel so the face lands mid-panel — a 46cqh bottom panel showing a 9:16 source needs that y-bias, and 50% 50% is almost always wrong; if the panel is narrower than full width, bias x toward the face the same way; camera moves on a person-panel keep the face visible for the entire move, end pose included; verify in preview screenshots and again on the contact sheet. An off-centre or cropped face is a gate failure, same severity as jitter.
 
@@ -240,7 +240,7 @@ Procedure: find the face's position in the source clip (preview a frame; faces i
 
 The big super is type inside a solid bar — one or two stacked bars — with the keyword in the accent colour. Black-bar/white-text (newspaper) and accent-bar variants both exist.
 
-```css
+`css
 .bar-super { text-align: center; }
 .bar-super .bar {
   display: inline-block; padding: 0.8cqw 3cqw;
@@ -250,7 +250,7 @@ The big super is type inside a solid bar — one or two stacked bars — with th
 }
 .bar-super .bar.accent { background: var(--accent-strong); }
 .bar-super .kw { color: var(--butter); }               /* keyword pop inside the bar */
-```
+`
 
 Two-line bars stagger: the second lands 0.08–0.12s after the first, `y: 30 → 0`, `power3.out`. Numbers take the keyword colour: "**1** out of 3 employees".
 
@@ -262,11 +262,11 @@ A small rounded pill naming who or what is on screen, or carrying the serif acce
 
 A clipping for news or announcement beats: serif headline with an ink highlight bar over the key phrase, photo cut-outs below separated by a jagged divider (a lightning-bolt SVG path), all on the paper stage.
 
-```css
+`css
 .clipping h1 { font: italic 400 6.4cqw/1.15 "Instrument Serif"; color: var(--fg); }
 .clipping h1 mark { background: var(--fg); color: var(--bg); padding: 0 1cqw; }
 .clipping .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6cqw; }
-```
+`
 
 Animate it as a build: headline types or slides in, the highlight `mark` wipes across (`scaleX`, origin left), photos drop in 0.1s apart with the divider flash.
 
@@ -297,20 +297,20 @@ Before designing anything, turn the style pack's `styles/<style>/FRAME.md` into 
 
 **Palette → CSS custom properties.** Pull every named colour into tokens on `:root` so all scenes reference one source of truth:
 
-```css
+`css
 :root {
   --cream: #f4efe6;  --ink: #1a1714;  --peach: #f2a07a;
   --butter: #f5cf6a; --moss: #8a9b6e;  --sky: #8fb3c4;  --plum: #9a7aa0;
 }
-```
+`
 
 **Typography → local `@font-face`.** Renders must be deterministic and offline, so never rely on a font CDN at render time. Download woff2 subsets into `fonts/` and declare them locally:
 
-```css
+`css
 @font-face { font-family: "Space Grotesk"; src: url("fonts/spacegrotesk.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Serif"; src: url("fonts/instrumentserif.woff2") format("woff2"); font-style: italic; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrainsmono.woff2") format("woff2"); }
-```
+`
 
 Fetch the latin subset, largest woff2 per family — a suspiciously small file is usually a wrong or partial subset. Map faces to roles: display sans for headlines, italic serif for the accent word, mono for spec/number/code cards.
 
@@ -328,21 +328,21 @@ HyperFrames renders by seeking a paused GSAP timeline to sampled frame times and
 
 1. **Never animate the `.clip` element** — the framework owns its visibility and base transform. Put a `.cam` wrapper inside the clip and animate that.
 
-   ```html
+   `html
    <div class="clip" data-start="5.0" data-duration="2.6" data-track-index="1">
      <div class="cam"> ... scene content ... </div>
    </div>
-   ```
+   `
 
 2. **GPU-promote the moving layer** so the compositor, not layout, handles the transform. This is what kills jitter:
 
-   ```css
+   `css
    .cam {
      will-change: transform;
      backface-visibility: hidden;
      transform: translateZ(0);   /* forces its own compositor layer */
    }
-   ```
+   `
 
 3. **Force 3D on the tween** so GSAP writes `matrix3d`, not `matrix`: `gsap.set(".cam", { force3D: true })`.
 4. **Ease, never linear.** Linear camera moves read as robotic. `power1.inOut` for slow drifts, `power2.out`/`power3.out` for arrivals; reserve `expo`/`back` for accents, not the base camera.
@@ -351,14 +351,14 @@ HyperFrames renders by seeking a paused GSAP timeline to sampled frame times and
 
 Patterns: an eased zoom-in push combines scale and slight x drift —
 
-```js
+`js
 tl.set("#s4 .cam", { force3D: true });
 tl.fromTo("#s4 .cam",
   { scale: 1.0, xPercent: -1.5 },
   { scale: 1.12, xPercent: 1.5, duration: 2.6, ease: "power1.inOut" },
   5.0
 );
-```
+`
 
 A left/right pan animates `xPercent` only, small magnitude, `power1.inOut`, with a tiny `scale: 1.04` so edges never reveal the frame boundary. The split-to-full-frame grow starts a panel at half-frame (`width: 50cqw`) and grows it to `100cqw` with `power3.out` while the sibling slides out — the "character grows into the full 9:16" hook move, masked by a whoosh.
 
@@ -372,48 +372,48 @@ SFX separate creator-grade edits from silent slideshows: whooshes on camera move
 
 Whoosh (cut / camera move), filtered pink noise with a fast envelope:
 
-```sh
+`sh
 ffmpeg -f lavfi -i "anoisesrc=duration=0.45:color=pink:sample_rate=48000:amplitude=0.5" \
   -af "afade=t=in:st=0:d=0.05,afade=t=out:st=0.2:d=0.25,highpass=f=300,lowpass=f=6000" \
-  assets/sfx/whoosh.wav
-```
+  whoosh
+`
 
 Always quote the lavfi argument: an unquoted `*` elsewhere in the command can glob and shift ffmpeg's positional arguments, mis-parsing things like `r=$SR`.
 
 Click (text/UI entrance), a short high sine blip:
 
-```sh
+`sh
 ffmpeg -f lavfi -i "sine=frequency=2200:duration=0.04:sample_rate=48000" \
-  -af "afade=t=out:st=0.01:d=0.03" assets/sfx/click.wav
-```
+  -af "afade=t=out:st=0.01:d=0.03" click
+`
 
 A riser is a rising sweep via `aevalsrc`/`sine` with a frequency ramp, about 0.6–1.0s, fading in. An impact is a low sine around 80–120Hz plus a short noise burst with fast decay. Keep all SFX **−18 to −12 dB under the voice**; they punctuate, they do not compete.
 
 **One pre-mixed master track.** Multiple simultaneous `<audio>` elements echo, drift, and desync in the render. Mix voiceover and every SFX into a single track offline, placing each effect at its cut time with `adelay`, then `amix`:
 
-```sh
+`sh
 ffmpeg \
   -i voiceover/vo.wav \
-  -i assets/sfx/whoosh.wav -i assets/sfx/click.wav -i assets/sfx/riser.wav -i assets/sfx/impact.wav \
+  -i whoosh -i click -i riser -i impact \
   -filter_complex "\
     [1]adelay=2200|2200,volume=0.5[w]; \
     [2]adelay=3200|3200,volume=0.4[c]; \
     [3]adelay=7000|7000,volume=0.45[r]; \
     [4]adelay=7600|7600,volume=0.6[i]; \
     [0][w][c][r][i]amix=inputs=5:duration=longest:normalize=0[mix]" \
-  -map "[mix]" -ar 48000 -ac 2 assets/master_audio.wav
-```
+  -map "[mix]" -ar 48000 -ac 2 master audio
+`
 
 `adelay` is milliseconds per channel (`ms|ms` for stereo), and `normalize=0` stops the mixer attenuating the voice. Encode to `.m4a` (AAC) for the render and reference the single file from one `<audio>` element on a dedicated high `data-track-index`:
 
-```sh
-ffmpeg -i assets/master_audio.wav -c:a aac -b:a 192k assets/master_audio.m4a
-```
+`sh
+ffmpeg -i master audio -c:a aac -b:a 192k master audio
+`
 
-```html
+`html
 <audio class="clip" data-start="0" data-duration="12" data-track-index="9"
-       src="assets/master_audio.m4a"></audio>
-```
+       src="master audio"></audio>
+`
 
 Videos stay `muted`; any audio they carry is pre-mixed into the master too. Keep the master length equal to the composition duration so the gate script's audio and duration checks pass.
 
@@ -421,7 +421,7 @@ Videos stay `muted`; any audio they carry is pre-mixed into the master too. Keep
 
 Write this to `edit/edit-report.md` — the editor-to-reviewer handoff. Fill every section; leave no placeholders.
 
-```markdown
+`markdown
 # Edit report — {project}: {title}
 
 **Disposition:** done | in_review | blocked
@@ -442,7 +442,7 @@ Write this to `edit/edit-report.md` — the editor-to-reviewer handoff. Fill eve
 ## Audio
 - Voiceover: {voiceover/file}
 - SFX: {list} — synthesized via ffmpeg (rights-free) | cleared asset {provenance}
-- Mixed to single master: assets/master_audio.m4a ({duration}s, 48kHz stereo)
+- Mixed to single master: master audio ({duration}s, 48kHz stereo)
 
 ## Design decisions
 - {any deviation from the style spec or editorial-look patterns: what changed, why.
@@ -462,7 +462,7 @@ Write this to `edit/edit-report.md` — the editor-to-reviewer handoff. Fill eve
 
 ## Gaps / next steps
 - {anything deferred, any follow-up needed from the user}
-```
+`
 
 Keep it readable: decisions and evidence, not narration. If the disposition is blocked, that line and the gaps section must make the blocker and the next action unambiguous.
 
@@ -474,4 +474,4 @@ Sources researched: the hyperframes docs (`npx hyperframes docs`, the `llms.txt`
 
 Adopted as industry or framework convention: the HTML-source-of-truth composition model with `data-start`/`data-duration`/`data-track-index`/`data-media-start` timing and `class="clip"` for framework visibility control; paused GSAP timelines registered on `window.__timelines["<composition-id>"]` under the deterministic-only constraint (no random/now/fetch/`repeat:-1`); the GSAP easing vocabulary (`power2.out`/`power3.out` arrivals, `power1.inOut` drifts); caption styling with white text and a soft glow/stroke for legibility over any footage, plus the SVG underline as keyword emphasis; and the lint gotcha list, notably the float-precision `overlapping_clips_same_track` trap, muted video with separate `<audio>`, and the self-attribute-selector warning.
 
-Added here, beyond hyperframes-helper: the eased camera-motion system with its anti-jitter contract (`will-change`/`backface-visibility`/`translateZ(0)`/`force3D`, animate the wrapper not the clip, small eased magnitudes, verify in the render) — hyperframes-helper has no camera system at all; 9:16 short-form grammar where hyperframes-helper is 16:9-only, covering vertical-native engineered hooks, split-to-full-frame transitions, and non-metronomic cutting down to 0.2s tied to script energy; the style-theming pipeline from `styles/<style>/FRAME.md` to a concrete `frame.md` spec (palette tokens, local `@font-face` for offline-deterministic renders, motion-personality to easing/cut mapping, graphic devices); rights-free SFX synthesis with single pre-mixed master-track discipline against multi-`<audio>` echo and desync; the render verification gate, `scripts/verify-render.mjs`, with ffprobe assertions (9:16, duration within tolerance, h264/yuv420p, audio present) plus contact-sheet spot-checks, turning "looks fine in preview" into a scriptable acceptance check; and container-unit fidelity via `container-type: size` on `#root` with `cqw`/`cqh` sizing so preview and render match exactly at 1080×1920.
+Added here, beyond hyperframes-helper: the eased camera-motion system with its anti-jitter contract (`will-change`/`backface-visibility`/`translateZ(0)`/`force3D`, animate the wrapper not the clip, small eased magnitudes, verify in the render) — hyperframes-helper has no camera system at all; 9:16 short-form grammar where hyperframes-helper is 16:9-only, covering vertical-native engineered hooks, split-to-full-frame transitions, and non-metronomic cutting down to 0.2s tied to script energy; the style-theming pipeline from `styles/<style>/FRAME.md` to a concrete `frame.md` spec (palette tokens, local `@font-face` for offline-deterministic renders, motion-personality to easing/cut mapping, graphic devices); rights-free SFX synthesis with single pre-mixed master-track discipline against multi-`<audio>` echo and desync; the render verification gate, `verify render`, with ffprobe assertions (9:16, duration within tolerance, h264/yuv420p, audio present) plus contact-sheet spot-checks, turning "looks fine in preview" into a scriptable acceptance check; and container-unit fidelity via `container-type: size` on `#root` with `cqw`/`cqh` sizing so preview and render match exactly at 1080×1920.

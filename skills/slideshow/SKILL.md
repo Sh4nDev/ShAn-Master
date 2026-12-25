@@ -7,7 +7,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-**Plugin installs:** when this skill sits inside a HyperFrames plugin, follow the [plugin execution rules](../hyperframes/references/plugin-installation.md) before running setup or freshness commands.
+**Plugin installs:** when this skill sits inside a HyperFrames plugin, follow the plugin execution rules before running setup or freshness commands.
 
 # Presenting with HyperFrames
 
@@ -18,7 +18,7 @@ A deck here is an ordinary HyperFrames composition with one extra ingredient: a 
 - **Slides are top-level scenes.** Each carries `data-composition-id`, `data-start`, `data-duration`, `data-label`, `data-width`, and `data-height`. Nothing wraps them in a master root composition.
 - **One JSON island per composition**, placed near the top of `<body>` and written directly in the HTML. The presenter reads the file statically, so generating the island from script will not work.
 
-```html
+`html
 <script type="application/hyperframes-slideshow+json">
   {
     "slides": [
@@ -41,7 +41,7 @@ A deck here is an ordinary HyperFrames composition with one extra ingredient: a 
     ]
   }
 </script>
-```
+`
 
 - `sceneId` matches a scene's `data-composition-id` (alternatively give `startTime`/`endTime`). `notes` are visible only to the presenter. `ttsScript`, `ttsAudioUrl`, and `ttsDurationMs` are reserved names that do nothing yet.
 - **Fragment times are absolute**, on the same clock as `data-start`, and must fall inside the slide's `[start, end]` window — they are not offsets from the slide's beginning. Navigation seeks rather than plays, so every hold state has to look correct when jumped to directly. A slide with no fragments simply enters on a rest frame.
@@ -63,4 +63,4 @@ A deck here is an ordinary HyperFrames composition with one extra ingredient: a 
 - Serve with `npx hyperframes present <project-dir>` and pass on the printed URL, with the instruction: "Click Present, or press P, to open the audience tab."
 - The project root `index.html` should itself open as a working deck: `<hyperframes-slideshow>` wrapping `<hyperframes-player src="…">`, with the raw composition in a subfolder if that is cleaner. The component already owns Present (P), Prev/Next, the counter, global mute, fullscreen, swipe, hotspots, editable per-deck presenter notes, and stopping media when a slide exits — do not rebuild any of that.
 - For screen sharing: in Google Meet, share the audience **tab** so it keeps rendering in the background. In Zoom, drag the audience tab into its own window and share that window; a fully covered window freezes.
-- Opening a deck from the bare player bundle, without `present`, needs the workarounds in `references/standalone-harness.md`.
+- Opening a deck from the bare player bundle, without `present`, needs the workarounds in `standalone harness`.

@@ -60,12 +60,12 @@ Delete the copy where you can:
 Where generation is impractical, make drift fail a test rather than a
 review:
 
-```python
+`python
 def test_readme_documents_every_registered_tool():
     registered = {t.name for t in get_registered_tools()}
     documented = parse_tool_names(README.read_text())
     assert documented == registered   # fails on add, remove, and rename
-```
+`
 
 Compare against the *live* registry, never a second hand-written list —
 a test comparing two hand-maintained lists only proves both copies of
@@ -83,25 +83,25 @@ still reads the old name inside a template literal. The browser renders
 
 Treat every serialised-field rename as a producer-and-consumer change:
 
-```bash
+`bash
 # Search the whole tree, not just Python call sites. Templates and
 # committed JavaScript bundles are consumers too.
 rg 'old_field|new_field' .
-```
+`
 
 Then pin the boundary with a test using the real serialised response
 and the real consumer. A browser test is ideal where available; a
 cheaper contract test still makes the hidden dependency explicit:
 
-```python
+`python
 def test_dashboard_consumes_the_audit_response_contract():
     payload = AuditResponse.example().model_dump()
-    template = Path("templates/dashboard.html").read_text()
+    template = Path("dashboard").read_text()
 
     for field in ("summary", "recommendations"):
         assert field in payload
         assert f"result.{field}" in template
-```
+`
 
 Deliberately narrow: it does not claim to execute JavaScript. It makes
 a field rename fail in the same change that alters the response model,
@@ -116,10 +116,10 @@ Validating against another system — another service's tool names,
 another team's enum, a partner API's status codes — tempts you to paste
 current values into a constant and check against it:
 
-```python
+`python
 # Anti-pattern: a private snapshot of someone else's public surface.
 KNOWN_TOOLS = {"search", "create", "archive"}   # correct until they ship
-```
+`
 
 It goes stale the moment the owner ships, and the staleness surfaces as
 *your* validator rejecting valid input. Worse, nothing in your repo can
@@ -192,7 +192,7 @@ habit into gate.
 
 ## Checklist
 
-```
+`
 Before calling a user-facing change done:
 - [ ] Surface inventory exists in the repo and was walked, not recalled
 - [ ] Old strings grepped across the whole tree, code descriptions included
@@ -217,7 +217,7 @@ Across repo boundaries:
 Wording:
 - [ ] Overloaded terms have written definitions and canonical labels
 - [ ] Factual claims cite a stable ledger identifier; identifiers append-only
-```
+`
 
 ## Note for this repository (ffmpeg-skill)
 

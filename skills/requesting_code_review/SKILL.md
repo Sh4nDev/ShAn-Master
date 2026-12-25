@@ -24,18 +24,18 @@ Worth it even when optional:
 - Before a refactor, as a baseline check
 - After fixing a complicated bug
 
-One exception: if you are executing a plan, superpowers:subagent-driven-development already reviews each task with its own task reviewer, and both it and superpowers:executing-plans finish with a single whole-branch review built on [code-reviewer.md](code-reviewer.md). Follow those review steps instead of adding another review after every task.
+One exception: if you are executing a plan, superpowers:subagent-driven-development already reviews each task with its own task reviewer, and both it and superpowers:executing-plans finish with a single whole-branch review built on code reviewer. Follow those review steps instead of adding another review after every task.
 
 ## How to run it
 
 **1. Capture the commit range:**
 
-```bash
+`bash
 BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
 HEAD_SHA=$(git rev-parse HEAD)
-```
+`
 
-**2. Dispatch the reviewer:** start a `general-purpose` subagent and fill in the template at [code-reviewer.md](code-reviewer.md), replacing:
+**2. Dispatch the reviewer:** start a `general-purpose` subagent and fill in the template at code reviewer, replacing:
 
 - `[DESCRIPTION]` — a short summary of what you built
 - `[PLAN_OR_REQUIREMENTS]` — what it is supposed to do
@@ -62,4 +62,4 @@ Never skip review because the change looks simple, never wave away Critical find
 
 When the reviewer genuinely is wrong, push back on technical grounds, show the code or tests that prove your case, and ask for clarification where needed.
 
-Template: [code-reviewer.md](code-reviewer.md)
+Template: code reviewer

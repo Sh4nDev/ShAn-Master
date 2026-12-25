@@ -28,7 +28,7 @@ Keep the genuinely macOS-bound portion in its own job and shift the rest to Linu
 
 Both SwiftLint and SwiftFormat publish standalone Linux builds, which dismantles the assumption that anything Swift-shaped belongs on macOS:
 
-```yaml
+`yaml
   lint:
     runs-on: ubuntu-latest        # 1x, not 10x
     steps:
@@ -44,7 +44,7 @@ Both SwiftLint and SwiftFormat publish standalone Linux builds, which dismantles
           sudo install -m0755 /tmp/sf/swiftformat_linux /usr/local/bin/swiftformat
       - run: swiftlint lint
       - run: swiftformat . --lint
-```
+`
 
 Pick SwiftLint's **`swiftlint-static`** build; the plain `swiftlint` binary is dynamically linked and expects a Swift runtime a bare runner does not provide. SwiftFormat's equivalent is `swiftformat_linux`. Both run as-is on `ubuntu-latest`. Pin the version inside each URL, keep `curl -f` so a failed download fails loudly, and name the binaries explicitly instead of hunting for them with `find`.
 
@@ -54,32 +54,32 @@ Pick SwiftLint's **`swiftlint-static`** build; the plain `swiftlint` binary is d
 
 The classic silent leak is a workflow configured to fire **twice per change**:
 
-```yaml
+`yaml
 on:
   push:            # no branch filter: every push to every branch
   pull_request:    # and again for the PR containing those commits
-```
+`
 
 Push to a branch with an open PR and both events launch a complete run against identical code. On a 10x macOS runner, that doubles your priciest resource.
 
 **Restrict `push` to the branches you actually gate:**
 
-```yaml
+`yaml
 on:
   push:
     branches: [main]   # post-merge commits only
   pull_request:        # pre-merge validation lives here
-```
+`
 
 Branch work now gets checked once, through the PR; `main` gets checked once, after merging. No commit is built twice for the same purpose.
 
 Path filters stop irrelevant changes from starting a runner at all:
 
-```yaml
+`yaml
 on:
   pull_request:
     paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
-```
+`
 
 One caution: attaching `paths` to a required status check can strand PRs that touch nothing in scope. For documentation, `paths-ignore` is safer, or drop the required flag on that check.
 
@@ -87,11 +87,11 @@ One caution: attaching `paths` to a required status check can strand PRs that to
 
 Push three commits in quick succession without a `concurrency` block and three full runs execute to completion, even though only the newest matters.
 
-```yaml
+`yaml
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-```
+`
 
 A newer run on the same ref now cancels the older one mid-flight. For anyone who pushes iteratively or force-pushes during review, this is probably the highest-value few lines in the whole workflow. Put it at the top level everywhere.
 
@@ -103,7 +103,7 @@ Downloading and resolving the same dependency tree on every run is wasted time. 
 
 Where a `setup-*` action already knows how to cache, use that rather than hand-rolling `actions/cache`:
 
-```yaml
+`yaml
 # Python (uv)
 - uses: astral-sh/setup-uv@v6
   with:
@@ -121,11 +121,11 @@ Where a `setup-*` action already knows how to cache, use that rather than hand-r
 # Go
 - uses: actions/setup-go@v5
   with: { go-version: '1.22', cache: true }   # module + build cache
-```
+`
 
 Elsewhere, `actions/cache` directly:
 
-```yaml
+`yaml
 # Rust (cargo registry + build)
 - uses: actions/cache@v4
   with:
@@ -150,19 +150,19 @@ Elsewhere, `actions/cache` directly:
   with:
     cache-from: type=gha
     cache-to: type=gha,mode=max
-```
+`
 
 Aim the cache at the **dependency graph** — packages as downloaded and resolved. Compiler output tied to absolute paths, such as the whole of Xcode's `DerivedData`, can restore into flaky or outright wrong builds. Dependencies are the safe, high-return target.
 
 On macOS runners, one more saving:
 
-```yaml
+`yaml
 # Avoid the multi-minute `brew update` when only a tool or two is needed
 - run: brew install swiftlint swiftformat
   env:
     HOMEBREW_NO_AUTO_UPDATE: "1"
     HOMEBREW_NO_INSTALL_CLEANUP: "1"
-```
+`
 
 ## Keeping matrices under control
 
@@ -177,11 +177,11 @@ Matrices multiply. `os: [ubuntu, macos, windows] × python: [3.10, 3.11, 3.12, 3
 
 A `schedule:` trigger fires whether or not anyone touched the repository. It bills continuously, indefinitely, and is the easiest cost to forget. Audit each one:
 
-```yaml
+`yaml
 on:
   schedule:
     - cron: '*/15 * * * *'   # every 15 minutes ≈ 2,880 runs a month; rarely justified on Actions
-```
+`
 
 - **Uptime and health checks** do not belong here. A `*/5` or `*/15` cron is a meter running unattended; a dedicated external monitor, many with free tiers, does this properly.
 - **Rebuilding unchanged static content on a timer** — redeploying a site daily, for instance — burns runs for nothing. Deploy on push and keep `workflow_dispatch:` for manual rebuilds.
@@ -190,9 +190,9 @@ on:
 
 Find every scheduled workflow in a repo with:
 
-```bash
+`bash
 grep -rl "schedule:" .github/workflows/
-```
+`
 
 ## Failed and hung runs bill too
 
@@ -212,7 +212,7 @@ Attack the worst one or two offenders first; the cost distribution is almost alw
 
 ## Review checklist
 
-```
+`
 Audit:
 - [ ] Every macOS/Windows job (10x/2x) justified, or relocated to Linux
 - [ ] Every schedule: cron listed and confirmed worth running continuously
@@ -236,7 +236,7 @@ Caching and speed:
 Matrix:
 - [ ] Full matrix on main/nightly, reduced matrix on PRs
 - [ ] Only supported versions, only necessary operating systems
-```
+`
 
 ## A note on the ffmpeg-skill repository
 

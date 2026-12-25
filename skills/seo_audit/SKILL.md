@@ -27,7 +27,7 @@ Establish three things:
 
 ## Audit order, and one detection trap
 
-Work in this sequence: crawlability and indexation (can Google find and index it?), technical foundations (fast and functional?), on-page optimisation, content quality (does it deserve to rank?), then authority and links. Once foundations are sound, the quickest wins usually sit on pages already ranking 8–20; that workflow and the new-page shipping checklist live in [references/rankings-push.md](references/rankings-push.md).
+Work in this sequence: crawlability and indexation (can Google find and index it?), technical foundations (fast and functional?), on-page optimisation, content quality (does it deserve to rank?), then authority and links. Once foundations are sound, the quickest wins usually sit on pages already ranking 8–20; that workflow and the new-page shipping checklist live in rankings push.
 
 **Schema detection warning.** `web_fetch` and `curl` cannot reliably see structured data. Plugins such as AIOSEO, Yoast and RankMath often inject JSON-LD through client-side JavaScript, which static HTML misses and `web_fetch` strips along with other `<script>` tags. Verify schema by rendering the page in a browser and running `document.querySelectorAll('script[type="application/ld+json"]')`, by using Google's Rich Results Test (https://search.google.com/test/rich-results), or from a Screaming Frog export, which renders JavaScript. Reporting "no schema found" from `web_fetch` or `curl` alone produces false findings.
 
@@ -47,7 +47,7 @@ Work in this sequence: crawlability and indexation (can Google find and index it
 
 ## International and multilingual sites
 
-Misconfiguration here can suppress whole locale variants or drag down site-wide quality signals, so check it whenever several languages or regions are served. Evidence and sources: [references/international-seo.md](references/international-seo.md).
+Misconfiguration here can suppress whole locale variants or drag down site-wide quality signals, so check it whenever several languages or regions are served. Evidence and sources: international seo.
 
 **Hreflang** can be declared three equivalent ways: HTML `<link>` in `<head>`, HTTP `Link` headers, or `<xhtml:link>` entries in the XML sitemap. Using more than one is fine only if they agree; conflicting signals make Google drop that pair. Beyond roughly ten locales, sitemap-based annotation is preferable — no page weight, no per-request cost.
 
@@ -65,7 +65,7 @@ At scale, `<xhtml:link>` children do not count toward the 50K-URL sitemap limit,
 
 ## On-page audit
 
-**Titles.** Unique per page, primary query near the front, roughly 50–60 characters, a reason to click, aligned with the H1, and a pattern suited to the page type. Watch for duplicates, truncation, stuffing, missing titles and titles Google rewrites. Patterns, rewrite triggers and a bulk-audit format: [references/title-tags.md](references/title-tags.md).
+**Titles.** Unique per page, primary query near the front, roughly 50–60 characters, a reason to click, aligned with the H1, and a pattern suited to the page type. Watch for duplicates, truncation, stuffing, missing titles and titles Google rewrites. Patterns, rewrite triggers and a bulk-audit format: title tags.
 
 **Meta descriptions.** Unique, 150–160 characters, containing the primary keyword, a clear value proposition and a call to action. Flag duplicates, auto-generated filler, wrong length, and descriptions giving no reason to click.
 
@@ -91,7 +91,7 @@ Beyond that, assess depth — comprehensive coverage, follow-up questions answer
 - **E-commerce:** thin category pages, duplicated product descriptions, missing product schema, faceted navigation spawning duplicates, out-of-stock pages mishandled
 - **Content/blog:** stale posts never refreshed, keyword cannibalisation, no topical clustering, weak internal linking, missing author pages
 - **Multilingual:** hreflang errors, canonicals fighting hreflang, thin locales dragging site-wide quality, boilerplate-only translation, no intentional fallback for unmatched users (consider `x-default`; its absence alone is not invalid hreflang), sitemaps missing alternates or reciprocals, IP redirects hiding content from Googlebot, framework locale modes hiding locale from URLs
-- **Local business:** inconsistent NAP, missing local schema, unoptimised Google Business Profile, missing location pages, no local content — detail in [references/local-seo.md](references/local-seo.md), covering profiles, map pack, citations, reviews and location pages
+- **Local business:** inconsistent NAP, missing local schema, unoptimised Google Business Profile, missing location pages, no local content — detail in local seo, covering profiles, map pack, citations, reviews and location pages
 
 ## Reporting format
 
@@ -99,7 +99,7 @@ Open with an executive summary: overall health, the top 3–5 priority issues, a
 
 ## References and tools
 
-Reference files: [ai-writing-detection.md](references/ai-writing-detection.md) on AI writing patterns to avoid; [international-seo.md](references/international-seo.md) for hreflang evidence and sources; [title-tags.md](references/title-tags.md) for title patterns, rewrite triggers, low-CTR fixes and the bulk-audit table; [local-seo.md](references/local-seo.md) for local businesses; [rankings-push.md](references/rankings-push.md) for moving positions 8–20 onto page one. AI search optimisation (AEO, GEO, LLMO, AI Overviews) belongs to the **ai-seo** skill.
+Reference files: ai writing detection on AI writing patterns to avoid; international seo for hreflang evidence and sources; title tags for title patterns, rewrite triggers, low-CTR fixes and the bulk-audit table; local seo for local businesses; rankings push for moving positions 8–20 onto page one. AI search optimisation (AEO, GEO, LLMO, AI Overviews) belongs to the **ai-seo** skill.
 
 Free tooling: Google Search Console (essential), PageSpeed Insights, Bing Webmaster Tools, Rich Results Test (renders JavaScript, so use it for schema validation), Mobile-Friendly Test, Schema Validator. Paid, where available: Screaming Frog, Ahrefs or Semrush, Sitebulb, ContentKing. Remember the detection trap: `web_fetch` strips `<script>` tags including JSON-LD and cannot see JS-injected schema, so browser rendering, Rich Results Test or Screaming Frog are the reliable routes.
 

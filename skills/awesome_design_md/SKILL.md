@@ -26,28 +26,28 @@ licensed, 70+ brands, each in its own folder under `design-md/<brand>/`.
 
 ### 1. Look for an existing file first
 
-```bash
+`bash
 ls DESIGN.md docs/DESIGN.md .stitch/DESIGN.md 2>/dev/null
-```
+`
 
 Found one? Read it and build to it. Quietly "improving" it during unrelated work is how
 one product ends up looking like five. Only revise it when a redesign was actually asked for.
 
 ### 2. A brand was named: bring its file in
 
-```bash
+`bash
 # fetch a single brand straight to the project root
 curl -fsSL https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<brand>/DESIGN.md \
   -o DESIGN.md
-```
+`
 
 Offline, or unsure of the folder name? Clone once and look around locally:
 
-```bash
+`bash
 git clone --depth 1 https://github.com/VoltAgent/awesome-design-md.git /tmp/awesome-design-md
 ls /tmp/awesome-design-md/design-md
 cp /tmp/awesome-design-md/design-md/<brand>/DESIGN.md ./DESIGN.md
-```
+`
 
 Most brand folders also include `preview.html` and `preview-dark.html`. Open those before
 committing, so the palette and type scale are judged visually, not just as tokens.
@@ -77,10 +77,10 @@ Say the constraint out loud in the task that builds the UI:
 
 Then record it once in `AGENTS.md` (or `CLAUDE.md`) so later sessions inherit it:
 
-```markdown
+`markdown
 ## Design
 All UI follows `DESIGN.md`. Read it before writing components. New tokens go into that file first.
-```
+`
 
 ### 5. Verify against the file
 

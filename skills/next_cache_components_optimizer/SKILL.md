@@ -57,7 +57,7 @@ The loop is designed to run unattended, so it does not stop to ask between steps
 
 ## The workflow at a glance
 
-```
+`
 - [ ] P  PREREQS      Next.js 16.3+ with cacheComponents: true; upgrade first → below
 - [ ] 0  SETUP        once per repo: discover + write instant-nav.rig.md     → rig-template.md
 - [ ] A  RIG          production build with the testing API exposed          → below
@@ -70,7 +70,7 @@ The loop is designed to run unattended, so it does not stop to ask between steps
 - [ ] E  PARITY       the refactor changed only whether the route is instant
 - [ ] F  DIFFERENTIAL revert only the fix → RED; re-apply → GREEN            → reference/red-test-robustness.md
 - [ ] G  REVIEW       PR checklist (below)
-```
+`
 
 Phases B and C build the test; only the locked test from C ships.
 
@@ -83,9 +83,9 @@ The workflow depends on framework capabilities in current Next.js:
 
 If the project falls short, upgrade first — `npx @next/codemod upgrade` automates most of it — then enable Cache Components in `next.config.ts`:
 
-```ts
+`ts
 export default { cacheComponents: true }
-```
+`
 
 Enabling the flag surfaces the blocking routes that must be resolved first, and the [`next-cache-components-adoption`](https://github.com/vercel/next.js/tree/canary/skills/next-cache-components-adoption) skill drives that adoption. Reach for this optimiser once the app builds under Cache Components. The gate is deliberate: the skill targets current Next.js, and none of the verdicts below mean anything on older versions.
 
@@ -102,7 +102,7 @@ Stand up the rig `instant-nav.rig.md` describes. Two invariants hold on every pl
 1. **Never measure on `next dev`.** It does not prefetch, and its lock is unreliable for blocking routes, so a dev `instant()` result is neither a valid RED nor a valid GREEN.
 2. **The measured build must expose the testing API.** Otherwise `instant()` silently no-ops and the test passes vacuously (see `reference/red-test-robustness.md`). The proof that the lock engages is the phase-C RED itself: the unfixed target route is the known-blocking route, and its RED under the lock demonstrates engagement on this build (the C-gate), with the self-validating variant in `test-template.md` as the in-band guarantee. Wire `experimental.exposeTestingApiInProductionBuild` to a condition true for every build you measure and never true in production:
 
-   ```ts
+   `ts
    experimental: {
      // Use the condition your platform provides, and record it in the rig file:
      //   local:       an explicit opt-in, as below
@@ -111,7 +111,7 @@ Stand up the rig `instant-nav.rig.md` describes. Two invariants hold on every pl
      exposeTestingApiInProductionBuild:
        process.env.EXPOSE_TESTING_API === '1',
    }
-   ```
+   `
 
 Any production-like build exposing the testing API qualifies as the rig: a local `next build && next start`, a CI or staging container, and a preview deploy are all equally valid, and the verdict comes from the build rather than the platform. Setup requirements are in `rig-template.md`.
 
@@ -212,9 +212,9 @@ A green final state means nothing if the RED was never trustworthy. Confirm the 
 
 Once the target routes are instant, check whether the app has already adopted Partial Prefetching — `partialPrefetching: true`, or the relevant destination still using `prefetch = 'partial'` during an incremental rollout. Make the check mechanically:
 
-```bash
+`bash
 rg -n "partialPrefetching|prefetch\s*=\s*['\"]partial['\"]" --glob 'next.config.*' --glob 'app/**' --glob 'src/app/**'
-```
+`
 
 `partialPrefetching: true` in config means global adoption. If only `prefetch = 'partial'` matches, treat those destination segments as adopted during an incremental rollout and keep checking any other target routes.
 

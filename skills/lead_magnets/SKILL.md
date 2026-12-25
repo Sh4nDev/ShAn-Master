@@ -45,7 +45,7 @@ Read `.agents/product-marketing.md` if it exists (or `.claude/product-marketing.
 | Resource library | Ongoing value, return visits | High | Ongoing |
 | Free trial/community access | Product experience | Varies | Varies |
 
-Per-format creation guidance: [references/format-guide.md](references/format-guide.md). One newer option: a course, webinar series, podcast or newsletter archive you own can ship as an installable **agent skill** — see [references/content-to-skill.md](references/content-to-skill.md) for rights checks, the extraction pilot, source-backed lessons and release.
+Per-format creation guidance: format guide. One newer option: a course, webinar series, podcast or newsletter archive you own can ship as an installable **agent skill** — see content to skill for rights checks, the extraction pilot, source-backed lessons and release.
 
 ## Matching format to stage
 
@@ -94,7 +94,7 @@ Never waste the thank-you page: confirm delivery ("Check your inbox"), offer a n
 | Email engagement | Content relevance | 30-50% opens, 2-5% clicks |
 | Time to conversion | Nurture effectiveness | Track by magnet source |
 
-Benchmarks by format and industry: [references/benchmarks.md](references/benchmarks.md).
+Benchmarks by format and industry: benchmarks.
 
 Worth A/B testing: benefit-led versus curiosity-led headlines; checklist versus guide on the same topic; full gate versus partial preview; email-only versus email-plus-name; "Download Free Guide" versus "Get Your Copy"; instant versus emailed delivery.
 

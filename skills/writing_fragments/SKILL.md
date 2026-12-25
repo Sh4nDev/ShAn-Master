@@ -33,7 +33,7 @@ The model is the novelist's diary: years of unstructured noticings, later mined 
 
 ## File format
 
-```markdown
+`markdown
 # Working title
 
 A first fragment lives here.
@@ -56,7 +56,7 @@ A reaction to it.
 - A cluster of related observations
 - That hang together by feel
 - And want to be near each other
-```
+`
 
 Horizontal rules (`\n---\n`) separate fragments. No headings inside the body, no tags, no order beyond the order they were added.
 

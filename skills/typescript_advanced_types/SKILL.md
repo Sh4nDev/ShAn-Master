@@ -15,7 +15,7 @@ Reach for this material when building type-safe libraries or frameworks, reusabl
 
 A type parameter lets one implementation serve many shapes while the checker still knows exactly what went in and what comes out.
 
-```typescript
+`typescript
 function identity<T>(value: T): T {
   return value;
 }
@@ -23,11 +23,11 @@ function identity<T>(value: T): T {
 const num = identity<number>(42); // number
 const str = identity<string>("hello"); // string
 const auto = identity(true); // inferred boolean
-```
+`
 
 Constrain the parameter when the body needs certain members:
 
-```typescript
+`typescript
 interface HasLength {
   length: number;
 }
@@ -41,33 +41,33 @@ logLength("hello"); // string has length
 logLength([1, 2, 3]); // array has length
 logLength({ length: 10 }); // plain object with length
 // logLength(42); // rejected: number has no length
-```
+`
 
 Several parameters can combine, for example merging two objects into an intersection:
 
-```typescript
+`typescript
 function merge<T, U>(obj1: T, obj2: U): T & U {
   return { ...obj1, ...obj2 };
 }
 
 const merged = merge({ name: "John" }, { age: 30 });
 // { name: string } & { age: number }
-```
+`
 
 ## Conditional types: branching at the type level
 
 `T extends X ? A : B` picks a type based on a test, which enables real type-level logic:
 
-```typescript
+`typescript
 type IsString<T> = T extends string ? true : false;
 
 type A = IsString<string>; // true
 type B = IsString<number>; // false
-```
+`
 
 `infer` pulls a piece out of a matched shape — here, a function's return type:
 
-```typescript
+`typescript
 type ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;
 
 function getUser() {
@@ -76,20 +76,20 @@ function getUser() {
 
 type User = ReturnType<typeof getUser>;
 // { id: number; name: string }
-```
+`
 
 When the checked type is a naked type parameter, conditionals distribute over unions, applying to each member separately:
 
-```typescript
+`typescript
 type ToArray<T> = T extends any ? T[] : never;
 
 type StrOrNumArray = ToArray<string | number>;
 // string[] | number[]
-```
+`
 
 Conditions nest into a decision chain:
 
-```typescript
+`typescript
 type TypeName<T> = T extends string
   ? "string"
   : T extends number
@@ -104,13 +104,13 @@ type TypeName<T> = T extends string
 
 type T1 = TypeName<string>; // "string"
 type T2 = TypeName<() => void>; // "function"
-```
+`
 
 ## Mapped types: transforming every property
 
 Iterating `keyof T` builds a new object type property by property. Adding `readonly`:
 
-```typescript
+`typescript
 type Readonly<T> = {
   readonly [P in keyof T]: T[P];
 };
@@ -122,22 +122,22 @@ interface User {
 
 type ReadonlyUser = Readonly<User>;
 // { readonly id: number; readonly name: string }
-```
+`
 
 Adding optionality works the same way:
 
-```typescript
+`typescript
 type Partial<T> = {
   [P in keyof T]?: T[P];
 };
 
 type PartialUser = Partial<User>;
 // { id?: number; name?: string }
-```
+`
 
 Keys can be renamed with `as`, combined here with a template literal to synthesise getter names:
 
-```typescript
+`typescript
 type Getters<T> = {
   [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];
 };
@@ -149,11 +149,11 @@ interface Person {
 
 type PersonGetters = Getters<Person>;
 // { getName: () => string; getAge: () => number }
-```
+`
 
 Mapping a key to `never` drops it, which filters properties by value type:
 
-```typescript
+`typescript
 type PickByType<T, U> = {
   [K in keyof T as T[K] extends U ? K : never]: T[K];
 };
@@ -167,30 +167,30 @@ interface Mixed {
 
 type OnlyNumbers = PickByType<Mixed, number>;
 // { id: number; age: number }
-```
+`
 
 ## Template literal types: patterns inside strings
 
 String literal unions can be composed and transformed:
 
-```typescript
+`typescript
 type EventName = "click" | "focus" | "blur";
 type EventHandler = `on${Capitalize<EventName>}`;
 // "onClick" | "onFocus" | "onBlur"
-```
+`
 
 The intrinsic string helpers:
 
-```typescript
+`typescript
 type UppercaseGreeting = Uppercase<"hello">; // "HELLO"
 type LowercaseGreeting = Lowercase<"HELLO">; // "hello"
 type CapitalizedName = Capitalize<"john">; // "John"
 type UncapitalizedName = Uncapitalize<"John">; // "john"
-```
+`
 
 Recursion over nested objects yields dotted paths:
 
-```typescript
+`typescript
 type Path<T> = T extends object
   ? {
       [K in keyof T]: K extends string ? `${K}` | `${K}.${Path<T[K]>}` : never;
@@ -204,11 +204,11 @@ interface Config {
 
 type ConfigPath = Path<Config>;
 // "server" | "database" | "server.host" | "server.port" | "database.url"
-```
+`
 
 ## Built-in utility types worth knowing
 
-```typescript
+`typescript
 type PartialUser = Partial<User>; // every property optional
 type RequiredUser = Required<PartialUser>; // every property required again
 type ReadonlyUser = Readonly<User>; // every property readonly
@@ -218,11 +218,11 @@ type T1 = Exclude<"a" | "b" | "c", "a">; // "b" | "c"
 type T2 = Extract<"a" | "b" | "c", "a" | "b">; // "a" | "b"
 type T3 = NonNullable<string | null | undefined>; // string
 type PageInfo = Record<"home" | "about", { title: string }>; // keyed map
-```
+`
 
 ## Going deeper
 
-Longer worked patterns (the `## Advanced Patterns` material) live in `references/details.md`; open that file when this summary is not enough.
+Longer worked patterns (the `## Advanced Patterns` material) live in `details`; open that file when this summary is not enough.
 
 ## Habits that keep types honest
 
@@ -240,7 +240,7 @@ Longer worked patterns (the `## Advanced Patterns` material) live in `references
 
 Equality can be asserted at compile time:
 
-```typescript
+`typescript
 type AssertEqual<T, U> = [T] extends [U]
   ? [U] extends [T]
     ? true
@@ -253,7 +253,7 @@ type Test3 = AssertEqual<string | number, string>; // false
 
 type ExpectError<T extends never> = T;
 type ShouldError = ExpectError<AssertEqual<string, number>>;
-```
+`
 
 ## Traps
 

@@ -34,15 +34,15 @@ Evaluation runs go in `output/transcribe/<job-id>/`. When transcribing several f
 
 Prefer `uv`:
 
-```
+`
 uv pip install openai
-```
+`
 
 If `uv` is unavailable:
 
-```
+`
 python3 -m pip install openai
-```
+`
 
 ## Environment
 
@@ -52,10 +52,10 @@ Live calls require `OPENAI_API_KEY`. When it is missing, point the user to creat
 
 Set the path once:
 
-```bash
+`bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export TRANSCRIBE_CLI="$CODEX_HOME/skills/transcribe/scripts/transcribe_diarize.py"
-```
+`
 
 User-scoped skills live under `$CODEX_HOME/skills`, which defaults to `~/.codex/skills`.
 
@@ -63,15 +63,15 @@ User-scoped skills live under `$CODEX_HOME/skills`, which defaults to `~/.codex/
 
 One file, fast text defaults:
 
-```
+`
 python3 "$TRANSCRIBE_CLI" \
   path/to/audio.wav \
   --out transcript.txt
-```
+`
 
 Diarisation with known speakers (up to four):
 
-```
+`
 python3 "$TRANSCRIBE_CLI" \
   meeting.m4a \
   --model gpt-4o-transcribe-diarize \
@@ -79,17 +79,17 @@ python3 "$TRANSCRIBE_CLI" \
   --known-speaker "Bob=refs/bob.wav" \
   --response-format diarized_json \
   --out-dir output/transcribe/meeting
-```
+`
 
 Plain text, stated explicitly:
 
-```
+`
 python3 "$TRANSCRIBE_CLI" \
   interview.mp3 \
   --response-format text \
   --out interview.txt
-```
+`
 
 ## Reference
 
-`references/api.md` covers supported formats, limits, response formats, and notes on known-speaker references.
+`api` covers supported formats, limits, response formats, and notes on known-speaker references.

@@ -4,7 +4,7 @@ Use this for `AgentInterface` from `@openuidev/react-ui`: the complete chat UI w
 
 ## Connect it
 
-```tsx
+`tsx
 "use client";
 
 import {
@@ -30,7 +30,7 @@ export function Chat() {
     </div>
   );
 }
-```
+`
 
 - `llm` (required): a `ChatLLM`, usually from `fetchLLM({ url, streamAdapter, messageFormat, headers?, body? })`. `body` adds fields to every request, such as `{ model }`. The request body is `{ threadId, runId, messages, tools, context }`.
 - `storage` (optional): where threads live. Without it, threads are in memory and vanish on reload.
@@ -93,7 +93,7 @@ The hook memoizes the storage and refreshes the token before it expires. It read
 
 For any other backend, implement the interface directly. `ChatStorage` is `{ thread, artifact? }`; `artifact` is covered in [artifacts.md](artifacts.md).
 
-```ts
+`ts
 import { openAIMessageFormat, type ChatStorage } from "@openuidev/react-ui";
 
 export const storage: ChatStorage = {
@@ -117,7 +117,7 @@ export const storage: ChatStorage = {
     },
   },
 };
-```
+`
 
 `api` stands for the app's own client. Create the storage object once (module scope or `useMemo`).
 

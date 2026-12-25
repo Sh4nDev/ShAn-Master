@@ -50,7 +50,7 @@ Each step is one action with a checkable result:
 
 Every plan starts with this header:
 
-```markdown
+`markdown
 # [Feature Name] Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -84,11 +84,11 @@ you. Then, for each line, add the test that pins it to the task that
 owns the code, in that task's own step style.]
 
 ---
-```
+`
 
 ## Task structure
 
-````markdown
+markdown
 ### Task N: [Component Name]
 
 **Files:**
@@ -104,11 +104,11 @@ owns the code, in that task's own step style.]
 
 - [ ] **Step 1: Write the failing test**
 
-```python
+`python
 def test_specific_behavior():
     result = function(input)
     assert result == expected
-```
+`
 
 - [ ] **Step 2: Run test to verify it fails**
 
@@ -128,11 +128,11 @@ Expected: PASS
 
 - [ ] **Step 5: Commit**
 
-```bash
+`bash
 git add tests/path/test.py src/path/file.py
 git commit -m "add specific feature"
-```
-````
+`
+
 
 ## What a step contains
 

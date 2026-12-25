@@ -23,37 +23,37 @@ Run the project's full test suite (`npm test` / `cargo test` / `pytest` / `go te
 
 **Tests failing?** Report and stop; the menu comes after a green suite:
 
-```
+`
 Tests failing (<N> failures). Must fix before completing:
 
 [Show failures]
-```
+`
 
 **Tests passing?** Continue to Step 2.
 
 ## Step 2: Detect the environment
 
-```bash
+`bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 # Capture now, while still inside the workspace — Step 5 changes directory
 # before cleanup (Step 6) needs this value
 WORKTREE_PATH=$(git rev-parse --show-toplevel)
-```
+`
 
 When `GIT_DIR != GIT_COMMON`, list what exists only in this worktree:
 
-```bash
+`bash
 git status --porcelain -uall
-```
+`
 
 Any output means the worktree can't be cleaned up until your partner decides those files' fate (Step 6) — though tests and the chosen integration can still proceed.
 
 Superpowers' own plan workspaces and persisted brainstorm sessions ignore themselves, so `git status` omits them and Step 6's `git worktree remove` would delete them without refusing. Check for surviving directories from the worktree top as well:
 
-```bash
+`bash
 find .superpowers/sdd .superpowers/brainstorm -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true
-```
+`
 
 Each directory printed — an unfinished or sibling plan workspace, a persisted `--project-dir` brainstorm session — counts alongside the `git status` listing and blocks cleanup until your partner decides.
 
@@ -73,7 +73,7 @@ The base is whatever this work forked from — usually named in the plan, the co
 
 **Normal repo or named-branch worktree — exactly these 3:**
 
-```
+`
 Implementation complete. What would you like to do?
 
 1. Merge back to <base-branch> locally
@@ -81,18 +81,18 @@ Implementation complete. What would you like to do?
 3. Keep the branch as-is (I'll handle it later)
 
 Which option?
-```
+`
 
 **Detached HEAD — exactly these 2:**
 
-```
+`
 Implementation complete. You're on a detached HEAD (externally managed workspace).
 
 1. Push as new branch and create a Pull Request
 2. Keep as-is (I'll handle it later)
 
 Which option?
-```
+`
 
 Present the menu exactly as written, concise, every option from the list. Discarding work happens only when your partner explicitly asks (see below). Wait for their answer — the integration decision is theirs.
 
@@ -100,7 +100,7 @@ Present the menu exactly as written, concise, every option from the list. Discar
 
 ### Option 1: Merge locally
 
-```bash
+`bash
 # Main repo root, for CWD safety
 MAIN_ROOT=$(git -C "$(git rev-parse --git-common-dir)/.." rev-parse --show-toplevel)
 cd "$MAIN_ROOT"
@@ -112,7 +112,7 @@ git merge <feature-branch>
 
 # Verify tests on the merged result
 <test command>
-```
+`
 
 Merged-result tests failing? Stop, leave worktree and branch in place, and investigate — nothing has been pushed, so the merge is local and recoverable.
 
@@ -120,11 +120,11 @@ Merged result green? Clean up the worktree (Step 6), then delete the branch: `gi
 
 ### Option 2: Push and create a PR
 
-```bash
+`bash
 git push -u origin <feature-branch>
 # From a detached HEAD, name the new branch on the remote:
 # git push origin HEAD:refs/heads/<new-branch>
-```
+`
 
 Then create the pull/merge request against <base-branch> with the forge's tooling — its CLI if available, or the creation URL most forges print on push — following the repo's PR template and conventions, and report the URL to your partner.
 
@@ -140,21 +140,21 @@ Report: "Keeping branch <name>. Worktree preserved at <path>."
 
 This path exists only as a response to an explicit request to throw the work away. Confirm first:
 
-```
+`
 This will permanently delete:
 - Branch <name>
 - All commits: <commit-list>
 - Worktree at <path>
 
 Type 'discard' to confirm.
-```
+`
 
 Wait for that exact confirmation. When it arrives, move to the main repo root:
 
-```bash
+`bash
 MAIN_ROOT=$(git -C "$(git rev-parse --git-common-dir)/.." rev-parse --show-toplevel)
 cd "$MAIN_ROOT"
-```
+`
 
 Then clean up the worktree (Step 6) and force-delete the branch: `git branch -D <feature-branch>`.
 
@@ -166,14 +166,14 @@ Then clean up the worktree (Step 6) and force-delete the branch: `git branch -D 
 
 **`WORKTREE_PATH` under `.worktrees/` or `worktrees/`, or under your instructions' declared worktree directory:** superpowers created this worktree, so cleanup is ours. Run the removal only when both Step 2 checks, re-run against `"$WORKTREE_PATH"` — `git -C "$WORKTREE_PATH" status --porcelain -uall` and `find "$WORKTREE_PATH/.superpowers/sdd" "$WORKTREE_PATH/.superpowers/brainstorm" -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true` — print nothing, remembering `git worktree remove` deletes `.superpowers/` without refusing:
 
-```bash
+`bash
 git worktree remove "$WORKTREE_PATH"
 git worktree prune  # self-healing: clear stale registrations
-```
+`
 
 **Removal refused** (`contains modified or untracked files`), or Step 2 listed files: the worktree holds things existing nowhere else — uncommitted plans, notes, scratch work. Stop cleanup. Leave worktree, files, and branch exactly as they are, and ask:
 
-```
+`
 Merged and tested. I stopped before removing the worktree, because these
 files in <path> were never committed and exist nowhere else (not in git
 history):
@@ -186,7 +186,7 @@ c. Delete them permanently
 d. Leave the worktree as it is
 
 Which?
-```
+`
 
 Act only on the choice they pick. No answer means (d), leave the worktree. Never choose (c) for them, and never describe deleted files as recoverable.
 

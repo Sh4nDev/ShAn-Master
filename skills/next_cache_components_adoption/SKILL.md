@@ -85,9 +85,9 @@ A passing build or a cleared overlay does not prove the route behaves: Cache Com
 
    Install it before starting the loop; do not wait for something `next dev` alone cannot explain. It ships alongside this skill, so check whether it is already available and install only if not:
 
-   ```bash
+   `bash
    npx skills add https://github.com/vercel/next.js/tree/canary/skills/next-dev-loop
-   ```
+   `
 
    The skill states its required `agent-browser` version and walks through it.
 
@@ -116,9 +116,9 @@ Before invoking the codemod, grep for `^export const (revalidate|dynamic|fetchCa
 
 The codemod refuses to run on a dirty working tree. Commit or stash unrelated work first, or pass `--force` to let its edits land alongside your WIP. A common false positive: after a recent Next.js upgrade, `package.json` and the lockfile are already dirty — commit those first.
 
-```bash
+`bash
 npx @next/codemod@latest cache-components-instant-false ./app
-```
+`
 
 Pass the app directory resolved under Prerequisites. A wrong path is not an error — it reports `0 ok` and exits `0` — so read the file count and treat zero as a failed run, not an adopted app.
 
@@ -126,11 +126,11 @@ The codemod inserts `export const instant = false`, with a `// TODO: Cache Compo
 
 If the codemod is unavailable — an older `@next/codemod`, a sandboxed environment, an offline run — reproduce it by hand. For every `{page,layout,default}.{js,jsx,ts,tsx}` in the app directory that is not `"use client"` or `"use server"` and does not already declare `instant`, insert this after the imports:
 
-```ts
+`ts
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
 export const instant = false
-```
+`
 
 Opting out every segment, not only the root, is deliberate. Resolution is top-down and first-explicit-config-wins: the highest `instant = false` decides the whole subtree. With an opt-out on every segment, removing one segment's opt-out validates only that segment while descendants keep theirs and stay passing. Had only the root been opted out, removing it would re-arm validation for the entire app at once. For the same reason, remove opt-outs top-down — root layout first, then descend. Removing a leaf's opt-out accomplishes nothing while an ancestor still holds one.
 
@@ -140,9 +140,9 @@ Next, run `next build` to surface blockers the codemod could not handle. The bui
 
 1. **Sync-IO at module/render time.** Locate it from the route, originating file and line, and `/docs/messages/` link in the build output. If needed, grep the whole repo for `new Date()`, `Date.now()`, `Math.random()`, and `crypto.randomUUID()` — not only `app/**/layout.{js,jsx,ts,tsx}`, since the read may live in any component a layout imports. Leave unreported matches unchanged. Apply the appropriate option from the linked error page, and above any temporary boundary introduced purely to unblock the build, add:
 
-   ```tsx
+   `tsx
    // TODO: Cache Components adoption. Added to unblock the build: remove this boundary to re-trigger the error and review the documented options.
-   ```
+   `
 
    It shares the `TODO: Cache Components adoption` prefix with the codemod's comments, so the check-in grep finds both. Removing the boundary makes the error fire again with its fix cards — the same motion as removing an opt-out in the loop.
 
@@ -202,7 +202,7 @@ Per route:
 ### Loop notes
 
 - The three blocker classes are easy to miss when fixing in place. Caching a downstream fetch (`getThing(id)`) does not clear an `await params` at the top of the page body; push the param promise into the `<Suspense>`-wrapped child.
-- Ambiguous calls are user check-ins, not agent judgement. When the right fix is unclear, the blocking code looks security-sensitive, or the user might want the route to keep blocking deliberately, read [references/per-page-decisions.md](./references/per-page-decisions.md) before editing. Show the route while asking, using `next-dev-loop`'s browser handoff with a screenshot as fallback: "Should this stay blocking?" is far easier to answer while looking at the page than at a file path.
+- Ambiguous calls are user check-ins, not agent judgement. When the right fix is unclear, the blocking code looks security-sensitive, or the user might want the route to keep blocking deliberately, read per page decisions before editing. Show the route while asking, using `next-dev-loop`'s browser handoff with a screenshot as fallback: "Should this stay blocking?" is far easier to answer while looking at the page than at a file path.
 - Do not narrate the refactor with comments. The only comment the codemod — or you — should leave is `// TODO: Cache Components adoption` on opt-outs, alongside the user's existing comments. Do not annotate every `<Suspense>` boundary or `"use cache"` call with what it does; the code says that. A comment is warranted only when the *why* is not clear from the code, such as a deliberate Block with its reason.
 - When many routes share one mechanical fix, verify a single representative route first. Then batch disjoint route groups under the same recipe and run the shared build and browser checks together.
 
@@ -213,7 +213,7 @@ Keep a todo list of the feature's routes. When every route in the feature is cle
 Before checking in with the user:
 
 - `next build` completes with no blocking-route errors.
-- No bare TODOs remain in the feature: `grep -rn "TODO: Cache Components adoption"` finds both the codemod's opt-out comments and the pre-step's sync-IO unblocks. Any surviving `instant = false` is a deliberate, documented Block, its comment rewritten to state the reason (see [references/per-page-decisions.md](./references/per-page-decisions.md), "when to leave a Block in place"). Any surviving `await io()` or `await connection()` has been reviewed and kept on purpose, not left over from the pre-step.
+- No bare TODOs remain in the feature: `grep -rn "TODO: Cache Components adoption"` finds both the codemod's opt-out comments and the pre-step's sync-IO unblocks. Any surviving `instant = false` is a deliberate, documented Block, its comment rewritten to state the reason (see per page decisions, "when to leave a Block in place"). Any surviving `await io()` or `await connection()` has been reviewed and kept on purpose, not left over from the pre-step.
 - Every route has been visited in the browser: the static shell renders first and each `<Suspense>` fallback resolves to real content. Capture both states where possible — the fallback mid-stream and the final paint — as a streaming-experience demo for the user, throttling the network if streaming is too fast to observe.
 - After populating any new cache whose data can be updated, a mutation check confirms the next read returns the expected data.
 - If runtime verification fails, reproduce the same route on the pre-adoption branch or with its opt-out restored. A failure that already exists is an environment or data problem, not an adoption regression.
@@ -240,7 +240,7 @@ When the loop has covered every feature — every remaining `instant = false` un
 
 Optional follow-on work, living in the docs. Link the user to it and let them decide; do not walk it through inside this skill.
 
-- [Sweep for more instant navigations](./references/dev-only-validations.md) — an optional follow-up once adoption is done, never a requirement. A passing build is not the last word: dev validates every route on each page load, simulating both page loads and client navigations, catching what the build's first-error exit and descendant shadowing skipped. Offer it as the smaller path to instant navigation for a user who does not want Partial Prefetching. Adopting Partial Prefetching (below) runs the same kind of loop and meets these insights anyway, so recommend both and let the user pick which, or whether. The reference contains the loop to execute.
+- Sweep for more instant navigations — an optional follow-up once adoption is done, never a requirement. A passing build is not the last word: dev validates every route on each page load, simulating both page loads and client navigations, catching what the build's first-error exit and descendant shadowing skipped. Offer it as the smaller path to instant navigation for a user who does not want Partial Prefetching. Adopting Partial Prefetching (below) runs the same kind of loop and meets these insights anyway, so recommend both and let the user pick which, or whether. The reference contains the loop to execute.
 - [`next-partial-prefetching-adoption`](https://github.com/vercel/next.js/tree/canary/skills/next-partial-prefetching-adoption) — the follow-up skill adopting Partial Prefetching: it enables `partialPrefetching` and audits every `<Link prefetch={true}>` against a decision table, or adopts incrementally with the flag off, driven by the `instant-link-prefetch-partial` insight. It sequences the work as this skill sequences Cache Components, but its insights are dev-only, making it a browser click-through rather than a build loop. Recommended after instant navigation, since those fixes feed directly into how much of each route the shell can prefetch. Concepts live in the [Adopting Partial Prefetching guide](https://nextjs.org/docs/app/guides/adopting-partial-prefetching).
 - [Prevent regressions with e2e tests](https://nextjs.org/docs/app/guides/instant-navigation#prevent-regressions-with-e2e-tests) — the `@next/playwright` [`instant()`](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/instant#testing-instant-navigation) helper asserts on the UI available immediately on navigation, so regressions surface in CI. Recommend it once a route is instant: `next-dev-loop` confirms it *now*; an `instant()` test keeps it that way.
 - [`next-cache-components-optimizer`](https://github.com/vercel/next.js/tree/canary/skills/next-cache-components-optimizer) — a separate skill growing each route's static shell so more of the page prerenders and less streams in. Pure optimisation, not part of adoption.

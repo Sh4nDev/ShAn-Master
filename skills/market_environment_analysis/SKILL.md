@@ -45,22 +45,22 @@ Four questions organise the interpretation:
 
 A dependable structure:
 
-```
+`
 1. Executive summary — the 3–5 points that matter most
 2. Regional overview — US, then Asia, then Europe
 3. Forex and commodities
 4. Scheduled events and data releases ahead
 5. Risks that could change the picture
 6. What it means for positioning
-```
+`
 
 ## Helper script notes
 
-A companion utility, `scripts/market_utils.py`, exists in the source material for formatting. Its pieces: `format_market_report_header()` builds the report header, `get_market_session_times()` reports trading hours, `categorize_volatility(vix)` translates a VIX reading into plain language, and `format_percentage_change(value)` formats moves consistently. Running it directly prints a sample header:
+A companion utility, `market utils`, exists in the source material for formatting. Its pieces: `format_market_report_header()` builds the report header, `get_market_session_times()` reports trading hours, `categorize_volatility(vix)` translates a VIX reading into plain language, and `format_percentage_change(value)` formats moves consistently. Running it directly prints a sample header:
 
-```bash
-python scripts/market_utils.py
-```
+`bash
+python market utils
+`
 
 Before using it, install `requirements.txt`. Its `--as-of` option demands an offset-bearing ISO-8601 timestamp (or a trailing `Z`); a bare date is refused, because Tokyo, London, and New York status must all refer to one unambiguous instant. Session logic accounts for holidays, lunch breaks, daylight-saving shifts, and early closes. If the script is not present in this install, do the same work manually — the analysis does not depend on it.
 
@@ -68,8 +68,8 @@ Before using it, install `requirements.txt`. Its `--as-of` option demands an off
 
 Two reference files deepen the work when needed:
 
-- `references/indicators.md` — key levels per index, technical checkpoints, and what to watch sector by sector.
-- `references/analysis_patterns.md` — how to judge risk-on/risk-off, read economic releases, spot inter-market correlations, and handle seasonal effects and anomalies.
+- `indicators` — key levels per index, technical checkpoints, and what to watch sector by sector.
+- `analysis patterns` — how to judge risk-on/risk-off, read economic releases, spot inter-market correlations, and handle seasonal effects and anomalies.
 
 Load them when the question goes beyond a surface summary.
 
@@ -77,7 +77,7 @@ Load them when the question goes beyond a surface summary.
 
 **Quick summary** — for a fast check-in:
 
-```
+`
 📊 Market Summary [2025/01/15 14:00]
 ━━━━━━━━━━━━━━━━━━━━━
 【US】S&P 500: 5,123.45 (+0.45%)
@@ -90,7 +90,7 @@ Load them when the question goes beyond a surface summary.
 - US Employment Report
 
 📈 Environment: Risk-On Continues
-```
+`
 
 **Full analysis** — start with the executive summary, then work through each section. Make four things explicit: the current phase (bullish, bearish, or neutral), the likely direction over the next 1–5 days, the risk events worth monitoring, and any position adjustments the evidence supports.
 
@@ -116,9 +116,9 @@ Load them when the question goes beyond a surface summary.
 
 ## Resources
 
-- `references/indicators.md` — indicator levels and how to read them
-- `references/analysis_patterns.md` — risk-regime criteria and inter-market links
-- `scripts/market_utils.py` — formatting and session-status helpers
+- `indicators` — indicator levels and how to read them
+- `analysis patterns` — risk-regime criteria and inter-market links
+- `market utils` — formatting and session-status helpers
 
 ---
 _Note: plain markdown only — no scripts are installed or run here; do the analysis manually. Never send credentials or API keys anywhere, and never auto-trade with real money._

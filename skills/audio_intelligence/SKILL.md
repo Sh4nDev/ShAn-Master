@@ -41,12 +41,12 @@ There is no separate audio-intelligence endpoint. Five query parameters ride on 
 
 ## A verified request
 
-```bash
+`bash
 curl -s -X POST 'https://api.deepgram.com/v1/listen?model=nova-3&smart_format=true&summarize=v2&sentiment=true&topics=true&intents=true&detect_entities=true' \
   -H "Authorization: Token $DEEPGRAM_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://dpgr.am/spacewalk.wav"}'
-```
+`
 
 That returns 200, with the analysis scattered across the response rather than gathered in one place:
 
@@ -90,7 +90,7 @@ Turning these features on changes what a request costs. Rates and the billing mo
 ## Use a different skill when
 
 - Input is text, not audio, or you need the Read API's input limits: `text-intelligence` (`/v1/read`).
-- You want every parameter and the full response schema: `api`, `references/listen.md`.
+- You want every parameter and the full response schema: `api`, `listen`.
 - Transcription, diarization, redaction or captions only: `speech-to-text`.
 - A runnable demo app: `starters`. There is no `audio-intelligence` starter; the `text-intelligence` feature (13 frameworks) is the Read API app.
 - A snippet under 50 lines: `recipes`, "Audio Intelligence `v1`" — `summarize`, `sentiment`, `topics`, `intents`, `entities` in Python, JavaScript, Go, .NET, Java, Rust and the CLI. [7]

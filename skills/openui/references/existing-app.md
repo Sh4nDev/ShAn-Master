@@ -29,15 +29,15 @@ Before editing:
 
 Create `src/lib/openui.tsx` for the browser and `src/lib/prompt-options.ts` for the server. Start with the built-in library:
 
-```tsx
+`tsx
 // src/lib/openui.tsx
 export { openuiLibrary as library } from "@openuidev/react-ui";
-```
+`
 
-```ts
+`ts
 // src/lib/prompt-options.ts — safe to import on the server
 export { openuiPromptOptions as promptOptions } from "@openuidev/react-ui/genui-lib/prompt-options";
-```
+`
 
 If the app already has OpenUI files at other paths, keep those paths.
 
@@ -47,9 +47,9 @@ Install the packages with the project's package manager: `@openuidev/react-lang`
 
 Serialize the library for the server:
 
-```bash
+`bash
 npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
-```
+`
 
 Regenerate the spec whenever the library changes, for example from a `prebuild` script.
 
@@ -62,7 +62,7 @@ Regenerate the spec whenever the library changes, for example from a `prebuild` 
   - Vercel AI SDK: `createOpenAI({ apiKey, baseURL }).chat(process.env.OPENUI_MODEL!)`. Use `.chat(...)`: calling the provider directly uses the Responses API.
 - **The app has no backend route:** write one with the OpenAI client in the app's framework.
 
-```ts
+`ts
 import OpenAI from "openai";
 import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
 import library from "@/lib/openui.spec.json";
@@ -87,7 +87,7 @@ const completion = await gateway.chat.completions.create({
   ],
   stream: true,
 });
-```
+`
 
 - **The model id lives in `OPENUI_MODEL`.** Add `OPENUI_MODEL=google/gemini-4-hydrogen-free` to `.env` and to `.env.example`, so the first test runs on a free model and switching later is a one-line change ([models-and-credits.md](models-and-credits.md)). Note the model the app used before: the free-model card offers it back.
 - Model ids are `{provider}/{model}`: `gpt-6.2-sol` becomes `openai/gpt-6.2-sol`. An env var holding a bare id needs the prefix too.
@@ -120,7 +120,7 @@ Whatever the chat UI, the renderer needs:
 - **`onAction`.** Without it, buttons and forms in the generated UI do nothing.
 - **Every reply, plain text too.** `Renderer` shows nothing for a reply with no UI, such as a refusal or a message saved before OpenUI. Let it decide, and show the text when it finds no UI:
 
-  ```tsx
+  `tsx
   import { useState } from "react";
   import { parseMessage, Renderer } from "@openuidev/react-lang";
 
@@ -134,13 +134,13 @@ Whatever the chat UI, the renderer needs:
       </>
     );
   }
-  ```
+  `
 
   Don't write your own check for what looks like UI. A reply can start with a marker line or sit inside a code fence, and `Renderer` reads both. It logs a parse error in the console for each plain-text reply, which is expected.
 
 assistant-ui:
 
-```tsx
+`tsx
 "use client";
 
 import { MessagePrimitive, useAui, type TextMessagePartProps } from "@assistant-ui/react";
@@ -179,7 +179,7 @@ export function AssistantMessage() {
     </MessagePrimitive.Root>
   );
 }
-```
+`
 
 `@openuidev/assistant-ui` is a different integration: the model emits OpenUI programs as **tool calls**, rendered as assistant-ui tool UIs, next to normal Markdown replies. Use it only when the user wants UI as an optional tool. Rendering the text part, as above, is the default; it is what Gateway corrects.
 
@@ -200,7 +200,7 @@ The steps above use React. For other frameworks:
   - On the server, build the same library with `createLibrary` and `defineComponent` from `@openuidev/lang-core`, passing `component: null` for each component.
   - Pass `library.toSpec()` and the prompt options to `generateSystemPrompt({ library, promptOptions })`.
 
-  ```ts
+  `ts
   // shared/openui-schema.ts: no framework code; imported by browser and server
   import { z } from "zod/v4";
 
@@ -212,9 +212,9 @@ The steps above use React. For other frameworks:
     },
   };
   export const promptOptions = { additionalRules: ["Start every answer with a Paragraph."] };
-  ```
+  `
 
-  ```ts
+  `ts
   // server/openui.ts
   import { createLibrary, defineComponent, generateSystemPrompt } from "@openuidev/lang-core";
   import { z } from "zod/v4";
@@ -230,7 +230,7 @@ The steps above use React. For other frameworks:
   const library = createLibrary({ root: "Response", components: [root, ...blocks] });
 
   export const systemPrompt = generateSystemPrompt({ library: library.toSpec(), promptOptions });
-  ```
+  `
 
   The browser builds the same `Response` root and blocks with the framework package's `defineComponent`, using real components. Names, descriptions, and prop schemas must match exactly.
 - **No built-in stylesheet:** style the components with the app's own CSS.

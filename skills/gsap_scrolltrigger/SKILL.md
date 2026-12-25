@@ -22,13 +22,13 @@ in **gsap-react**; ScrollSmoother and scroll-to in **gsap-plugins**.
 
 ScrollTrigger is a plugin; register it once after loading:
 
-```javascript
+`javascript
 gsap.registerPlugin(ScrollTrigger);
-```
+`
 
 ## A basic trigger
 
-```javascript
+`javascript
 gsap.to(".box", {
   x: 500,
   duration: 1,
@@ -39,7 +39,7 @@ gsap.to(".box", {
     toggleActions: "play reverse play reverse" // enter/leave/enter-back/leave-back
   }
 });
-```
+`
 
 **start** and **end** pair a trigger position with a viewport position:
 `"triggerPosition viewportPosition"` — `"top top"`, `"center center"`, `"bottom 80%"`.
@@ -80,14 +80,14 @@ Full list: [ScrollTrigger docs](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
 **Standalone**, with no linked tween: **ScrollTrigger.create()** with the same config,
 callbacks driving custom behaviour (UI from `self.progress`, say).
 
-```javascript
+`javascript
 ScrollTrigger.create({
   trigger: "#id",
   start: "top top",
   end: "bottom 50%+=100px",
   onUpdate: (self) => console.log(self.progress.toFixed(3), self.direction)
 });
-```
+`
 
 ## ScrollTrigger.batch()
 
@@ -115,7 +115,7 @@ alternative; returns an Array of instances.
   **function** returning a number suits responsive layouts and re-runs on refresh (resize,
   tab focus…).
 
-```javascript
+`javascript
 ScrollTrigger.batch(".box", {
   onEnter: (elements, triggers) => {
     gsap.to(elements, { opacity: 1, y: 0, stagger: 0.15 });
@@ -126,18 +126,18 @@ ScrollTrigger.batch(".box", {
   start: "top 80%",
   end: "bottom 20%"
 });
-```
+`
 
 Finer control with **batchMax** and **interval**:
 
-```javascript
+`javascript
 ScrollTrigger.batch(".card", {
   interval: 0.1,
   batchMax: 4,
   onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, stagger: 0.1, overwrite: true }),
   onLeaveBack: (batch) => gsap.set(batch, { opacity: 0, y: 50, overwrite: true })
 });
-```
+`
 
 Docs: [ScrollTrigger.batch()](https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.batch/)
 
@@ -169,7 +169,7 @@ GSAP's own **ScrollSmoother** needs no proxy; other libraries do, plus syncing o
 scroller — register **ScrollTrigger.update** as a listener
 (`smoothScroller.addListener(ScrollTrigger.update)`), or its calculations go stale.
 
-```javascript
+`javascript
 // Proxy body scroll to a third-party scroll instance
 ScrollTrigger.scrollerProxy(document.body, {
   scrollTop(value) {
@@ -181,7 +181,7 @@ ScrollTrigger.scrollerProxy(document.body, {
   }
 });
 scrollbar.addListener(ScrollTrigger.update);
-```
+`
 
 Docs: [ScrollTrigger.scrollerProxy()](https://gsap.com/docs/v3/Plugins/ScrollTrigger/static.scrollerProxy/)
 
@@ -189,7 +189,7 @@ Docs: [ScrollTrigger.scrollerProxy()](https://gsap.com/docs/v3/Plugins/ScrollTri
 
 Progress tied directly to scroll — the "scroll-driven" feel:
 
-```javascript
+`javascript
 gsap.to(".box", {
   x: 500,
   scrollTrigger: {
@@ -199,14 +199,14 @@ gsap.to(".box", {
     scrub: true   // or a number: 0.5 = half a second to catch up to scroll position
   }
 });
-```
+`
 
 `scrub: true` tracks scrolling through the start–end range exactly; a number (`scrub: 1`)
 adds smooth lag.
 
 ## Pinning
 
-```javascript
+`javascript
 scrollTrigger: {
   trigger: ".section",
   start: "top top",
@@ -214,27 +214,27 @@ scrollTrigger: {
   pin: true,
   scrub: 1
 }
-```
+`
 
 **pinSpacing** defaults to `true`: a spacer keeps layout from collapsing when the pinned
 element becomes `position: fixed`. `false` only when layout is handled separately.
 
 ## Markers while developing
 
-```javascript
+`javascript
 scrollTrigger: {
   trigger: ".box",
   start: "top center",
   end: "bottom center",
   markers: true
 }
-```
+`
 
 Remove them, or set **markers: false**, for production.
 
 ## Timeline plus ScrollTrigger
 
-```javascript
+`javascript
 const tl = gsap.timeline({
   scrollTrigger: {
     trigger: ".container",
@@ -245,7 +245,7 @@ const tl = gsap.timeline({
   }
 });
 tl.to(".a", { x: 100 }).to(".b", { y: 50 }).to(".c", { opacity: 0 });
-```
+`
 
 Timeline progress follows scroll through the trigger's range.
 
@@ -266,7 +266,7 @@ position and horizontal position fall out of intuitive alignment — a very comm
 3. Attach ScrollTrigger to that tween with **pin: true**, **scrub: true**.
 4. Nested triggers reference that tween as **containerAnimation**.
 
-```javascript
+`javascript
 const scrollingEl = document.querySelector(".horizontal-el");
 // Panel = pinned viewport-sized section; .horizontal-wrap = inner content moving left.
 const scrollTween = gsap.to(scrollingEl, {
@@ -290,7 +290,7 @@ gsap.to(".nested-el-1", {
     toggleActions: "play none none reset"
   }
 });
-```
+`
 
 **Caveats:** no pinning or snapping on containerAnimation ScrollTriggers; **ease: "none"**
 is mandatory; animate a child, not the trigger itself; if the trigger moves, **start** and
@@ -305,11 +305,11 @@ is mandatory; animate a child, not the trigger itself; if the trigger moves, **s
 - Removing elements or changing pages (SPAs): **kill** the instances so nothing runs on
   stale elements.
 
-```javascript
+`javascript
 ScrollTrigger.getAll().forEach(t => t.kill());
 // or by the id from its config, {id: "my-id", ...}
 ScrollTrigger.getById("my-id")?.kill();
-```
+`
 
 In React, `useGSAP()` (@gsap/react) cleans up automatically; otherwise kill manually in an
 effect cleanup on unmount.

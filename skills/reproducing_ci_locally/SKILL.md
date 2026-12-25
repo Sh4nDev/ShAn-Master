@@ -15,13 +15,13 @@ The remedy is mechanical: **take the local command from the workflow file**. Not
 
 The workflow is the contract; the Makefile is a convenience that drifts away from it.
 
-```bash
+`bash
 # The gate itself, in order
 sed -n '/jobs:/,$p' .github/workflows/ci.yml
 
 # Every command CI runs, across every workflow
 grep -rn "run:" .github/workflows/
-```
+`
 
 Copy four things out verbatim:
 
@@ -36,41 +36,41 @@ Each of the four is its own way to get a wrong answer locally.
 
 **Markers.** A `make test` that excludes one marker is not the CI gate when CI excludes six. Integration tests needing live credentials, deselected in CI, will run locally against a fake key and fail in a way that impersonates a regression:
 
-```bash
+`bash
 # Wrong: the local shorthand drags in suites CI never runs
 pytest -m "not browser"
 
 # Right: the full expression, copied from the workflow
 pytest -m "not browser and not slow and not load and not integration"
-```
+`
 
 **Environment.** Objects built at import time — a settings singleton at module scope, an engine constructed as the module loads — make *collection* fail without the workflow's variables, producing a wall of "Field required" errors that looks like a broken suite. Mirror the `env:` block, including the *shape* of its values: hand a pooled engine a local SQLite URL where CI passes a Postgres one, and it raises on arguments that dialect rejects before a single test runs.
 
 Keep those values in a gitignored `.env.ci` copied from the workflow, so the local command is the workflow command plus one `set -a`:
 
-```bash
+`bash
 set -a; . ./.env.ci; set +a
 pytest -m "not browser and not slow and not load and not integration"
-```
+`
 
 ## A gate that stops early hides whatever comes next
 
 Gate steps run in order and the job halts at the first red, so the log shows you *one* failure even when three are queued behind it:
 
-```yaml
+`yaml
 - run: ruff check .          # fails here …
 - run: ruff format --check . # … so this never runs, and you never see it
-```
+`
 
 Fix the lint error, push, and collect an immediate second red for formatting. The shape repeats everywhere: `cargo fmt --all -- --check` ahead of `cargo clippy --all-targets -- -D warnings` ahead of `cargo test` means a formatting failure says nothing about clippy or the tests.
 
 **Locally, run every gate step even after one fails.** While diagnosing, do not chain them with `&&`; run them separately and gather the whole set:
 
-```bash
+`bash
 ruff check app tests scripts;  echo "lint:   $?"
 ruff format --check app tests; echo "format: $?"
 pytest -m "not integration";   echo "tests:  $?"
-```
+`
 
 The corollary: after a red job, never report that "only X is broken". Everything downstream of X is unmeasured until you run it.
 
@@ -83,7 +83,7 @@ Two habits prevent that:
 - **Pin the linter, formatter, and toolchain** in the manifest, and bump them in a dedicated PR where the resulting reformat is the entire diff.
 - **Reproduce with the version CI resolves**, not the one you happen to have installed:
 
-```bash
+`bash
 uvx ruff@0.16.4 format --check .      # exactly what the runner would install
 
 # Node: CI runs `npm ci` then `npx prettier --check web`, which uses the LOCKFILE's
@@ -91,7 +91,7 @@ uvx ruff@0.16.4 format --check .      # exactly what the runner would install
 # Read the pinned version, then ask for that one.
 grep -m1 -A2 '"node_modules/prettier"' package-lock.json
 npx -y prettier@3.8.3 --check web
-```
+`
 
 Reformatting a file CI never complained about is not a fix; it is an unrelated diff caused by running a different tool than the gate.
 
@@ -105,12 +105,12 @@ Package managers happily invent an environment for you, and the invented one is 
 
 So build it explicitly, at CI's interpreter version, with CI's extras:
 
-```bash
+`bash
 uv venv .venv --python 3.12 --seed
 uv pip install --python "$PWD/.venv/bin/python" -e ".[dev,web]"
 .venv/bin/python -m ruff check app tests scripts
 .venv/bin/python -m pytest -m "not integration"
-```
+`
 
 Driving tools as `.venv/bin/python -m <tool>` sidesteps the re-sync entirely; if you prefer `uv run`, pass `--no-sync`. And prefix with `env -u VIRTUAL_ENV` when a shell profile exports one, or the run is silently redirected into an unrelated environment and its results mean nothing.
 
@@ -130,10 +130,10 @@ Ideally the workflow reads as `make lint` / `make test` plus the environment. Fl
 
 Not every command in the repo blocks merging, and treating them as equals wastes PRs.
 
-```bash
+`bash
 # Required jobs are a repo setting, not a file — go and check
 gh api repos/OWNER/REPO/branches/main/protection --jq '.required_status_checks.contexts'
-```
+`
 
 If CI runs the linter but not the type checker, a pre-existing type error in an untouched module is not blocking your PR: do not fold a speculative fix into an unrelated change, and do not claim CI verifies types. The inverse matters too — a helper like `make quality-check` that runs *more* than CI shows reds nobody gates on.
 
@@ -141,10 +141,10 @@ If CI runs the linter but not the type checker, a pre-existing type error in an 
 
 "Passes locally" is a prediction. Wait for the actual result:
 
-```bash
+`bash
 gh pr checks --watch
 gh run view --log-failed        # the failing step's output, not the summary
-```
+`
 
 When a job is red, fix it in the same PR if that is feasible. If you believe it is pre-existing, **prove it**: check out the base commit and run the same command there. An unverified "pre-existing / out of scope" is how a base branch becomes permanently red.
 
@@ -155,7 +155,7 @@ Two traps hide in the log itself:
 
 ## Checklist
 
-```
+`
 Before running anything:
 - [ ] Read .github/workflows/*.yml — commands, order, paths, markers, env, versions
 - [ ] Local command uses CI's paths (not `.`) and CI's full marker expression
@@ -175,7 +175,7 @@ Fixing:
 - [ ] Divergence fixed in shared config (manifest/addopts), not only in the workflow
 - [ ] Checked which jobs are actually required before treating a red as blocking
 - [ ] Waited for the real run; any red either fixed here or proven on the base commit
-```
+`
 
 ## This repository (ffmpeg-skill) specifically
 

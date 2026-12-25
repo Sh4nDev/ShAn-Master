@@ -14,25 +14,25 @@ Design programmes that turn customers and partners into growth engines. Read `.a
 
 ## Engineer virality before paying for it
 
-Check first whether virality can live inside the product — usually cheaper and more durable than paid referrals — without forcing it where it does not fit. On the **viral potential spectrum**, collaboration tools, communication tools and user-facing outputs are *natural*: every use exposes the product to non-users, so build for it. Backend, competitive-advantage, internal-only and infrastructure products are *limited*: invest in referral programmes, content and partnerships instead. Natural-end products should consider product-embedded mechanisms — Powered By badges, exposure loops, social sharing, embeds, watermarks — before or alongside rewards. The spectrum diagnostic, seven viral mechanisms, value-presentation and timing practices, and affiliate power-law mechanics are in [references/viral-mechanisms.md](references/viral-mechanisms.md).
+Check first whether virality can live inside the product — usually cheaper and more durable than paid referrals — without forcing it where it does not fit. On the **viral potential spectrum**, collaboration tools, communication tools and user-facing outputs are *natural*: every use exposes the product to non-users, so build for it. Backend, competitive-advantage, internal-only and infrastructure products are *limited*: invest in referral programmes, content and partnerships instead. Natural-end products should consider product-embedded mechanisms — Powered By badges, exposure loops, social sharing, embeds, watermarks — before or alongside rewards. The spectrum diagnostic, seven viral mechanisms, value-presentation and timing practices, and affiliate power-law mechanics are in viral mechanisms.
 
 ## Referral or affiliate?
 
 **Customer referral** suits existing customers recommending into their network, products with natural word-of-mouth, and lower-ticket or self-serve offers. The referrer is a customer, rewards are one-time or limited, trust is high and volume lower.
 
-**Affiliate** suits reaching audiences you cannot access, through creators, influencers and bloggers, on higher-ticket products justifying commissions. Affiliates may not be customers; the relationship is ongoing commission; volume is higher and trust variable. Partner recruitment and activation, cohort economics, executable terms, reconciliation and measured incremental growth are in [the operating playbook](references/affiliate-operations.md), which expands this branch rather than duplicating it.
+**Affiliate** suits reaching audiences you cannot access, through creators, influencers and bloggers, on higher-ticket products justifying commissions. Affiliates may not be customers; the relationship is ongoing commission; volume is higher and trust variable. Partner recruitment and activation, cohort economics, executable terms, reconciliation and measured incremental growth are in the operating playbook, which expands this branch rather than duplicating it.
 
 ## Designing the referral loop
 
-```
+`
 Trigger Moment → Share Action → Convert Referred → Reward → (Loop)
-```
+`
 
 **Trigger moments** with high intent: just after the first aha moment, after a milestone, after exceptional support, after renewing or upgrading.
 
 **Share mechanisms**, ranked by effectiveness: in-product sharing (highest conversion), personalised link, email invitation, social sharing, and referral codes, which also work offline.
 
-**Incentive structures:** single-sided rewards (referrer only) are simpler and suit high-value products; double-sided rewards convert better with win-win framing; tiered rewards gamify and lift engagement. Present the reward with the bigger-*feeling* number — lead with the larger figure, so "$10 off" rather than "40% off" on a low-priced product. Pay the reward at the aha moment or milestone, not at signup. Cut friction with one-click sharing and pre-written messages. Examples and incentive sizing: [references/program-examples.md](references/program-examples.md).
+**Incentive structures:** single-sided rewards (referrer only) are simpler and suit high-value products; double-sided rewards convert better with win-win framing; tiered rewards gamify and lift engagement. Present the reward with the bigger-*feeling* number — lead with the larger figure, so "$10 off" rather than "40% off" on a low-priced product. Pay the reward at the aha moment or milestone, not at signup. Cut friction with one-click sharing and pre-written messages. Examples and incentive sizing: program examples.
 
 ## Optimisation
 
@@ -64,7 +64,7 @@ Programme health: active referrers (referred someone in the last 30 days), refer
 
 Launch announcement:
 
-```
+`
 Subject: You can now earn [reward] for sharing [Product]
 
 We just launched our referral program!
@@ -77,15 +77,15 @@ They get [their reward] too.
 1. Share your link
 2. Friend signs up
 3. You both get [reward]
-```
+`
 
 Nurture cadence: a reminder on day 7; "Know anyone who'd benefit?" on day 30; a success story with a referral prompt on day 60; and a milestone-triggered prompt — "You achieved [X] — know others who'd want this?"
 
 ## Affiliates and reviews in depth
 
-Affiliate design, commission structures, recruitment and tools: [references/affiliate-programs.md](references/affiliate-programs.md). Power-law mechanics — buyout clauses around 12× monthly commission, the 20/80 super-promoter rule, launch-affiliate tactics: [references/viral-mechanisms.md](references/viral-mechanisms.md).
+Affiliate design, commission structures, recruitment and tools: affiliate programs. Power-law mechanics — buyout clauses around 12× monthly commission, the 20/80 super-promoter rule, launch-affiliate tactics: viral mechanisms.
 
-Reviews are advocacy's other half. Review-request programmes, responses, reputation triage and reusing testimonials with permission across G2, Capterra, Trustpilot, Google and app stores: [references/review-programs.md](references/review-programs.md). Platform rules differ, so check [references/review-platform-rules.md](references/review-platform-rules.md) before proposing incentives or automation.
+Reviews are advocacy's other half. Review-request programmes, responses, reputation triage and reusing testimonials with permission across G2, Capterra, Trustpilot, Google and app stores: review programs. Platform rules differ, so check review platform rules before proposing incentives or automation.
 
 ## Questions to settle
 

@@ -68,7 +68,7 @@ Work from the top; the first four need no new content and yield most for most si
 | Review platforms | Medium | High for AI shortlists | Hand to **referrals** |
 | Communities and Reddit | Ongoing | Mentions, rarely links | Hand to **community-marketing**; participate as yourself |
 
-Playbooks per tactic — finding targets, what to send — are in [references/tactics.md](references/tactics.md).
+Playbooks per tactic — finding targets, what to send — are in tactics.
 
 **Targeting for AI citations:** the best target is a page an engine already cites for the category question. Run the user's prompts (or pull cited sources from a tracker; see **ai-seo**) and list the third-party pages that surface — usually "best X" lists, comparisons, review pages and community threads. Those top the prospect list whether or not they would give a followed link. Read the citation mix first, though: where engines mostly cite company sites, owned content beats outreach (see the citation-mix section of **ai-seo**).
 
@@ -76,7 +76,7 @@ Playbooks per tactic — finding targets, what to send — are in [references/ta
 
 Find prospects by the tactic's search method, then qualify before writing anything: **relevant** (their readers plausibly need the product — topic relevance outweighs domain rating); **real** (organic traffic that is not collapsing, an engaged audience, editorial standards; skip sites whose outbound links are mostly unrelated commercial anchors); **reachable** (a named person owns the page); **worth it** (the link lands on a page that needs it, or the mention sits where engines cite).
 
-Outreach is short, specific and about their page: what you noticed, why your resource helps their readers, one ask. Sequence mechanics, deliverability and follow-up limits live in **cold-email**; templates and a tracker layout in [references/prospecting-and-outreach.md](references/prospecting-and-outreach.md). Draft for the user to approve and send — never send on their behalf without explicit approval of list and copy.
+Outreach is short, specific and about their page: what you noticed, why your resource helps their readers, one ask. Sequence mechanics, deliverability and follow-up limits live in **cold-email**; templates and a tracker layout in prospecting and outreach. Draft for the user to approve and send — never send on their behalf without explicit approval of list and copy.
 
 ## Step 5: Stay inside the rules
 
@@ -84,7 +84,7 @@ Google's spam policies (updated 2026-08-28) classify links created "primarily fo
 
 In practice: paying for a placement is acceptable when the link passes no ranking credit — sponsored listings, newsletter placements and paid "best X" inclusions need the sponsored/nofollow attribute plus disclosure, and can still pay off in citations and referral traffic. Products sent in exchange for a review-with-link count as payment, so that link needs a qualifying attribute. Link swaps are acceptable in moderation when relevant; partner pages built purely to cross-link are not. Guest posts serve reach and expertise, with branded or plain anchors. Private blog networks, paid insertions into old articles ("niche edits") and automated link tools are never acceptable.
 
-Vendor vetting, manual-action recovery and the rare case for a disavow file: [references/risk-policy.md](references/risk-policy.md).
+Vendor vetting, manual-action recovery and the rare case for a disavow file: risk policy.
 
 ## Step 6: Anchors and pace
 
@@ -111,10 +111,10 @@ This work suits a weekly habit better than a campaign. The **marketing-loops** b
 
 | Need | Options |
 |---|---|
-| Backlink data, link gap, competitor links | [Ahrefs](../../tools/integrations/ahrefs.md), [Semrush](../../tools/integrations/semrush.md), [DataForSEO](../../tools/integrations/dataforseo.md), Moz |
-| Prospects and mentions | Search operators, [Exa](../../tools/integrations/exa.md), [Firecrawl](../../tools/integrations/firecrawl.md), Google Alerts, mention monitors |
-| Contacts | [Hunter](../../tools/integrations/hunter.md), the site's about/contact page |
-| Done-for-you placements | Managed services such as [LinkDR](https://linkdr.com) source sites, pitch editors and confirm links live — but a followed link paid per placement is a paid link, so run the vendor checks in [references/risk-policy.md](references/risk-policy.md) first |
+| Backlink data, link gap, competitor links | Ahrefs, Semrush, DataForSEO, Moz |
+| Prospects and mentions | Search operators, Exa, Firecrawl, Google Alerts, mention monitors |
+| Contacts | Hunter, the site's about/contact page |
+| Done-for-you placements | Managed services such as [LinkDR](https://linkdr.com) source sites, pitch editors and confirm links live — but a followed link paid per placement is a paid link, so run the vendor checks in risk policy first |
 | Free fallback | Search Console's Links report; search operators for prospects |
 
 ## Deliverable

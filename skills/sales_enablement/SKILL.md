@@ -57,7 +57,7 @@ Keep one idea per slide, and design for presenting rather than reading: minimal 
 
 Adjust emphasis by audience. Technical buyers want architecture, security, integrations and API, and care less about ROI maths. Economic buyers want ROI, payback, total cost and risk, not implementation detail. Champions need internal selling points, quick wins and peer proof, not deep technical or financial material.
 
-Slide-by-slide detail: [references/deck-frameworks.md](references/deck-frameworks.md).
+Slide-by-slide detail: deck frameworks.
 
 ## One-pagers and leave-behinds
 
@@ -65,7 +65,7 @@ Use them to recap a meeting and keep momentum, to arm a champion selling interna
 
 Structure: the pain in one sentence; what you do and how; three differentiators against alternatives; one strong metric or customer quote; a clear next step with contact details.
 
-Design rules: literally one page (front, or front and back at most), readable in 30 seconds, bold headings and whitespace, logo and website included, and a named contact rather than info@. On brand but clean — it is a sales tool, not a brand piece. Templates by use case: [references/one-pager-templates.md](references/one-pager-templates.md).
+Design rules: literally one page (front, or front and back at most), readable in 30 seconds, bold headings and whitespace, logo and website included, and a named contact rather than info@. On brand but clean — it is a sales tool, not a brand piece. Templates by use case: one pager templates.
 
 ## Objection handling
 
@@ -73,7 +73,7 @@ Most objections fall into six buckets: price ("too expensive", "no budget this q
 
 For each one, document five things: the objection as reps actually hear it; the real concern underneath; how to acknowledge and redirect; a specific proof point; and a follow-up question that keeps the conversation moving.
 
-Ship two formats: a quick-reference table for live calls (objection, one-line response, proof, all on one screen) and a detailed document for preparation and training with full talk tracks and role-play scenarios. Library: [references/objection-library.md](references/objection-library.md).
+Ship two formats: a quick-reference table for live calls (objection, one-line response, proof, all on one screen) and a detailed document for preparation and training with full talk tracks and role-play scenarios. Library: objection library.
 
 ### One objection from a live deal
 
@@ -108,7 +108,7 @@ This turns CRM outcomes, call transcripts and buyer interviews into an evidence-
 5. Report counts with sample sizes. "6 of 9 losses to Acme cite onboarding time" beats "onboarding is a top theme". State n every time; small slices are directional, and under about 5 deals it is a signal to watch, not a finding.
 6. Convert findings into assets. A one-word CRM reason is low-confidence: confirm it in transcripts or interviews before it changes a battle card. Then update battle cards, the objection library and discovery questions, and pass product gaps to the product team.
 
-Coding schemes, interview questions and report format: [references/win-loss-analysis.md](references/win-loss-analysis.md).
+Coding schemes, interview questions and report format: win loss analysis.
 
 ## ROI calculators and value propositions
 
@@ -126,7 +126,7 @@ Match length to type: discovery call 30 min to qualify and map the buying proces
 
 Demo after discovery, never before — without knowing the pain you are guessing which features matter. Use their terminology, their data where possible, their workflow. Leave room for questions; a demo where the prospect barely speaks rarely closes.
 
-Templates: [references/demo-scripts.md](references/demo-scripts.md). Cold-call openers, voicemails and first-minute pushback: [references/cold-call-scripts.md](references/cold-call-scripts.md).
+Templates: demo scripts. Cold-call openers, voicemails and first-minute pushback: cold call scripts.
 
 ## Case study briefs for sales
 

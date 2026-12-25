@@ -62,10 +62,10 @@ agents find it easier to work in.
 
 Each rule has its own file with the full reasoning and code:
 
-```
+`
 rules/architecture-avoid-boolean-props.md
 rules/state-context-interface.md
-```
+`
 
 Inside you'll find why the rule matters, a wrong example with what's wrong about it, a
 right example with why it works, and pointers for going deeper.

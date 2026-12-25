@@ -21,7 +21,7 @@ Use it for one clip from a piece of text, or for a batch of many lines becoming 
 2. Gather everything up front: the exact text (verbatim — it will not be rewritten), voice, delivery style, output format, and any constraints.
 3. For a batch, write a temporary JSONL file under `tmp/` with one job per line, run it once, then delete the JSONL.
 4. Turn the user's direction into a short labelled instruction spec (see below) without touching the input text.
-5. Run the bundled CLI, `scripts/text_to_speech.py`, with sensible defaults (`references/cli.md` has the flags).
+5. Run the bundled CLI, `text to speech`, with sensible defaults (`cli` has the flags).
 6. For clips that matter, listen-check intelligibility, pacing, pronunciation, and whether constraints were honoured.
 7. If iterating, change one thing at a time — voice, speed, or instructions — and re-check.
 8. Save or return the finals, recording the text, instructions, and flags that produced them.
@@ -34,9 +34,9 @@ Intermediates (batch JSONL and the like) belong in `tmp/speech/` and get deleted
 
 Prefer `uv` for dependencies:
 
-```
+`
 uv pip install openai
-```
+`
 
 Without `uv`, fall back to `python3 -m pip install openai`.
 
@@ -52,7 +52,7 @@ Live calls need `OPENAI_API_KEY` in the environment. If it is missing, walk the 
 - No live call without `OPENAI_API_KEY` present.
 - End users must be told clearly that the voice is AI-generated.
 - Call the API through the OpenAI Python SDK (`openai` package), never raw HTTP.
-- Prefer the bundled CLI over writing fresh one-off scripts, and never modify `scripts/text_to_speech.py` — if something seems missing, ask the user first.
+- Prefer the bundled CLI over writing fresh one-off scripts, and never modify `text to speech` — if something seems missing, ask the user first.
 
 ## Writing the instruction spec
 
@@ -60,7 +60,7 @@ Restate the user's direction as a short labelled spec. Making implicit details e
 
 Include only the lines that apply:
 
-```
+`
 Voice Affect: <overall character and texture of the voice>
 Tone: <attitude, formality, warmth>
 Pacing: <slow, steady, brisk>
@@ -69,7 +69,7 @@ Pronunciation: <words to enunciate or emphasize>
 Pauses: <where to add intentional pauses>
 Emphasis: <key words or phrases to stress>
 Delivery: <cadence or rhythm notes>
-```
+`
 
 Keep it brief, add nothing the user did not provide or imply, and never rewrite the input text itself. Ask a question only when a missing detail genuinely blocks the work; otherwise proceed.
 
@@ -77,21 +77,21 @@ Keep it brief, add nothing the user did not provide or imply, and never rewrite 
 
 A single narration clip:
 
-```
+`
 Input text: "Welcome to the demo. Today we'll show how it works."
 Instructions:
 Voice Affect: Warm and composed.
 Tone: Friendly and confident.
 Pacing: Steady and moderate.
 Emphasis: Stress "demo" and "show".
-```
+`
 
 A batch of IVR prompts, one JSON object per line:
 
-```
+`
 {"input":"Thank you for calling. Please hold.","voice":"cedar","response_format":"mp3","out":"hold.mp3"}
 {"input":"For sales, press 1. For support, press 2.","voice":"marin","instructions":"Tone: Clear and neutral. Pacing: Slow.","response_format":"wav"}
-```
+`
 
 ## Instruction-writing habits
 
@@ -101,21 +101,21 @@ A batch of IVR prompts, one JSON object per line:
 - On iterations, restate the invariants ("keep pacing steady") so unchanged qualities do not drift.
 - Change one variable per follow-up.
 
-Deeper principles live in `references/prompting.md`; ready-made specs in `references/sample-prompts.md`.
+Deeper principles live in `prompting`; ready-made specs in `sample prompts`.
 
 ## Use-case guides
 
-- Narration and explainers: `references/narration.md`
-- Product demo voiceover: `references/voiceover.md`
-- IVR and phone prompts: `references/ivr.md`
-- Accessibility reads: `references/accessibility.md`
+- Narration and explainers: `narration`
+- Product demo voiceover: `voiceover`
+- IVR and phone prompts: `ivr`
+- Accessibility reads: `accessibility`
 
 ## Reference map
 
-- `references/cli.md` — running single and batch jobs via `scripts/text_to_speech.py`: commands, flags, recipes.
-- `references/audio-api.md` — API parameters, limits, voice list.
-- `references/voice-directions.md` — instruction patterns with examples.
-- `references/prompting.md` — how to structure instructions and iterate.
-- `references/sample-prompts.md` — copy/paste instruction recipes, examples only.
-- `references/narration.md`, `references/voiceover.md`, `references/ivr.md`, `references/accessibility.md` — per-use-case templates and defaults.
-- `references/codex-network.md` — sandbox, network, and approval troubleshooting.
+- `cli` — running single and batch jobs via `text to speech`: commands, flags, recipes.
+- `audio api` — API parameters, limits, voice list.
+- `voice directions` — instruction patterns with examples.
+- `prompting` — how to structure instructions and iterate.
+- `sample prompts` — copy/paste instruction recipes, examples only.
+- `narration`, `voiceover`, `ivr`, `accessibility` — per-use-case templates and defaults.
+- `codex network` — sandbox, network, and approval troubleshooting.

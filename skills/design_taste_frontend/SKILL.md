@@ -531,7 +531,7 @@ Tools, not defaults, used when the design read calls for them. **None fire autom
 
 ### 5.A Sticky-stack skeleton
 
-```tsx
+`tsx
 "use client";
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
@@ -587,14 +587,14 @@ export function StickyStack({ cards }: { cards: React.ReactNode[] }) {
     </div>
   );
 }
-```
+`
 
 Critical: `start: "top top"`, `pin: true`, every card but the last pinned, scale/opacity
 driven by the **next** card's trigger so each card shrinks as its successor arrives.
 
 ### 5.B Horizontal-pan skeleton
 
-```tsx
+`tsx
 "use client";
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
@@ -636,7 +636,7 @@ export function HorizontalPan({ children }: { children: React.ReactNode }) {
     </section>
   );
 }
-```
+`
 
 Critical: `start: "top top"`, `pin: true`, `end: "+=${distance}"` (scroll length equals
 horizontal travel), `scrub: 1`; wrapper pinned, inner track sliding as the user scrolls vertically.
@@ -645,7 +645,7 @@ horizontal travel), `scrub: 1`; wrapper pinned, inner track sliding as the user 
 
 Simple enter-on-scroll without pinning prefers Motion `whileInView` over GSAP:
 
-```tsx
+`tsx
 "use client";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -671,7 +671,7 @@ export function RevealStagger({ items }: { items: string[] }) {
     </ul>
   );
 }
-```
+`
 
 Feature lists, testimonial grids, logo walls: anything needing only "enter on scroll".
 GSAP is saved for real pin/scrub work.
@@ -1092,7 +1092,7 @@ follow this schema or don't get freelanced.
 
 ### 12.A File location
 
-```
+`
 skills/taste-skill/blocks/
   hero/
     asymmetric-split.md
@@ -1111,11 +1111,11 @@ skills/taste-skill/blocks/
   navigation/
   portfolio/
   transition/
-```
+`
 
 ### 12.B Required frontmatter
 
-```yaml
+`yaml
 ---
 name: asymmetric-split-hero
 category: hero
@@ -1127,7 +1127,7 @@ when_to_use: "Landing pages with one strong asset and one strong message. Defaul
 not_for: "Editorial / manifesto launches where the message IS the design."
 stack: ["react", "next", "tailwind", "motion"]
 ---
-```
+`
 
 ### 12.C Required body sections
 
@@ -1252,7 +1252,7 @@ design system, grounding decisions in production reality rather than training-da
 
 ## Appendix A: install commands per design system
 
-```bash
+`bash
 # Material Web (Material 3)
 npm install @material/web
 
@@ -1294,7 +1294,7 @@ npm install bootstrap
 # Add to the app HTML head:
 #   <meta name="shopify-api-key" content="%SHOPIFY_API_KEY%" />
 #   <script src="https://cdn.shopify.com/shopifycloud/polaris.js"></script>
-```
+`
 
 ## Appendix B: canonical sources
 
@@ -1372,7 +1372,7 @@ frosted-glass approximations**, labelled as such in comments.
 
 **Safer approximation skeleton:**
 
-```css
+`css
 .liquid-glass-web-approx {
   position: relative;
   isolation: isolate;
@@ -1430,7 +1430,7 @@ frosted-glass approximations**, labelled as such in comments.
     -webkit-backdrop-filter: none;
   }
 }
-```
+`
 
 `prefers-reduced-transparency` support is uneven; test it, and keep contrast sufficient
 even without blur.

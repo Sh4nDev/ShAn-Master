@@ -35,7 +35,7 @@ Prefer superpowers:subagent-driven-development when your partner wants a review 
 
 ## The process
 
-```dot
+`dot
 digraph process {
     rankdir=TB;
 
@@ -73,7 +73,7 @@ digraph process {
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: delete this plan's workspace";
     "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
 }
-```
+`
 
 ## Setup
 
@@ -143,7 +143,7 @@ First finish the plan's closing sections. The last task's brief ends at the firs
 
 Run `bash ../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD` by absolute path from the working tree (MERGE_BASE = the commit the branch started from, e.g. `git merge-base main HEAD`), and review from the file it prints.
 
-**With a subagent tool:** dispatch the reviewer on the most capable available model — whole-branch review is a judgment task — using superpowers:requesting-code-review's [code-reviewer.md](../requesting-code-review/code-reviewer.md), with the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests don't exercise, which the reviewer checks deliberately), and a pointer to the ledger's `Ruling:` lines so it can weigh your calls. Specify the model explicitly; an omitted model inherits the session's, which may not be the most capable. This is the one fresh context the whole run buys — don't skip it, and don't replace it with your own read of the diff.
+**With a subagent tool:** dispatch the reviewer on the most capable available model — whole-branch review is a judgment task — using superpowers:requesting-code-review's code reviewer, with the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests don't exercise, which the reviewer checks deliberately), and a pointer to the ledger's `Ruling:` lines so it can weigh your calls. Specify the model explicitly; an omitted model inherits the session's, which may not be the most capable. This is the one fresh context the whole run buys — don't skip it, and don't replace it with your own read of the diff.
 
 **Without a subagent tool:** read code-reviewer.md and perform that review yourself against the package, as a separate pass after the last task's ledger line. Write `Final review: self-review (no subagent tool)` to the ledger and say so in your final message: an author's self-review is weaker than a fresh reviewer, and your partner decides whether that's enough before merge.
 

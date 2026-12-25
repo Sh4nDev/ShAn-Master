@@ -14,8 +14,8 @@ Composition id: `canopy-part-title`. Runtime 12 s at 30 fps, frame 1920×1080.
 ## Files
 
 - `canopy-part-title.html` (57 KB)
-- `assets/leaf-surface-color.webp` (64 KB)
-- `assets/leaf-surface-normal.webp` (136 KB)
+- `leaf surface color` (64 KB)
+- `leaf surface normal` (136 KB)
 
 ## Installing and rendering
 
@@ -23,7 +23,7 @@ Wherever a command says `npx hyperframes`, expand it in the project directory to
 
 `npx hyperframes add canopy-part-title` installs the block; the files above land under `compositions/canopy-part-title/` by default. Mount it from the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="canopy-part-title"
   data-composition-src="compositions/canopy-part-title/canopy-part-title.html"
@@ -33,13 +33,13 @@ Wherever a command says `npx hyperframes`, expand it in the project directory to
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 To render with your own values, aim at the composition file itself:
 
-```sh
+`sh
 npx hyperframes render 'compositions/canopy-part-title/canopy-part-title.html' --variables '{"headline1":"Understory","headline2":"Move slowly"}'
-```
+`
 
 ## Variables
 

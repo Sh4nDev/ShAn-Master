@@ -48,7 +48,7 @@ Write down:
 - **The supposed trigger** — e.g. "attacker sends an HTTP request with an oversized Content-Length header"
 - **The claimed impact** — e.g. "remote code execution via controlled heap corruption"
 - **The threat model** — what privilege does this code run at? Is it sandboxed? What can the attacker already do before triggering it? ("unauthenticated remote attacker" vs "privileged local user"; "inside the Chrome renderer sandbox" vs "root, no sandbox")
-- **The bug class** — classify it and consult [bug-class-verification.md]({baseDir}/references/bug-class-verification.md) for class-specific requirements on top of the generic phases below
+- **The bug class** — classify it and consult bug class verification for class-specific requirements on top of the generic phases below
 - **Execution context** — when and how normal execution reaches this path
 - **Callers** — what calls this code, and what constraints do they impose on its input?
 - **Architectural context** — is this one layer of a larger security system?
@@ -68,7 +68,7 @@ Use it when ALL of these hold:
 - No concurrency or async in the trigger
 - Data flows straightforwardly from source to sink
 
-Follow [standard-verification.md]({baseDir}/references/standard-verification.md). No task tracking: work the linear checklist in order, documenting findings as you go.
+Follow standard verification. No task tracking: work the linear checklist in order, documenting findings as you go.
 
 ### Deep verification
 
@@ -81,7 +81,7 @@ Use it when ANY of these hold:
 - Standard verification proved inconclusive or escalated
 - The user explicitly asks for full verification
 
-Follow [deep-verification.md]({baseDir}/references/deep-verification.md). Track each phase as a task with explicit dependencies and run the phases through the plugin's analysis agents.
+Follow deep verification. Track each phase as a task with explicit dependencies and run the phases through the plugin's analysis agents.
 
 ### Default
 
@@ -104,9 +104,9 @@ After ALL suspected bugs are processed, report:
 
 ## References
 
-- [Standard Verification]({baseDir}/references/standard-verification.md) — the linear single-pass checklist for straightforward bugs
-- [Deep Verification]({baseDir}/references/deep-verification.md) — full task-based orchestration for complex bugs
-- [Gate Reviews]({baseDir}/references/gate-reviews.md) — six mandatory gates and the verdict format
-- [Bug-Class Verification]({baseDir}/references/bug-class-verification.md) — requirements per class: memory corruption, logic bugs, race conditions, integer issues, crypto, injection, info disclosure, DoS, deserialization
-- [False Positive Patterns]({baseDir}/references/false-positive-patterns.md) — a 13-item checklist and red flags for common false-positive shapes
-- [Evidence Templates]({baseDir}/references/evidence-templates.md) — templates for data flow, mathematical proofs, attacker control and devil's-advocate reviews
+- Standard Verification — the linear single-pass checklist for straightforward bugs
+- Deep Verification — full task-based orchestration for complex bugs
+- Gate Reviews — six mandatory gates and the verdict format
+- Bug-Class Verification — requirements per class: memory corruption, logic bugs, race conditions, integer issues, crypto, injection, info disclosure, DoS, deserialization
+- False Positive Patterns — a 13-item checklist and red flags for common false-positive shapes
+- Evidence Templates — templates for data flow, mathematical proofs, attacker control and devil's-advocate reviews

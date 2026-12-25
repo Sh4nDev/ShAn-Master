@@ -13,7 +13,7 @@ Underneath, a `.pptx` is a ZIP archive of XML files. Let the task choose the app
 |---|---|
 | **Create** a new deck | Write a `pptxgenjs` script — mind the gotchas below |
 | **Edit** an existing deck, or build from a template | unzip → edit `ppt/slides/slideN.xml` → zip |
-| **Read** content | `markitdown deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); for a visual grid, `python scripts/thumbnail.py deck.pptx` |
+| **Read** content | `markitdown deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); for a visual grid, `python thumbnail deck.pptx` |
 
 ## The bundled scripts
 
@@ -21,11 +21,11 @@ Paths are relative to this skill's directory; everything else is plain Python, `
 
 | Script | Purpose |
 |---|---|
-| `scripts/thumbnail.py deck.pptx [prefix]` | A labelled grid of every slide, for choosing template layouts. `.pptx` only. Always pass `prefix`: it defaults to `thumbnails`, which overwrites the grids of any other deck processed in the same directory |
-| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicates a slide (or a `slideLayoutN.xml`) with all package bookkeeping handled. Also accepts a `.pptx` directly, with `-o out.pptx` |
-| `scripts/clean.py unpacked/` | Deletes slides, media, and rels that are no longer referenced. Run it **after** `<p:sldIdLst>` is final |
-| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart, and slide checks, each failure naming its fix. Pass `--original` for any template-derived deck: it baselines the schema checks against the template, so the template's own XSD errors are not mistaken for yours |
-| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | A LibreOffice wrapper — bare `soffice` hangs in this sandbox |
+| `thumbnail deck.pptx [prefix]` | A labelled grid of every slide, for choosing template layouts. `.pptx` only. Always pass `prefix`: it defaults to `thumbnails`, which overwrites the grids of any other deck processed in the same directory |
+| `add slide unpacked/ slide2.xml [--after slideN.xml]` | Duplicates a slide (or a `slideLayoutN.xml`) with all package bookkeeping handled. Also accepts a `.pptx` directly, with `-o out.pptx` |
+| `clean unpacked/` | Deletes slides, media, and rels that are no longer referenced. Run it **after** `<p:sldIdLst>` is final |
+| `validate deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart, and slide checks, each failure naming its fix. Pass `--original` for any template-derived deck: it baselines the schema checks against the template, so the template's own XSD errors are not mistaken for yours |
+| `soffice --headless --convert-to pdf deck.pptx` | A LibreOffice wrapper — bare `soffice` hangs in this sandbox |
 
 ## Creating with pptxgenjs — the footguns
 
@@ -46,28 +46,28 @@ Paths are relative to this skill's directory; everything else is plain Python, `
 - **Default charts render bare**: no title, no data labels, a dated palette. Set `showTitle` with `title`, `showValue: true` with `dataLabelPosition`, `chartColors: [...]` from your palette, and quieten the frame (`catAxisLabelColor`/`valAxisLabelColor`, `valGridLine: { color, size }`, `catGridLine: { style: "none" }`, `showLegend: false` for a single series).
 - **On stacked bar or column charts, `dataLabelPosition` must be `ctr`, `inEnd`, or `inBase`.** `outEnd` **corrupts the file**.
 - **A combo series using `secondaryValAxis`/`secondaryCatAxis` needs both `valAxes` and `catAxes` in the chart options, two entries each.** Without them, pptxgenjs writes axis *ids* it never declares; PowerPoint **discards that chart** and calls the file corrupt. Supplying only `valAxes` is not enough.
-- **After `writeFile()`, run `python scripts/office/validate.py deck.pptx`.** It catches the two chart faults above plus the slide-XML defects PowerPoint refuses, naming the fix for each. Fix them in the generator, not by hand-editing packed XML.
+- **After `writeFile()`, run `python validate deck.pptx`.** It catches the two chart faults above plus the slide-XML defects PowerPoint refuses, naming the fix for each. Fix them in the generator, not by hand-editing packed XML.
 - **Never reorder the children of `<p:presentation>`.** pptxgenjs writes `<p:notesMasterIdLst>` immediately after `<p:sldIdLst>` and points both masters at a single theme part. PowerPoint accepts that happily; move the element and the same deck becomes unopenable.
 - **Icons:** render `react-icons` to SVG via `ReactDOMServer.renderToStaticMarkup`, rasterise with `sharp` at ≥256px, and insert with `addImage({ data: "image/png;base64," + buf.toString("base64") })`. The `image/png;base64,` prefix is required. (`react-icons`, `react`, `react-dom`, and `sharp` are preinstalled; `npm install react-icons react react-dom sharp` only if a require fails.)
 
 ## Editing existing decks and templates
 
-Choose layouts first. `python scripts/thumbnail.py template.pptx template-thumbs` writes a labelled grid of every slide and prints the files it created — `template-thumbs.jpg`, splitting into `template-thumbs-N.jpg` beyond 12 slides. **Always pass that second argument, named after the deck.** The default, `thumbnails`, means two decks thumbnailed in one directory silently overwrite each other's grids and the first deck's are simply gone. (This is template analysis only; visual QA needs the full-resolution renders described under Converting to Images. The script accepts `.pptx` only, so copy a `.potx` to a `.pptx` name first.) Combine it with `markitdown` to map each content section onto a template slide, and vary the layouts — do not put every section on the same title-and-bullets slide.
+Choose layouts first. `python thumbnail template.pptx template-thumbs` writes a labelled grid of every slide and prints the files it created — `template-thumbs.jpg`, splitting into `template-thumbs-N.jpg` beyond 12 slides. **Always pass that second argument, named after the deck.** The default, `thumbnails`, means two decks thumbnailed in one directory silently overwrite each other's grids and the first deck's are simply gone. (This is template analysis only; visual QA needs the full-resolution renders described under Converting to Images. The script accepts `.pptx` only, so copy a `.potx` to a `.pptx` name first.) Combine it with `markitdown` to map each content section onto a template slide, and vary the layouts — do not put every section on the same title-and-bullets slide.
 
-```bash
+`bash
 python3 -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')" deck.pptx
-python scripts/add_slide.py unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path
+python add slide unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path
 # reorder / delete slides = edit <p:sldIdLst> in ppt/presentation.xml
-python scripts/clean.py unpacked/                                     # after deletions: removes orphaned slides, media, rels
+python clean unpacked/                                     # after deletions: removes orphaned slides, media, rels
 # edit slide content in ppt/slides/slideN.xml
 (cd unpacked && rm -f ../out.pptx && zip -Xr ../out.pptx .)           # zip from INSIDE the dir; rm first or deleted parts survive
-python scripts/office/validate.py out.pptx --original deck.pptx
-```
+python validate out.pptx --original deck.pptx
+`
 
 - **Structural work first.** Add, delete, and reorder before editing any slide's content: `add_slide.py` copies a slide file verbatim, so duplicating after editing clones the edited content, and `clean.py` deletes any slide missing from `<p:sldIdLst>`, including one you just wrote.
 - **Never copy a slide file by hand.** `add_slide.py` performs every registration a new slide needs and reports what it made (`Created ppt/slides/slide17.xml from slide2.xml`). It also works directly on a file — `add_slide.py deck.pptx slide2.xml -o out.pptx` — and there you must **pass `-o`, or it rewrites the input deck in place**. Note that a duplicated slide still *references* its source's chart, SmartArt, and embedded-object parts rather than cloning them, so editing one slide's chart changes the other's.
 - **With `python-pptx`**, three things it will not do: duplicate a slide (its only entry point is `add_slide(layout)`); preserve formatting through `text_frame.text = "..."`, which collapses the paragraph to a single unstyled run — assign `run.text` instead; or read the SVG/EMF most template art uses, where `add_picture` raises `UnidentifiedImageError`.
-- Legacy `.ppt` files must be converted first: `python scripts/office/soffice.py --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically; keep the `.potx` extension on the output.
+- Legacy `.ppt` files must be converted first: `python soffice --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically; keep the `.potx` extension on the output.
 - To reuse a template icon or image, duplicate a slide or layout that already contains it.
 
 When filling a template in:
@@ -173,26 +173,26 @@ A first render usually contains a few real problems: overlaps, overflow, misalig
 
 ### Content QA
 
-```bash
+`bash
 markitdown output.pptx
-```
+`
 
 Look for missing content, typos, and wrong ordering.
 
 With templates, hunt leftover placeholder text:
 
-```bash
+`bash
 markitdown output.pptx | grep -iE "\bx{3,}\b|lorem|ipsum|\bTODO|\[insert|this.*(page|slide).*layout"
-```
+`
 
 Anything grep returns gets fixed before success is declared.
 
 ### File QA — also required
 
-```bash
-python scripts/office/validate.py output.pptx                      # built from scratch
-python scripts/office/validate.py output.pptx --original src.pptx  # built from a template
-```
+`bash
+python validate output.pptx                      # built from scratch
+python validate output.pptx --original src.pptx  # built from a template
+`
 
 **A template-derived deck always gets `--original`.** The template itself may contain parts the XSD rejects, so a bare run can report failures you never caused — with a genuine regression hiding among them. `--original` baselines the schema and slide checks against the template, suppressing errors it already had. The structural checks — relationships, content types, charts — ignore `--original` and report template-inherited problems either way, so judge those on their own merits.
 
@@ -217,12 +217,12 @@ Convert the slides to images (see Converting to Images below) and inspect every 
 
 ## Converting slides to images
 
-```bash
-python scripts/office/soffice.py --headless --convert-to pdf output.pptx
+`bash
+python soffice --headless --convert-to pdf output.pptx
 rm -f slide-*.jpg
 pdftoppm -jpeg -r 150 output.pdf slide
 ls -1 "$PWD"/slide-*.jpg
-```
+`
 
 **Pass the absolute paths printed above directly to the view tool.** The `rm` clears stale images from earlier runs. `pdftoppm` zero-pads according to page count: `slide-1.jpg` under 10 pages, `slide-01.jpg` for 10–99, `slide-001.jpg` for 100 and beyond.
 
@@ -230,4 +230,4 @@ ls -1 "$PWD"/slide-*.jpg
 
 ## Dependencies
 
-`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `markitdown[pptx]`, `Pillow`, `defusedxml`, `lxml` (pip — text dump, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments through `scripts/office/soffice.py`) · `pdftoppm` (Poppler)
+`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `markitdown[pptx]`, `Pillow`, `defusedxml`, `lxml` (pip — text dump, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments through `soffice`) · `pdftoppm` (Poppler)

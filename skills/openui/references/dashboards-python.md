@@ -6,7 +6,7 @@ Use this with [dashboards.md](dashboards.md) when the app's server is in Python.
 
 The steps in [dashboards.md](dashboards.md) are the same, with Python names:
 
-```python title="app/openui.py"
+`python title="app/openui.py"
 import json
 
 from openui_server import DataTool, OpenUIClient
@@ -38,7 +38,7 @@ tools = dashboards.tools(context)  # the agent's tools: name, description, input
 result = dashboards.interpreter.execute(body, context)  # the interpreter route; return {"result": result}
 token = openui.create_frontend_token(**user)  # the frontend token route
 page = openui.artifacts.list(**user, kind="dashboard")
-```
+`
 
 - Build the context, the token, and the tools inside each request, from the session, as in the TypeScript steps.
 - `OpenUIClient` is for sync code. In FastAPI, declare its routes with `def` rather than `async def`, so a build doesn't block every other request. `AsyncOpenUIClient` has the same calls, awaited, and MCP servers need it.

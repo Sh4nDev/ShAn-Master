@@ -16,24 +16,24 @@ Inputs needed: repo root and target plugin (main file path if known); single sit
 
 ## 0. Triage and entrypoints
 
-```bash
+`bash
 node skills/wp-project-triage/scripts/detect_wp_project.mjs
 node skills/wp-plugin-development/scripts/detect_plugins.mjs
-```
+`
 
 In a full site repo, pick the specific plugin under `wp-content/plugins/` or `mu-plugins/` before changing code.
 
 ## 1. Predictable architecture
 
-One bootstrap: the main plugin file carrying the header. Heavy side effects do not run at file-load time; loading happens on hooks. A dedicated loader/class registers hooks. Admin-only code sits behind `is_admin()` or admin hooks, keeping frontend overhead down. See `references/structure.md`.
+One bootstrap: the main plugin file carrying the header. Heavy side effects do not run at file-load time; loading happens on hooks. A dedicated loader/class registers hooks. Admin-only code sits behind `is_admin()` or admin hooks, keeping frontend overhead down. See `structure`.
 
 ## 2. Hooks and lifecycle
 
-Activation hooks are fragile, so: register activation/deactivation hooks at top level, never inside other hooks; flush rewrite rules only when needed and only after registering CPTs/rules; uninstall is explicit and safe, via `uninstall.php` or `register_uninstall_hook`. See `references/lifecycle.md`.
+Activation hooks are fragile, so: register activation/deactivation hooks at top level, never inside other hooks; flush rewrite rules only when needed and only after registering CPTs/rules; uninstall is explicit and safe, via `uninstall.php` or `register_uninstall_hook`. See `lifecycle`.
 
 ## 3. Settings and admin UI
 
-Options go through the Settings API: `register_setting()`, `add_settings_section()`, `add_settings_field()`, sanitization in `sanitize_callback`. See `references/settings-api.md`.
+Options go through the Settings API: `register_setting()`, `add_settings_section()`, `add_settings_field()`, sanitization in `sanitize_callback`. See `settings api`.
 
 ## 4. Security baseline, always
 
@@ -42,11 +42,11 @@ Options go through the Settings API: `register_setting()`, `add_settings_section
 - `$_POST`/`$_GET` never trusted directly: `wp_unslash()` and specific keys.
 - SQL through `$wpdb->prepare()`, never string concatenation.
 
-See `references/security.md`.
+See `security`.
 
 ## 5. Storage, cron, migrations
 
-Options hold small config; custom tables only when genuinely necessary. Cron tasks are idempotent with a manual run path (WP-CLI or admin). Schema changes ship upgrade routines with the schema version stored. See `references/data-and-cron.md`.
+Options hold small config; custom tables only when genuinely necessary. Cron tasks are idempotent with a manual run path (WP-CLI or admin). Schema changes ship upgrade routines with the schema version stored. See `data and cron`.
 
 ## Verification
 
@@ -61,7 +61,7 @@ Options hold small config; custom tables only when genuinely necessary. Cron tas
 - Settings not saving: unregistered settings, wrong option group, missing capability, nonce failure.
 - Security regressions: nonce present but capability check missing; input sanitized but output unescaped.
 
-See `references/debugging.md`.
+See `debugging`.
 
 ## Escalation
 

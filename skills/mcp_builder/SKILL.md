@@ -42,9 +42,9 @@ Recommended stack:
 
 Load the supporting material:
 
-- **MCP Best Practices** — [the best-practices reference](./reference/mcp_best_practices.md), the core guidelines.
-- **TypeScript:** fetch the SDK README from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`, and use [the TypeScript guide](./reference/node_mcp_server.md) for patterns and examples.
-- **Python:** fetch the SDK README from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`, and use [the Python guide](./reference/python_mcp_server.md) for patterns and examples.
+- **MCP Best Practices** — the best-practices reference, the core guidelines.
+- **TypeScript:** fetch the SDK README from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`, and use the TypeScript guide for patterns and examples.
+- **Python:** fetch the SDK README from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`, and use the Python guide for patterns and examples.
 
 ### Plan the implementation
 
@@ -54,7 +54,7 @@ Study the target service's API documentation: key endpoints, authentication requ
 
 ### Project structure
 
-Follow the language guide: [TypeScript](./reference/node_mcp_server.md) for project structure, `package.json`, and `tsconfig.json`; [Python](./reference/python_mcp_server.md) for module organisation and dependencies.
+Follow the language guide: TypeScript for project structure, `package.json`, and `tsconfig.json`; Python for module organisation and dependencies.
 
 ### Shared infrastructure first
 
@@ -108,7 +108,7 @@ The language guides carry the detailed testing approaches and quality checklists
 
 ## Phase 4 — Evaluations
 
-A finished server deserves evaluations that measure whether LLMs can actually use it. Load [the evaluation guide](./reference/evaluation.md) for the full method.
+A finished server deserves evaluations that measure whether LLMs can actually use it. Load the evaluation guide for the full method.
 
 ### What evaluations are for
 
@@ -134,7 +134,7 @@ They test whether a model, armed only with your server, can answer realistic and
 
 An XML file shaped like this:
 
-```xml
+`xml
 <evaluation>
   <qa_pair>
     <question>Find discussions about AI model launches with animal codenames. One model needed a specific safety designation that uses the format ASL-X. What number X was being determined for the model named after a spotted wild cat?</question>
@@ -142,7 +142,7 @@ An XML file shaped like this:
   </qa_pair>
 <!-- More qa_pairs... -->
 </evaluation>
-```
+`
 
 ## Reference library
 
@@ -151,7 +151,7 @@ Load these as the work demands.
 **Core MCP documentation — load first**
 
 - The protocol itself: start at `https://modelcontextprotocol.io/sitemap.xml`, then fetch pages with the `.md` suffix.
-- [MCP Best Practices](./reference/mcp_best_practices.md) — universal guidelines covering server and tool naming, response formats (JSON versus Markdown), pagination, transport selection (streamable HTTP versus stdio), and security and error-handling standards.
+- MCP Best Practices — universal guidelines covering server and tool naming, response formats (JSON versus Markdown), pagination, transport selection (streamable HTTP versus stdio), and security and error-handling standards.
 
 **SDK documentation — load during Phases 1 and 2**
 
@@ -160,9 +160,9 @@ Load these as the work demands.
 
 **Language implementation guides — load during Phase 2**
 
-- [Python implementation guide](./reference/python_mcp_server.md) — server initialisation patterns, Pydantic model examples, tool registration with `@mcp.tool`, complete working examples, and a quality checklist.
-- [TypeScript implementation guide](./reference/node_mcp_server.md) — project structure, Zod schema patterns, tool registration with `server.registerTool`, complete working examples, and a quality checklist.
+- Python implementation guide — server initialisation patterns, Pydantic model examples, tool registration with `@mcp.tool`, complete working examples, and a quality checklist.
+- TypeScript implementation guide — project structure, Zod schema patterns, tool registration with `server.registerTool`, complete working examples, and a quality checklist.
 
 **Evaluation guide — load during Phase 4**
 
-- [Evaluation guide](./reference/evaluation.md) — question-writing guidelines, answer-verification strategies, the XML format specification, example questions and answers, and how to run an evaluation with the provided scripts.
+- Evaluation guide — question-writing guidelines, answer-verification strategies, the XML format specification, example questions and answers, and how to run an evaluation with the provided scripts.

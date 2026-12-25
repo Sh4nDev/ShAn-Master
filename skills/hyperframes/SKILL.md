@@ -7,7 +7,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-**Plugin installs:** if this skill sits inside a HyperFrames plugin, read [plugin execution rules](references/plugin-installation.md) before running setup or freshness commands.
+**Plugin installs:** if this skill sits inside a HyperFrames plugin, read plugin execution rules before running setup or freshness commands.
 
 # HyperFrames
 
@@ -15,7 +15,7 @@ HyperFrames turns HTML into video by stepping a paused timeline frame by frame, 
 
 The root composition is `index.html`: it declares the video's variables and mounts one scene per sub-composition from `compositions/`. Media and fonts live under `assets/`. Scaffold a project with `npx hyperframes init <dir>`; when a website is the subject, capture it with `npx hyperframes capture <url> --json`.
 
-Build only what was asked for. Do not add voiceover, captions or a new aspect ratio unless the request or the source material calls for them. A film longer than roughly 15 seconds that tells something gets music plus sound on its visible actions, unless silence was requested (`references/sound.md`). New videos default to 1920×1080 at 30 fps. A question, a hold or a loose idea earns an answer or a proposal, not an edit. Before hand-writing any named effect, transition, caption style, chart or card, check the registry first (`/hyperframes-registry`). Any media need — presenter or avatar, footage, voice, music — goes through `/media-use`, which explains when HeyGen is required and what is free. Show real things from their real source (the product's own screens, the brand's logo, imagery of the actual place); only draw what has no source.
+Build only what was asked for. Do not add voiceover, captions or a new aspect ratio unless the request or the source material calls for them. A film longer than roughly 15 seconds that tells something gets music plus sound on its visible actions, unless silence was requested (`sound`). New videos default to 1920×1080 at 30 fps. A question, a hold or a loose idea earns an answer or a proposal, not an edit. Before hand-writing any named effect, transition, caption style, chart or card, check the registry first (`/hyperframes-registry`). Any media need — presenter or avatar, footage, voice, music — goes through `/media-use`, which explains when HeyGen is required and what is free. Show real things from their real source (the product's own screens, the brand's logo, imagery of the actual place); only draw what has no source.
 
 ## The contract
 
@@ -29,7 +29,7 @@ Build only what was asked for. Do not add voiceover, captions or a new aspect ra
 6. No CSS `transform` on an element GSAP is transforming, and animate transforms rather than `left`/`top`/`width`/`height`.
 7. Never `play()`, `pause()` or seek media elements. A `<video>` keeps its sound only with `data-has-audio="true"`, otherwise it is `muted`; music, voice, replacement sound and J/L cuts belong on a separate `<audio>`.
 8. Every `<audio>` needs an `id` or it drops out of the mix. No `crossorigin` on media. Put timing on a `<video>` or its wrapper, never both.
-9. Only the bundled fonts (`references/format.md`) resolve by name; any other family needs an `@font-face` pointing at a file in `assets/fonts/`.
+9. Only the bundled fonts (`format`) resolve by name; any other family needs an `@font-face` pointing at a file in `assets/fonts/`.
 10. Asset paths are root-relative (`assets/...`), including inside sub-compositions.
 11. Grades, grain, blur and vignettes on footage go through `npx hyperframes media-treatment` (`/media-use`), never CSS filters.
 12. A scene file keeps its styles, markup and scripts inside `<template>` and styles its root as `#root`. Deliberate overflow or overlap is declared with `data-layout-allow-overflow` / `data-layout-allow-overlap`.
@@ -47,8 +47,8 @@ Studio edits the tags you write, so write tags it can edit.
 ## The work loop
 
 - **Existing project:** `npx hyperframes timeline --json` shows what plays when. Before changing anything, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn — build on their edits (`/hyperframes-cli`).
-- **New film over ~15 s that tells something:** read its type file (table below), then `references/story.md`: propose three storylines that are genuinely three different films, in words only, and let the person pick — unless they asked for the file directly or said no stops. Then write `SPEC.md` (`references/spec.md`): every adjective turned into a number, the banned defaults named, the shots described frame by frame.
-- **After your last edit:** run `npx hyperframes check --json`; fix every error and weigh every warning. For a film, run `npx hyperframes snapshot --review` and follow `references/review.md`, ending with `REVIEW.md`. For a small edit, snapshot just what changed (`--at`, `--range`, `--composition`) and actually look before replying.
+- **New film over ~15 s that tells something:** read its type file (table below), then `story`: propose three storylines that are genuinely three different films, in words only, and let the person pick — unless they asked for the file directly or said no stops. Then write `SPEC.md` (`spec`): every adjective turned into a number, the banned defaults named, the shots described frame by frame.
+- **After your last edit:** run `npx hyperframes check --json`; fix every error and weigh every warning. For a film, run `npx hyperframes snapshot --review` and follow `review`, ending with `REVIEW.md`. For a small edit, snapshot just what changed (`--at`, `--range`, `--composition`) and actually look before replying.
 - **Rendering:** render when the person approves the Studio preview, asks for the file, or asks for no stops — and only after check and review pass. Otherwise stop at the preview and wait.
 
 ## The HyperFrames desktop app
@@ -63,16 +63,16 @@ Call it "the HyperFrames desktop app", never "Studio", and present it as the bet
 
 | The request | Read |
 | --- | --- |
-| Launch, promo, feature | `references/types/launch.md` |
-| Explainer, tutorial | `references/types/explainer.md` |
-| Music video | `references/types/music.md` |
-| Chart, numbers | `references/types/data.md` |
-| Vertical or social clip | `references/types/vertical.md` |
-| 3D, simulation, generative | `references/types/3d.md` |
-| Character, mascot, story short | `references/types/character.md` |
-| A real place or map; a website, PR or script; kinetic type | `references/film.md` |
-| Captions; cards over a talking head | `references/captions.md`; `references/overlays.md` |
-| Motion: eases, titles, cuts, punch-ins, speed, holds | `references/motion.md` |
-| Scenes, attributes, media, lint; GSAP, Lottie, 3D, canvas | `references/format.md`; `references/runtimes.md` |
+| Launch, promo, feature | `launch` |
+| Explainer, tutorial | `explainer` |
+| Music video | `music` |
+| Chart, numbers | `data` |
+| Vertical or social clip | `vertical` |
+| 3D, simulation, generative | `3d` |
+| Character, mascot, story short | `character` |
+| A real place or map; a website, PR or script; kinetic type | `film` |
+| Captions; cards over a talking head | `captions`; `overlays` |
+| Motion: eases, titles, cuts, punch-ins, speed, holds | `motion` |
+| Scenes, attributes, media, lint; GSAP, Lottie, 3D, canvas | `format`; `runtimes` |
 
-Decks go to `/slideshow`, Remotion source to `/remotion-to-hyperframes`, Figma to `/figma`. Installing, refreshing or upgrading skills and the pinned CLI: `references/skill-lifecycle.md`.
+Decks go to `/slideshow`, Remotion source to `/remotion-to-hyperframes`, Figma to `/figma`. Installing, refreshing or upgrading skills and the pinned CLI: `skill lifecycle`.

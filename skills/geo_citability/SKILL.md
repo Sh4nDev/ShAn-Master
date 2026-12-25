@@ -43,24 +43,24 @@ Look for: definitions stated outright; answer first, support after; numbers inst
 
 A strong block, for contrast:
 
-```
+`
 Content delivery networks (CDNs) are distributed server systems that cache and serve
 web content from locations geographically close to end users. A CDN reduces latency
 by 50-70% on average by serving assets from edge servers rather than a single origin
 server. The three largest CDN providers as of 2025 are Cloudflare (serving approximately
 20% of all websites), Amazon CloudFront, and Akamai Technologies.
-```
+`
 
 58 words, names its subject, carries three checkable facts, opens with a definition.
 
 A weak one:
 
-```
+`
 If you've ever wondered why some websites load faster than others, the answer might
 surprise you. There's this amazing technology that has been around for a while now.
 It's changed the way we think about web performance. Let me explain how it works and
 why you should care about it for your business.
-```
+`
 
 Similar length, but the topic is never named, no fact appears, and nothing can be lifted.
 
@@ -122,9 +122,9 @@ Signals worth rewarding: "our analysis of X found…", "we surveyed N profession
 
 **Score each block** in all five categories, then combine:
 
-```
+`
 Block score = Answer×0.30 + SelfContain×0.25 + Structure×0.20 + Stats×0.15 + Unique×0.10
-```
+`
 
 **Roll up to the page.** Average the block scores. Name the three strongest blocks as assets to protect and the three weakest as rewrite priorities. Also report citability coverage: the share of blocks scoring above 70.
 
@@ -134,7 +134,7 @@ Block score = Answer×0.30 + SelfContain×0.25 + Structure×0.20 + Stats×0.15 +
 
 ## Deliverable: `GEO-CITABILITY-SCORE.md`
 
-```markdown
+`markdown
 # AI Citability Analysis: [Page Title]
 
 **URL:** [URL]
@@ -175,7 +175,7 @@ Block score = Answer×0.30 + SelfContain×0.25 + Structure×0.20 + Stats×0.15 +
 | Section Heading | Words | Answer Quality | Self-Contained | Structure | Stats | Unique | Overall |
 |---|---|---|---|---|---|---|---|
 | [H2 heading] | [N] | [X] | [X] | [X] | [X] | [X] | [X] |
-```
+`
 
 ---
 

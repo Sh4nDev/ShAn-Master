@@ -24,7 +24,7 @@ Good editing improves what is already there. Each pass watches one dimension, ca
 - Every edit carries a clear reason
 - Preserve the author's voice while improving clarity
 
-**Choose the mode before editing.** Diagnose the input: A, blank or slop (rebuild from the facts); B, a real voice (restore it, keep their argument and words); C, a point edit (one line, word or section). **A point edit skips the Seven Sweeps** — change only what was asked plus the minimum around it, return just the changed lines with a reason, leave the rest as written. A and B get the full sweeps. See [references/checklist.md](references/checklist.md#pick-the-edit-mode).
+**Choose the mode before editing.** Diagnose the input: A, blank or slop (rebuild from the facts); B, a real voice (restore it, keep their argument and words); C, a point edit (one line, word or section). **A point edit skips the Seven Sweeps** — change only what was asked plus the minimum around it, return just the changed lines with a reason, leave the rest as written. A and B get the full sweeps. See checklist.
 
 ---
 
@@ -278,7 +278,7 @@ The full blacklist with examples lives in the **copywriting** skill's AI-tells r
 
 ## Checklist
 
-For final QA before delivering edits, work the full checklist in [references/checklist.md](references/checklist.md) — all seven sweeps plus pre-start and final-check items.
+For final QA before delivering edits, work the full checklist in checklist — all seven sweeps plus pre-start and final-check items.
 
 ---
 
@@ -318,9 +318,9 @@ Iteration keeps each edit from creating new problems while respecting the author
 
 ## References
 
-- [Plain English Alternatives](references/plain-english-alternatives.md) — simpler words for complex ones
-- [Content Refresh](references/content-refresh.md) — SERP gap analysis, full checklist, refresh vs. rewrite matrix, cadence guide
-- [Copy Editing Checklist](references/checklist.md) — full QA across the seven sweeps plus the AI-tell check
+- Plain English Alternatives — simpler words for complex ones
+- Content Refresh — SERP gap analysis, full checklist, refresh vs. rewrite matrix, cadence guide
+- Copy Editing Checklist — full QA across the seven sweeps plus the AI-tell check
 
 ---
 
@@ -328,7 +328,7 @@ Iteration keeps each edit from creating new problems while respecting the author
 
 Editing is not only for new copy. Pages decay: outdated stats, stale examples, drifted brand voice. Reach for the content refresh framework when traffic declines, data goes stale, or the product has changed.
 
-**SERP gap analysis, the full refresh checklist, the refresh-vs-rewrite decision matrix and the cadence guide:** [references/content-refresh.md](references/content-refresh.md).
+**SERP gap analysis, the full refresh checklist, the refresh-vs-rewrite decision matrix and the cadence guide:** content refresh.
 
 ---
 

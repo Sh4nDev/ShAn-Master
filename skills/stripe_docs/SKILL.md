@@ -28,19 +28,19 @@ Why this route:
 
 ## Open a page by its web path
 
-```bash
+`bash
 stripe docs /payments
-```
+`
 
 ## Search by keyword
 
-```bash
+`bash
 stripe docs search "payment intents"
-```
+`
 
 ## Look up the API reference
 
-```bash
+`bash
 # By resource name
 stripe docs api product
 
@@ -49,4 +49,4 @@ stripe docs api GET /v1/products
 
 # By event type
 stripe docs api product.created
-```
+`

@@ -90,7 +90,7 @@ Blocking these costs no search visibility; the question is purely whether you wa
 
 ### robots.txt for maximum visibility
 
-```
+`
 # AI Crawlers - ALLOWED for AI search visibility
 User-agent: GPTBot
 Allow: /
@@ -131,7 +131,7 @@ Disallow: /
 
 User-agent: CCBot
 Disallow: /
-```
+`
 
 ---
 
@@ -159,7 +159,7 @@ robots.txt is no longer the whole story.
 
 ## Deliverable: `GEO-CRAWLER-ACCESS.md`
 
-```markdown
+`markdown
 # AI Crawler Access Report: [Domain]
 
 **Analysis Date:** [Date]
@@ -203,7 +203,7 @@ robots.txt is no longer the whole story.
 - **JavaScript Rendering:** [Assessment]
 - **llms.txt:** [Present/Absent]
 - **Sitemap Accessibility:** [Assessment]
-```
+`
 
 ## Scoring
 

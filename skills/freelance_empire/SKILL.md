@@ -32,7 +32,7 @@ Define the offer and audience before chasing clients. Generalists compete on pri
 
 Complete every positioning field; gaps mean premium rates are not yet justified:
 
-```yaml
+`yaml
 positioning:
   what_i_do: "[specific service — not 'web development' but 'conversion-optimized Shopify stores for DTC brands']"
   who_i_serve: "[niche — industry, company size, stage, geography]"
@@ -40,7 +40,7 @@ positioning:
   why_me: "[unique angle — methodology, background, tool mastery, domain expertise]"
   proof: "[best result, client count, years, notable logos]"
   anti_clients: "[who you do NOT serve — equally important]"
-```
+`
 
 Score candidate niches 1–5 on demand (people actively paying; check job boards, Upwork, LinkedIn), willingness to pay (B2B over B2C, funded over bootstrapped), your credibility (portfolio, case studies, testimonials), enjoyment over two years (burnout kills more freelancers than bad markets), referral density (clients who know each other via conferences, Slack groups, associations), and repeat potential (retainer-friendly over one-and-done). Proceed at 20/30 or above; below that, choose another niche.
 

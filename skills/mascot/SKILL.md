@@ -29,7 +29,7 @@ Assemble a small SVG parts sheet from named groups joined by local `<use>` refer
 
 ## Craft pass
 
-Before placement, work through the Characters and mascots material in `references/craft.md` and set your result beside `assets/craft/pairs/mascot.html`. The points that matter most:
+Before placement, work through the Characters and mascots material in `craft` and set your result beside `mascot`. The points that matter most:
 
 - **One shape family:** pick a base shape and derive every part as a smaller echo of it.
 - **A face legible at 48px:** around five marks, each eye at least 6% of the body's width; render at 48 and 24 px next to the large version to prove it.
@@ -39,7 +39,7 @@ Before placement, work through the Characters and mascots material in `reference
 
 ## Placement
 
-Introduce the large pose interacting with something the business actually uses — the house blend bag, a real review request — then bring the character back later. For a requested mascot, plan distinct poses for the hero, for a section where it reacts to that section's content, and for the close or footer. At a 1440px viewport the hero pose stands at least 280px tall and fills most of its panel; returns are at least 96px. Let it stand on a floor or break across an edge, and tag every placement with `data-mascot`. A simplified outline can double as the favicon. Keep the character away from payment flows, dangerous actions, and dense data, and resist turning every list item into another creature. On a loud, lively page (see `references/expressive.md`) it may act out each section it appears in — tapping, waiting, celebrating.
+Introduce the large pose interacting with something the business actually uses — the house blend bag, a real review request — then bring the character back later. For a requested mascot, plan distinct poses for the hero, for a section where it reacts to that section's content, and for the close or footer. At a 1440px viewport the hero pose stands at least 280px tall and fills most of its panel; returns are at least 96px. Let it stand on a floor or break across an edge, and tag every placement with `data-mascot`. A simplified outline can double as the favicon. Keep the character away from payment flows, dangerous actions, and dense data, and resist turning every list item into another creature. On a loud, lively page (see `expressive`) it may act out each section it appears in — tapping, waiting, celebrating.
 
 ## What to reject
 

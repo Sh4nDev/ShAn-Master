@@ -36,7 +36,7 @@ Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `
 
 ## Models and scaling phases
 
-Pick the community's shape before tactics. `references/community-models.md` covers the five models — Support-Driven (GreenPal), Product-Development (Ydata), Education/Enablement (LiveAgent), Founder-Led (Bento, Postaga) — each with a "best when" fit test tied to a primary goal; the Notion benchmark (300+ ambassadors, 1M+ template downloads, 25% of new users from community referrals) as the scale north star; and the role shift from Community Architect (0–100) to Manager (100–1,000) to Enabler (1,000+). Route there when asked what kind of community to build or how the role changes with growth.
+Pick the community's shape before tactics. `community models` covers the five models — Support-Driven (GreenPal), Product-Development (Ydata), Education/Enablement (LiveAgent), Founder-Led (Bento, Postaga) — each with a "best when" fit test tied to a primary goal; the Notion benchmark (300+ ambassadors, 1M+ template downloads, 25% of new users from community referrals) as the scale north star; and the role shift from Community Architect (0–100) to Manager (100–1,000) to Enabler (1,000+). Route there when asked what kind of community to build or how the role changes with growth.
 
 ## Platform choice
 

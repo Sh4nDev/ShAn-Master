@@ -12,7 +12,7 @@ metadata:
 
 Build a compounding backlink and discovery foundation by submitting to the right directories, in the right order, with positioning fitted to each — and make sure it produces leads rather than vanity links. Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `product-marketing-context.md`) before asking.
 
-Directories are the foundation, never the whole strategy. They pass dofollow backlinks from high domain-rating sites into marketing pages, raising DR and easing ranking everywhere; they create discovery surface among in-market directory browsers; and AI engines pull heavily from high-DR directories for "best [category]" answers, with AI-referred traffic converting 6–27× higher than traditional search. Alone they generate few leads — they pass link equity into template galleries, comparison/alternative pages, and posts that do. Build destinations first. Catalogue: `references/directory-list.md`; positioning variants: `references/positioning-variations.md`; tracker: `references/submission-tracker-template.csv`.
+Directories are the foundation, never the whole strategy. They pass dofollow backlinks from high domain-rating sites into marketing pages, raising DR and easing ranking everywhere; they create discovery surface among in-market directory browsers; and AI engines pull heavily from high-DR directories for "best [category]" answers, with AI-referred traffic converting 6–27× higher than traditional search. Alone they generate few leads — they pass link equity into template galleries, comparison/alternative pages, and posts that do. Build destinations first. Catalogue: `directory list`; positioning variants: `positioning variations`; tracker: `submission tracker template`.
 
 ## Three hard rules
 
@@ -20,13 +20,13 @@ Directories are the foundation, never the whole strategy. They pass dofollow bac
 
 **Destinations before directories.** Minimum: 3–5 alternative pages at `/alternatives/[competitor]` (converting 5–15% vs 0.5–2% for generic content), 3–5 use-case pages (`/for/[audience]`, `/use-cases/[use-case]`), a template gallery with 20+ entries if applicable (Typeform's drove 30K non-branded signups and $3M/year LTV), and one honest self-written "best of" category post including competitors.
 
-**Positioning varies by directory type.** Never copy-paste one description everywhere; AI engines penalise duplication and audiences differ. Startup directories: lead with outcome for founder audiences. SaaS directories: alternative framing, meeting "[competitor] alternative" searches. AI directories: AI-first architecture for TAAFT/Futurepedia audiences. Agent/MCP: the agent/MCP angle, niche but high-intent. No-code: ease plus power, speed over depth. Dev: technical depth. B2B review sites: ROI and use case. Full library: `references/positioning-variations.md`.
+**Positioning varies by directory type.** Never copy-paste one description everywhere; AI engines penalise duplication and audiences differ. Startup directories: lead with outcome for founder audiences. SaaS directories: alternative framing, meeting "[competitor] alternative" searches. AI directories: AI-first architecture for TAAFT/Futurepedia audiences. Agent/MCP: the agent/MCP angle, niche but high-intent. No-code: ease plus power, speed over depth. Dev: technical depth. B2B review sites: ROI and use case. Full library: `positioning variations`.
 
 ## Workflow
 
 **Phase 0 readiness — nine questions.** Publicly accessible without a password wall? Pricing page? Privacy and terms live? Logo assets complete? 5–8 screenshots plus demo video? GEO-ready landing pages? At least 3 alternative and 3 use-case pages live and indexed? Template gallery or lead magnet if applicable? At least 20 beta/early users who could review on G2? A "no" on 1–7 hard-blocks; on 8–9 soft-blocks, costing Tier 2 review value and compounding.
 
-**Choose tiers** (full catalogue in `references/directory-list.md`):
+**Choose tiers** (full catalogue in `directory list`):
 
 | Tier | When | Examples | Count |
 |---|---|---|---|

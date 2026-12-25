@@ -84,11 +84,11 @@ Phrase each as something the user could ask verbatim: first person, conversation
 
 Answer the question completely first. The nudge follows, and it should be easy to skip: plain text, appended after a blank line at the end of the answer.
 
-```
+`
 A few things worth a second look:
 - How do these CPL estimates compare to benchmarks in my specific vertical?
 - Walk me through the reasoning behind the 70/30 split — what assumptions does it rest on?
-```
+`
 
 Use that exact lead-in — "A few things worth a second look:" — then the prompts as plain bullets. No blockquote, no heading, no extra framing, no HTML, no emoji; it should read as a light suggestion, not a boxed warning.
 

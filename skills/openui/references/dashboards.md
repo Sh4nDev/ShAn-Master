@@ -21,9 +21,9 @@ Two models are involved. The agent knows the user and the conversation, and deci
 
 When the user has no app yet, scaffold the dashboards example:
 
-```bash
+`bash
 npx @openuidev/cli@latest create --example assistant-ui-dashboards
-```
+`
 
 It builds a chat app whose agent creates dashboards from public data. The chat and the dashboards both use `google/gemini-4-neon-free`, so it runs without credits; `OPENUI_MODEL` and `OPENUI_DASHBOARD_MODEL` change them. Have the user add the API key as in [new-app.md](new-app.md#3-get-the-api-key-before-building). This example keeps its key in `.env.local`, so run the command with `--file .env.local`. Then replace the example's data tools, `instructions` (or `preamble`), and agent system prompt with the user's domain. If the example sets `toolChoice: "none"`, remove it unless every new tool has a fixed output: with it, the dashboard model never runs a query before saving the dashboard.
 
@@ -35,15 +35,15 @@ Get the API key first. Dashboards are built and stored in OpenUI Cloud, so they 
 
 Install the packages with the project's package manager:
 
-```bash
+`bash
 npm install @openuidev/server @openuidev/react-ui @openuidev/react-lang @openuidev/dashboard-library
-```
+`
 
 `@openuidev/react-ui` re-exports `@openuidev/react-headless`, so the app doesn't need to install it. If the app already lists it, upgrade it along with `react-ui`.
 
 ### 1. Define dashboards
 
-```ts title="lib/openui.ts"
+`ts title="lib/openui.ts"
 import { OpenUIClient } from "@openuidev/server";
 import spec from "../generated/spec.json";
 import { dataTools } from "./data";
@@ -62,7 +62,7 @@ export const dashboards = openui.defineDashboard({
     "Weeks start on Monday.",
   ].join("\n"),
 });
-```
+`
 
 - `library`: the library's JSON spec. `tools`, `mcp`, or both are required.
 - `model`: `provider/model`. Use `google/gemini-4-neon-free`, the recommended dashboard model, unless the user picks another. See https://www.openui.com/docs/gateway/models. This model is separate from the chat's, and needs its own way to pay: a provider key the user added (BYOK) covers only that provider's models. With an OpenAI key, for example, the chat can run on `openai/*`, but a paid `google/*` dashboard model still needs credits or a Google key. When the chat works and every dashboard fails, check this first ([models-and-credits.md](models-and-credits.md)).
@@ -74,11 +74,11 @@ export const dashboards = openui.defineDashboard({
 
 Generate the spec from a file that re-exports the library, and run it before `dev` and `build`:
 
-```ts title="lib/dashboard-library.ts"
+`ts title="lib/dashboard-library.ts"
 export { library } from "@openuidev/dashboard-library";
-```
+`
 
-```json title="package.json"
+`json title="package.json"
 {
   "scripts": {
     "generate": "openui generate lib/dashboard-library.ts --spec --out generated/spec.json",
@@ -86,7 +86,7 @@ export { library } from "@openuidev/dashboard-library";
     "prebuild": "npm run generate"
   }
 }
-```
+`
 
 Start with `@openuidev/dashboard-library`. To use the app's own design system, build an OpenUI library ([component-library.md](component-library.md)), generate its spec the same way, and pass the same library to the renderer.
 
@@ -94,7 +94,7 @@ Start with `@openuidev/dashboard-library`. To use the app's own design system, b
 
 A data tool is a server function that returns JSON:
 
-```ts title="lib/data.ts"
+`ts title="lib/data.ts"
 import type { DataTool } from "@openuidev/server";
 import { z } from "zod";
 
@@ -130,7 +130,7 @@ export const dataTools: Record<string, DataTool<Context>> = {
     },
   },
 };
-```
+`
 
 Type the context with `defineDashboard<Context>()` and `DataTool<Context>`.
 
@@ -146,14 +146,14 @@ Type the context with `defineDashboard<Context>()` and `DataTool<Context>`.
 
 The dashboard tools run the build inside the chat request until the dashboard is saved, with or without `stream`, so the route needs a timeout long enough for it. `maxDuration` is how Vercel sets it; other hosts have their own setting:
 
-```ts title="app/api/chat/route.ts"
+`ts title="app/api/chat/route.ts"
 // The dashboard tools run the build inside this request; give it time to finish.
 export const maxDuration = 300;
-```
+`
 
 `dashboards.tools()` returns `create_dashboard`, `edit_dashboard`, and `get_dashboard`, with descriptions tuned for the model. Build them per request with the signed-in user from the app's session, and pass every field the data tools read from `context`, such as `accountId` here. With the Vercel AI SDK, pass `stream: true` and the request's signal, and add them to the agent's tools:
 
-```ts title="app/api/chat/route.ts"
+`ts title="app/api/chat/route.ts"
 import { convertToModelMessages, stepCountIs, streamText } from "ai";
 import { dashboards } from "@/lib/openui";
 
@@ -169,7 +169,7 @@ const result = streamText({
   tools: { ...tools, ...appTools },
   stopWhen: stepCountIs(5), // without it, the model never replies after the tool call
 });
-```
+`
 
 With `stream: true`, create and edit yield two responses:
 - the first as soon as the dashboard has an id ("Started…" for a new dashboard), so the renderer shows it building;
@@ -209,7 +209,7 @@ The tool descriptions carry the guidance the model needs:
 
 ### 4. Add the interpreter route
 
-```ts title="app/api/interpreter/route.ts"
+`ts title="app/api/interpreter/route.ts"
 import { OpenUIApiError, ToolExecutionError } from "@openuidev/server";
 import { dashboards } from "@/lib/openui";
 import { getSession } from "@/lib/auth"; // the app's session lookup
@@ -239,7 +239,7 @@ export async function POST(request: Request) {
     );
   }
 }
-```
+`
 
 Without this route, dashboards render but load no data. Pass the same `context` here as to the agent's tools in [step 3](#3-give-the-agent-the-tools), with every field the data tools read: a missing `accountId` would leave a query without its account filter.
 
@@ -266,7 +266,7 @@ The API key doesn't say which user is asking, so the app does, with the `userId`
 
 If the app already has a frontend token route, for example for Gateway conversations, use that one, and add `groupIds` if dashboards are shared with groups. Otherwise, add it:
 
-```ts title="app/api/frontend-token/route.ts"
+`ts title="app/api/frontend-token/route.ts"
 import { OpenUIApiError } from "@openuidev/server";
 import { openui } from "@/lib/openui";
 import { getSession } from "@/lib/auth";
@@ -286,11 +286,11 @@ export async function POST(request: Request) {
     return Response.json({ error: "Could not create a frontend token." }, { status });
   }
 }
-```
+`
 
 Return the token object unchanged. Wrap the part of the app that shows dashboards:
 
-```tsx title="app/providers.tsx"
+`tsx title="app/providers.tsx"
 "use client";
 
 import { OpenUICloudProvider } from "@openuidev/react-ui/cloud";
@@ -298,7 +298,7 @@ import { OpenUICloudProvider } from "@openuidev/react-ui/cloud";
 export function Providers({ children }: { children: React.ReactNode }) {
   return <OpenUICloudProvider token="/api/frontend-token">{children}</OpenUICloudProvider>;
 }
-```
+`
 
 When the token route needs custom headers, such as an `Authorization` header, pass `token` as an async function that fetches the route and returns the token string.
 
@@ -306,7 +306,7 @@ When the token route needs custom headers, such as an `Authorization` header, pa
 
 If the chat is `AgentInterface`, use `defineLiveArtifactRenderer({ library, interpreter })` from `@openuidev/react-ui/cloud/agent-interface`. Create it once, outside the component, and pass it in `artifactRenderers`: it handles everything in this step. In any other chat, render the tool's result yourself:
 
-```tsx
+`tsx
 import { library } from "@openuidev/dashboard-library";
 import { LiveArtifactRenderer } from "@openuidev/react-ui/cloud";
 
@@ -325,7 +325,7 @@ if (part.type === "tool-create_dashboard" || part.type === "tool-edit_dashboard"
     />
   );
 }
-```
+`
 
 - Mount the renderer as soon as the call starts. Without a `response`, it shows that the dashboard is on its way, so the user isn't left with an empty chat until the first response.
 - With the streamed tools, `output-available` fires for the first response and again for the last one. Keep `key={part.toolCallId}` so the same renderer gets each one.

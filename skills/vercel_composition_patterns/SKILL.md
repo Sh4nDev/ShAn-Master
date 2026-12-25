@@ -64,10 +64,10 @@ The core idea: instead of piling boolean props onto a component to switch its be
 
 Each rule has its own file with the reasoning and worked examples:
 
-```
+`
 rules/architecture-avoid-boolean-props.md
 rules/state-context-interface.md
-```
+`
 
 A rule file explains why the pattern matters, shows the incorrect version and what is wrong with it, then the correct version, with extra context and references at the end.
 

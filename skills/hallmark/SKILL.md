@@ -36,7 +36,7 @@ These sixteen rules bind every output in every harness. None can be waived, even
 15. The CSS source opens with the Hallmark stamp, then the critique line, then any waivers. (20)
 16. With Node available, run `node <skill-dir>/scripts/sloplint.mjs <output> --render` before handing back. Fix every `FAIL`; fix or waive every `REFLEX`.
 
-Beyond the Floor sit two softer tiers ([`references/gates.md`](references/gates.md) § 1 and § 2): a **Reflex** gate names a model default and may be waived on the record for a real reason; a **Finish** check is craft detail that must be answered but never blocks.
+Beyond the Floor sit two softer tiers (gates § 1 and § 2): a **Reflex** gate names a model default and may be waived on the record for a real reason; a **Finish** check is craft detail that must be answered but never blocks.
 
 ## The flow
 
@@ -49,13 +49,13 @@ Beyond the Floor sit two softer tiers ([`references/gates.md`](references/gates.
 6. Build — hero first, then the page; stamp, `tokens.css`, log.
 7. Sweep — `sloplint --render` until clean, the judged gates, the finish review, the material ask.
 
-Two verbs exist, only when the user names Hallmark: `redesign <target>` rebuilds fully while keeping content and wiring; `audit <target>` reports. Read [`references/redesign.md`](references/redesign.md) first for either. Any other change to an existing design is not a Hallmark run — do it as asked, inside the project's own system.
+Two verbs exist, only when the user names Hallmark: `redesign <target>` rebuilds fully while keeping content and wiring; `audit <target>` reports. Read redesign first for either. Any other change to an existing design is not a Hallmark run — do it as asked, inside the project's own system.
 
-Codex CLI and OpenCode read `references/flow.md` § Harnesses first; other harnesses follow this file as written.
+Codex CLI and OpenCode read `flow` § Harnesses first; other harnesses follow this file as written.
 
 ### 0. Pre-flight
 
-Check signals in this order: `design.md` or `DESIGN.md` at the root (a locked system that overrides everything below and is shared across pages); `.hallmark/brand-spec.md` or a prompt naming a real brand (run [`references/brand-truth.md`](references/brand-truth.md) — never theme a real brand from memory); the project's existing fonts, palette, spacing, motion libraries and framework (`package.json`, Tailwind config, `:root`, tokens, font links); **the product itself** — a URL, a running dev server, a one-command project or an app on the machine, captured during the build with `scripts/capture.mjs` (`imagery.md` § 4); an Inspo MCP server (`mcp__inspo__*` tools — signal 8, `flow.md` § Signal 8; a `/hallmark` prompt, Hallmark named, or a custom ask beats it); and `TOGETHER_API_KEY` being set (signal 9, the comp step).
+Check signals in this order: `design.md` or `DESIGN.md` at the root (a locked system that overrides everything below and is shared across pages); `.hallmark/brand-spec.md` or a prompt naming a real brand (run brand truth — never theme a real brand from memory); the project's existing fonts, palette, spacing, motion libraries and framework (`package.json`, Tailwind config, `:root`, tokens, font links); **the product itself** — a URL, a running dev server, a one-command project or an app on the machine, captured during the build with `capture` (`imagery.md` § 4); an Inspo MCP server (`mcp__inspo__*` tools — signal 8, `flow.md` § Signal 8; a `/hallmark` prompt, Hallmark named, or a custom ask beats it); and `TOGETHER_API_KEY` being set (signal 9, the comp step).
 
 Emit one block with file:line citations, what is preserved and what is introduced, cached in `.hallmark/preflight.json` (`flow.md` § Pre-flight).
 
@@ -75,9 +75,9 @@ A skipped field is an opt-out: infer it, state the inference in one line at the 
 
 **Material first.** Inventory in one line: *real* (everything concrete the prompt and project supply — name, claim, numbers, places, dates, images), *pictures* (what the page shows and where each image comes from: the user's, screenshots of the real product, the product built, the library), *absent* (proof it will not have — logos, quotes, metrics nobody gave). Shape follows inventory: a page with pictures leads with them (`imagery.md` § 1); a page about words carries type and facts (Long Document, Letter, Index-First, Manifesto).
 
-**The job.** Name what a visitor comes to do — subscribe, book, visit, attend, buy, try, sign up, hire, join, listen — and read that job in [`references/anatomy.md`](references/anatomy.md): where real sites in the category place the action, which sections they are built around (the menu, the lineup, the issues, the record), and how they end. Build from that anatomy, never from a default parade of figures, steps and an email band (85).
+**The job.** Name what a visitor comes to do — subscribe, book, visit, attend, buy, try, sign up, hire, join, listen — and read that job in anatomy: where real sites in the category place the action, which sections they are built around (the menu, the lineup, the issues, the record), and how they end. Build from that anatomy, never from a default parade of figures, steps and an email band (85).
 
-Then design the page itself: its shape, its opening, each section's content and composition, nav, footer, and what carries the hero. Starting points live in [`references/macrostructures.md`](references/macrostructures.md) (21 shapes; load only the one you pick) and in `layout.md` for compositions, navs and footers.
+Then design the page itself: its shape, its opening, each section's content and composition, nav, footer, and what carries the hero. Starting points live in macrostructures (21 shapes; load only the one you pick) and in `layout.md` for compositions, navs and footers.
 
 **The draw.** On a theme build, once Step 3 has settled the theme, run `node <skill-dir>/scripts/theme.mjs draw --material photo|product|words --job <job> --theme <slug> [--log .hallmark/log.json]`. Clear of the log and the theme's picture, it deals a shape, hero posture, nav, footer, first section, action placement, two compositions to leave out, and what the hero leads with. Accept the deal unless the material refuses a pick, and name any swap in the Picks block — the same prompt in the same theme, built twice, should yield two pages. Apply the **mirror test**: would a neighbouring prompt in this category receive this exact combination? If so, change one decision and say which.
 
@@ -90,20 +90,20 @@ Hold all of this until Step 5, where it is said once.
 First match wins:
 
 1. **A theme was named** → build it, stamping `theme: <name> (by request)`.
-2. **Custom was asked for** ("custom", "derive it", "bespoke", "no theme", "a world of its own") → [`references/direction.md`](references/direction.md), where the design is yours. This replaces the draw, the shapes, `layout.md`, the genre file and Step 6's composition and fold rules; the Floor, gates and sweep still hold. Silence never takes this route.
+2. **Custom was asked for** ("custom", "derive it", "bespoke", "no theme", "a world of its own") → direction, where the design is yours. This replaces the draw, the shapes, `layout.md`, the genre file and Step 6's composition and fold rules; the Floor, gates and sweep still hold. Silence never takes this route.
 3. **Otherwise, deal:**
 
-```
+`
 node <skill-dir>/scripts/theme.mjs deal --genre <genre> --prompt "<the prompt>" [--log .hallmark/log.json]
-```
+`
 
-Three themes come back that fit the prompt and clear the log. Look at their pictures, choose the one whose material can carry the prompt (motion, photographs, code), say which and why, and load only `references/themes/<slug>.md`. Re-deal only when asked (`--reroll 1`). Without Node, pick by hand from `references/themes/index.json` and stamp `deal: manual`.
+Three themes come back that fit the prompt and clear the log. Look at their pictures, choose the one whose material can carry the prompt (motion, photographs, code), say which and why, and load only `references/themes/<slug>.md`. Re-deal only when asked (`--reroll 1`). Without Node, pick by hand from `index` and stamp `deal: manual`.
 
 A theme is a material, not a plan: it never dictates content or order. Where theme and shape, genre or craft files disagree on material, controls or motion, the theme wins; the Floor and the user's words beat both.
 
 ### 4. Load
 
-For a page build, exactly: [`references/layout.md`](references/layout.md); [`references/anatomy.md`](references/anatomy.md) for the job; [`references/imagery.md`](references/imagery.md); [`references/craft.md`](references/craft.md); `references/genres/<genre>.md`; `references/themes/<slug>.md` with its picture (already seen at the deal; for a named theme, look at `<slug>.jpg` now) — taking palette balance, type voice, surfaces and Range (sections it can make without a photograph), never its layout; and [`references/gates.md`](references/gates.md) § 1 to § 4. A custom run swaps in `direction.md` for the layout, genre and theme files.
+For a page build, exactly: layout; anatomy for the job; imagery; craft; `references/genres/<genre>.md`; `references/themes/<slug>.md` with its picture (already seen at the deal; for a named theme, look at `<slug>.jpg` now) — taking palette balance, type voice, surfaces and Range (sections it can make without a photograph), never its layout; and gates § 1 to § 4. A custom run swaps in `direction.md` for the layout, genre and theme files.
 
 Load the rest only when needed: one macrostructure file; `microinteractions.md` for stateful UI; `interaction-and-states.md` for forms; `responsive.md` for an unusual layout; `texture.md` when the theme names texture; `scroll-choreography.md` for a scroll story; `dark-mode.md` for both modes; `data-viz.md` for charts; `fonts.md` on custom runs; `comp.md` on signal 9; `design-md.md` to lock the system. `gates.md` § 5 waits for Step 7 and § 6 for the reviews — over-loading is the largest avoidable cost.
 
@@ -111,7 +111,7 @@ Load the rest only when needed: one macrostructure file; `microinteractions.md` 
 
 The single recital of the run's decisions, and the user's chance to redirect:
 
-```markdown
+`markdown
 **Hallmark · v2.0.0**
 
 - **Shape** · Workbench, from draw 7f3a2c · genre modern-minimal · job: sign up, the action in the hero and beside the price
@@ -122,27 +122,27 @@ The single recital of the run's decisions, and the user's chance to redirect:
 - **Sections** · Hero (the invoice list) · Pinned (one late payment, chased in three panels) · Switcher (the client's view and yours) · Table (pricing) · Footer
 - **Material** · real: the 2-minute setup, the CSV import, Lisbon · pictures: the invoice list built in the hero, library photos of a Lisbon studio (muted) · absent: logos, quotes, metrics
 - **Sweep** · run after build
-```
+`
 
 Custom runs use the rows in `direction.md`. Follow with one quiet line — skipped in component scope or when `design.md` exists: *System portable? Say `lock the system` for a `design.md`.* On signal 9, `comp.md` runs at this point.
 
 ### 6. Build
 
 - **Start from the scaffold.** `node <skill-dir>/scripts/theme.mjs scaffold <slug>` (with the deal's `--dealt`; `--custom` on a custom run) writes `tokens.css` (theme tokens plus the shared scale) and `base.css` (what the Floor already decided) beside the project's stylesheet, and prints the stamp skeleton, the two imports and the slot script. You write only the page.
-- **Read [`references/patterns.md`](references/patterns.md) once** — controls in all eight states, a slot, a missing fact, a form that posts nowhere yet, one reveal, figures that compare. Borrow their shape, never their copy.
+- **Read patterns once** — controls in all eight states, a slot, a missing fact, a form that posts nowhere yet, one reveal, figures that compare. Borrow their shape, never their copy.
 - **Hero first.** Write nav and hero only, run `node <skill-dir>/scripts/sloplint.mjs <file> --render --stage hero`, then the hero review in fresh context (`gates.md` § 6). Sections come after the hero ships; photo credits and page-wide checks wait for the full page.
 - **One idea per screen, set big.** Hero headline seven words or fewer (50 characters), one sentence of twelve words or fewer, one or two actions. Six to nine sections including hero and footer (five on a thin prompt), 450 visible words at most, each section a piece of the category's own content in a composition with mass (`layout.md` § 4 and § 5). The hero is the first screen and only the first screen, its posture taken from the job (`layout.md` § 6). Fullness comes from scale and pictures, never from more words (77 to 79).
-- **Show, do not describe** (`imagery.md`). Show the real thing: the user's pictures; screenshots of the real product via `scripts/capture.mjs` whenever it can be reached; the product built at full fidelity only when it cannot; or library photographs (`node <skill-dir>/scripts/theme.mjs photos "<subject>" --theme <slug>`), large, in the theme's treatment, in slots the user's files will replace, each credited in the footer. Pictures occupy at most a third of the page below the hero, never two photograph-led sections in a row, with the theme's Range carrying the rest (83). Never a stock-site URL, a drawn illustration (80), an empty wash (81), a row of counting marks (82) or an invented figure.
+- **Show, do not describe** (`imagery.md`). Show the real thing: the user's pictures; screenshots of the real product via `capture` whenever it can be reached; the product built at full fidelity only when it cannot; or library photographs (`node <skill-dir>/scripts/theme.mjs photos "<subject>" --theme <slug>`), large, in the theme's treatment, in slots the user's files will replace, each credited in the footer. Pictures occupy at most a third of the page below the hero, never two photograph-led sections in a row, with the theme's Range carrying the rest (83). Never a stock-site URL, a drawn illustration (80), an empty wash (81), a row of counting marks (82) or an invented figure.
 - **Page invariants** (F15): one primary button style, one container width, one column gap below the hero, one radius per nesting level, and never more centred heading groups than left-aligned ones.
 - **Type and motion** (`craft.md` § 1 and § 5): the theme's faces, two families at most (three with one outlier role); body text 16px or more; heads in one weight and one colour (38iii); labels never mono unless mono is the material (64). Eight states on every control; animate `transform` and `opacity` only; one reveal at most, none where the theme keeps still, visible by default.
 - **Stamp.** CSS line 1 is the scaffold's stamp skeleton with every field filled, then the critique line (`gates.md` § 3), then any `waive` and `answered` lines, all within the first 40 lines.
-- **Existing stylesheets are append-only:** imports go immediately after the last `@import`, never below a rule or a `@tailwind` directive, and the project's token names are reused ([`references/export-formats.md`](references/export-formats.md)).
+- **Existing stylesheets are append-only:** imports go immediately after the last `@import`, never below a rule or a `@tailwind` directive, and the project's token names are reused (export formats).
 - **Log.** `node <skill-dir>/scripts/theme.mjs log --entry '<json>'` puts the build atop `.hallmark/log.json` with the fields rotation reads (`shape`, `theme`, `axes`, `hero`, `nav`, `footer`, `imagery`, `photos`, `entry`, `fingerprint`, `sections`, `signature`, `waived`, `prompt`) and names any you omitted.
 
 ### 7. Sweep
 
 1. `node <skill-dir>/scripts/sloplint.mjs <files> --genre <genre> --render` (`--scope component` or `--scope app` where applicable; in a framework project, `--url http://localhost:<port>/<route>` with the dev server running). Fix every FAIL and re-run until clean. The render tier writes the screenshots — never drive a browser by hand.
-2. Load [`references/gates.md`](references/gates.md) § 5 and walk the J and R/J gates, confirming or dismissing every WARN. Fix open Floor findings, fix or waive Reflex findings, answer Finish findings.
+2. Load gates § 5 and walk the J and R/J gates, confirming or dismissing every WARN. Fix open Floor findings, fix or waive Reflex findings, answer Finish findings.
 3. The finish review in fresh context (`gates.md` § 6; the reviewer reads its own prompt — you never open `review-*.md`). Act on its first word (`recapture`, `rebuild`, `fix`, `ship`) and score the fixes yourself.
 4. Close with the material ask: every slot, its size, what belongs there, and the one piece of material that would most improve the page.
 5. Update the Picks block for anything the build changed, ending with the outcome (`Floor 0 FAIL · Reflex 2 (1 waived: 47b) · finish-review: subagent, 3 resolved`). A fabricated pass is itself slop.
@@ -151,4 +151,4 @@ Budget the verification: one batched inspection, one fix batch, at most one conf
 
 ## Branches
 
-[`references/flow.md`](references/flow.md) holds the side paths, one section at a time: component scope, app screens, signal 8, comp before build, harness levers, pre-flight edge cases, **fast mode** (`--fast`, or a prompt saying quick, rough or prototype), and the edit-time hook. In an existing project, name the files you will touch before touching them, and never delete a route or component tree without a file-level plan the user has approved.
+flow holds the side paths, one section at a time: component scope, app screens, signal 8, comp before build, harness levers, pre-flight edge cases, **fast mode** (`--fast`, or a prompt saying quick, rough or prototype), and the edit-time hook. In an existing project, name the files you will touch before touching them, and never delete a route or component tree without a file-level plan the user has approved.

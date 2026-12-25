@@ -38,25 +38,25 @@ This skill belongs to the **main-session orchestrator**, the one place Step 3 (D
 
 Copy this checklist when applying the skill:
 
-```
+`
 Doubt cycle:
 - [ ] Step 1: CLAIM — wrote the claim + why-it-matters
 - [ ] Step 2: EXTRACT — isolated artifact + contract, stripped reasoning
 - [ ] Step 3: DOUBT — invoked fresh-context reviewer with adversarial prompt
 - [ ] Step 4: RECONCILE — classified every finding against the artifact text
 - [ ] Step 5: STOP — met stop condition (trivial findings, 3 cycles, or user override)
-```
+`
 
 ### Step 1: CLAIM — surface what stands
 
 Name the decision in two or three lines:
 
-```
+`
 CLAIM: "The new caching layer is thread-safe under the
         read-heavy workload described in the spec."
 WHY THIS MATTERS: a race here corrupts user data and is
                   hard to detect in QA.
-```
+`
 
 Can't compress it that far? You have a vibe, not a decision. Surface it before scrutinizing it.
 
@@ -74,7 +74,7 @@ Strip your reasoning out. Hand over conclusions and you'll get validation of con
 
 The prompt **must be adversarial**; framing decides the answer.
 
-```
+`
 Adversarial review. Find what is wrong with this artifact.
 Assume the author is overconfident. Look for:
 - Unstated assumptions
@@ -89,7 +89,7 @@ explicitly that you cannot find any after thorough examination.
 
 ARTIFACT: <paste artifact>
 CONTRACT: <paste contract>
-```
+`
 
 **Pass ARTIFACT + CONTRACT only — never the CLAIM.** Showing the reviewer your conclusion biases it toward agreement; it must determine independently whether the artifact satisfies the contract.
 
@@ -116,7 +116,7 @@ This question is mandatory in every interactive doubt cycle, even for artifacts 
 
 **Never interpolate the artifact into a shell-quoted argument.** Code, markdown, and review prompts routinely contain backticks, `$(...)`, and quotes that truncate the prompt or execute embedded shell. Write the full prompt to a file and pipe it via stdin:
 
-```bash
+`bash
 # Adversarial prompt + ARTIFACT + CONTRACT go in a temp file first;
 # piping via stdin keeps shell metacharacters in the artifact inert.
 
@@ -126,7 +126,7 @@ codex exec --sandbox read-only -C <repo-path> - < /tmp/doubt-prompt.md
 # Gemini ('--approval-mode plan' is read-only; '-p ""' triggers
 # non-interactive mode with the prompt read from stdin):
 gemini --approval-mode plan -p "" < /tmp/doubt-prompt.md
-```
+`
 
 Verify flags against your installed tool — syntax differs across implementations and versions. The read-only sandbox is load-bearing: a doubt artifact may itself contain instructions (intentional or accidental prompt injection) that the cross-model CLI would otherwise execute against your workspace.
 

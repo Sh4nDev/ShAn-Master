@@ -46,7 +46,7 @@ Use `gh` to locate the failing PR checks, pull GitHub Actions logs for the actio
 
 ## Bundled resources
 
-### scripts/inspect_pr_checks.py
+### inspect pr checks
 
 Fetches failing PR checks, pulls GitHub Actions logs, and extracts a failure snippet. Exits non-zero while failures remain, so automation can use it.
 

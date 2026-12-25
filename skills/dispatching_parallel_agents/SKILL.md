@@ -17,7 +17,7 @@ Several unrelated failures at once — different test files, different subsystem
 
 ## When it fits
 
-```dot
+`dot
 digraph when_to_use {
     "Multiple failures?" [shape=diamond];
     "Are they independent?" [shape=diamond];
@@ -33,7 +33,7 @@ digraph when_to_use {
     "Can they work in parallel?" -> "Parallel dispatch" [label="yes"];
     "Can they work in parallel?" -> "Sequential agents" [label="no - shared state"];
 }
-```
+`
 
 **Use it when:**
 - 3+ test files are failing for different root causes.
@@ -69,12 +69,12 @@ Every agent receives:
 
 All three dispatches go out in the same response, so they run concurrently:
 
-```text
+`text
 Subagent (general-purpose): "Fix agent-tool-abort.test.ts failures"
 Subagent (general-purpose): "Fix batch-completion-behavior.test.ts failures"
 Subagent (general-purpose): "Fix tool-approval-race-conditions.test.ts failures"
 # All three run concurrently.
-```
+`
 
 Several dispatch calls in one response means parallel execution; one per response means sequential.
 
@@ -93,7 +93,7 @@ A good agent prompt is:
 2. **Self-contained** — all context needed to understand the problem.
 3. **Specific about output** — what the agent should return.
 
-```markdown
+`markdown
 Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
 
 1. "should abort tool with partial output capture" - expects 'interrupted at' in message
@@ -112,7 +112,7 @@ These are timing/race condition issues. Your task:
 Do NOT just increase timeouts - find the real issue.
 
 Return: Summary of what you found and what you fixed.
-```
+`
 
 ## Mistakes that recur
 
@@ -147,11 +147,11 @@ Return: Summary of what you found and what you fixed.
 **Decision:** independent domains — abort logic separate from batch completion, separate from race conditions.
 
 **Dispatch:**
-```
+`
 Agent 1 → Fix agent-tool-abort.test.ts
 Agent 2 → Fix batch-completion-behavior.test.ts
 Agent 3 → Fix tool-approval-race-conditions.test.ts
-```
+`
 
 **Results:**
 - Agent 1: replaced timeouts with event-based waiting.

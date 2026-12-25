@@ -32,12 +32,12 @@ phone that is not there.
 
 ## Check these before promising anything
 
-```bash
+`bash
 adb devices          # a device must show as "device", not "unauthorized" or nothing
 python --version     # 3.12+
 uv --version         # ARTEMIS requires it
 ffmpeg -version      # needed for recording
-```
+`
 
 - **Nothing listed** → stop and ask the user to plug the phone in, turn
   on Developer options → USB debugging, and accept the RSA prompt on
@@ -52,18 +52,18 @@ ffmpeg -version      # needed for recording
 
 Windows (PowerShell):
 
-```powershell
+`powershell
 git clone https://github.com/google/artemis.git
 cd artemis
 .\start.bat
-```
+`
 
 macOS / Linux:
 
-```bash
+`bash
 git clone https://github.com/google/artemis.git && cd artemis
 ./start.sh
-```
+`
 
 That one-click script installs ADB, scrcpy, FFmpeg and the `uv`
 dependencies, then opens `http://localhost:8000` with a device wizard,
@@ -72,9 +72,9 @@ server and the testing rules into whatever IDEs it detects.
 
 Skipping the web UI entirely:
 
-```bash
+`bash
 uv run artemis run "Open Settings, find Battery, tell me the current level" --profile flash
-```
+`
 
 ## Choosing a profile
 
@@ -89,17 +89,17 @@ rather than a single action.
 
 ## Wiring up MCP so the agent drives
 
-```bash
+`bash
 uv run artemis mcp --install all      # auto-configures detected IDEs + global rules
 uv run artemis mcp --install claude   # rules to ~/.claude/rules/artemis.md
 uv run artemis mcp --generate-config codex   # print the snippet instead
-```
+`
 
 **OpenCode** (`~/.config/opencode/opencode.json`) is not in the
 auto-detect list, so add it manually; `command` has to point at the
 project's venv Python:
 
-```json
+`json
 {
   "mcp": {
     "artemis": {
@@ -111,7 +111,7 @@ project's venv Python:
     }
   }
 }
-```
+`
 
 Restart the session, then ask along the lines of: *"use artemis to open
 the app and check for a crash dialog after login"*. Tools carry the
@@ -140,7 +140,7 @@ the app and check for a crash dialog after login"*. Tools carry the
 
 ## Commands you will reach for
 
-```bash
+`bash
 uv run artemis ui                 # web console (mirroring, queue, replays)
 uv run artemis status             # server state
 uv run artemis restart            # after config changes
@@ -148,7 +148,7 @@ uv run artemis stop
 uv run artemis doctor             # ADB / scrcpy / FFmpeg / device checks
 uv run artemis helper status      # on-device accessibility helper
 uv run artemis helper uninstall    # remove it from the phone
-```
+`
 
 ## When things go wrong
 

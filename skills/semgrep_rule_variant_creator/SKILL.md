@@ -16,9 +16,9 @@ For a brand-new rule rather than a port, use `semgrep-rule-creator`: it starts f
 
 Porting repeats the same four phases per language, so the orchestration ships as a dynamic workflow rather than instructions to re-follow each run:
 
-```
+`
 /semgrep-rule-variant-creator:port-rule-to-languages
-```
+`
 
 Pass the three required arguments, plus `outputDir` unless the working directory is where the variants should land. One language per entry: `"Go and Java"` would port a single language named after the whole phrase, and the script rejects it.
 
@@ -30,14 +30,14 @@ Pass the three required arguments, plus `outputDir` unless the working directory
 
 Then confirm the directory that printed holds both reference files, with `ls -1 -- "<that path>"`, and pass the path exactly as printed. If all three come back empty, stop and say so rather than assembling a path by hand: the script rejects a relative path and an unexpanded token, but a hand-built absolute path that happens not to exist clears every guard it has, and the run then reports every language as passed having read no guidance at all.
 
-```json
+`json
 {
   "rulePath": "<path to the rule being ported>",
   "languages": ["Go", "Java"],
   "referencesDir": "<the absolute path the ls above printed>",
   "outputDir": "<where the variant directories should land>"
 }
-```
+`
 
 A workflow script cannot expand `{baseDir}` or `${CLAUDE_PLUGIN_ROOT}`, and has no filesystem access to notice that it did not; nor does an installed plugin sit inside the user's project. That makes `referencesDir` the only route by which the references below reach the phase agents. The script rejects a run that omits it, and one that passes a token instead of a path, rather than porting without them — a port made without this guidance still reports every language as passed. `outputDir` is the one optional argument, defaulting to the working directory, which is rarely what you want inside a repository.
 
@@ -47,9 +47,9 @@ If a run is interrupted while the session is still alive — you stopped it, or 
 
 Resume is same-session only, which rules it out for the interruption a long port is most likely to hit: a session limit ends the session, and runs are stored under that session's own directory, so the next session cannot reach them. Nor is an unresolvable run id an error — the workflow starts from scratch under that id and re-runs every language at full cost, with nothing saying so. Check the id is still there before counting on a resume:
 
-```
+`
 ls -d ~/.claude/projects/*/*/subagents/workflows/*/
-```
+`
 
 That is where runs land today rather than a documented interface, so an empty result may mean the layout moved rather than that the run is gone. The safe reading is the same either way: if you cannot confirm the id, or the session ended, re-invoke with the same arguments and point `outputDir` somewhere fresh. The script never deletes a directory, so a language that flipped to `NOT_APPLICABLE` on the second run leaves the first run's variant behind.
 
@@ -61,13 +61,13 @@ Run the phases by hand when porting to a single language and you want to stay in
 
 Every language runs all four before its variant is finished. A language that fails validation is unfinished; a language judged not applicable produces no directory.
 
-**1. Applicability analysis** — decide whether the pattern belongs in the target language at all: does the vulnerability class exist there, is there an equivalent construct for each source, sink, and sanitizer, and would the ported rule detect real risk rather than a surface syntax match? The verdict is `APPLICABLE`, `APPLICABLE_WITH_ADAPTATION`, or `NOT_APPLICABLE`. `NOT_APPLICABLE` is the one verdict nothing downstream can contradict — it produces no tests, no rule, and no directory — so it earns a second opinion before you act on it. A separate question, answered by running Semgrep: can Semgrep read this language at all? Perl has no frontend and Elixir's parser is Pro-only; in both cases the bug class is present while the rule is ungradeable, which is a different finding from `NOT_APPLICABLE`, a claim that the bug class is absent. Worked examples of each verdict are in [applicability-analysis.md]({baseDir}/references/applicability-analysis.md).
+**1. Applicability analysis** — decide whether the pattern belongs in the target language at all: does the vulnerability class exist there, is there an equivalent construct for each source, sink, and sanitizer, and would the ported rule detect real risk rather than a surface syntax match? The verdict is `APPLICABLE`, `APPLICABLE_WITH_ADAPTATION`, or `NOT_APPLICABLE`. `NOT_APPLICABLE` is the one verdict nothing downstream can contradict — it produces no tests, no rule, and no directory — so it earns a second opinion before you act on it. A separate question, answered by running Semgrep: can Semgrep read this language at all? Perl has no frontend and Elixir's parser is Pro-only; in both cases the bug class is present while the rule is ungradeable, which is a different finding from `NOT_APPLICABLE`, a claim that the bug class is absent. Worked examples of each verdict are in applicability analysis.
 
 **2. Test creation** — write the test file first, in idiomatic target-language code. At least two `ruleid:` cases and two `ok:` cases, each annotation on the line immediately above the code it grades. Include the safe form that is the language's own idiom for doing the thing correctly, since that is the false positive a port most often invents.
 
-**3. Rule translation** — dump the AST for the target language and translate against what it shows, because pattern shape follows AST shape rather than source resemblance. Keep the original's detection intent and mode; change the id to `<original-id>-<language>` and the `languages` key, and add `original-rule` and `ported-from` metadata. See [language-syntax-guide.md]({baseDir}/references/language-syntax-guide.md).
+**3. Rule translation** — dump the AST for the target language and translate against what it shows, because pattern shape follows AST shape rather than source resemblance. Keep the original's detection intent and mode; change the id to `<original-id>-<language>` and the `languages` key, and add `original-rule` and `ported-from` metadata. See language syntax guide.
 
-**4. Validation** — `semgrep --test` is the acceptance criterion, and it must report that all tests passed. Missed lines mean the pattern is narrower than the vulnerability; incorrect lines mean it is broader. The test file is the specification, so fix the rule to satisfy it. Stopping while tests still fail leaves the language unfinished, not done. [workflow.md]({baseDir}/references/workflow.md) covers reading a test failure and troubleshooting a pattern that will not match or taint that will not propagate.
+**4. Validation** — `semgrep --test` is the acceptance criterion, and it must report that all tests passed. Missed lines mean the pattern is narrower than the vulnerability; incorrect lines mean it is broader. The test file is the specification, so fix the rule to satisfy it. Stopping while tests still fail leaves the language unfinished, not done. workflow covers reading a test failure and troubleshooting a pattern that will not match or taint that will not propagate.
 
 The acceptance criterion is one specific Semgrep: the version recorded when the rule was read. Switching binaries to get a green is the failure this guards against — an agent that could not pass its Elixir tests installed the last OSS build shipping the Elixir parser and reported its genuine "All tests passed" for a port that is red here. Two other greens mean nothing: a rule Semgrep *skipped* still ends its run in "All tests passed", and so does a test file whose extension Semgrep does not associate with the rule's language, since it graded zero tests either way.
 
@@ -75,11 +75,11 @@ The acceptance criterion is one specific Semgrep: the version recorded when the 
 
 One directory per applicable language, holding the ported rule and its test file:
 
-```
+`
 python-command-injection-go/
 ├── python-command-injection-go.yaml
 └── python-command-injection-go.go
-```
+`
 
 `All tests passed` means the rule and its test file agree with each other. It is not evidence that the vulnerability class is exploitable in the target language, since the same cycle wrote both, so treat a finished variant as a candidate for review rather than a validated rule.
 

@@ -11,7 +11,7 @@ description: Apply when authoring a new skill, revising an existing one, or chec
 
 **Writing a skill is test-driven development, applied to process documentation.**
 
-**Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code) — see [gemini-tools.md](../using-superpowers/references/gemini-tools.md) for the Gemini CLI path. Codex, Copilot CLI, and Gemini CLI also recognise `~/.agents/skills/` as a cross-runtime alias.
+**Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code) — see gemini tools for the Gemini CLI path. Codex, Copilot CLI, and Gemini CLI also recognise `~/.agents/skills/` as a cross-runtime alias.
 
 The loop runs like this: write test cases (pressure scenarios run with subagents), watch them fail (that is the baseline behaviour), write the skill (the documentation), watch the tests pass (agents now comply), then refactor by closing loopholes.
 
@@ -19,7 +19,7 @@ The loop runs like this: write test cases (pressure scenarios run with subagents
 
 **REQUIRED BACKGROUND:** understand superpowers:test-driven-development before using this skill. It defines the fundamental RED-GREEN-REFACTOR cycle; this skill adapts TDD to documentation.
 
-**Official guidance:** Anthropic's own skill-authoring best practices live in references/anthropic-best-practices.md. That document adds patterns and guidelines that complement the TDD-centred approach here.
+**Official guidance:** Anthropic's own skill-authoring best practices live in anthropic best practices. That document adds patterns and guidelines that complement the TDD-centred approach here.
 
 ## What a skill actually is
 
@@ -73,12 +73,12 @@ API docs, syntax guides, tool documentation (office docs).
 
 ## Directory layout
 
-```
+`
 skills/
   skill-name/
     SKILL.md              # Main reference (required)
     supporting-file.*     # Only if needed
-```
+`
 
 **Flat namespace** — every skill sits in one searchable namespace.
 
@@ -95,11 +95,11 @@ skills/
 
 A skill's `description` states only when to use it: triggering conditions and symptoms, opening with "Use when...". It never summarises the workflow, because an agent that reads a workflow summary will follow the summary instead of reading the skill.
 
-Whenever you write or change frontmatter, a name, or a description — or need to shrink a skill — read [references/discovery.md](references/discovery.md) first: it covers the SKILL.md template, description and keyword guidance, naming, token budgets, and cross-referencing other skills.
+Whenever you write or change frontmatter, a name, or a description — or need to shrink a skill — read discovery first: it covers the SKILL.md template, description and keyword guidance, naming, token budgets, and cross-referencing other skills.
 
 ## Flowcharts
 
-Before adding or changing a flowchart in a skill, read [references/flowcharts.md](references/flowcharts.md): when a flowchart earns its place, the graphviz conventions, and how to render one.
+Before adding or changing a flowchart in a skill, read flowcharts: when a flowchart earns its place, the graphviz conventions, and how to render one.
 
 ## Code examples
 
@@ -127,37 +127,37 @@ You are good at porting; one great example is enough.
 ## Organising the files
 
 ### Self-contained skill
-```
+`
 defense-in-depth/
   SKILL.md    # Everything inline
-```
+`
 Use when everything fits and no heavy reference is needed.
 
 ### Skill with a reusable tool
-```
+`
 condition-based-waiting/
   SKILL.md    # Overview + patterns
   example.ts  # Working helpers to adapt
-```
+`
 Use when the tool is reusable code rather than narrative.
 
 ### Skill with heavy reference
-```
+`
 pptx/
   SKILL.md       # Overview + workflows
   pptxgenjs.md   # 600 lines API reference
   ooxml.md       # 500 lines XML structure
   scripts/       # Executable tools
-```
+`
 Use when the reference material is too large to keep inline.
 
-Invoke bundled scripts through their interpreter in the prose (`bash scripts/tool.sh`, `node scripts/tool.js`), never by bare path: some harness plugin packagers strip executable bits, and a bare `scripts/tool.sh` then fails with `Permission denied`.
+Invoke bundled scripts through their interpreter in the prose (`bash tool`, `node tool`), never by bare path: some harness plugin packagers strip executable bits, and a bare `tool` then fails with `Permission denied`.
 
 ## The iron law (the same as TDD's)
 
-```
+`
 NO SKILL WITHOUT A FAILING TEST FIRST
-```
+`
 
 This covers new skills AND edits to existing ones alike.
 
@@ -243,7 +243,7 @@ Before writing any guidance, classify the baseline failure. The form that bullet
 
 | Baseline failure | Right form | Wrong form |
 |---|---|---|
-| Skips or violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalization table + red flags (see references/bulletproofing.md) | Soft guidance ("prefer...", "consider...") |
+| Skips or violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalization table + red flags (see bulletproofing) | Soft guidance ("prefer...", "consider...") |
 | Complies, but the output has the wrong shape (bloated prompt, buried verdict, restated spec) | Positive recipe or contract: state what the output IS — its parts, in order | Prohibition list ("don't restate", "never narrate") |
 | Omits a required element from something they already produce | Structural: a REQUIRED field or slot in the template they fill in | Prose reminders near the template |
 | Behaviour should depend on a condition | Conditional keyed to an observable predicate ("if the brief exists, reference it") | Unconditional rule + exemption clauses |
@@ -256,7 +256,7 @@ Before writing any guidance, classify the baseline failure. The form that bullet
 
 ## Bulletproofing against rationalization
 
-When the baseline failure is a discipline failure, read [references/bulletproofing.md](references/bulletproofing.md) before writing the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red-flags list.
+When the baseline failure is a discipline failure, read bulletproofing before writing the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red-flags list.
 
 ## RED-GREEN-REFACTOR, applied to skills
 
@@ -291,7 +291,7 @@ Full pressure-scenario runs are the final gate, but they are slow and expensive 
 
 Micro-tests verify wording; for discipline skills they do not replace pressure scenarios.
 
-**Testing methodology:** [references/testing-skills-with-subagents.md](references/testing-skills-with-subagents.md) holds the complete method:
+**Testing methodology:** testing skills with subagents holds the complete method:
 - How to write pressure scenarios.
 - Pressure types (time, sunk cost, authority, exhaustion).
 - Plugging holes systematically.
@@ -308,10 +308,10 @@ example-js.js, example-py.py, example-go.go
 **Why it fails:** mediocre quality, heavy maintenance burden.
 
 ### ❌ Code inside flowcharts
-```dot
+`dot
 step1 [label="import fs"];
 step2 [label="read file"];
-```
+`
 **Why it fails:** cannot copy-paste it, hard to read.
 
 ### ❌ Generic labels

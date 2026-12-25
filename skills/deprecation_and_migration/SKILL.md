@@ -57,7 +57,7 @@ No deprecation without a working alternative. The replacement must cover the old
 
 ### 2. Announce it in writing
 
-```markdown
+`markdown
 ## Deprecation Notice: OldService
 
 **Status:** Deprecated as of 2025-03-01
@@ -70,7 +70,7 @@ No deprecation without a working alternative. The replacement must cover the old
 1. Swap `import { client } from 'old-service'` for `import { client } from 'new-service'`
 2. Update configuration (examples below)
 3. Run the verification script: `<your migration check command>`
-```
+`
 
 ### 3. Move consumers one at a time
 
@@ -92,7 +92,7 @@ Run old and new side by side and shift traffic gradually: 0% → 10% canary → 
 
 Keep the old interface but back it with the new implementation, so consumers don't change while you swap the engine:
 
-```typescript
+`typescript
 class LegacyTaskService implements OldTaskAPI {
   constructor(private newService: NewTaskService) {}
 
@@ -105,31 +105,31 @@ class LegacyTaskService implements OldTaskAPI {
     return { id: Number(task.id), title: task.title, done: task.status === 'done' };
   }
 }
-```
+`
 
 ### Feature flag
 
 Route consumers individually with a flag check:
 
-```typescript
+`typescript
 function getTaskService(userId: string): TaskService {
   if (featureFlags.isEnabled('new-task-service', { userId })) {
     return new NewTaskService();
   }
   return new OldTaskService();
 }
-```
+`
 
 ### Schema changes: expand, then contract
 
 Database migrations are the riskiest kind because data can't be rolled back by reverting a deploy. The classic failure is coupling the schema edit to the code edit: rename a column in the same release that starts using the new name, and during rollout — when old and new code run together — one of them queries a column that doesn't exist. The fix is to **never mutate a column in place**; move in additive phases where old and new code are both valid at every step:
 
-```
+`
 EXPAND ──────────────→ MIGRATE ──────────────→ CONTRACT
 add the new column,    backfill existing rows,  once nothing reads the
 nullable, beside       dual-write old+new       old column, drop it in
 the old one            from the app             a later, separate deploy
-```
+`
 
 Renaming `name` to `full_name`, step by step:
 

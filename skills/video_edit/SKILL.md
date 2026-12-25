@@ -26,9 +26,9 @@ metadata:
 
 No single model is best at every kind of video edit, so this skill classifies what the user actually wants — a general restyle, motion copied from a reference clip, or a light identity-stable swap — and sends the job to the matching model in the RunComfy catalog, with that model's prompting patterns attached so iterations are not burned on the wrong tool.
 
-```bash
+`bash
 npx skills add agentspace-so/runcomfy-skills --skill video-edit -g
-```
+`
 
 ## Routing table
 
@@ -69,7 +69,7 @@ Model id: `wan-ai/wan-2-7/edit-video`. For restyles, background swaps, and packa
 
 Background swap with identity and audio kept:
 
-```bash
+`bash
 runcomfy run wan-ai/wan-2-7/edit-video \
   --input '{
     "prompt": "Preserve the speaker'\''s face, pose, and lip movement; change the background to a modern office with neutral lighting.",
@@ -77,11 +77,11 @@ runcomfy run wan-ai/wan-2-7/edit-video \
     "audio_setting": "origin"
   }' \
   --output-dir <absolute/path>
-```
+`
 
 Packaging swap driven by a reference image:
 
-```bash
+`bash
 runcomfy run wan-ai/wan-2-7/edit-video \
   --input '{
     "prompt": "Maintain the original framing and hand movement; replace the packaging design using the reference image.",
@@ -90,7 +90,7 @@ runcomfy run wan-ai/wan-2-7/edit-video \
     "audio_setting": "origin"
   }' \
   --output-dir <absolute/path>
-```
+`
 
 Prompting guidance:
 
@@ -112,7 +112,7 @@ Model id: `kling/kling-2-6/motion-control-pro`. Choose this when the motion itse
 | `keep_original_sound` | bool | no | Keep the reference video's audio |
 | `character_orientation` | enum | yes | `image` caps output at 10s; `video` allows 30s |
 
-```bash
+`bash
 runcomfy run kling/kling-2-6/motion-control-pro \
   --input '{
     "prompt": "A young american woman dancing",
@@ -122,7 +122,7 @@ runcomfy run kling/kling-2-6/motion-control-pro \
     "keep_original_sound": true
   }' \
   --output-dir <absolute/path>
-```
+`
 
 Prompting guidance:
 
@@ -143,25 +143,25 @@ Model id: `decart/lucy-edit/restyle`. For localised style changes — outfit swa
 
 Outfit swap:
 
-```bash
+`bash
 runcomfy run decart/lucy-edit/restyle \
   --input '{
     "prompt": "Change outfit to professional business attire; preserve face and motion.",
     "video_url": "https://.../subject-walking.mp4"
   }' \
   --output-dir <absolute/path>
-```
+`
 
 Atmospheric restyle:
 
-```bash
+`bash
 runcomfy run decart/lucy-edit/restyle \
   --input '{
     "prompt": "Make lighting warm and golden hour; preserve face, pose, and motion.",
     "video_url": "https://.../subject-portrait.mp4"
   }' \
   --output-dir <absolute/path>
-```
+`
 
 Prompting guidance:
 

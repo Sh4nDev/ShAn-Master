@@ -45,24 +45,24 @@ If `stripe sandbox create` was used, do not use MCP. To use MCP after creating a
 
 | Building… | Recommended API | Details |
 | --- | --- | --- |
-| One-time payments | Checkout Sessions | <references/payments.md> |
-| Custom payment form with embedded UI | Checkout Sessions + Payment Element | <references/payments.md> |
-| Saving a payment method for later | Setup Intents | <references/payments.md> |
-| Connect platform or marketplace | Accounts v2 (`/v2/core/accounts`) | <references/connect.md> |
-| Usage-based billing (new integration) | Metronome | <references/billing.md> |
-| Subscriptions or recurring billing | Billing APIs + Checkout Sessions | <references/billing.md> |
-| Sales tax, VAT, or GST compliance | Stripe Tax + Registrations API | <references/tax.md> |
-| Embedded financial accounts / banking | v2 Financial Accounts | <references/treasury.md> |
-| Security (key management, RAKs, webhooks, OAuth, 2FA, Connect liability) | See security reference | <references/security.md> |
+| One-time payments | Checkout Sessions | <payments> |
+| Custom payment form with embedded UI | Checkout Sessions + Payment Element | <payments> |
+| Saving a payment method for later | Setup Intents | <payments> |
+| Connect platform or marketplace | Accounts v2 (`/v2/core/accounts`) | <connect> |
+| Usage-based billing (new integration) | Metronome | <billing> |
+| Subscriptions or recurring billing | Billing APIs + Checkout Sessions | <billing> |
+| Sales tax, VAT, or GST compliance | Stripe Tax + Registrations API | <tax> |
+| Embedded financial accounts / banking | v2 Financial Accounts | <treasury> |
+| Security (key management, RAKs, webhooks, OAuth, 2FA, Connect liability) | See security reference | <security> |
 
 Read the relevant reference file before answering an integration question or writing code.
 
 ## Rules that must not be broken
 
-- **Tax needs a registration first.** Before switching on `automatic_tax: { enabled: true }` (or calculating tax for a custom PaymentIntent), read the [tax reference](references/tax.md) and confirm an active registration exists. Without one, Stripe calculates and collects nothing while the user believes tax is on — the most common Stripe Tax mistake.
+- **Tax needs a registration first.** Before switching on `automatic_tax: { enabled: true }` (or calculating tax for a custom PaymentIntent), read the tax reference and confirm an active registration exists. Without one, Stripe calculates and collects nothing while the user believes tax is on — the most common Stripe Tax mistake.
 - **Leave `payment_method_types` out of API calls.** The single exception is Terminal (in-person) integrations, which must pass `payment_method_types: ['card_present']` on the PaymentIntent. Everywhere else, omitting it enables dynamic payment methods: settings are managed from the Dashboard and each customer sees the most relevant eligible methods, which maximises conversion. To control accepted methods, use [payment_method_configurations](https://docs.stripe.com/payments/payment-method-configurations.md) or `excluded_payment_method_types`.
 - **Explicit allowlists use a different parameter.** When a PaymentIntent or SetupIntent integration genuinely needs one, pass `allowed_payment_method_types`, not `payment_method_types`.
-- **Webhooks are not optional.** Never present them that way. They are recommended for every payment integration and required for subscriptions and asynchronous payment methods. Fulfilment belongs in handlers for both `checkout.session.completed` and `checkout.session.async_payment_succeeded` (gated on `payment_status`), never on the success page. See <references/payments.md>.
+- **Webhooks are not optional.** Never present them that way. They are recommended for every payment integration and required for subscriptions and asynchronous payment methods. Fulfilment belongs in handlers for both `checkout.session.completed` and `checkout.session.async_payment_succeeded` (gated on `payment_status`), never on the success page. See <payments>.
 - **Tag Checkout Sessions on newer API versions.** On `2026-03-25.dahlia` or later, pass `integration_identifier` to `checkout.sessions.create` — a custom label, ending in a suffix of 8 random letters, for tracking and comparing checkout flows in the Dashboard.
 - **Always use a client instance.** Instantiate `StripeClient` and call methods on it. The global/module-level key pattern (`stripe.api_key = …`, `Stripe.setApiKey`, `stripe.Key = …`, `StripeConfiguration.ApiKey = …`) is deprecated in every current SDK; do not use it.
 

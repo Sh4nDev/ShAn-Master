@@ -14,10 +14,10 @@ Composition id: `wireframe-portal-title`. Duration 8s at 30 fps, 1920×1080.
 ## Files
 
 - `wireframe-portal-title.html` (63 KB)
-- `assets/fonts/Geist-Bold.ttf` (65 KB)
-- `assets/fonts/Geist-Regular.ttf` (65 KB)
-- `assets/fonts/Geist-SemiBold.ttf` (65 KB)
-- `assets/fonts/Geist-OFL.txt` (4 KB)
+- `Geist Bold` (65 KB)
+- `Geist Regular` (65 KB)
+- `Geist SemiBold` (65 KB)
+- `Geist OFL` (4 KB)
 
 ## Install and mount
 
@@ -25,7 +25,7 @@ For install and render commands, expand `npx hyperframes` to `node "<SKILLS>/hyp
 
 Install with `npx hyperframes add wireframe-portal-title`; the files land under `compositions/wireframe-portal-title/` by default. Mount the block from the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="wireframe-portal-title"
   data-composition-src="compositions/wireframe-portal-title/wireframe-portal-title.html"
@@ -35,13 +35,13 @@ Install with `npx hyperframes add wireframe-portal-title`; the files land under 
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 To render with custom values, target the composition file directly:
 
-```sh
+`sh
 npx hyperframes render 'compositions/wireframe-portal-title/wireframe-portal-title.html' --variables '{"title":"BREAKTHROUGH","replacementPhrase":"Lets do this sir!"}'
-```
+`
 
 ## Variables
 
@@ -65,7 +65,7 @@ Read at runtime through `window.__hyperframes.getVariables()` and declared on th
 - Re-syncs on the `hf-seek` CustomEvent; every frame is a closed-form function of time — seeded PRNG only, no rAF loops, no `Date.now`.
 - Renderer stack: three.js 0.181.2, GSAP 3.14.2, Canvas 2D, GLSL shaders, post-processing, seeded PRNG, Clipper. Budget roughly 350 MB per live instance and run one at a time.
 - External runtime dependencies: `https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js`, `https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js`, `https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js`, `https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/`.
-- Local fonts: `assets/fonts/Geist-Regular.ttf`, `assets/fonts/Geist-SemiBold.ttf`, `assets/fonts/Geist-Bold.ttf`.
+- Local fonts: `Geist Regular`, `Geist SemiBold`, `Geist Bold`.
 
 ## Editing rules
 

@@ -34,7 +34,7 @@ Invest disproportionately here. Be aggressive, be creative, refuse to give up.
 7. **A property/fuzz loop** — for "sometimes wrong output", run 1000 random inputs and hunt the failure mode.
 8. **A bisection harness** — if the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so `git bisect run` can drive it.
 9. **A differential loop** — same input through old vs new version (or two configs), diff the outputs.
-10. **A HITL bash script** — last resort; if a human must click, drive *them* with `scripts/hitl-loop.template.sh` so the loop stays structured and captured output flows back to you.
+10. **A HITL bash script** — last resort; if a human must click, drive *them* with `hitl loop.template` so the loop stays structured and captured output flows back to you.
 
 Get the loop right and the bug is 90% fixed.
 
@@ -63,7 +63,7 @@ You can name **one command** — a script path, test invocation, or curl — tha
 - [ ] **Red-capable** — drives the actual bug code path and asserts the **user's exact symptom**, so it can go red on this bug and green once fixed; "runs without erroring" doesn't qualify
 - [ ] **Deterministic** — same verdict every run (for flaky bugs, a pinned high reproduction rate)
 - [ ] **Fast** — seconds, not minutes
-- [ ] **Agent-runnable** — runs unattended; a human participates only via `scripts/hitl-loop.template.sh`
+- [ ] **Agent-runnable** — runs unattended; a human participates only via `hitl loop.template`
 
 Reading code to form a theory before that command exists? **Stop.** Jumping straight to a hypothesis is precisely the failure this skill exists to prevent. No red-capable command, no Phase 2.
 

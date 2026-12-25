@@ -13,7 +13,7 @@ metadata:
 
 Swap who is speaking in a recording without touching how they speak. Voice Changer — formerly Speech-to-Speech, and the endpoint and SDK methods still carry the `speech_to_speech` / `speechToSpeech` name — preserves the original performance: emotion, pacing, intonation, breaths, whispers, laughs, cries. Only the voice changes.
 
-> **Setup before writing code:** if this project has no `ELEVENLABS_API_KEY`, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody copies one by hand. Otherwise see the [Installation Guide](references/installation.md). In JavaScript, use `@elevenlabs/*` packages only.
+> **Setup before writing code:** if this project has no `ELEVENLABS_API_KEY`, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody copies one by hand. Otherwise see the Installation Guide. In JavaScript, use `@elevenlabs/*` packages only.
 
 ## Key facts
 
@@ -26,7 +26,7 @@ Swap who is speaking in a recording without touching how they speak. Voice Chang
 
 ### Python
 
-```python
+`python
 from elevenlabs import ElevenLabs
 
 client = ElevenLabs()
@@ -42,11 +42,11 @@ with open("source.mp3", "rb") as audio_file:
 with open("converted.mp3", "wb") as f:
     for chunk in audio_stream:
         f.write(chunk)
-```
+`
 
 ### JavaScript
 
-```javascript
+`javascript
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { createReadStream, createWriteStream } from "fs";
 
@@ -59,18 +59,18 @@ const audioStream = await client.speechToSpeech.convert("JBFqnCBsd6RMkjVDRZzb", 
 });
 
 audioStream.pipe(createWriteStream("converted.mp3"));
-```
+`
 
 ### CLI
 
-```bash
+`bash
 elevenlabs speech-to-speech convert \
   --voice-id JBFqnCBsd6RMkjVDRZzb \
   --audio source.mp3 \
   --model-id eleven_multilingual_sts_v2 \
   --output-format mp3_44100_128 \
   --output converted.mp3
-```
+`
 
 ## Parameters
 
@@ -110,15 +110,15 @@ Any voice ID works — pre-made, your own clones, or the library.
 - `onwK4e9ZLuTAKqWW03F9` — Daniel (male, authoritative)
 - `XB0fDUnXU5powFXDhCwa` — Charlotte (female, conversational)
 
-```python
+`python
 voices = client.voices.get_all()
 for voice in voices.voices:
     print(f"{voice.voice_id}: {voice.name}")
-```
+`
 
 ## Converting audio from a URL
 
-```python
+`python
 import requests
 from io import BytesIO
 from elevenlabs import ElevenLabs
@@ -139,13 +139,13 @@ audio_stream = client.speech_to_speech.convert(
 with open("converted.mp3", "wb") as f:
     for chunk in audio_stream:
         f.write(chunk)
-```
+`
 
 ## Overriding voice settings for one request
 
 Tune the target voice for a single call without touching its stored defaults:
 
-```python
+`python
 from elevenlabs import VoiceSettings
 
 audio_stream = client.speech_to_speech.convert(
@@ -159,7 +159,7 @@ audio_stream = client.speech_to_speech.convert(
         use_speaker_boost=True,
     ),
 )
-```
+`
 
 - **Stability** — lower means more emotional range, following the source more freely; higher means steadier delivery.
 - **Similarity boost** — higher sits closer to the target voice's timbre, and may amplify source artifacts.
@@ -170,14 +170,14 @@ audio_stream = client.speech_to_speech.convert(
 
 Either pre-process with the voice-isolator skill, or pass `remove_background_noise=True` and do it in the same call:
 
-```python
+`python
 audio_stream = client.speech_to_speech.convert(
     voice_id="JBFqnCBsd6RMkjVDRZzb",
     audio=audio_file,
     model_id="eleven_multilingual_sts_v2",
     remove_background_noise=True,
 )
-```
+`
 
 Cleaner input almost always converts better: the model is matching phonemes and prosody, and background noise gets in its way.
 
@@ -185,14 +185,14 @@ Cleaner input almost always converts better: the model is matching phonemes and 
 
 Already holding raw 16-bit PCM mono @ 16kHz? `file_format="pcm_s16le_16"` skips decoding and cuts latency:
 
-```python
+`python
 audio_stream = client.speech_to_speech.convert(
     voice_id="JBFqnCBsd6RMkjVDRZzb",
     audio=pcm_bytes,
     model_id="eleven_multilingual_sts_v2",
     file_format="pcm_s16le_16",
 )
-```
+`
 
 Combine it with `optimize_streaming_latency` (0–4) as a query parameter for further latency cuts at some quality cost.
 
@@ -216,14 +216,14 @@ Combine it with `optimize_streaming_latency` (0–4) as a query parameter for fu
 
 A `seed` makes repeated conversions of the same input return (best-effort) identical audio — handy for testing and A/B comparisons.
 
-```python
+`python
 audio_stream = client.speech_to_speech.convert(
     voice_id="JBFqnCBsd6RMkjVDRZzb",
     audio=audio_file,
     model_id="eleven_multilingual_sts_v2",
     seed=12345,
 )
-```
+`
 
 ## Getting the input right
 
@@ -246,7 +246,7 @@ Conversion quality is capped by the input recording; the model swaps timbre, it 
 
 ## Errors
 
-```python
+`python
 try:
     audio_stream = client.speech_to_speech.convert(
         voice_id="JBFqnCBsd6RMkjVDRZzb",
@@ -255,7 +255,7 @@ try:
     )
 except Exception as e:
     print(f"Voice changer failed: {e}")
-```
+`
 
 The usual ones:
 
@@ -265,4 +265,4 @@ The usual ones:
 
 ## References
 
-- [Installation Guide](references/installation.md)
+- Installation Guide

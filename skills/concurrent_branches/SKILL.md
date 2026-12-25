@@ -23,10 +23,10 @@ who cannot reproduce them.
 
 The files most commits touch are the files your branch will conflict on:
 
-```bash
+`bash
 # the 15 files most commits touch — your hotspot list
 git log --format= --name-only -n 200 | sort | uniq -c | sort -rn | head -15
-```
+`
 
 Write each one's resolution rule into the contributing docs. Under
 conflict pressure, with a stale branch and a red CI run, nobody
@@ -38,7 +38,7 @@ A manifest listing every component — plugin entries, module paths,
 exported names, a feature list. Two branches each append an entry, and
 the conflict spans both additions:
 
-```jsonc
+`jsonc
 <<<<<<< HEAD
     "./components/exporter",
     "./components/importer"        // theirs, already merged to main
@@ -46,7 +46,7 @@ the conflict spans both additions:
     "./components/exporter",
     "./components/validator"       // yours
 >>>>>>> feature/validator
-```
+`
 
 Both sides are correct; neither substitutes for the other. Keep
 **every** entry from both. Taking one side deletes a component still
@@ -55,7 +55,7 @@ is simply never registered or installed.
 
 Only checking the registry against the filesystem catches that:
 
-```bash
+`bash
 # every registered path exists
 jq -r '.plugins[].components[]' manifest.json | while read -r p; do
   [ -e "${p#./}" ] || echo "registered but missing: $p"
@@ -64,7 +64,7 @@ done
 for d in components/*/; do
   grep -q "\"./${d%/}\"" manifest.json || echo "present but unregistered: $d"
 done
-```
+`
 
 Run that as a repo test, not a merge-day ritual. It is the only thing
 between a mis-resolved conflict and a component that quietly does not
@@ -81,11 +81,11 @@ Union is meaningless here; picking a side reintroduces the collision.
 of the conflict — every change merged since you branched consumed one
 increment:
 
-```bash
+`bash
 git fetch origin main
 git show origin/main:manifest.json | jq -r '.metadata.version'   # -> 2.18.0
 # your branch takes 2.19.0, whatever it said before
-```
+`
 
 Do this as the *last* step before pushing, not during the merge. If
 another branch lands while you resolve, you redo one line.
@@ -100,11 +100,11 @@ generate.
 
 Resolve the sources, then regenerate:
 
-```bash
+`bash
 git checkout --merge -- src/ ui/app.jsx   # resolve the real inputs first
 make build                                 # regenerate the artifact
 git add dist/bundle.js docs/handbook.pdf
-```
+`
 
 Two things make this reviewable rather than a leap of faith:
 
@@ -128,14 +128,14 @@ hide inside the churn.
 
 Sort before writing:
 
-```python
+`python
 # BAD — map iteration order; rewritten differently every run
 records = [to_record(k, v) for k, v in index.items()]
 
 # GOOD — a stable key. ISO-8601 dates sort chronologically as plain
 # strings, so no date parsing is needed for a deterministic file.
 records = sorted((to_record(k, v) for k, v in index.items()), key=lambda r: r["date"])
-```
+`
 
 This covers *any* code path rebuilding a committed file from an
 unordered collection, including ones added later. One path forgetting
@@ -152,11 +152,11 @@ Take the integration branch's copy wholesale — it already carries
 everything that landed while you were away — then re-add only your
 branch's lines:
 
-```bash
+`bash
 git checkout origin/main -- pyproject.toml
 # re-add just your delta, then confirm nothing else moved
 git diff origin/main -- pyproject.toml
-```
+`
 
 That final `git diff` should show your addition and nothing else. A pin
 reverting or a tool section vanishing means you took a side by
@@ -169,10 +169,10 @@ can yield two tests sharing a name, and in Python and JavaScript the
 later definition simply replaces the earlier. The file looks longer,
 the suite count plausible, and one branch's case never runs.
 
-```bash
+`bash
 grep -oE '^\s*(def test_[A-Za-z0-9_]+|it\(.[^,]*|test\(.[^,]*)' tests/test_thing.py \
   | sort | uniq -d
-```
+`
 
 Production code suffers the same shape: two branches independently add
 the same module-level helper, the resolution keeps both, and the second
@@ -200,19 +200,19 @@ edit now sits inside a branch the other made unreachable.
 After any non-trivial merge, confirm both sides survived by grepping
 the merged tree for a distinctive string from each:
 
-```bash
+`bash
 git grep -n "computes the retry budget"     # a phrase only their change added
 git grep -n "REDACTION_PLACEHOLDER"         # a symbol only yours added
-```
+`
 
 Present *and consistent*, not merely present. Then read the two regions
 together.
 
 ## Match the integration style; rerun the real gate
 
-```bash
+`bash
 git log --graph --oneline -20    # merge commits, or linear rebased history?
-```
+`
 
 Follow whichever the history already uses. Then run the repo's actual
 CI commands locally before pushing: **a resolved merge is code that has

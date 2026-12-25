@@ -60,7 +60,7 @@ callers. Fix once, fixed everywhere.
 
 **Deep module** — small interface, lots of implementation:
 
-```
+`
 ┌─────────────────────┐
 │   Small Interface   │  ← few methods, simple params
 ├─────────────────────┤
@@ -68,17 +68,17 @@ callers. Fix once, fixed everywhere.
 │  Deep Implementation│  ← complex logic hidden
 │                     │
 └─────────────────────┘
-```
+`
 
 **Shallow module** — large interface, little implementation (avoid):
 
-```
+`
 ┌─────────────────────────────────┐
 │       Large Interface           │  ← many methods, complex params
 ├─────────────────────────────────┤
 │  Thin Implementation            │  ← just passes through
 └─────────────────────────────────┘
-```
+`
 
 Designing an interface, ask:
 
@@ -106,7 +106,7 @@ Designing an interface, ask:
 
 1. **Accept dependencies; do not create them.**
 
-   ```typescript
+   `typescript
    // Testable
    function processOrder(order, paymentGateway) {}
 
@@ -114,11 +114,11 @@ Designing an interface, ask:
    function processOrder(order) {
      const gateway = new StripeGateway();
    }
-   ```
+   `
 
 2. **Return results; do not produce side effects.**
 
-   ```typescript
+   `typescript
    // Testable
    function calculateDiscount(cart): Discount {}
 
@@ -126,7 +126,7 @@ Designing an interface, ask:
    function applyDiscount(cart): void {
      cart.total -= discount;
    }
-   ```
+   `
 
 3. **Keep the surface small.** Fewer methods mean fewer tests; fewer
    parameters mean simpler test setup.
@@ -156,9 +156,9 @@ Designing an interface, ask:
 ## Going deeper
 
 - **Deepening a cluster given its dependencies**:
-  [DEEPENING.md](DEEPENING.md) — dependency categories, seam discipline,
+  DEEPENING — dependency categories, seam discipline,
   replace-don't-layer testing.
 - **Exploring alternative interfaces**:
-  [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md) — parallel sub-agents design
+  DESIGN IT TWICE — parallel sub-agents design
   the interface several radically different ways, then compare on
   depth, locality and seam placement.

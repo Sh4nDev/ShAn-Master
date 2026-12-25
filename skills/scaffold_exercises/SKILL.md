@@ -30,11 +30,11 @@ Stubbing defaults to `explainer/` unless the plan says otherwise.
 
 Every subfolder (`problem/`, `solution/`, `explainer/`) needs a `readme.md` that is **not empty** — real content, even a single title line, counts — and contains no broken links. For a stub, a title plus a description is enough:
 
-```md
+`md
 # Exercise Title
 
 Description here
-```
+`
 
 A subfolder that carries code also needs a `main.ts` of more than one line, but a readme-only stub is perfectly acceptable.
 
@@ -65,35 +65,35 @@ A subfolder that carries code also needs a `main.ts` of more than one line, but 
 2. Update the numeric prefix to keep the ordering right.
 3. Re-run lint after the move.
 
-```bash
+`bash
 git mv exercises/01-retrieval/01.03-embeddings exercises/01-retrieval/01.04-embeddings
-```
+`
 
 ## Worked example: stubbing from a plan
 
 Given this plan:
 
-```
+`
 Section 05: Memory Skill Building
 - 05.01 Introduction to Memory
 - 05.02 Short-term Memory (explainer + problem + solution)
 - 05.03 Long-term Memory
-```
+`
 
 Create the directories:
 
-```bash
+`bash
 mkdir -p exercises/05-memory-skill-building/05.01-introduction-to-memory/explainer
 mkdir -p exercises/05-memory-skill-building/05.02-short-term-memory/{explainer,problem,solution}
 mkdir -p exercises/05-memory-skill-building/05.03-long-term-memory/explainer
-```
+`
 
 Then stub each readme with its title:
 
-```
+`
 exercises/05-memory-skill-building/05.01-introduction-to-memory/explainer/readme.md -> "# Introduction to Memory"
 exercises/05-memory-skill-building/05.02-short-term-memory/explainer/readme.md -> "# Short-term Memory"
 exercises/05-memory-skill-building/05.02-short-term-memory/problem/readme.md -> "# Short-term Memory"
 exercises/05-memory-skill-building/05.02-short-term-memory/solution/readme.md -> "# Short-term Memory"
 exercises/05-memory-skill-building/05.03-long-term-memory/explainer/readme.md -> "# Long-term Memory"
-```
+`

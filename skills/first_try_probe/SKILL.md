@@ -49,5 +49,5 @@ You cannot write the calls yourself. Once you have read `--help` you know the na
 
 - `tests/first_try.py`: the runner (`--brief`, `--json`, `--clip`).
 - `docs/stumbles.jsonl`: the ledger. `tests/test_contract.py::StumbleLedgerTests`: the replay.
-- `scripts/_common/runner.py`: `_teach` (the hint) and `apply_common` (a shortened shared option is refused).
+- `runner`: `_teach` (the hint) and `apply_common` (a shortened shared option is refused).
 - `.claude/skills/sibling-sweep/SKILL.md`: when a row turns out to be a defect, sweep it before fixing it.

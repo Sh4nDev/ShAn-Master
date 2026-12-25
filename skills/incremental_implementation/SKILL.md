@@ -22,11 +22,11 @@ Skip it for a single-file, single-function change whose scope is already minimal
 
 ## The cycle each slice follows
 
-```
+`
 Implement ──→ Test ──→ Verify ──→ Commit ──→ next slice
     ▲                                            │
     └────────────────────────────────────────────┘
-```
+`
 
 1. **Implement** the smallest piece that is complete on its own.
 2. **Test** it — run the suite, or write a test if none exists yet.
@@ -40,7 +40,7 @@ Implement ──→ Test ──→ Verify ──→ Commit ──→ next slice
 
 One complete path at a time:
 
-```
+`
 Slice 1: Create a task (DB + API + basic UI)
     → tests pass; a user can create a task in the UI
 
@@ -52,26 +52,26 @@ Slice 3: Edit a task (update + API + UI)
 
 Slice 4: Delete a task (delete + API + UI + confirmation)
     → tests pass; full CRUD is complete
-```
+`
 
 Every slice delivers something that works end to end.
 
 ### Contract first, when front and back proceed in parallel
 
-```
+`
 Slice 0:  Agree the API contract (types, interfaces, OpenAPI spec)
 Slice 1a: Backend built against the contract, with API tests
 Slice 1b: Frontend built against mock data shaped like the contract
 Slice 2:  Integrate, then test end to end
-```
+`
 
 ### Riskiest part first
 
-```
+`
 Slice 1: Prove the WebSocket connection works (highest uncertainty)
 Slice 2: Real-time task updates on the proven connection
 Slice 3: Offline support and reconnection
-```
+`
 
 If slice 1 collapses, you learn that before investing in slices 2 and 3.
 
@@ -86,7 +86,7 @@ Before coding, ask what the simplest thing that could work would be. Afterwards,
 - Would a staff engineer ask "why didn't you just…?"
 - Are you solving the current task, or hypothetical future ones?
 
-```
+`
 SIMPLICITY CHECK:
 ✗ A generic EventBus with a middleware pipeline, for one notification
 ✓ A plain function call
@@ -96,7 +96,7 @@ SIMPLICITY CHECK:
 
 ✗ A config-driven form builder for three forms
 ✓ Three form components
-```
+`
 
 Three similar lines beat a premature abstraction. Write the naive, obviously correct version first; optimise only once tests have proven correctness.
 
@@ -112,12 +112,12 @@ Touch only what the task requires. That means no:
 
 Something outside scope worth fixing gets noted, not fixed:
 
-```
+`
 NOTICED BUT NOT TOUCHING:
 - src/utils/format.ts has an unused import (unrelated to this task)
 - The auth middleware could use better error messages (separate task)
 → Want me to create tasks for these?
-```
+`
 
 ### One logical change per increment
 
@@ -132,26 +132,26 @@ After every increment the project builds and the existing tests pass. A broken t
 
 When increments must merge before a feature is ready for users:
 
-```typescript
+`typescript
 // Feature flag for work-in-progress
 const ENABLE_TASK_SHARING = process.env.FEATURE_TASK_SHARING === 'true';
 
 if (ENABLE_TASK_SHARING) {
   // New sharing UI
 }
-```
+`
 
 Small pieces can then land on the main branch without exposing half-built behaviour.
 
 ### Default to the safe behaviour
 
-```typescript
+`typescript
 // Safe: disabled by default, opt-in
 export function createTask(data: TaskInput, options?: { notify?: boolean }) {
   const shouldNotify = options?.notify ?? false;
   // ...
 }
-```
+`
 
 ### Keep every increment revertible
 
@@ -164,7 +164,7 @@ export function createTask(data: TaskInput, options?: { notify?: boolean }) {
 
 Be explicit about both halves of the boundary — what this increment includes and what it excludes:
 
-```
+`
 "Let's implement Task 3 from the plan.
 
 Start with just the database schema change and the API endpoint.
@@ -172,7 +172,7 @@ Don't touch the UI yet — we'll do that in the next increment.
 
 After implementing, run the repository's test and build commands to
 verify nothing is broken."
-```
+`
 
 ## Checking an increment
 
@@ -222,4 +222,4 @@ Once every increment of a task is in:
 - [ ] The feature behaves end to end as specified
 - [ ] Nothing remains uncommitted
 
-Per-increment checks are the local gate. Before calling a task done, also apply the project-wide Definition of Done — the standing bar every increment must clear regardless of task. See `references/shared/definition-of-done.md`.
+Per-increment checks are the local gate. Before calling a task done, also apply the project-wide Definition of Done — the standing bar every increment must clear regardless of task. See `definition of done`.

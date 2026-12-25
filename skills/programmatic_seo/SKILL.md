@@ -39,7 +39,7 @@ Generate pages at scale from templates and data that genuinely rank, genuinely h
 | Directory | "[category] tools" | "ai copywriting tools" |
 | Profiles | "[entity name]" | "stripe ceo" |
 
-Implementation detail per playbook: [references/playbooks.md](references/playbooks.md).
+Implementation detail per playbook: playbooks.
 
 Choose by what you hold: proprietary data points to directories and profiles; a product with integrations to integration pages; a design or creative product to templates and examples; a multi-segment audience to personas; local presence to locations; a tool or utility to conversions; content and expertise to glossary and curation; a defined competitor landscape to comparisons. Playbooks layer — "Best coworking spaces in San Diego" is curation over locations.
 
@@ -55,7 +55,7 @@ Choose by what you hold: proprietary data points to directories and profiles; a 
 
 **Indexation.** Prioritise high-volume patterns, noindex very thin variations, manage crawl budget deliberately, and keep separate sitemaps per page type.
 
-**Build platform.** Confirm the platform can hold the page count, refresh the data, render server-side HTML, branch on data for conditional sections, and control indexation per page. Prefer the existing CMS if it can; otherwise serve the set on a subpath of the main domain. Options and tradeoffs: [references/implementation-platforms.md](references/implementation-platforms.md).
+**Build platform.** Confirm the platform can hold the page count, refresh the data, render server-side HTML, branch on data for conditional sections, and control indexation per page. Prefer the existing CMS if it can; otherwise serve the set on a subpath of the main domain. Options and tradeoffs: implementation platforms.
 
 ## Quality checks
 

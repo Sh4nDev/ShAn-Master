@@ -33,11 +33,11 @@ Honesty earns trust: acknowledge competitor strengths, state your limitations ac
 
 ## Sections every page needs
 
-A TL;DR summary up front for scanners. Paragraph comparisons beyond tables, explaining each dimension and when it matters. Feature comparison per category: how each handles it, strengths, limitations, bottom-line recommendation. Pricing tier by tier with inclusions, hidden costs, and total cost for a sample team size. Explicit "who it's for" per option. A migration section covering what transfers, what needs reconfiguring, support offered, and switcher quotes. Templates: [references/templates.md](references/templates.md).
+A TL;DR summary up front for scanners. Paragraph comparisons beyond tables, explaining each dimension and when it matters. Feature comparison per category: how each handles it, strengths, limitations, bottom-line recommendation. Pricing tier by tier with inclusions, hidden costs, and total cost for a sample team size. Explicit "who it's for" per option. A migration section covering what transfers, what needs reconfiguring, support offered, and switcher quotes. Templates: templates.
 
 ## Content architecture
 
-One source of truth per competitor: positioning and audience, all pricing tiers, feature ratings, strengths and weaknesses, best-for/not-ideal-for, common review complaints, migration notes. Data structure and examples: [references/content-architecture.md](references/content-architecture.md).
+One source of truth per competitor: positioning and audience, all pricing tiers, feature ratings, strengths and weaknesses, best-for/not-ideal-for, common review complaints, migration notes. Data structure and examples: content architecture.
 
 ## Research and upkeep
 

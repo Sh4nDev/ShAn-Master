@@ -35,17 +35,17 @@ The goal is a production-quality rule: properly tested, properly validated, and 
 
 **Too broad** — matches everything, detects nothing:
 
-```yaml
+`yaml
 # BAD: Matches any function call
 pattern: $FUNC(...)
 
 # GOOD: Specific dangerous function
 pattern: eval(...)
-```
+`
 
 **No safe cases in the tests** — false positives go undetected:
 
-```python
+`python
 # BAD: Only tests vulnerable case
 # ruleid: my-rule
 dangerous(user_input)
@@ -59,11 +59,11 @@ dangerous(sanitize(user_input))
 
 # ok: my-rule
 dangerous("hardcoded_safe_value")
-```
+`
 
 **Too specific** — variations slip past:
 
-```yaml
+`yaml
 # BAD: Only matches exact format
 pattern: os.system("rm " + $VAR)
 
@@ -73,7 +73,7 @@ pattern-sources:
   - pattern: input(...)
 pattern-sinks:
   - pattern: os.system(...)
-```
+`
 
 ## How strict this workflow is
 
@@ -104,15 +104,15 @@ Switching approaches mid-stream is fine. If taint is not propagating as expected
 
 **Output structure** — exactly two files, in a directory named after the rule-id:
 
-```
+`
 <rule-id>/
 ├── <rule-id>.yaml     # Semgrep rule
 └── <rule-id>.<ext>    # Test file with ruleid/ok annotations
-```
+`
 
 ## A minimal working example
 
-```yaml
+`yaml
 rules:
   - id: insecure-eval
     languages: [python]
@@ -123,30 +123,30 @@ rules:
       - pattern: request.args.get(...)
     pattern-sinks:
       - pattern: eval(...)
-```
+`
 
 Its test file, `insecure-eval.py`:
 
-```python
+`python
 # ruleid: insecure-eval
 eval(request.args.get('code'))
 
 # ok: insecure-eval
 eval("print('safe')")
-```
+`
 
 Run the tests from the rule directory: `semgrep --test --config <rule-id>.yaml <rule-id>.<ext>`
 
 ## Where the detail lives
 
-- Commands, pattern operators, and taint-mode syntax: [quick-reference.md]({baseDir}/references/quick-reference.md)
-- The full workflow with examples — required reading: [workflow.md]({baseDir}/references/workflow.md)
+- Commands, pattern operators, and taint-mode syntax: quick reference
+- The full workflow with examples — required reading: workflow
 
 ## Workflow checklist
 
 Copy this and track progress against it:
 
-```
+`
 Semgrep Rule Progress:
 - [ ] Step 1: Analyze the Problem
 - [ ] Step 2: Write Tests First
@@ -155,7 +155,7 @@ Semgrep Rule Progress:
 - [ ] Step 5: Iterate until all tests pass (semgrep --test)
 - [ ] Step 6: Optimize the rule (remove redundancies, re-test)
 - [ ] Step 7: Final Run
-```
+`
 
 ## Documentation
 

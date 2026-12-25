@@ -156,7 +156,7 @@ An open protocol for instantly notifying search engines when content is created,
 
 ## Deliverable: `GEO-TECHNICAL-AUDIT.md`
 
-```markdown
+`markdown
 # GEO Technical SEO Audit — [Domain]
 Date: [Date]
 
@@ -190,4 +190,4 @@ Status: Pass = 80%+ of category points, Warn = 50-79%, Fail = <50%
 ## Recommendations (optimize this quarter)
 ## Detailed Findings
 [Per-category breakdown with evidence]
-```
+`

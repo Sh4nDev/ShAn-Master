@@ -22,7 +22,7 @@ Read this before composing any animation. This skill decides what happens at eve
 | Seam render mechanics and the white-flash guard | `seam-craft` |
 | Product-launch, explainer, and caption work | `text-beat-economics`, `brand-faithful`, and `captions-overlay` layered over the upstream skill |
 
-Author in this order: **write the vector ledger (`ledger.json`) → stamp the master seams from it (`scripts/seam-stamp.mjs --ledger ledger.json --write index.html`) → choose a sustained-motion route per phase → place carriers and causes → build the comps → verify (`scripts/seam-gate.mjs`).** Only Tier-A morphs and match-cuts are hand-authored; stamped seams pass the gate by construction.
+Author in this order: **write the vector ledger (`ledger.json`) → stamp the master seams from it (`seam stamp --ledger ledger.json --write index.html`) → choose a sustained-motion route per phase → place carriers and causes → build the comps → verify (`seam gate`).** Only Tier-A morphs and match-cuts are hand-authored; stamped seams pass the gate by construction.
 
 ---
 
@@ -53,7 +53,7 @@ Two corollaries: consecutive seams never run in opposing directions, because pin
 
 ## The vector ledger
 
-Write the ledger before authoring any master timeline, as **`ledger.json` at the project root** (schema in `references/seam-gate.md`). One row per seam records the cut time, the exit and entry vectors (axis plus signed direction, with Z rows carrying the scale sign), the selectors, and the technique. Exit and entry must match; a mismatched row means the plan is wrong, so fix the plan rather than the easing. The verifier checks row consistency statically before any runtime sampling.
+Write the ledger before authoring any master timeline, as **`ledger.json` at the project root** (schema in `seam gate`). One row per seam records the cut time, the exit and entry vectors (axis plus signed direction, with Z rows carrying the scale sign), the selectors, and the technique. Exit and entry must match; a mismatched row means the plan is wrong, so fix the plan rather than the easing. The verifier checks row consistency statically before any runtime sampling.
 
 ## Carriers
 
@@ -71,12 +71,12 @@ Chain moves so each is visibly launched by the one before: click → squash → 
 
 A build gate, not a suggestion: run the verifier, and a seam is not done until it exits 0.
 
-```bash
+`bash
 node <SKILL_DIR>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html  # generate
 node <SKILL_DIR>/scripts/seam-gate.mjs  verify --ledger ledger.json --project .  # verify
-```
+`
 
-Per seam, the script (usage and ledger schema in `references/seam-gate.md`) enforces numerically: ledger-row consistency; the exit still moving at the cut; the entry mid-flight, never from rest; measured direction equal to ledger direction; entry/exit speed match (a warning); **zero overlap**, so exactly one side is visible per frame and the cut never becomes a dissolve; the **Z sign** rule, with d(scale)/dt keeping the same sign on both sides and the incoming scene's own entrances scanned for sign-fighting; and carrier rectangle continuity with ancestor scale included. While authoring the ledger, `seam-gate.mjs probe --t <cut>` finds each seam's true carrier selectors.
+Per seam, the script (usage and ledger schema in `seam gate`) enforces numerically: ledger-row consistency; the exit still moving at the cut; the entry mid-flight, never from rest; measured direction equal to ledger direction; entry/exit speed match (a warning); **zero overlap**, so exactly one side is visible per frame and the cut never becomes a dissolve; the **Z sign** rule, with d(scale)/dt keeping the same sign on both sides and the incoming scene's own entrances scanned for sign-fighting; and carrier rectangle continuity with ancestor scale included. While authoring the ledger, `seam-gate.mjs probe --t <cut>` finds each seam's true carrier selectors.
 
 Three rules the script cannot check remain yours:
 

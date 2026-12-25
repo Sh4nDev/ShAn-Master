@@ -110,7 +110,7 @@ Do not pitch right after shipping a buggy update, while the rating sits below 4.
 
 ### Pitch template
 
-```
+`
 Subject: [App Name] — [One-line hook]
 
 Hi App Store Editorial Team,
@@ -137,7 +137,7 @@ any additional assets or information.
 [Your name]
 [Developer name]
 [App Store link]
-```
+`
 
 ## In-App Events: featuring you control
 
@@ -159,7 +159,7 @@ Run them well: use the full character limits for event metadata, make the card a
 
 ### Readiness score
 
-```
+`
 Overall Readiness: [X]/100
 
 Design Quality:     [X]/10  ████████░░
@@ -167,7 +167,7 @@ Apple Tech:         [X]/10  ██████░░░░
 Quality Signals:    [X]/10  ████████░░
 Content & Story:    [X]/10  ██████████
 Rating:             [X]/10  ████████░░
-```
+`
 
 ### Action plan
 

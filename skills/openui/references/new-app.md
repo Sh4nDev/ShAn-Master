@@ -10,17 +10,17 @@ Read the example catalog at https://github.com/thesysdev/openui/blob/main/exampl
 
 - **An example matches the request** (a framework, design system, platform, or use case it names): scaffold that example. Its name is the last segment of its `path`, for example `shadcn` for `design-systems/shadcn` or `fastapi` for `app-frameworks/fastapi`.
 
-  ```bash
+  `bash
   npx @openuidev/cli@latest create --name my-app --example shadcn
-  ```
+  `
 
 - **No example matches:** scaffold the default agent and build the rest yourself. Choose the backend framework the user asked for; otherwise keep the default, `langgraph`.
 
-  ```bash
+  `bash
   npx @openuidev/cli@latest create --name my-app
   npx @openuidev/cli@latest create --name my-app --backend-framework vercel-ai-sdk
   npx @openuidev/cli@latest create --name my-app --backend-framework vercel-eve
-  ```
+  `
 
 `--example` and `--backend-framework` cannot be combined. An existing `--name` directory is an error.
 
@@ -48,9 +48,9 @@ Ask the user which of two ways they want, and wait for the answer. [quickstart.m
 
 Then check the key without printing it:
 
-```bash
+`bash
 command grep -qsE '^THESYS_API_KEY=.?[[:alnum:]]' .env .env.local && echo "THESYS_API_KEY is set" || echo "THESYS_API_KEY is missing"
-```
+`
 
 Keep `command`: some agents' shells wrap `grep`, and the wrapper fails when one of the two files doesn't exist, even if the key is in the other.
 

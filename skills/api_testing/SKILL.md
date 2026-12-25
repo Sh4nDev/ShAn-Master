@@ -88,7 +88,7 @@ for:
   a ready-authenticated `APIRequestContext`, dispose of it at teardown.
   Tokens are never hardcoded.
 
-`references/playwright-setup.md` holds the `playwright.config.ts`,
+`playwright setup` holds the `playwright.config.ts`,
 standalone examples, a combined browser+API test and the authenticated
 fixture.
 
@@ -117,7 +117,7 @@ generate that schema (`orval` or `openapi-zod-client`). Spec-first
 teams can add **Schemathesis** as a CI job to fuzz the live API
 against the spec, surfacing undocumented shapes and edge-case 500s.
 
-`references/schema-validation.md` carries the Zod 4, AJV,
+`schema validation` carries the Zod 4, AJV,
 schema-as-contract and Schemathesis implementations.
 
 ## Patterns worth covering
@@ -150,7 +150,7 @@ test. The recurring shapes:
   trigger the event, assert delivery.
 
 Runnable versions of all of these, performance assertions included,
-live in `references/test-patterns.md`.
+live in `test patterns`.
 
 ### Asserting headers
 
@@ -159,7 +159,7 @@ information, content type, CORS policy. Read them with
 `response.headers()`, index by lowercase name, and never hide the
 assertion behind an `if (rateLimited)` that may never run.
 
-```typescript
+`typescript
 test('GET /api/users sets expected response headers', async ({ request }) => {
   const response = await request.get('/api/users');
   const headers = response.headers();
@@ -168,17 +168,17 @@ test('GET /api/users sets expected response headers', async ({ request }) => {
   expect(headers['content-type']).toContain('application/json');
   expect(headers['cache-control']).toBeDefined();   // "no-store" | "max-age=60" | ...
 });
-```
+`
 
 Rate-limit and `retry-after` variants are in
-`references/test-patterns.md` (Response Header Validation).
+`test patterns` (Response Header Validation).
 
 ## Performance assertions
 
 Response time and payload size can be asserted like anything else:
 a hot endpoint answering inside a budget (500ms, say), payloads under
 a size ceiling, a burst of concurrent requests absorbed without 5xx.
-Code is in `references/test-patterns.md` (Performance Assertions).
+Code is in `test patterns` (Performance Assertions).
 
 ## Evidence that actually distinguishes
 
@@ -209,7 +209,7 @@ effect from a plausible broken one:
   a repeated DELETE may return 204 then 404 if that is the contract.
 - **Lost reply:** two answered requests sharing one key miss the case
   that duplicates orders in production — the write commits, the reply
-  never arrives, the client retries. `references/lost-reply-retry.md`
+  never arrives, the client retries. `lost reply retry`
   provides `retryAfterLostReply`, a proxy that drops the service's
   reply after the commit, lets the application's own client retry,
   and counts effects through an independent read. Add a restart where
@@ -256,7 +256,7 @@ payment gateways or external SaaS.
 Repeated PUT and DELETE should preserve the intended state; check
 state and side effects against each endpoint's documented contract per
 attempt. For a POST carrying an idempotency key, also test the retry
-after a lost reply (`references/lost-reply-retry.md`) through the
+after a lost reply (`lost reply retry`) through the
 client that retries in production.
 
 ## Done when

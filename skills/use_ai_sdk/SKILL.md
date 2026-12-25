@@ -44,13 +44,13 @@ Follow the bundled guide and gateway docs for exact setup.
 
 Never reuse a remembered model ID. Pull the live catalogue first, without truncating it (no `head`), so the newest entries stay visible:
 
-```bash
+`bash
 # Every available model
 curl -s https://ai-gateway.vercel.sh/v1/models | jq -r '.data[].id'
 
 # One provider only (anthropic, openai, google, ...)
 curl -s https://ai-gateway.vercel.sh/v1/models | jq -r '[.data[] | select(.id | startswith("anthropic/")) | .id] | reverse | .[]'
-```
+`
 
 Among versions of the same model, take the highest version number.
 

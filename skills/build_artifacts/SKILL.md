@@ -18,7 +18,7 @@ artifact under fully green CI.
 The pattern repeats everywhere: a declared input list, a copy loop, a
 friendly warning when something is missing.
 
-```js
+`js
 for (const f of DIST_FILES) {
   if (!fs.existsSync(f)) {
     console.warn(`Warning: ${f} not found, skipping`);   // build "succeeds"
@@ -26,7 +26,7 @@ for (const f of DIST_FILES) {
   }
   fs.copyFileSync(f, path.join("dist", f));
 }
-```
+`
 
 Move one required file aside and the script prints a line nobody reads,
 exits 0, and leaves a `dist/` without it. Nothing downstream notices:
@@ -34,13 +34,13 @@ tests ran against the source tree, and the release job zips `dist/`
 onto a public release. The artifact cannot work at all — its entrypoint
 imports a file that is not there — and users are the ones who find out.
 
-```js
+`js
 const missing = DIST_FILES.filter((f) => !fs.existsSync(f));
 if (missing.length) {
   console.error(`Missing build inputs: ${missing.join(", ")}`);
   process.exit(1);
 }
-```
+`
 
 The rule: inside a build script, `warn` may only describe something the
 artifact survives without. If you cannot say what still works when that
@@ -52,11 +52,11 @@ A packaging check with only a ceiling — "fail if the zip exceeds
 500 KB" — guards cost, not correctness. A build that silently dropped
 half its files is *smaller*, so it passes the only check that exists.
 
-```js
+`js
 assert(bytes < 500 * 1024, "package too large");
 assert(bytes > 20 * 1024, "package suspiciously small — inputs likely missing");
 assert(entries.length === DIST_FILES.length, "package entry count mismatch");
-```
+`
 
 Better yet, assert on contents instead of a proxy: list the archive's
 entries and compare them with the set the entrypoints require.
@@ -96,10 +96,10 @@ the previous bundle, and no test or linter says a word.
   use (native toolchain versus container image), so the check also runs
   locally.
 
-```bash
+`bash
 npx -y esbuild@0.24.2 src/app.jsx --jsx=transform --minify --outfile=/tmp/app.js
 diff /tmp/app.js web/app.js
-```
+`
 
 Rebuild and commit the output in the **same commit** as the source
 change. A "rebuild bundles" follow-up means every commit in between
@@ -111,18 +111,18 @@ Build scripts are written on a developer machine and executed on the
 runner. GNU-only tooling is the usual break, and `set -e` turns it into
 a total abort on a line that merely reads a version number:
 
-```bash
+`bash
 # Breaks under BSD grep (macOS): -P / lookbehind are GNU extensions.
 VERSION=$(grep -Po '(?<=^version = ")[^"]+' pyproject.toml)
-```
+`
 
 Read structured metadata with a parser rather than a regex, preferring
 a runtime you already depend on:
 
-```bash
+`bash
 VERSION=$(python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
 VERSION=$(jq -r .version package.json)
-```
+`
 
 Then pin it with a test: the version the build script extracts must
 equal the version declared in the project manifest. Without that, the
@@ -153,7 +153,7 @@ on disk, or it passes against the sources and proves nothing.
 
 ## Checklist
 
-```
+`
 Build script:
 - [ ] Missing declared input → non-zero exit, not a warning
 - [ ] Size assertions have a floor as well as a ceiling
@@ -171,7 +171,7 @@ Release:
 - [ ] Artifact contents listed and asserted before upload
 - [ ] Artifact installed/loaded from outside the repo and exercised
 - [ ] Verification in the same job as the upload, before it
-```
+`
 
 ## Note for this repository (ffmpeg-skill)
 

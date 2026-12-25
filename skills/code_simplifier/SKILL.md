@@ -73,38 +73,38 @@ unless a broader review is explicitly requested.
 
 ### Before: nested ternaries
 
-```typescript
+`typescript
 const status = isLoading ? 'loading' : hasError ? 'error' : isComplete ? 'complete' : 'idle';
-```
+`
 
 ### After: a clear branch chain
 
-```typescript
+`typescript
 function getStatus(isLoading: boolean, hasError: boolean, isComplete: boolean): string {
   if (isLoading) return 'loading';
   if (hasError) return 'error';
   if (isComplete) return 'complete';
   return 'idle';
 }
-```
+`
 
 ### Before: overly compact
 
-```typescript
+`typescript
 const result = arr.filter(x => x > 0).map(x => x * 2).reduce((a, b) => a + b, 0);
-```
+`
 
 ### After: named steps
 
-```typescript
+`typescript
 const positiveNumbers = arr.filter(x => x > 0);
 const doubled = positiveNumbers.map(x => x * 2);
 const sum = doubled.reduce((a, b) => a + b, 0);
-```
+`
 
 ### Before: redundant abstraction
 
-```typescript
+`typescript
 function isNotEmpty(arr: unknown[]): boolean {
   return arr.length > 0;
 }
@@ -112,12 +112,12 @@ function isNotEmpty(arr: unknown[]): boolean {
 if (isNotEmpty(items)) {
   // ...
 }
-```
+`
 
 ### After: check directly
 
-```typescript
+`typescript
 if (items.length > 0) {
   // ...
 }
-```
+`

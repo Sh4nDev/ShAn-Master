@@ -47,6 +47,6 @@ Tests feed each option the values its author had in mind. Unreported defects mos
 
 ## Reference
 
-- `tests/edge_values.py`: the runner (`--only`, `--json`, `--clip`); it reads options from `scripts/_contract.py --json --static` and minimal calls from `tests/sweep.py`.
+- `tests/edge_values.py`: the runner (`--only`, `--json`, `--clip`); it reads options from ` contract --json --static` and minimal calls from `tests/sweep.py`.
 - `docs/defect-ledger/` (and the older `docs/defect-ledger.jsonl`): classes `unbounded`, `numeric`, `claim`.
 - The method follows two published skills — Trail of Bits' `sharp-edges` (probe what zero, empty and negative mean; an easy wrong call is the design's fault) and `property-based-testing` (the properties in step 4), both CC BY-SA 4.0 at github.com/trailofbits/skills. No text is taken from them and there is no dependency: this repository's tests use the standard library only.

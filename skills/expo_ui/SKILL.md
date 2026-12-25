@@ -23,9 +23,9 @@ community UI libraries.
 
 ## Installing
 
-```bash
+`bash
 npx expo install @expo/ui
-```
+`
 
 Whatever layer you use, every `@expo/ui` tree sits inside a `Host`.
 
@@ -56,7 +56,7 @@ fallback when `@expo/ui` doesn't have the component.
 **`BottomSheet` in practice** (map pin details, action sheets, detail panels — not
 Reanimated):
 
-```tsx
+`tsx
 import { Host, BottomSheet, Column, Text } from '@expo/ui';
 import { useState } from 'react';
 
@@ -81,7 +81,7 @@ export default function MapScreen() {
     </View>
   );
 }
-```
+`
 
 Its props are `isPresented` and `onDismiss` — **not** `isOpened`, `isOpen`,
 `onIsOpenedChange` or `onChange`; those belong to `@gorhom/bottom-sheet` and fail
@@ -117,21 +117,21 @@ universal-vs-platform choice. → `./references/drop-in-replacements.md`
 
 ## Reference files
 
-```
+`
 references/
   universal.md             Universal @expo/ui components and when to use them (SDK 56+)
   drop-in-replacements.md  API-compatible replacements for RN community UI libraries
   swift-ui.md              Platform-specific iOS UI: @expo/ui/swift-ui components, modifiers, RNHostView, useNativeState
   jetpack-compose.md       Platform-specific Android UI: @expo/ui/jetpack-compose components, modifiers, LazyColumn caveat, icons, useNativeState
-```
+`
 
 ## Reporting problems
 
 Errors, or misleading/outdated guidance in this skill, go back to Expo:
 
-```bash
+`bash
 npx --yes @expo/agent-cli@latest feedback --category skills --subject "expo-ui" "<actionable feedback>"
-```
+`
 
 Only send something specific and actionable, with as much relevant context as you can.
 If an agent keeps failing at an Expo task or the user has to step in, file a brief report

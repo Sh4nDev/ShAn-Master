@@ -18,68 +18,68 @@ Work through these in order before running any Vercel command:
 
 **Already in the environment?**
 
-```bash
+`bash
 printenv VERCEL_TOKEN
-```
+`
 
 A value back means you can skip to step 2.
 
 **In `.env` as `VERCEL_TOKEN`?**
 
-```bash
+`bash
 grep '^VERCEL_TOKEN=' .env 2>/dev/null
 export VERCEL_TOKEN=$(grep '^VERCEL_TOKEN=' .env | cut -d= -f2-)
-```
+`
 
 **In `.env` under another name?** Vercel tokens usually begin `vca_`; search loosely and identify the right variable:
 
-```bash
+`bash
 grep -i 'vercel' .env 2>/dev/null
 export VERCEL_TOKEN=$(grep '^<VARIABLE_NAME>=' .env | cut -d= -f2-)
-```
+`
 
 **Nowhere?** Ask the user for one; they can mint it at vercel.com/account/tokens.
 
 One hard rule: once exported, the CLI picks `VERCEL_TOKEN` up by itself, so never pass `--token`. Command-line arguments leak into shell history and process listings.
 
-```bash
+`bash
 # Wrong: secret visible in history and ps output
 vercel deploy --token "vca_abc123"
 
 # Right: environment carries it
 export VERCEL_TOKEN="vca_abc123"
 vercel deploy
-```
+`
 
 ## 2. Pin down project and team
 
 Project/team identifiers let the CLI aim correctly without `vercel link`:
 
-```bash
+`bash
 printenv VERCEL_PROJECT_ID
 printenv VERCEL_ORG_ID
 grep -i 'vercel' .env 2>/dev/null
-```
+`
 
 Given a project URL like `https://vercel.com/my-team/my-project`, the team slug is the first path segment:
 
-```bash
+`bash
 echo "$PROJECT_URL" | sed 's|https://vercel.com/||' | cut -d/ -f1
-```
+`
 
 With both IDs available, export both — the CLI then ignores any `.vercel/` directory. They must travel together; setting only one errors.
 
-```bash
+`bash
 export VERCEL_ORG_ID="<org-id>"
 export VERCEL_PROJECT_ID="<project-id>"
-```
+`
 
 ## 3. CLI present and current
 
-```bash
+`bash
 npm install -g vercel
 vercel --version
-```
+`
 
 ## Deploying
 
@@ -89,29 +89,29 @@ Preview is the default; production only on an explicit request.
 
 With `VERCEL_TOKEN` and `VERCEL_PROJECT_ID` exported, deploy directly — adding `--scope` when a team applies:
 
-```bash
+`bash
 vercel deploy -y --no-wait
 vercel deploy --scope <team-slug> -y --no-wait
 vercel deploy --prod --scope <team-slug> -y --no-wait   # production, only if asked
 vercel inspect <deployment-url>                          # status
-```
+`
 
 ### No project ID: link first
 
 Check the starting state:
 
-```bash
+`bash
 git remote get-url origin 2>/dev/null
 cat .vercel/project.json 2>/dev/null || cat .vercel/repo.json 2>/dev/null
-```
+`
 
 Linking options:
 
-```bash
+`bash
 vercel link --repo --scope <team-slug> -y                     # git remote exists (preferred)
 vercel link --scope <team-slug> -y                            # no git remote
 vercel link --project <project-name> --scope <team-slug> -y   # name the project explicitly
-```
+`
 
 `--repo` reads the git remote and writes `.vercel/repo.json`, which beats plain `vercel link` matching on directory name (that writes `.vercel/project.json`). If already linked, confirm `orgId` in whichever file exists matches the intended team.
 
@@ -139,32 +139,32 @@ Do not probe state with `vercel project inspect` or `vercel link` in an unlinked
 
 ## Environment variables
 
-```bash
+`bash
 echo "value" | vercel env add VAR_NAME --scope <team-slug>              # all environments
 echo "value" | vercel env add VAR_NAME production --scope <team-slug>   # one environment
 vercel env ls --scope <team-slug>
 vercel env pull --scope <team-slug>                                     # into .env.local
 vercel env rm VAR_NAME --scope <team-slug> -y
-```
+`
 
 Environments are `production`, `preview`, `development`.
 
 ## Looking at deployments
 
-```bash
+`bash
 vercel ls --format json --scope <team-slug>     # recent deployments
 vercel inspect <deployment-url>
 vercel inspect <deployment-url> --logs          # build logs (CLI v35+)
 vercel logs <deployment-url>                    # runtime logs, follows live; --no-follow for a snapshot
-```
+`
 
 ## Domains
 
-```bash
+`bash
 vercel domains ls --scope <team-slug>
 vercel domains add <domain> --scope <team-slug>             # linked / env-linked directory
 vercel domains add <domain> <project> --scope <team-slug>   # unlinked: project positional required
-```
+`
 
 ## Stripe Projects plan changes
 

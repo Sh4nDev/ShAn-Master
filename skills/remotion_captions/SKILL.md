@@ -12,13 +12,13 @@ metadata:
 
 Captions are handled as JSON throughout, using the [`Caption`](https://www.remotion.dev/docs/captions/caption.md) type from `@remotion/captions`:
 
-```ts
+`ts
 import type { Caption } from "@remotion/captions";
-```
+`
 
 Its shape:
 
-```ts
+`ts
 type Caption = {
   text: string;
   startMs: number;
@@ -27,13 +27,13 @@ type Caption = {
   confidence: number | null;
   pageBreakAfter?: boolean;
 };
-```
+`
 
 ## Which file to load for which job
 
-- **Generating captions** by transcribing video or audio: [transcribe-captions.md](transcribe-captions.md)
-- **Displaying captions** inside the video: [display-captions.md](display-captions.md)
-- **Importing captions** from an `.srt` file: [import-srt-captions.md](import-srt-captions.md)
+- **Generating captions** by transcribing video or audio: transcribe captions
+- **Displaying captions** inside the video: display captions
+- **Importing captions** from an `.srt` file: import srt captions
 
 ## Afterwards
 

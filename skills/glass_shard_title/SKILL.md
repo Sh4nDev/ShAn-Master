@@ -18,12 +18,12 @@ The headline never simply fades in. Instead, irregular glass pieces — cut with
 ## What ships with it
 
 - `glass-shard-title.html` (16 KB) — the composition itself
-- `assets/glass-main.js` (549 KB) — bundled runtime code
-- `assets/ferndale_studio_01_1k.hdr` (1.6 MB) — HDR environment for reflections
+- `glass main` (549 KB) — bundled runtime code
+- `ferndale studio 01 1k` (1.6 MB) — HDR environment for reflections
 - Geist in Regular, SemiBold and Bold (`assets/fonts/Geist-*.ttf`, 65 KB each) plus `Geist-OFL.txt` (4 KB)
-- `assets/fonts/cormorant-garamond.woff2` (37 KB) plus `CormorantGaramond-OFL.txt` (4 KB)
-- `assets/Three-LICENSE.txt` (1 KB)
-- `assets/matcap-1.png` — pulled from the CDN during install rather than shipped
+- `cormorant garamond` (37 KB) plus `CormorantGaramond-OFL.txt` (4 KB)
+- `Three LICENSE` (1 KB)
+- `matcap 1` — pulled from the CDN during install rather than shipped
 
 ## Installing and mounting
 
@@ -31,13 +31,13 @@ Wherever the commands below say `npx hyperframes`, expand that to `node "<SKILLS
 
 Fetch the block:
 
-```sh
+`sh
 npx hyperframes add glass-shard-title
-```
+`
 
 Files land in `compositions/glass-shard-title/` by default. Mount it from the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="glass-shard-title"
   data-composition-src="compositions/glass-shard-title/glass-shard-title.html"
@@ -47,13 +47,13 @@ Files land in `compositions/glass-shard-title/` by default. Mount it from the ho
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 To render with different values, point the renderer at the composition file itself and pass variables as JSON:
 
-```sh
+`sh
 npx hyperframes render 'compositions/glass-shard-title/glass-shard-title.html' --variables '{"headline":"Designed in glass","tileCount":8}'
-```
+`
 
 ## Variables
 
@@ -87,8 +87,8 @@ Values are declared on the composition root in `data-composition-variables` — 
 - The block listens for the `hf-seek` CustomEvent and re-syncs; what you see at any moment is a closed-form function of time `t`. Randomness comes only from a seeded PRNG — no `requestAnimationFrame` loops, no `Date.now`.
 - Rendering stack: bundled three.js 0.181.2, GSAP 3.14.2, Canvas 2D, GLSL shaders, HDR environment, matcap shading, seeded PRNG, d3-delaunay, shadow maps. Expect roughly 350 MB of memory per live instance, so run only one at a time.
 - Loaded from CDN at runtime: `https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js` and `https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/dist/d3-delaunay.min.js`.
-- Local fonts used: `assets/fonts/Geist-Regular.ttf`, `assets/fonts/Geist-SemiBold.ttf`, `assets/fonts/Geist-Bold.ttf`.
-- The bundled code (`assets/glass-main.js`) is inlined into the composition; after changing the `.mjs` source, rebuild with esbuild and inline it again.
+- Local fonts used: `Geist Regular`, `Geist SemiBold`, `Geist Bold`.
+- The bundled code (`glass main`) is inlined into the composition; after changing the `.mjs` source, rebuild with esbuild and inline it again.
 
 ## Rules when editing
 

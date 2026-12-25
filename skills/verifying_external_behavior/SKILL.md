@@ -15,7 +15,7 @@ Care does not fix this; a **probe** does. A probe is a throwaway command putting
 
 Same endpoint form, same library version, same argument spelling — not a similar call, not the documented example.
 
-```bash
+`bash
 # Real defaults / return shapes, no venv to create or clean up
 uv run --no-project --with somelib python -c "import somelib; print(somelib.Thing())"
 
@@ -28,7 +28,7 @@ uv build && unzip -l dist/*.whl
 
 # The real service for a minute, instead of a fake
 docker run --rm -p 6390:6379 redis:7-alpine
-```
+`
 
 Two habits make probes pay:
 
@@ -41,7 +41,7 @@ This is the most dangerous class, because what comes back looks plausible. Many 
 
 Never assume the library would have rejected a bad argument because its parameter list looks strict. Read the bytes leaving the process:
 
-```python
+`python
 # Intercept the transport, print the outbound request, stop.
 import requests
 
@@ -56,7 +56,7 @@ try:
 except RuntimeError:
     pass
 print(sent)      # {'url': '.../favorites/list.json', 'params': {'id_': 12345}}
-```
+`
 
 If your parameter is absent from `params`, or present under a name the service does not document, the call is wrong however healthy the response looks.
 
@@ -71,25 +71,25 @@ A status documented for the single-item form often does not apply to the collect
 
 Probe the exact URL before writing a tolerated-status branch. A defensive branch for a status you could not reproduce must be labelled defensive, with the path you did observe named, so nobody later mistakes it for verified behaviour:
 
-```python
+`python
 # Observed: issues-disabled repos return 200 with []. The 410 branch is
 # defensive — the item endpoint documents it, the list endpoint never sent it.
 if resp.status_code == 410:
     return []
-```
+`
 
 ## Shape is part of the contract
 
 List endpoints usually embed a **summary** object — a few identity fields — not the full entity. A "we already have the data" fast path written against the full entity is then always false:
 
-```python
+`python
 # Meant to skip a per-item fetch. Summary objects carry only
 # {login, id, avatar_url}, so this is False for every item and the
 # "fallback" enrichment fetch is the common path: an N+1 loop.
 if all(k in user for k in ("name", "company", "location", "followers")):
     return user
 return fetch_user(user["login"])       # runs every time
-```
+`
 
 Before optimising around a response, print one real element and compare its keys with what your code reads. The same probe settles boundary assumptions that otherwise get defended forever: if a per-year query provably returns exactly that year's days, the dedup guarding against adjacent-year leakage is dead code — and saying so in the PR is worth more than the code.
 
@@ -99,10 +99,10 @@ Fakes are written by the same person, from the same beliefs, as the code under t
 
 For outages, simulate deterministically rather than mocking the error, so production's exact path executes:
 
-```python
+`python
 # A dead port: a real, instant, deterministic connection failure.
 client = redis.asyncio.from_url("redis://localhost:1")
-```
+`
 
 Parsed documents are the same story. A hand-written fixture encodes your reading of the markup; the live page may spread the same tokens across indented lines, so a single-space regex matches every fixture and never production. Capture one real sample, commit it, and test the parser against it. Where the source offers a machine-readable attribute (`data-date="2024-01-01"`) alongside human text, parse the attribute — it survives markup and locale changes that break a prose regex.
 
@@ -112,10 +112,10 @@ Resolve-only and plan-only modes verify nothing about what the real run does aft
 
 Run the real operation once, on the platform that matters:
 
-```bash
+`bash
 uv pip install --dry-run .    # resolves; does NOT build → misses build-time errors
 uv build                      # actually builds → catches them
-```
+`
 
 Generally: when a mode exists to be cheap, ask which step it skipped to earn the discount, and whether your bug lives in that step.
 
@@ -127,7 +127,7 @@ Findings survive only with three things attached: **the command**, **the observe
 
 ## Checklist
 
-```
+`
 Before shipping code that depends on an external system:
 - [ ] The exact call/endpoint/version was probed, not a similar one
 - [ ] Outbound request parameters inspected — names match what the service documents
@@ -139,7 +139,7 @@ Before shipping code that depends on an external system:
 - [ ] Verified with the real build/install, not a dry-run
 - [ ] Every tolerated-status or defensive branch is either reproduced or labelled defensive
 - [ ] Findings recorded with command, output, and date
-```
+`
 
 ## In this repository (ffmpeg-skill)
 

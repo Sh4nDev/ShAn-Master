@@ -137,23 +137,23 @@ BinjaMCP's tools group like this:
 ## References
 
 Deeper material lives behind the
-[Reference Index](./references/INDEX.md):
+Reference Index:
 
-* [Reference Index](./references/INDEX.md) — master index of all the
+* Reference Index — master index of all the
   documentation
-* [BNIL Overview](./references/bnil-overview.md) — the IL family,
+* BNIL Overview — the IL family,
   notation, and how to read it
-* [LLIL Reference](./references/bnil-llil.md) — Low Level IL
+* LLIL Reference — Low Level IL
   instruction set
-* [MLIL Reference](./references/bnil-mlil.md) — Medium Level IL
+* MLIL Reference — Medium Level IL
   instructions, variables and types
-* [HLIL Reference](./references/bnil-hlil.md) — High Level IL with
+* HLIL Reference — High Level IL with
   control-flow recovery
-* [Important Concepts](./references/concepts.md) — BinaryView, walking
+* Important Concepts — BinaryView, walking
   IL, SSA, mapping between ILs
-* [Cookbook](./references/cookbook.md) — common analysis recipes and
+* Cookbook — common analysis recipes and
   patterns
-* [Annotations](./references/annotations.md) — symbols, types, tags and
+* Annotations — symbols, types, tags and
   type application
-* [MCP Tools Reference](./references/mcp-tools.md) — every BinjaMCP
+* MCP Tools Reference — every BinjaMCP
   server tool

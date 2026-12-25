@@ -19,9 +19,9 @@ Before asking anything, check what is already there, in the folder you started i
 
 Check the key without printing it:
 
-```bash
+`bash
 command grep -qsE '^THESYS_API_KEY=.?[[:alnum:]]' .env .env.local && echo "THESYS_API_KEY is set" || echo "THESYS_API_KEY is missing"
-```
+`
 
 Keep `command`: some agents' shells wrap `grep`, and the wrapper fails when one of the two files doesn't exist, even if the key is in the other.
 
@@ -91,9 +91,9 @@ When they answer, do only the one they picked:
 
 - **A.** Say that their browser is about to open, then run this yourself from the app folder:
 
-  ```bash
+  `bash
   npx @openuidev/cli@latest generate-api-key
-  ```
+  `
 
   - **Run it in the background,** or with a time limit above 5 minutes. It waits that long for the sign-in.
   - **Run it only when the key is missing.** Each run creates another key and replaces the one in the file.
@@ -148,7 +148,7 @@ Setup is done here. Don't offer to deploy the app: follow [deploy.md](deploy.md)
 
 ## Example: a new app
 
-```text
+`text
 User:   Install the OpenUI skill with `npx skills add thesysdev/skills`, then use it to set up OpenUI.
 Claude: [installs the skill, finds no app in the folder]
         Should I start a new OpenUI app, or add OpenUI to an app you already have?  → A. New app
@@ -165,4 +165,4 @@ Claude: [the command prints: THESYS_API_KEY written to .env]
         [starts the dev server, sends "I benched 80 kg for 5 reps. What's my one-rep max?"]
         It streamed in and built up the UI, and estimate_one_rep_max ran. No console errors.
         Your workout planner is running on a free model, Gemini 4 Hydrogen (google/gemini-4-hydrogen-free) ...
-```
+`

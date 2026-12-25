@@ -7,7 +7,7 @@ description: Arrange local photographs into an editorial sequence for a place, p
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-Photographs are composed into a page, not dropped into it. The underlying moves live in `references/craft.md` under Photographs, each demonstrated as a before-and-after pair: `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`, `photo-product.html`, `photo-project.html`, `photo-portraits.html`, `photo-fact.html`, and `photo-grade.html`. Open the pair that matches your situation before starting.
+Photographs are composed into a page, not dropped into it. The underlying moves live in `craft` under Photographs, each demonstrated as a before-and-after pair: `photo hero`, `photo-set.html`, `photo-menu.html`, `photo-product.html`, `photo-project.html`, `photo-portraits.html`, `photo-fact.html`, and `photo-grade.html`. Open the pair that matches your situation before starting.
 
 ## The sequence
 
@@ -15,7 +15,7 @@ Photographs are composed into a page, not dropped into it. The underlying moves 
 2. **Let one picture carry the section.** The lead image fills its section edge to edge, or at least 60% of it, cropped by the frame on two sides. A thin strip across the top is not a lead, and neither is a rounded box at 40% width sitting beside the heading. A product stands on its own surface at the section's full height.
 3. **Crop around the subject.** Set `object-position` on every image so the subject lands on a third and remains whole. Within a set, the same kind of thing appears at the same size in every frame.
 4. **Put words where the picture is quiet.** Live type goes over the least detailed part of the crop, with line breaks that stop short of the subject. No flat veil across the whole image: if small text must cross a bright patch, lay a single gradient of 120–160px, fading from 50–60% to nothing, under that text only. No quiet area means recropping, or moving the words beside the picture.
-5. **Compose sets as one group.** Three to six pictures take three sizes — roughly four, two, and one in area — on a single grid with one gutter and shared outer lines. Grade them into one light with `scripts/photos.mjs grade` (fetch runs it), then confirm whites and darks agree across the set. Beside a whole room, building, or dish, place a second picture three to four times closer, overlapping the large one's edge (`data-overlap` marks it), with the facts as a table. Portraits in a series share frame, scale, tone, and baseline.
+5. **Compose sets as one group.** Three to six pictures take three sizes — roughly four, two, and one in area — on a single grid with one gutter and shared outer lines. Grade them into one light with `photos grade` (fetch runs it), then confirm whites and darks agree across the set. Beside a whole room, building, or dish, place a second picture three to four times closer, overlapping the large one's edge (`data-overlap` marks it), with the facts as a table. Portraits in a series share frame, scale, tone, and baseline.
 6. **Bind each picture to a fact.** The road next to the directions; the drink on its own menu row. Annotate one or two facts directly on the thing itself with a ring and a hairline leader. If an image could be swapped without any text changing, it is decoration — remove it.
 7. **Recrop for the phone.** Use `picture` with a source under 700px: a 3:4 or 4:5 frame, the smaller file plus the large one at 2x, and its own position. Quiet areas move when the crop changes, so find them again. The subject stays free of text, labels stay on their objects, and lead and detail stay clearly different in size. Motion is transform or opacity on the kit's `--dur` and `--ease`, and still under reduced motion.
 
@@ -31,7 +31,7 @@ Three layout shapes recur:
 
 For claims about reach, fit, size, or movement, apply the shot test: name the two reference points that let the eye judge the claim and keep both inside the frame. For an accessory, show the part the buyer receives and how it connects to its host.
 
-While real photographs are still outstanding, a slot holds a library image of the same subject (`scripts/photos.mjs pick` or `search`) or the section is built type-led. Never a grey box, never a drawing — the page is photographic. The file still to be shot is named in the build report, never on the page itself.
+While real photographs are still outstanding, a slot holds a library image of the same subject (`photos pick` or `search`) or the section is built type-led. Never a grey box, never a drawing — the page is photographic. The file still to be shot is named in the build report, never on the page itself.
 
 ## Reject on sight
 

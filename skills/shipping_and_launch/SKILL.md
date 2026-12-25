@@ -80,7 +80,7 @@ Deploying is the easy part. A sound launch also means you can watch what happens
 
 Feature flags let code land in production before users see it:
 
-```typescript
+`typescript
 // Feature flag check
 const flags = await getFeatureFlags(userId);
 
@@ -91,17 +91,17 @@ if (flags.taskSharing) {
 
 // Default: existing behavior
 return null;
-```
+`
 
 **A flag's life:**
 
-```
+`
 1. DEPLOY with flag OFF     → code is live but inactive
 2. ENABLE for team/beta     → exercise it in the real environment
 3. GRADUAL ROLLOUT          → 5% → 25% → 50% → 100% of users
 4. MONITOR at each stage    → errors, performance, user feedback
 5. CLEAN UP                 → delete the flag and the dead path
-```
+`
 
 **House rules for flags:**
 
@@ -114,7 +114,7 @@ return null;
 
 ### The sequence
 
-```
+`
 1. DEPLOY to staging
    └── full test suite in staging
    └── manual smoke test of the critical flows
@@ -140,7 +140,7 @@ return null;
 6. FULL rollout (flag ON for everyone)
    └── monitor for a week
    └── then remove the flag
-```
+`
 
 ### Deciding whether to advance
 
@@ -163,7 +163,7 @@ return null;
 
 ### Signals worth tracking
 
-```
+`
 Application metrics:
 ├── Error rate (overall and per endpoint)
 ├── Response time (p50, p95, p99)
@@ -183,11 +183,11 @@ Client metrics:
 ├── JavaScript errors
 ├── API error rates as the client sees them
 └── Page load time
-```
+`
 
 ### Reporting errors
 
-```typescript
+`typescript
 // Set up error boundary with reporting
 class ErrorBoundary extends React.Component<React.PropsWithChildren> {
   state = { hasError: false };
@@ -228,29 +228,29 @@ app.use((err: Error & { status?: number }, req: Request, res: Response, next: Ne
     error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' },
   });
 });
-```
+`
 
 ### The first hour after launch
 
-```
+`
 1. Health endpoint returns 200
 2. Error dashboard shows no new error types
 3. Latency dashboard shows no regression
 4. Critical user flow works when tried by hand
 5. Logs are flowing and readable
 6. Rollback mechanism confirmed working (dry run if possible)
-```
+`
 
 ## Let the error budget gate the release
 
 The error budget is the share of requests or time your SLO permits to fail. Treat what remains of it as an objective gate, not a bargaining chip:
 
-```
+`
 Budget remaining > 20%  →  ship as normal; watch closely
 Budget remaining 0–20%  →  slow rollouts only; nothing high-risk
 Budget exhausted        →  freeze feature work; reliability only
 Budget resets           →  resume normal pace, with the recovering fix baked in
-```
+`
 
 If a canary burns budget faster than the baseline pace, that is a **hold** signal in the thresholds table — weigh it like an elevated error rate.
 
@@ -258,7 +258,7 @@ If a canary burns budget faster than the baseline pace, that is a **hold** signa
 
 Write the rollback plan before deploying, not during the incident:
 
-```markdown
+`markdown
 ## Rollback Plan for [Feature/Release]
 
 ### Trigger Conditions
@@ -281,14 +281,14 @@ Write the rollback plan before deploying, not during the incident:
 - Feature flag: < 1 minute
 - Redeploy previous version: < 5 minutes
 - Database rollback: < 15 minutes
-```
+`
 
 ## Related material
 
-- The project-wide Definition of Done every change must clear first: `references/shared/definition-of-done.md`
-- Security checks before launch: `references/shared/security-checklist.md`
-- Performance checks before launch: `references/shared/performance-checklist.md`
-- Accessibility verification: `references/shared/accessibility-checklist.md`
+- The project-wide Definition of Done every change must clear first: `definition of done`
+- Security checks before launch: `security checklist`
+- Performance checks before launch: `performance checklist`
+- Accessibility verification: `accessibility checklist`
 - Alerting rules and SLO-tied thresholds: `observability-and-instrumentation`
 
 ## Excuses that do not hold up

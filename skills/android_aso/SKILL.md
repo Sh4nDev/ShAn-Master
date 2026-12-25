@@ -56,7 +56,7 @@ This is the first text a searcher reads, so it has to sell and rank at once: one
 
 Structure it for the algorithm and the human at the same time:
 
-```
+`
 [Hook — 2–3 sentences]
 Core value proposition up front, primary keyword inside the first
 167 characters, which is what shows above the fold.
@@ -73,7 +73,7 @@ Download [App Name] today — [value proposition].
 
 [Closing paragraph]
 Keyword variants, synonyms, and long-tail phrases in natural prose.
-```
+`
 
 Density discipline: the target keyword should land roughly 3–5 times across the whole description, mixing exact match with variants. Beyond that it reads as stuffing and helps nobody.
 
@@ -85,10 +85,10 @@ Play indexes each language separately, so every locale is a fresh keyword surfac
 
 Appeeky-style keyword endpoints, adapted to Play:
 
-```bash
+`bash
 GET /v1/keywords/metrics?keywords=meditation,mindfulness,sleep sounds&country=us
 GET /v1/keywords/suggestions?term=meditation&country=us
-```
+`
 
 Play-specific angles to exploit:
 
@@ -123,7 +123,7 @@ Early Access is worth using: it gathers reviews ahead of the public launch, gets
 
 ### Listing draft
 
-```
+`
 Title (30):     [text]
 Short desc (80): [text]
 
@@ -144,13 +144,13 @@ Full Description:
 [Keyword-rich closing paragraph]
 
 Keywords targeted: [primary keywords used]
-```
+`
 
 ### Audit scorecard
 
 Score each element out of 10:
 
-```
+`
 Title:             [N]/10 — [note]
 Short description: [N]/10 — [note]
 Full description:  [N]/10 — [note]
@@ -163,7 +163,7 @@ Top 3 improvements:
 1. [specific change with expected impact]
 2. [specific change with expected impact]
 3. [specific change with expected impact]
-```
+`
 
 ## Related skills
 

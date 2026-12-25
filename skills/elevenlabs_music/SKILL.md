@@ -13,7 +13,7 @@ metadata:
 
 Describe the music in text and get it back: instrumental tracks, songs with lyrics, or fine-grained control through composition plans.
 
-> **Setup before writing code:** if this project has no `ELEVENLABS_API_KEY`, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody copies one by hand. Otherwise see the [Installation Guide](references/installation.md). In JavaScript, use `@elevenlabs/*` packages only.
+> **Setup before writing code:** if this project has no `ELEVENLABS_API_KEY`, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody copies one by hand. Otherwise see the Installation Guide. In JavaScript, use `@elevenlabs/*` packages only.
 
 Every example here uses `music_v2_5`, the most advanced generation model. Pass `music_v2` or `music_v1` only when an older model is explicitly requested.
 
@@ -21,7 +21,7 @@ Every example here uses `music_v2_5`, the most advanced generation model. Pass `
 
 ### Python
 
-```python
+`python
 from elevenlabs import ElevenLabs
 
 client = ElevenLabs()
@@ -35,11 +35,11 @@ audio = client.music.compose(
 with open("output.mp3", "wb") as f:
     for chunk in audio:
         f.write(chunk)
-```
+`
 
 ### TypeScript
 
-```typescript
+`typescript
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { createWriteStream } from "fs";
 
@@ -50,17 +50,17 @@ const audio = await client.music.compose({
   modelId: "music_v2_5",
 });
 audio.pipe(createWriteStream("output.mp3"));
-```
+`
 
 ### CLI
 
-```bash
+`bash
 elevenlabs music compose \
   --prompt "A chill lo-fi beat" \
   --music-length-ms 30000 \
   --model-id music_v2_5 \
   --output output.mp3
-```
+`
 
 ## Methods
 
@@ -79,7 +79,7 @@ elevenlabs music compose \
 | `music.finetunes.update` | Update finetune metadata or visibility |
 | `music.finetunes.delete` | Delete a finetune |
 
-Full parameter details are in the [API Reference](references/api_reference.md). `music.upload` is limited to enterprise clients with inpainting access.
+Full parameter details are in the API Reference. `music.upload` is limited to enterprise clients with inpainting access.
 
 ## Music finetunes
 
@@ -95,7 +95,7 @@ Three optional flags shape the outcome: `use_audio_as_reference` takes genre, BP
 
 ### Python
 
-```python
+`python
 from elevenlabs import ElevenLabs
 
 client = ElevenLabs()
@@ -110,11 +110,11 @@ audio = client.music.video_to_music(
 with open("video-score.mp3", "wb") as f:
     for chunk in audio:
         f.write(chunk)
-```
+`
 
 ### TypeScript
 
-```typescript
+`typescript
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { createReadStream, createWriteStream } from "fs";
 
@@ -128,18 +128,18 @@ const audio = await client.music.videoToMusic({
 });
 
 audio.pipe(createWriteStream("video-score.mp3"));
-```
+`
 
 ### CLI
 
-```bash
+`bash
 elevenlabs music video_to_music \
   --videos trailer.mp4 \
   --description "Build suspense, then resolve with a warm cinematic finish." \
   --tags cinematic \
   --model-id music_v2_5 \
   --output video-score.mp3
-```
+`
 
 The CLI takes one `--videos` file and one `--tags` value per request at present; multiple videos or tags need the Python or TypeScript SDK.
 
@@ -156,7 +156,7 @@ A `music_v2_5` plan is an ordered list of `chunks`. Each chunk sets its own `tex
 
 Generate a plan, edit it, then compose:
 
-```python
+`python
 plan = client.music.composition_plan.create(
     prompt="An epic orchestral piece building to a climax",
     music_length_ms=60000,
@@ -170,9 +170,9 @@ audio = client.music.compose(
     composition_plan=plan,
     model_id="music_v2_5",
 )
-```
+`
 
-```typescript
+`typescript
 const plan = await client.music.compositionPlan.create({
   prompt: "An epic orchestral piece building to a climax",
   musicLengthMs: 60000,
@@ -185,11 +185,11 @@ const audio = await client.music.compose({
   compositionPlan: plan,
   modelId: "music_v2_5",
 });
-```
+`
 
 Or build a plan by hand to control lyrics and style section by section:
 
-```python
+`python
 composition_plan = {
     "chunks": [
         {
@@ -210,9 +210,9 @@ composition_plan = {
 }
 
 audio = client.music.compose(composition_plan=composition_plan, model_id="music_v2_5")
-```
+`
 
-```typescript
+`typescript
 const compositionPlan = {
   chunks: [
     {
@@ -236,7 +236,7 @@ const audio = await client.music.compose({
   compositionPlan,
   modelId: "music_v2_5",
 });
-```
+`
 
 Broad characteristics — genre, instrumentation, vocal style — belong in `positive_styles`, not `text`. The first chunk's styles set the overall tone, so give it 6–7 styles.
 
@@ -248,7 +248,7 @@ The `output_format` query parameter on compose, detailed compose and stream requ
 
 On paid plans, audio chunks can stream as they generate instead of waiting for the complete file:
 
-```python
+`python
 from io import BytesIO
 
 stream = client.music.stream(
@@ -261,9 +261,9 @@ buffer = BytesIO()
 for chunk in stream:
     if chunk:
         buffer.write(chunk)
-```
+`
 
-```typescript
+`typescript
 const stream = await client.music.stream({
   prompt: "A driving synthwave track with arpeggiated leads",
   musicLengthMs: 30000,
@@ -274,20 +274,20 @@ const chunks: Buffer[] = [];
 for await (const chunk of stream) {
   chunks.push(chunk);
 }
-```
+`
 
 ### Detailed streaming
 
 When the application needs generated-music metadata while audio is still arriving, use detailed streaming. `POST /v1/music/detailed/stream` accepts the same prompt or composition-plan body as detailed compose, streams `text/event-stream`, and can include word timestamps via `with_timestamps`.
 
-```bash
+`bash
 elevenlabs music compose_detailed_stream \
   --prompt "A bright indie pop hook with warm guitars" \
   --music-length-ms 30000 \
   --model-id music_v2_5 \
   --with-timestamps true \
   --output-format auto
-```
+`
 
 ## Inpainting
 
@@ -295,7 +295,7 @@ Inpainting edits or extends a stored song by mixing **audio reference chunks** �
 
 Step 1: obtain a `song_id`, either by storing a fresh generation or uploading existing audio.
 
-```python
+`python
 # Option A: keep a generation for later editing
 result = client.music.compose_detailed(
     prompt="An upbeat pop song with verse and chorus",
@@ -312,9 +312,9 @@ uploaded = client.music.upload(
 )
 song_id = uploaded.song_id
 composition_plan = uploaded.composition_plan
-```
+`
 
-```typescript
+`typescript
 import { createReadStream } from "fs";
 
 // Option A: keep a generation for later editing
@@ -333,11 +333,11 @@ const uploaded = await client.music.upload({
 });
 songId = uploaded.songId;
 const compositionPlan = uploaded.compositionPlan;
-```
+`
 
 Step 2: compose a plan that references the stored audio and regenerates the part you want changed.
 
-```python
+`python
 plan = {
     "chunks": [
         {"song_id": song_id, "range": {"start_ms": 0, "end_ms": 30000}},
@@ -352,9 +352,9 @@ plan = {
 }
 
 audio = client.music.compose(composition_plan=plan, model_id="music_v2_5")
-```
+`
 
-```typescript
+`typescript
 const plan = {
   chunks: [
     { songId, range: { startMs: 0, endMs: 30000 } },
@@ -372,9 +372,9 @@ const audio = await client.music.compose({
   compositionPlan: plan,
   modelId: "music_v2_5",
 });
-```
+`
 
-To borrow a stored slice's feel without copying it, attach a `conditioning_ref` (up to 30,000 ms) and a `condition_strength` of `low`, `medium`, `high` or `xhigh` to a generation chunk. Conditioning on the first chunk influences every later chunk. The full inpainting parameter list is in the [API Reference](references/api_reference.md).
+To borrow a stored slice's feel without copying it, attach a `conditioning_ref` (up to 30,000 ms) and a `condition_strength` of `low`, `medium`, `high` or `xhigh` to a generation chunk. Conditioning on the first chunk influences every later chunk. The full inpainting parameter list is in the API Reference.
 
 ## Content restrictions
 
@@ -384,14 +384,14 @@ To borrow a stored slice's feel without copying it, attach a `conditioning_ref` 
 
 ## Errors
 
-```python
+`python
 try:
     audio = client.music.compose(prompt="...", music_length_ms=30000)
 except Exception as e:
     print(f"API error: {e}")
-```
+`
 
-```typescript
+`typescript
 try {
   const audio = await client.music.compose({
     prompt: "...",
@@ -400,11 +400,11 @@ try {
 } catch (err) {
   console.error("API error:", err);
 }
-```
+`
 
 Common ones: 401 (invalid key), 422 (invalid parameters), 429 (rate limit).
 
 ## References
 
-- [Installation Guide](references/installation.md)
-- [API Reference](references/api_reference.md)
+- Installation Guide
+- API Reference

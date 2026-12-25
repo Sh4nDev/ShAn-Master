@@ -16,25 +16,25 @@ A complete ice sequence running 22.5 seconds: the logo forms, breaks apart into 
 ## What ships with it
 
 - `frost-sequence-camera-orbit.html` (131 KB) — the composition
-- `assets/frost.js` (1.5 MB) — bundled runtime
-- `assets/logo.svg`, `assets/example-logo.svg`, `assets/test-mark.svg` (1 KB each)
+- `frost` (1.5 MB) — bundled runtime
+- `logo`, `example logo`, `test mark` (1 KB each)
 - Geist in Regular, SemiBold and Bold (`assets/fonts/Geist-*.ttf`, 65 KB each) plus `Geist-OFL.txt` (4 KB)
-- `assets/gsap-3.14.2.min.js` (128 KB) and `assets/GSAP-NOTICE.txt` (1 KB)
-- Licence files: `assets/Three-LICENSE.txt`, `assets/ThreeMeshBVH-LICENSE.txt`, `assets/OpentypeJS-LICENSE.txt` (1 KB each), `assets/Clipper-LICENSE.txt` (3 KB)
-- `assets/textures/bluenoise64.png` (12 KB)
-- Fetched from the CDN at install: `assets/shards-atlas.png`, `assets/textures/ice-inclusions-generated.png`
+- `gsap 3.14.2.min` (128 KB) and `GSAP NOTICE` (1 KB)
+- Licence files: `Three LICENSE`, `ThreeMeshBVH LICENSE`, `OpentypeJS LICENSE` (1 KB each), `Clipper LICENSE` (3 KB)
+- `bluenoise64` (12 KB)
+- Fetched from the CDN at install: `shards atlas`, `ice inclusions generated`
 
 ## Installing and mounting
 
 Wherever the commands below say `npx hyperframes`, expand that to `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs"` run from the project folder, with `<SKILLS>` replaced by the absolute path of the installed HyperFrames skills. If that launcher is missing, stop and ask for the skill instead of improvising.
 
-```sh
+`sh
 npx hyperframes add frost-sequence-camera-orbit
-```
+`
 
 Files land in `compositions/frost-sequence-camera-orbit/` by default. Mount the block from the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="frost-sequence-rig"
   data-composition-src="compositions/frost-sequence-camera-orbit/frost-sequence-camera-orbit.html"
@@ -44,13 +44,13 @@ Files land in `compositions/frost-sequence-camera-orbit/` by default. Mount the 
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 Render with different values by targeting the composition file directly:
 
-```sh
+`sh
 npx hyperframes render 'compositions/frost-sequence-camera-orbit/frost-sequence-camera-orbit.html' --variables '{"headline1":"Hard to|break.","headline2":"Easy to|remember."}'
-```
+`
 
 ## Variables
 
@@ -60,7 +60,7 @@ All 216 are declared on the composition root as `data-composition-variables` (si
 | --- | --- | --- | --- |
 | `headline1`                 | string  | `"Hard to           | break."`                                                                                      | First text (  | = line break) max 60 chars |
 | `headline2`                 | string  | `"Easy to           | remember."`                                                                                   | Second text ( | = line break) max 60 chars |
-| `logoUrl`                   | string  | `"assets/logo.svg"` | Logo SVG asset path (upload in Assets, then paste path) max 200 chars                         |
+| `logoUrl`                   | string  | `"logo"` | Logo SVG asset path (upload in Assets, then paste path) max 200 chars                         |
 | `assemblyMode`              | enum    | `"hybrid"`          | Assembly response (physical                                                                   | directed      | hybrid)                    |
 | `materialBaseColor`         | color   | `"#ffffff"`         | Base color                                                                                    |
 | `baseRoughness`             | number  | `0.31`              | Base roughness 0–0.5 step 0.005                                                               |

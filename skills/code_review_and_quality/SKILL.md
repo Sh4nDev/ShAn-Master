@@ -145,11 +145,11 @@ same complexity around.
 Small, focused changes review faster, merge faster and deploy more
 safely. Aim for:
 
-```
+`
 ~100 lines changed   → good; reviewable in one sitting
 ~300 lines changed   → acceptable as a single logical change
 ~1000 lines changed  → too large; split it
-```
+`
 
 **Watch file size, not only diff size.** A small diff can push a file
 past a healthy boundary: roughly 1000 *total* lines in one file — a
@@ -202,23 +202,23 @@ from A to B," "Phase 1," "Add convenience functions."
 
 Intent before code:
 
-```
+`
 - What is this change trying to accomplish?
 - What spec or task does it implement?
 - What behaviour change is expected?
-```
+`
 
 ### Step 2: Tests first
 
 Tests reveal intent and coverage:
 
-```
+`
 - Do tests exist for the change?
 - Do they test behaviour rather than implementation details?
 - Are edge cases covered?
 - Are test names descriptive?
 - Would they catch a regression if the code changed?
-```
+`
 
 Answer that last question by experiment, not by reading. Invert one
 condition the change adds — drop a negation, swap `&&` for `||` — run
@@ -230,14 +230,14 @@ project-wide mutation score, see `constraint-driven-development`.
 
 Walk the code with the five axes in mind:
 
-```
+`
 For each file changed:
 1. Correctness: does this do what the test says it should?
 2. Readability: can I understand it without help?
 3. Architecture: does it fit the system?
 4. Security: any vulnerabilities?
 5. Performance: any bottlenecks?
-```
+`
 
 ### Step 4: Categorise findings
 
@@ -271,13 +271,13 @@ ten nits means the structural problem *is* the review.
 
 Check the author's verification story:
 
-```
+`
 - What tests were run?
 - Did the build pass?
 - Was the change tested manually?
 - Screenshots for UI changes?
 - A before/after comparison?
-```
+`
 
 Before running tests or probes yourself, confirm the checkout is clean
 and on the reviewed ref — `git status --short` empty,
@@ -289,7 +289,7 @@ so evidence from it may describe code that is not in the change at all.
 
 Different models catch different things, so split the perspectives:
 
-```
+`
 Model A writes the code
     │
     ▼
@@ -300,17 +300,17 @@ Model A addresses the feedback
     │
     ▼
 Human makes the final call
-```
+`
 
 Blind spots differ between models, which is exactly the value here.
 
 **A prompt for the review agent:**
 
-```
+`
 Review this code change for correctness, security, and adherence to
 our project conventions. The spec says [X]. The change should [Y].
 Flag any issues as Critical, Required, Optional, or Nit.
-```
+`
 
 ## Dead-code hygiene
 
@@ -324,13 +324,13 @@ After any refactoring or implementation change, hunt for orphaned code:
 Dead code left lying around confuses future readers and agents alike —
 but never silently delete what you are unsure about. In doubt, ask.
 
-```
+`
 DEAD CODE IDENTIFIED:
 - formatLegacyDate() in src/utils/date.ts — replaced by formatDate()
 - OldTaskCard component in src/components/ — replaced by TaskCard
 - LEGACY_API_URL constant in src/config.ts — no remaining references
 → Safe to remove these?
-```
+`
 
 ## Review speed
 
@@ -420,7 +420,7 @@ section covers the upgrade *workflow*, that one the security verdict.
 
 ## The review checklist
 
-```markdown
+`markdown
 ## Review: [PR/Change title]
 
 ### Context
@@ -464,16 +464,16 @@ section covers the upgrade *workflow*, that one the security verdict.
 ### Verdict
 - [ ] **Approve** — ready to merge
 - [ ] **Request changes** — issues must be addressed
-```
+`
 
 ## See also
 
 - Choosing parseable, non-interactive static-analysis commands:
-  `references/shared/agent-first-clis.md`
+  `agent first clis`
 - Detailed security review guidance:
-  `references/shared/security-checklist.md`
+  `security checklist`
 - Performance review checks:
-  `references/shared/performance-checklist.md`
+  `performance checklist`
 
 ## Excuses that do not hold
 

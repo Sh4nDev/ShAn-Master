@@ -122,9 +122,9 @@ Seventy rules in eight groups, ordered by how much they matter, so automated ref
 
 Each rule has its own file with the reasoning, a wrong example and a right one, plus references:
 
-```
+`
 rules/async-parallel.md
 rules/bundle-barrel-imports.md
-```
+`
 
 The fully expanded compilation of every rule is `AGENTS.md`.

@@ -44,11 +44,11 @@ Consult them while:
 
 Each rule has its own file with detailed explanation and SQL examples:
 
-```
-references/query-missing-indexes.md
-references/query-partial-indexes.md
-references/_sections.md
-```
+`
+query missing indexes
+query partial indexes
+ sections
+`
 
 Inside a rule file you will find:
 

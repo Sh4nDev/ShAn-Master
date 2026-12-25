@@ -39,8 +39,8 @@ description: Build a single-colour logo, wordmark, lockups and favicon for a cli
 A finished mark is flat — one colour, no simulated light — and its polish is optical:
 round, square and tall forms fitted to their own keylines so they read as the same size,
 one consistent stroke, one corner style. Icons sitting beside it follow
-`assets/craft/pairs/icons.html` and the **Line weight by role** section of
-`references/craft.md`: shared grid, shared stroke, shared corner radius, accent used as a
+`icons` and the **Line weight by role** section of
+`craft`: shared grid, shared stroke, shared corner radius, accent used as a
 tone beneath the lines.
 
 **Reject** a symbol that only makes sense with a caption explaining it, a miniature

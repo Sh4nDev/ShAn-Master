@@ -132,7 +132,7 @@ Regular updates sustain engagement better than one big event. Match marketing we
 - **Medium updates** (integrations, UI enhancements): targeted announcement, email to relevant segments, in-app banner. No full fanfare needed.
 - **Minor updates** (bug fixes, small tweaks): changelog and release notes, signalling steady improvement without dominating marketing.
 
-Announcement tactics that keep this working: stagger releases instead of shipping everything at once, so momentum has somewhere to go; reuse tactics that resonated before; keep showing up across email, social, and in-app; and signal active development constantly — even small changelog entries reassure customers you will be around, which builds retention and word of mouth. If the product repo is readable, the week's changelog, announcement drafts, and pages-to-update list can be generated straight from merged PRs — see [references/shipped-changes.md](references/shipped-changes.md).
+Announcement tactics that keep this working: stagger releases instead of shipping everything at once, so momentum has somewhere to go; reuse tactics that resonated before; keep showing up across email, social, and in-app; and signal active development constantly — even small changelog entries reassure customers you will be around, which builds retention and word of mouth. If the product repo is readable, the week's changelog, announcement drafts, and pages-to-update list can be generated straight from merged PRs — see shipped changes.
 
 ## Launch checklist
 
@@ -147,7 +147,7 @@ Announcement tactics that keep this working: stagger releases instead of shippin
 - [ ] Launch assets created (screenshots, demo video, GIFs)
 - [ ] Onboarding flow ready
 - [ ] Analytics and tracking in place
-- [ ] Site QA done if the launch involves a new site, redesign, or migration (see [references/site-launch-qa.md](references/site-launch-qa.md))
+- [ ] Site QA done if the launch involves a new site, redesign, or migration (see site launch qa)
 
 ### Launch day
 - [ ] Announcement email sent to the list

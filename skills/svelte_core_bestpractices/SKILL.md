@@ -17,7 +17,7 @@ Wrapping an object or array (`$state({...})`, `$state([...])`) makes it deeply r
 
 Compute from state with `$derived`, not `$effect`:
 
-```js
+`js
 // do this
 let square = $derived(num * num);
 
@@ -27,7 +27,7 @@ let square;
 $effect(() => {
 	square = num * num;
 });
-```
+`
 
 > [!NOTE] `$derived` takes an expression, _not_ a function. When the computation is complex enough to want a function body, use `$derived.by`.
 
@@ -39,10 +39,10 @@ An object or array coming out of a derived expression is returned as-is, without
 
 Treat effects as an escape hatch, to be avoided where possible — and especially avoid writing state inside them.
 
-- Syncing state into an external library such as D3 is usually neater with [`{@attach ...}`](references/attach.md)
-- Code responding to user interaction belongs in an event handler, or a [function binding](references/bind.md) where appropriate
-- Debugging output is [`$inspect`](references/inspect.md)'s job
-- Observing something outside Svelte calls for [`createSubscriber`](references/svelte-reactivity.md)
+- Syncing state into an external library such as D3 is usually neater with `{@attach ...}`
+- Code responding to user interaction belongs in an event handler, or a function binding where appropriate
+- Debugging output is `$inspect`'s job
+- Observing something outside Svelte calls for `createSubscriber`
 
 Never wrap an effect's body in `if (browser) {...}` or similar — effects simply do not run on the server.
 
@@ -50,7 +50,7 @@ Never wrap an effect's body in `if (browser) {...}` or similar — effects simpl
 
 Assume props will change. Anything computed from them should normally go through `$derived`:
 
-```js
+`js
 // @errors: 2451
 let { type } = $props();
 
@@ -59,7 +59,7 @@ let color = $derived(type === 'danger' ? 'red' : 'green');
 
 // don't do this — `color` will not update if `type` changes
 let color = type === 'danger' ? 'red' : 'green';
-```
+`
 
 ## `$inspect.trace`
 
@@ -73,7 +73,7 @@ Useful when a changing expression should replay transitions or animations, but e
 
 Any attribute beginning with `on` is an event listener:
 
-```svelte
+`svelte
 <button onclick={() => {...}}>click me</button>
 
 <!-- attribute shorthand also works -->
@@ -81,32 +81,32 @@ Any attribute beginning with `on` is an event listener:
 
 <!-- so do spread attributes -->
 <button {...props}>...</button>
-```
+`
 
 For `window` and `document` listeners, use `<svelte:window>` and `<svelte:document>` instead of `onMount` or `$effect`:
 
-```svelte
+`svelte
 <svelte:window onkeydown={...} />
 <svelte:document onvisibilitychange={...} />
-```
+`
 
 ## Snippets
 
-[Snippets](references/snippet.md) define reusable markup chunks, instantiated with [`{@render ...}`](references/render.md) or passed to components as props. They must be declared inside the template.
+Snippets define reusable markup chunks, instantiated with `{@render ...}` or passed to components as props. They must be declared inside the template.
 
-```svelte
+`svelte
 {#snippet greeting(name)}
 	<p>hello {name}!</p>
 {/snippet}
 
 {@render greeting('world')}
-```
+`
 
 > [!NOTE] A snippet declared at a component's top level (not nested in elements or blocks) can be referenced from `<script>`. One that does not touch component state is also available in `<script module>`, where it can be exported for other components to use.
 
 ## Each blocks
 
-Prefer [keyed each blocks](references/each.md): Svelte can then insert or remove items surgically instead of updating the DOM of items that stay put.
+Prefer keyed each blocks: Svelte can then insert or remove items surgically instead of updating the DOM of items that stay put.
 
 > [!NOTE] The key _must_ uniquely identify the item. The index is not a valid key.
 
@@ -116,9 +116,9 @@ If the item needs mutation (e.g. `bind:value={item.count}`), avoid destructuring
 
 Expose a JS variable to CSS as a custom property via the `style:` directive:
 
-```svelte
+`svelte
 <div style:--columns={columns}>...</div>
-```
+`
 
 Then reference `var(--columns)` in the component's `<style>`.
 
@@ -126,7 +126,7 @@ Then reference `var(--columns)` in the component's `<style>`.
 
 A component's `<style>` is scoped to that component. When a parent needs to influence a child's appearance, CSS custom properties are the preferred channel:
 
-```svelte
+`svelte
 <!-- Parent.svelte -->
 <Child --color="red" />
 
@@ -138,11 +138,11 @@ A component's `<style>` is scoped to that component. When a parent needs to infl
 		color: var(--color);
 	}
 </style>
-```
+`
 
 When that is impossible — the child comes from a library, say — fall back to `:global` overrides:
 
-```svelte
+`svelte
 <div>
 	<Child />
 </div>
@@ -154,7 +154,7 @@ When that is impossible — the child comes from a library, say — fall back to
 		}
 	}
 </style>
-```
+`
 
 ## Context
 
@@ -164,7 +164,7 @@ Use `createContext` rather than `setContext`/`getContext` for type safety.
 
 ## Async Svelte
 
-From version 5.36, [await expressions](references/await-expressions.md) and [hydratable](references/hydratable.md) let promises be used directly inside components. Both require the `experimental.async` option in the plugin options in `vite.config.js` or in `svelte.config.js`, as they are not yet considered fully stable.
+From version 5.36, await expressions and hydratable let promises be used directly inside components. Both require the `experimental.async` option in the plugin options in `vite.config.js` or in `svelte.config.js`, as they are not yet considered fully stable.
 
 ## Leave legacy features behind
 

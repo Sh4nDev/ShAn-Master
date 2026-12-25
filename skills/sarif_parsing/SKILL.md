@@ -34,7 +34,7 @@ This skill is about what happens after a scanner has run: reading its SARIF outp
 
 SARIF 2.1.0 is the current OASIS standard, and every file follows the same hierarchy:
 
-```
+`
 sarifLog
 ├── version: "2.1.0"
 ├── $schema: (optional, enables IDE validation)
@@ -57,7 +57,7 @@ sarifLog
     │   ├── fingerprints{}
     │   └── partialFingerprints{}
     └── artifacts[] (scanned files metadata)
-```
+`
 
 ### Severity does not always sit on the result
 
@@ -70,7 +70,7 @@ Resolve severity in this order (SARIF 2.1.0, section 3.27.10):
 3. The matched rule's `defaultConfiguration.level` — join through `ruleIndex` into `runs[].tool.driver.rules[]`, or match `ruleId` against `rules[].id` when the tool omits `ruleIndex`.
 4. `"warning"`, the SARIF default.
 
-Every severity query in this skill starts from that resolution. In jq it is the `LEVEL_FN` definition in [{baseDir}/resources/jq-queries.md]({baseDir}/resources/jq-queries.md); in Python it is `resolve_level(result, run)` in [{baseDir}/resources/sarif_helpers.py]({baseDir}/resources/sarif_helpers.py).
+Every severity query in this skill starts from that resolution. In jq it is the `LEVEL_FN` definition in jq queries; in Python it is `resolve_level(result, run)` in sarif helpers.
 
 ### Why fingerprints earn their keep
 
@@ -98,7 +98,7 @@ Path-based matching breaks because tools report different paths (`/path/to/proje
 
 For rapid exploration and one-off queries:
 
-```bash
+`bash
 # Pretty print the file
 jq '.' results.sarif
 
@@ -140,13 +140,13 @@ jq "$LEVEL_FN"'[.runs[] as $run | $run.results[] | select(level($run) == "error"
 
 # Extract findings for a specific file
 jq --arg file "src/auth.py" '.runs[].results[] | select(.locations[].physicalLocation.artifactLocation.uri | contains($file))' results.sarif
-```
+`
 
 ## Strategy 2: Python with pysarif
 
 For programmatic access through a full object model:
 
-```python
+`python
 from pysarif import load_from_file, save_to_file
 
 # Load SARIF file
@@ -173,13 +173,13 @@ for run in sarif.runs:
 
 # Save modified SARIF
 save_to_file(sarif, "modified.sarif")
-```
+`
 
 ## Strategy 3: Python with sarif-tools
 
 For aggregation, reporting, and CI/CD integration:
 
-```python
+`python
 from sarif import loader
 
 # Load single file
@@ -200,11 +200,11 @@ warnings = report.get_issue_type_histogram_for_severity("warning")
 from sarif_helpers import extract_findings, filter_by_level, load_sarif
 
 high_severity = filter_by_level(extract_findings(load_sarif("results.sarif")), "error")
-```
+`
 
 Its command line covers the common jobs:
 
-```bash
+`bash
 # Summary of findings
 sarif summary results.sarif
 
@@ -220,13 +220,13 @@ sarif diff baseline.sarif current.sarif
 # Convert to other formats
 sarif csv results.sarif > results.csv
 sarif html results.sarif > report.html
-```
+`
 
 ## Strategy 4: merging several SARIF files
 
 When results from multiple tools need combining:
 
-```python
+`python
 import json
 
 from sarif_helpers import deduplicate, extract_findings
@@ -247,7 +247,7 @@ def aggregate_sarif_files(sarif_paths: list[str]) -> dict:
     return aggregated
 
 unique = deduplicate(extract_findings(aggregate_sarif_files(["tool1.sarif", "tool2.sarif"])))
-```
+`
 
 `deduplicate()` prefers whatever `fingerprints` or `partialFingerprints` the tool supplied, and falls back to hashing the rule ID, the whole normalised path, the line, and the message. Keep the directory in that key: the same rule at the same line in `auth/login.py` and `admin/login.py` is two findings, and a basename-only key throws one of them away.
 
@@ -255,17 +255,17 @@ unique = deduplicate(extract_findings(aggregate_sarif_files(["tool1.sarif", "too
 
 `resources/sarif_helpers.py` handles this with the standard library alone. `extract_findings()` returns `Finding` objects with severity already resolved, and `filter_by_level()`, `sort_by_severity()`, `deduplicate()`, and `diff_findings()` all consume those:
 
-```python
+`python
 from sarif_helpers import extract_findings, filter_by_level, load_sarif, sort_by_severity
 
 findings = sort_by_severity(extract_findings(load_sarif("results.sarif")))
 for f in filter_by_level(findings, "error"):
     print(f"{f.file_path}:{f.start_line} [{f.level}] {f.rule_id}: {f.message}")
-```
+`
 
 If you write your own extractor, severity is the part that goes wrong silently:
 
-```python
+`python
 def resolve_level(result: dict, run: dict) -> str:
     """Severity of a result: its own level, else its rule's default, else "warning"."""
     if result.get("kind", "fail") != "fail":
@@ -279,7 +279,7 @@ def resolve_level(result: dict, run: dict) -> str:
         (r for r in rules if r.get("id") == result.get("ruleId")), {}
     )
     return rule.get("defaultConfiguration", {}).get("level") or "warning"
-```
+`
 
 Some tools put `ruleIndex` on results and others only `ruleId`, so a resolver that joins just one way silently returns the default for every result the other kind of tool produces.
 
@@ -293,7 +293,7 @@ Tools report paths differently — absolute, relative, URI-encoded — so `file:
 
 Fingerprints may stop matching when file paths differ between environments, when a tool version changes its fingerprinting algorithm, or when reformatting shifts line numbers. The defence is to combine several fingerprint strategies:
 
-```python
+`python
 def compute_stable_fingerprint(result: dict, file_content: str = None) -> str:
     """Compute environment-independent fingerprint."""
     import hashlib
@@ -314,13 +314,13 @@ def compute_stable_fingerprint(result: dict, file_content: str = None) -> str:
                 components.append(lines[line_idx].strip())
 
     return hashlib.sha256("".join(components).encode()).hexdigest()[:16]
-```
+`
 
 ### 3. Fields that may simply be absent
 
 Much of SARIF is optional, so access everything defensively:
 
-```python
+`python
 def safe_get_location(result: dict) -> tuple[str, int]:
     """Safely extract file and line from result."""
     try:
@@ -331,13 +331,13 @@ def safe_get_location(result: dict) -> tuple[str, int]:
         return file_path, line
     except (IndexError, KeyError, TypeError):
         return "unknown", 0
-```
+`
 
 ### 4. Very large files
 
 Past roughly 100MB, stream instead of loading the whole file:
 
-```python
+`python
 import ijson  # run via: uv run --with ijson
 
 def stream_results(sarif_path: str):
@@ -346,22 +346,22 @@ def stream_results(sarif_path: str):
         # Stream through results arrays
         for result in ijson.items(f, "runs.item.results.item"):
             yield result
-```
+`
 
 ### 5. Malformed input
 
 Validate before processing, so bad files fail loudly and early:
 
-```bash
+`bash
 # Using ajv-cli
 npm install -g ajv-cli
 ajv validate -s sarif-schema-2.1.0.json -d results.sarif
 
 # Using Python jsonschema
 uv run --with jsonschema python your_script.py   # e.g. the function below
-```
+`
 
-```python
+`python
 from jsonschema import validate, ValidationError
 import json
 
@@ -378,13 +378,13 @@ def validate_sarif(sarif_path: str, schema_path: str) -> bool:
     except ValidationError as e:
         print(f"Validation error: {e.message}")
         return False
-```
+`
 
 ## Wiring it into CI/CD
 
 ### GitHub Actions
 
-```yaml
+`yaml
 - name: Upload SARIF
   uses: github/codeql-action/upload-sarif@v3
   with:
@@ -412,11 +412,11 @@ def validate_sarif(sarif_path: str, schema_path: str) -> bool:
       echo "Found $HIGH_COUNT high severity issues"
       exit 1
     fi
-```
+`
 
 ### Failing only on new issues
 
-```python
+`python
 from sarif import loader
 
 def check_for_regressions(baseline: str, current: str) -> int:
@@ -429,7 +429,7 @@ def check_for_regressions(baseline: str, current: str) -> int:
                   if get_fingerprint(r) not in baseline_fps]
 
     return len(new_issues)
-```
+`
 
 ## Principles to keep
 
@@ -443,11 +443,11 @@ def check_for_regressions(baseline: str, current: str) -> int:
 
 ## Resources bundled with this skill
 
-[{baseDir}/resources/jq-queries.md]({baseDir}/resources/jq-queries.md) holds ready-to-use query templates: 40+ jq queries for common SARIF operations, the `LEVEL_FN` severity resolution every filtering query starts from, and patterns for severity filtering, rule extraction, and aggregation.
+jq queries holds ready-to-use query templates: 40+ jq queries for common SARIF operations, the `LEVEL_FN` severity resolution every filtering query starts from, and patterns for severity filtering, rule extraction, and aggregation.
 
-[{baseDir}/resources/sarif_helpers.py]({baseDir}/resources/sarif_helpers.py) holds Python utilities: `resolve_level()` for severity from the result or its rule, `normalize_path()` for tool-specific path formats, `compute_fingerprint()` over rule, normalised path, line, and message, and `deduplicate()` for removing duplicates across runs.
+sarif helpers holds Python utilities: `resolve_level()` for severity from the result or its rule, `normalize_path()` for tool-specific path formats, `compute_fingerprint()` over rule, normalised path, line, and message, and `deduplicate()` for removing duplicates across runs.
 
-Two SARIF fixtures live in [{baseDir}/resources/fixtures]({baseDir}/resources/fixtures): one with severity on the rules only, one with severity on the results. Each contains exactly one error, so a gate can be checked against a known answer before it is trusted.
+Two SARIF fixtures live in fixtures: one with severity on the rules only, one with severity on the results. Each contains exactly one error, so a gate can be checked against a known answer before it is trusted.
 
 ## Reference links
 

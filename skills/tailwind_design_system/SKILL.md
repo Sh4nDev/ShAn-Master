@@ -36,7 +36,7 @@ Production-grade design systems built the v4 way: configuration in CSS rather th
 
 Semantic tokens in OKLCH keep perceived lightness even across hues. Radius and animation tokens live beside the colours, keyframes declared inside `@theme` are emitted when an `--animate-*` variable references them, and dark mode is a class-driven variant that simply re-points the same tokens.
 
-```css
+`css
 /* app.css — CSS-first configuration for Tailwind v4 */
 @import "tailwindcss";
 
@@ -156,7 +156,7 @@ Semantic tokens in OKLCH keep perceived lightness even across hues. Radius and a
     @apply bg-background text-foreground antialiased;
   }
 }
-```
+`
 
 ## Core ideas
 
@@ -164,25 +164,25 @@ Semantic tokens in OKLCH keep perceived lightness even across hues. Radius and a
 
 Abstract brand values feed semantic tokens named for their purpose, which in turn feed component-specific tokens:
 
-```
+`
 Brand Tokens (abstract)
     └── Semantic Tokens (purpose)
         └── Component Tokens (specific)
 
 Example:
     oklch(45% 0.2 260) → --color-primary → bg-primary
-```
+`
 
 Components consume the semantic layer, so a rebrand touches token values rather than every class list.
 
 ### Components layer the same way
 
-```
+`
 Base styles → Variants → Sizes → States → Overrides
-```
+`
 
 Each layer adds only what it owns: the base sets structure, variants set character, sizes set scale, states respond to interaction, and overrides are the last resort rather than the first tool.
 
 ## Going deeper
 
-Worked patterns and fuller examples live in `references/details.md`; read it when this overview is not enough to decide.
+Worked patterns and fuller examples live in `details`; read it when this overview is not enough to decide.

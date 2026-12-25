@@ -38,7 +38,7 @@ Prefer **concept** over "topic" or "idea", and **entry** over "API doc".
 
 Each fact has exactly one home. Any other page needing it links there, adding at most a one-line gloss. A behaviour change then becomes a single edit, and the site cannot end up contradicting itself.
 
-Every mode of use gets its own quick start, placed first in the navigation, ahead of Learn. A quick start follows the shape of a Guide (see [`guides.md`](guides.md)): it ends in working, checked code and teaches nothing itself, so concepts link to their homes in Learn and exports link to their entries.
+Every mode of use gets its own quick start, placed first in the navigation, ahead of Learn. A quick start follows the shape of a Guide (see `guides.md`): it ends in working, checked code and teaches nothing itself, so concepts link to their homes in Learn and exports link to their entries.
 
 Completeness applies to the quick starts, Learn, and Reference: every mode has a quick start, every concept has a home, every public export has an entry. Guides are valuable extras, but completeness never depends on them.
 
@@ -46,21 +46,21 @@ Completeness applies to the quick starts, Learn, and Reference: every mode has a
 
 Open the relevant file when the work touches its area.
 
-- [`learn.md`](learn.md) — turning the learning graph into a reading order; breadth versus depth; the problem-first arc; asides.
-- [`guides.md`](guides.md) — picking Guide topics and shaping a Guide.
-- [`reference.md`](reference.md) — the shape of an entry, and the coverage check.
-- [`examples.md`](examples.md) — concise examples, folds, and the examples check.
-- [`links.md`](links.md) — cross-link rules, the link check, the URL list, and redirects.
-- [`style.md`](style.md) — prose style, glossary terms, and the style review.
+- `learn.md` — turning the learning graph into a reading order; breadth versus depth; the problem-first arc; asides.
+- `guides.md` — picking Guide topics and shaping a Guide.
+- `reference.md` — the shape of an entry, and the coverage check.
+- `examples.md` — concise examples, folds, and the examples check.
+- `links.md` — cross-link rules, the link check, the URL list, and redirects.
+- `style.md` — prose style, glossary terms, and the style review.
 
 ## Checks that run automatically
 
 Each of these runs in CI and fails the build when violated.
 
-1. **Examples** — every code block is verified by the project's compiler or type checker against the current source. See [`examples.md`](examples.md).
-2. **Coverage** — every public export has an entry, and every entry corresponds to a real public export. See [`reference.md`](reference.md).
-3. **Cross-links** — every export mentioned in Learn or Guides links to its entry, and every entry links back to Learn. See [`links.md`](links.md).
-4. **Links** — every internal link and anchor resolves. See [`links.md`](links.md).
-5. **Redirects** — any page or anchor leaving the URL list gains a redirect or alias. See [`links.md`](links.md).
+1. **Examples** — every code block is verified by the project's compiler or type checker against the current source. See `examples.md`.
+2. **Coverage** — every public export has an entry, and every entry corresponds to a real public export. See `reference.md`.
+3. **Cross-links** — every export mentioned in Learn or Guides links to its entry, and every entry links back to Learn. See `links.md`.
+4. **Links** — every internal link and anchor resolves. See `links.md`.
+5. **Redirects** — any page or anchor leaving the URL list gains a redirect or alias. See `links.md`.
 
-Judgements no check can make — reading order, the problem each section opens with, the quality of the prose — belong to the **style review** described in [`style.md`](style.md).
+Judgements no check can make — reading order, the problem each section opens with, the quality of the prose — belong to the **style review** described in `style.md`.

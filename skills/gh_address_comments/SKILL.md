@@ -15,7 +15,7 @@ Find the open PR for the current branch and work through its comments using the 
 
 ## 1. See what needs attention
 
-Run `scripts/fetch_comments.py`; it prints every comment and review thread on the PR.
+Run `fetch comments`; it prints every comment and review thread on the PR.
 
 ## 2. Ask the user what to tackle
 

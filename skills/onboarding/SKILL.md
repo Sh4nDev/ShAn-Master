@@ -14,7 +14,7 @@ Get new users to their aha moment fast, then turn that first win into a habit th
 
 ## Four principles
 
-1. **Time-to-value is everything.** Strip every step between signup and core value; design the **Minimum Path to Value (MPTV)**, the fewest steps to enough value for a confident decision ([references/minimum-path-to-value.md](references/minimum-path-to-value.md)).
+1. **Time-to-value is everything.** Strip every step between signup and core value; design the **Minimum Path to Value (MPTV)**, the fewest steps to enough value for a confident decision (minimum path to value).
 2. **One goal per session.** The first session pursues a single successful outcome; advanced features wait.
 3. **Do, don't show.** Interactive beats tutorial; doing the thing beats learning about the thing.
 4. **Progress motivates.** Make advancement visible and celebrate completions.
@@ -33,7 +33,7 @@ Assemble from ten components, using the fewest that reach value: **welcome forms
 
 ## Defining activation
 
-Judge activation by **lead-to-customer conversion plus 90-day retention**, not lead volume — signups that neither convert nor stick are worthless. Choose the **activation model** before designing the flow, since it shapes everything downstream: freemium, free trial, paid trial, money-back, or consultation. [references/activation-models.md](references/activation-models.md) covers the five models, the credit-card tradeoff, Model-Market Fit, and the Evernote-versus-Notion parable.
+Judge activation by **lead-to-customer conversion plus 90-day retention**, not lead volume — signups that neither convert nor stick are worthless. Choose the **activation model** before designing the flow, since it shapes everything downstream: freemium, free trial, paid trial, money-back, or consultation. activation models covers the five models, the credit-card tradeoff, Model-Market Fit, and the Evernote-versus-Notion parable.
 
 ### Finding the aha moment honestly
 
@@ -82,13 +82,13 @@ An **audit** gives, per issue: finding, impact, recommendation, priority. A **fl
 | Mobile app | Permissions → quick win → push setup → habit loop |
 | Content platform | Follow/customise → consume → create → engage |
 
-Experiment around flow simplification (step count, ordering), progress and motivation mechanics, personalisation by role or goal, and support availability; a comprehensive list sits in [references/experiments.md](references/experiments.md).
+Experiment around flow simplification (step count, ordering), progress and motivation mechanics, personalisation by role or goal, and support availability; a comprehensive list sits in experiments.
 
 ## References
 
-- [references/minimum-path-to-value.md](references/minimum-path-to-value.md) — MPTV, Hick's Law, the inventory→remove→reconstruct process, abandonment benchmarks (40–60% after one session; 75–80% within day one), and Stripe, Calendly and Notion patterns.
-- [references/activation-models.md](references/activation-models.md) — the five models, credit-card tradeoff, Model-Market Fit, Evernote vs Notion.
-- [references/experiments.md](references/experiments.md) — A/B test and experiment ideas in depth.
+- minimum path to value — MPTV, Hick's Law, the inventory→remove→reconstruct process, abandonment benchmarks (40–60% after one session; 75–80% within day one), and Stripe, Calendly and Notion patterns.
+- activation models — the five models, credit-card tradeoff, Model-Market Fit, Evernote vs Notion.
+- experiments — A/B test and experiment ideas in depth.
 
 ## Questions that matter
 

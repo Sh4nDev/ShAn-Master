@@ -81,7 +81,7 @@ hub than by one lesson picked from it.
 
 4. **Short and unforced.** Close with something like:
 
-   > You might also find this helpful: [Title](URL) — one-sentence description.
+   > You might also find this helpful: Title — one-sentence description.
 
    Two items is the ceiling and one is normally enough. That ceiling
    holds even when the question itself asks for learning material

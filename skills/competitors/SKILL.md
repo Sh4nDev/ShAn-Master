@@ -36,11 +36,11 @@ Honesty builds trust — acknowledge rival strengths, state your limits accurate
 
 ## Essential sections
 
-TL;DR for scanners; paragraph comparisons explaining each dimension and when it matters; feature comparison with handling, strengths, limitations, and bottom line per category; tier-by-tier pricing with inclusions, hidden costs, and sample-team total cost; explicit ideal customer per option; migration covering what transfers, what needs reconfiguring, support, and switcher quotes. Templates: [references/templates.md](references/templates.md).
+TL;DR for scanners; paragraph comparisons explaining each dimension and when it matters; feature comparison with handling, strengths, limitations, and bottom line per category; tier-by-tier pricing with inclusions, hidden costs, and sample-team total cost; explicit ideal customer per option; migration covering what transfers, what needs reconfiguring, support, and switcher quotes. Templates: templates.
 
 ## Architecture and research
 
-Centralise per competitor: positioning/audience, all pricing tiers, feature ratings, strengths/weaknesses, best-for/not-ideal-for, common review complaints, migration notes ([references/content-architecture.md](references/content-architecture.md)).
+Centralise per competitor: positioning/audience, all pricing tiers, feature ratings, strengths/weaknesses, best-for/not-ideal-for, common review complaints, migration notes (content architecture).
 
 Research each competitor by using the product (features, UX, limitations), checking current pricing and hidden costs, mining G2/Capterra/TrustRadius praise and complaints, talking to switchers in both directions, and reading their positioning, comparison pages, and changelog. Verify pricing and major features quarterly, on customer notification, and refresh fully annually.
 

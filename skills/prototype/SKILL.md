@@ -13,8 +13,8 @@ Treat a prototype as **code you intend to throw away once it has answered its qu
 
 Work out from the request, the surrounding code, or by asking the user directly:
 
-- **"Does this logic / state model feel right?"** → follow [LOGIC.md](LOGIC.md).
-- **"What should this look like?"** → follow [UI.md](UI.md).
+- **"Does this logic / state model feel right?"** → follow LOGIC.
+- **"What should this look like?"** → follow UI.
 
 The two paths lead to very different artefacts, so picking the wrong one wastes the whole exercise. When the question is genuinely unclear and nobody is around to ask, default to whichever branch the neighbouring code suggests — a backend module points to logic, a page or component points to UI — and write that assumption at the top of the prototype.
 

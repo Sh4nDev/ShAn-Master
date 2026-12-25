@@ -19,9 +19,9 @@ metadata:
 
 **Start with the parent skill.** The `neon` skill covers the Neon overview, getting started, and general development practice. If it is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or install it with:
 
-```bash
+`bash
 neon skills -s neon -y
-```
+`
 
 # Lakebase Postgres on Neon
 
@@ -84,9 +84,9 @@ https://neon.com/docs/introduction/branching.md
 
 For the detailed workflows — normal versus schema-only branches, reset-from-parent, choosing CLI or MCP — use the `neon-postgres-branches` skill. If it is missing, fetch https://neon.com/docs/ai/skills/neon-postgres-branches/SKILL.md or install it:
 
-```bash
+`bash
 neon skills -s neon-postgres-branches -y
-```
+`
 
 ## Migrations
 
@@ -111,9 +111,9 @@ Reference docs:
 
 Prefer the CLI when terminal access and authentication are available:
 
-```bash
+`bash
 neon inspect db <check>
-```
+`
 
 The CLI resolves project and branch from the current Neon context; `--project-id`, `--branch`, and `--database-name` override that. Omitting `--database-name` inspects every database on the branch. Reserve `--db-url` for inspecting a Postgres database directly instead of resolving it through the Neon API.
 
@@ -153,10 +153,10 @@ Three checks are easy to confuse:
 
 Plain `EXPLAIN (ANALYZE, BUFFERS)` reports Postgres shared-buffer activity but says nothing about Neon's Local File Cache (LFC) or page prefetching. For a safe read-only query, add Neon's `FILECACHE` and `PREFETCH` options:
 
-```sql
+`sql
 EXPLAIN (ANALYZE, BUFFERS, PREFETCH, FILECACHE)
 SELECT ...;
-```
+`
 
 - `File cache: hits` — pages found in the compute's LFC.
 - `File cache: misses` — pages absent from the LFC, fetched from database storage.
@@ -222,10 +222,10 @@ https://neon.com/docs/connect/connection-pooling.md
 
 Semantic, full-text, and hybrid search:
 
-- Semantic search, including embeddings generated with the Neon AI Gateway: [Vector search](references/vector-search.md).
-- Full-text search with BM25 ranking: [Full-text search](references/full-text-search.md).
-- Combining semantic and lexical results: [Hybrid search](references/hybrid-search.md).
-- Managing any of it through Drizzle ORM: [Managing Lakebase Search with Drizzle](references/lakebase-search-drizzle.md).
+- Semantic search, including embeddings generated with the Neon AI Gateway: Vector search.
+- Full-text search with BM25 ranking: Full-text search.
+- Combining semantic and lexical results: Hybrid search.
+- Managing any of it through Drizzle ORM: Managing Lakebase Search with Drizzle.
 
 Further reading:
 

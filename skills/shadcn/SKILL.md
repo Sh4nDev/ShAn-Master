@@ -17,8 +17,8 @@ A framework for building UI, components, and design systems, where components ar
 
 ## Current project context
 
-```json
-```
+`json
+`
 
 The JSON above holds the project config and its installed components. Documentation and example URLs for any component come from `npx shadcn@latest docs <component>`.
 
@@ -33,7 +33,7 @@ The JSON above holds the project config and its installed components. Documentat
 
 Always enforced. Each group links to a file of incorrect/correct code pairs.
 
-### Styling and Tailwind → [styling.md](./rules/styling.md)
+### Styling and Tailwind → styling
 
 - **`className` handles layout, not styling.** Component colours and typography are never overridden through it.
 - **No `space-x-*` or `space-y-*`.** Use `flex` with `gap-*`; vertical stacks are `flex flex-col gap-*`.
@@ -43,7 +43,7 @@ Always enforced. Each group links to a file of incorrect/correct code pairs.
 - **Conditional classes go through `cn()`**, not hand-written template-literal ternaries.
 - **No manual `z-index` on overlays.** Dialog, Sheet, Popover, and friends manage their own stacking.
 
-### Forms and inputs → [forms.md](./rules/forms.md)
+### Forms and inputs → forms
 
 - **Forms are `FieldGroup` plus `Field`.** Raw `div`s with `space-y-*` or `grid gap-*` never lay out a form.
 - **`InputGroup` contains `InputGroupInput`/`InputGroupTextarea`**, never a raw `Input` or `Textarea`.
@@ -52,17 +52,17 @@ Always enforced. Each group links to a file of incorrect/correct code pairs.
 - **Related checkboxes and radios group under `FieldSet` + `FieldLegend`**, not a `div` with a heading.
 - **Validation state:** `data-invalid` on the `Field`, `aria-invalid` on the control. Disabled mirrors it: `data-disabled` on the `Field`, `disabled` on the control.
 
-### Component structure → [composition.md](./rules/composition.md)
+### Component structure → composition
 
 - **Items live inside their group:** `SelectItem` in `SelectGroup`, `DropdownMenuItem` in `DropdownMenuGroup`, `CommandItem` in `CommandGroup`.
-- **Custom triggers use `asChild` (radix) or `render` (base)**; the `base` field from `npx shadcn@latest info` says which. See [base-vs-radix.md](./rules/base-vs-radix.md).
+- **Custom triggers use `asChild` (radix) or `render` (base)**; the `base` field from `npx shadcn@latest info` says which. See base vs radix.
 - **Dialog, Sheet, and Drawer always carry a title** — `DialogTitle`, `SheetTitle`, `DrawerTitle` — for accessibility, with `className="sr-only"` when it should stay visually hidden.
 - **Cards use their full composition:** `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`. Everything dumped into `CardContent` is wrong.
 - **`Button` has no `isPending` or `isLoading`.** Compose the state from `Spinner`, `data-icon`, and `disabled`.
 - **`TabsTrigger` sits inside `TabsList`**, never rendered directly in `Tabs`.
 - **`Avatar` always includes `AvatarFallback`** for when the image fails.
 
-### Components, not custom markup → [composition.md](./rules/composition.md)
+### Components, not custom markup → composition
 
 - Check whether a component exists before writing a styled `div`.
 - **Callouts are `Alert`**, not custom styled divs.
@@ -72,13 +72,13 @@ Always enforced. Each group links to a file of incorrect/correct code pairs.
 - **`Skeleton`** provides loading placeholders; no custom `animate-pulse` divs.
 - **`Badge`** replaces custom styled spans.
 
-### Icons → [icons.md](./rules/icons.md)
+### Icons → icons
 
 - **Icons inside `Button` carry `data-icon`** — `data-icon="inline-start"` or `data-icon="inline-end"`.
 - **No sizing classes on icons inside components.** Component CSS handles icon size; `size-4` and `w-4 h-4` stay off.
 - **Icons pass as objects, not string keys:** `icon={CheckIcon}`, never a string lookup.
 
-### Chat and messaging → [chat.md](./rules/chat.md)
+### Chat and messaging → chat
 
 - **Chat UI composes the chat primitives:** `MessageScroller` for conversations, `Message` for rows, `Bubble` for surfaces. Hand-rolled bubble `div`s and raw scroll containers are out.
 - **`MessageScroller` owns scrolling** — streaming follow, anchoring, and jump-to-latest (`MessageScrollerButton`) are built in. No hand-written `useStickToBottom` or `ResizeObserver` hook.
@@ -94,7 +94,7 @@ Always enforced. Each group links to a file of incorrect/correct code pairs.
 
 The patterns that most distinguish correct shadcn/ui code; edge cases live in the linked rule files.
 
-```tsx
+`tsx
 // Form layout: FieldGroup + Field, not div + Label.
 <FieldGroup>
   <Field>
@@ -127,7 +127,7 @@ The patterns that most distinguish correct shadcn/ui code; edge cases live in th
 // Status colours: Badge variants or semantic tokens, not raw colours.
 <Badge variant="secondary">+20.1%</Badge>    // correct
 <span className="text-emerald-600">+20.1%</span> // wrong
-```
+`
 
 ## Choosing components
 
@@ -164,15 +164,15 @@ The injected project context carries these fields, and each one steers decisions
 - **`packageManager`** — used for non-shadcn dependency installs (`pnpm add date-fns` versus `npm install date-fns`).
 - **`preset`** — the resolved preset code and values for the project; `npx shadcn@latest preset resolve --json` fetches preset information alone.
 
-The full field reference is the `info` command in [cli.md](./cli.md).
+The full field reference is the `info` command in cli.
 
 ## Docs, examples, and usage
 
 `npx shadcn@latest docs <component>` returns the URLs for a component's documentation, examples, and API reference; fetch those URLs for the actual content.
 
-```bash
+`bash
 npx shadcn@latest docs button dialog select
-```
+`
 
 **Before creating, fixing, debugging, or using a component, always run `npx shadcn@latest docs` and fetch the URLs.** That keeps the work on the correct API and usage patterns instead of guesses.
 
@@ -197,13 +197,13 @@ npx shadcn@latest docs button dialog select
 
 ## Design systems from a DESIGN.md
 
-A design system requested from a `DESIGN.md` or brand spec, with or without a preset, follows [design-system.md](./design-system.md) end to end:
+A design system requested from a `DESIGN.md` or brand spec, with or without a preset, follows design system end to end:
 
 1. `init --preset <code> --template <vite|next> --name <app> --no-monorepo -y`. With no preset code, pick the closest style and pass `--base base --preset <style>`. Then `add --all -y`.
 2. Read the DESIGN.md frontmatter, its Do's and Don'ts, and its Known Gaps before editing.
 3. Map its tokens onto the shadcn variables in `tailwindCssFile`, pinning the radius scale, shadows, fonts, and `type-*` utilities.
 4. Restyle components by editing their `cva` variants, changing control heights together.
-5. Build the design-system page per [design-system-page.md](./design-system-page.md): contrast-checked colour roles, type specimens, pinned state matrices, edge cases, do/don't pairs, recipes. Check coverage with `scripts/showcase-coverage.mjs`.
+5. Build the design-system page per design system page: contrast-checked colour roles, type specimens, pinned state matrices, edge cases, do/don't pairs, recipes. Check coverage with `showcase coverage`.
 6. Verify in a browser: typecheck passes, no console errors, loads at the top, no horizontal overflow, dark mode works.
 
 ## Updating components
@@ -217,7 +217,7 @@ Updating a component from upstream while keeping local changes means merging int
 
 ## Quick reference
 
-```bash
+`bash
 # Create a new project.
 npx shadcn@latest init --name my-app --preset base-nova
 npx shadcn@latest init --name my-app --preset a2r6bw --template vite
@@ -273,7 +273,7 @@ npx shadcn@latest docs button dialog select
 # View registry item details (for items not yet installed).
 npx shadcn@latest view @shadcn/button
 npx shadcn@latest view owner/repo/item
-```
+`
 
 **Named presets:** `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`
 **Templates:** `next`, `vite`, `start`, `react-router`, `astro` (all supporting `--monorepo`) and `laravel` (no monorepo support)
@@ -281,14 +281,14 @@ npx shadcn@latest view owner/repo/item
 
 ## Detailed references
 
-- [rules/forms.md](./rules/forms.md) — FieldGroup, Field, InputGroup, ToggleGroup, FieldSet, validation states
-- [rules/composition.md](./rules/composition.md) — groups, overlays, Card, Tabs, Avatar, Alert, Empty, Toast, Separator, Skeleton, Badge, Button loading
-- [rules/chat.md](./rules/chat.md) — MessageScroller, Message, Bubble, Attachment, Marker, Trace; streaming, anchoring, jump-to-latest, assistant activity rows
-- [rules/icons.md](./rules/icons.md) — data-icon, icon sizing, passing icons as objects
-- [rules/styling.md](./rules/styling.md) — semantic colours, variants, className, spacing, size, truncate, dark mode, cn(), z-index
-- [rules/base-vs-radix.md](./rules/base-vs-radix.md) — asChild versus render, Select, ToggleGroup, Slider, Accordion
-- [cli.md](./cli.md) — commands, flags, presets, templates
-- [registry.md](./registry.md) — authoring source registries, `include`, item definitions, dependencies, GitHub registry rules
-- [customization.md](./customization.md) — theming, CSS variables, extending components
-- [design-system.md](./design-system.md) — DESIGN.md, with or without a preset, to a themed app: style picking, token mapping, radius, fonts, type scale, control heights, showcase traps, verification
-- [design-system-page.md](./design-system-page.md) — what goes on a design-system page and how: foundations, component tiers, pinned state matrices, contrast pairs, edge cases, do/don't, recipes
+- forms — FieldGroup, Field, InputGroup, ToggleGroup, FieldSet, validation states
+- composition — groups, overlays, Card, Tabs, Avatar, Alert, Empty, Toast, Separator, Skeleton, Badge, Button loading
+- chat — MessageScroller, Message, Bubble, Attachment, Marker, Trace; streaming, anchoring, jump-to-latest, assistant activity rows
+- icons — data-icon, icon sizing, passing icons as objects
+- styling — semantic colours, variants, className, spacing, size, truncate, dark mode, cn(), z-index
+- base vs radix — asChild versus render, Select, ToggleGroup, Slider, Accordion
+- cli — commands, flags, presets, templates
+- registry — authoring source registries, `include`, item definitions, dependencies, GitHub registry rules
+- customization — theming, CSS variables, extending components
+- design system — DESIGN.md, with or without a preset, to a themed app: style picking, token mapping, radius, fonts, type scale, control heights, showcase traps, verification
+- design system page — what goes on a design-system page and how: foundations, component tiers, pinned state matrices, contrast pairs, edge cases, do/don't, recipes

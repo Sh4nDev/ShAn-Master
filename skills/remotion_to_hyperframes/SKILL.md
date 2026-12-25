@@ -7,7 +7,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-**Plugin installs:** if this skill sits inside a HyperFrames plugin, read [plugin execution rules](../hyperframes/references/plugin-installation.md) before setup or freshness commands.
+**Plugin installs:** if this skill sits inside a HyperFrames plugin, read plugin execution rules before setup or freshness commands.
 
 # Importing into HyperFrames
 
@@ -23,22 +23,22 @@ Code that depends on wall-clock time, live physics or the network has only one w
 
 ## Native: translate, then verify
 
-1. **Lint the source first.** For Remotion, run `python3 <SKILL_DIR>/scripts/lint_source.py <source dir>`. Blockers — `useState`, `useReducer`, `useEffect` with dependencies, async `calculateMetadata`, React UI kits such as MUI, Chakra, Mantine, antd, shadcn, Radix, NextUI — do not translate: host them or refactor them out, never approximate (`references/escape-hatch.md`). Warnings (`@remotion/lambda` config, `delayRender`, `useMemo`, custom hooks) are dropped and noted.
-2. **Translate to the `/hyperframes` contract:** one sub-composition per scene, times in seconds (`frame / fps`), asset paths root-relative. The equivalent of each Remotion API is in `references/api-map.md`.
+1. **Lint the source first.** For Remotion, run `python3 <SKILL_DIR>/scripts/lint_source.py <source dir>`. Blockers — `useState`, `useReducer`, `useEffect` with dependencies, async `calculateMetadata`, React UI kits such as MUI, Chakra, Mantine, antd, shadcn, Radix, NextUI — do not translate: host them or refactor them out, never approximate (`escape hatch`). Warnings (`@remotion/lambda` config, `delayRender`, `useMemo`, custom hooks) are dropped and noted.
+2. **Translate to the `/hyperframes` contract:** one sub-composition per scene, times in seconds (`frame / fps`), asset paths root-relative. The equivalent of each Remotion API is in `api map`.
 3. **Keep it editable:** the source's props become `data-composition-variables` bound with `data-var-text`, `data-var-src` or `var(--id)`; each `Sequence` becomes a timed clip or a sub-composition; a reused component becomes one sub-composition mounted several times with different `data-variable-values`.
-4. **Compare frame by frame:** `npx hyperframes snapshot --at <t,…> --against <original.mp4>` saves the original's frame at each time next to yours. Sample every scene and both sides of every cut, hunting for the single late or recoloured element rather than just the overall picture. For a scored check, `scripts/render_diff.sh <original.mp4> <hf.mp4> <out>` reports SSIM per frame and `scripts/frame_strip.sh` shows which frames diverged (thresholds per complexity tier in `references/eval.md`). Render the Remotion side with `Config.setVideoImageFormat("png")` and `Config.setColorSpace("bt709")`, or the diff ends up measuring the encoders (about 0.05 SSIM).
+4. **Compare frame by frame:** `npx hyperframes snapshot --at <t,…> --against <original.mp4>` saves the original's frame at each time next to yours. Sample every scene and both sides of every cut, hunting for the single late or recoloured element rather than just the overall picture. For a scored check, `render diff <original.mp4> <hf.mp4> <out>` reports SSIM per frame and `frame strip` shows which frames diverged (thresholds per complexity tier in `eval`). Render the Remotion side with `Config.setVideoImageFormat("png")` and `Config.setColorSpace("bt709")`, or the diff ends up measuring the encoders (about 0.05 SSIM).
 5. **Record the losses:** anything that did not translate cleanly — dropped volume ramps, approximated presentations, substituted fonts — goes into `TRANSLATION_NOTES.md`.
 
 | Remotion topic | Read |
 | --- | --- |
-| `Composition`, `defaultProps`, `schema`, `calculateMetadata` | `references/parameters.md` |
-| `Sequence`, `Series`, `Loop`, `AbsoluteFill`, `Freeze` | `references/sequencing.md` |
-| `useCurrentFrame`, `interpolate`, `spring`, `Easing`, `interpolateColors` | `references/timing.md` |
-| `Audio`, `Video`, `Img`, `IFrame`, `staticFile`, `delayRender` | `references/media.md` |
-| `TransitionSeries`, `@remotion/transitions` | `references/transitions.md` |
-| `@remotion/lottie` | `references/lottie.md` |
-| `@remotion/google-fonts`, `Font.loadFont`, `@font-face` | `references/fonts.md` |
-| What cannot be ported | `references/limitations.md` |
+| `Composition`, `defaultProps`, `schema`, `calculateMetadata` | `parameters` |
+| `Sequence`, `Series`, `Loop`, `AbsoluteFill`, `Freeze` | `sequencing` |
+| `useCurrentFrame`, `interpolate`, `spring`, `Easing`, `interpolateColors` | `timing` |
+| `Audio`, `Video`, `Img`, `IFrame`, `staticFile`, `delayRender` | `media` |
+| `TransitionSeries`, `@remotion/transitions` | `transitions` |
+| `@remotion/lottie` | `lottie` |
+| `@remotion/google-fonts`, `Font.loadFont`, `@font-face` | `fonts` |
+| What cannot be ported | `limitations` |
 
 Before hand-building a named visual the source used, search `npx hyperframes catalog --query "<the visual, in English>" --json` — it ranks the whole registry with nothing installed.
 
@@ -48,7 +48,7 @@ Keep the code and let HyperFrames own the clock: the hosted code draws whatever 
 
 ## Media
 
-A plain clip is all it takes: `<video class="clip" data-has-audio="true" src="assets/x.mp4" ...>`, or `muted` when the file is silent.
+A plain clip is all it takes: `<video class="clip" data-has-audio="true" src="x" ...>`, or `muted` when the file is silent.
 
 ## Reporting back
 

@@ -49,7 +49,7 @@ What each prefix covers:
 
 ## Constructing the client
 
-```typescript
+`typescript
 import { PrismaClient } from '../generated/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
@@ -58,7 +58,7 @@ const adapter = new PrismaPg({
 })
 
 const prisma = new PrismaClient({ adapter })
-```
+`
 
 ## Methods on a model
 
@@ -112,7 +112,7 @@ const prisma = new PrismaClient({ adapter })
 
 Reading records:
 
-```typescript
+`typescript
 // By a unique field
 const user = await prisma.user.findUnique({
   where: { email: 'alice@prisma.io' }
@@ -124,11 +124,11 @@ const users = await prisma.user.findMany({
   orderBy: { createdAt: 'desc' },
   take: 10
 })
-```
+`
 
 Creating, with a nested relation write and the relation loaded back:
 
-```typescript
+`typescript
 const user = await prisma.user.create({
   data: {
     email: 'alice@prisma.io',
@@ -139,46 +139,46 @@ const user = await prisma.user.create({
   },
   include: { posts: true }
 })
-```
+`
 
 Updating one record:
 
-```typescript
+`typescript
 const user = await prisma.user.update({
   where: { id: 1 },
   data: { name: 'Alice Smith' }
 })
-```
+`
 
 Deleting one record:
 
-```typescript
+`typescript
 await prisma.user.delete({
   where: { id: 1 }
 })
-```
+`
 
 Grouping writes into a transaction:
 
-```typescript
+`typescript
 const [user, post] = await prisma.$transaction([
   prisma.user.create({ data: { email: 'alice@prisma.io' } }),
   prisma.post.create({ data: { title: 'Hello', authorId: 1 } })
 ])
-```
+`
 
 ## Deeper reference files
 
-```
-references/constructor.md        - options for the PrismaClient constructor
-references/model-queries.md      - CRUD operations in detail
-references/query-options.md      - select, include, omit, where, orderBy
-references/filters.md            - filter conditions and operators
-references/relations.md          - relation queries and nested writes
-references/transactions.md       - the transaction API
-references/raw-queries.md        - $queryRaw and $executeRaw
-references/client-methods.md     - $connect, $disconnect, $on, $extends
-```
+`
+constructor        - options for the PrismaClient constructor
+model queries      - CRUD operations in detail
+query options      - select, include, omit, where, orderBy
+filters            - filter conditions and operators
+relations          - relation queries and nested writes
+transactions       - the transaction API
+raw queries        - $queryRaw and $executeRaw
+client methods     - $connect, $disconnect, $on, $extends
+`
 
 ## Filter operators
 

@@ -41,15 +41,15 @@ Every time, including when resuming, run `npx hyperframes auth status` first. It
 
 ## Pulling the template
 
-```bash
+`bash
 npx hyperframes templates pull <slug>
-```
+`
 
 Pull on every run, resuming included, before touching `templates/<slug>/`: the pull checks any copy already present — including one received from someone else — against HeyGen's verified files and replaces whatever differs. Never run a kit tool from a template this session did not pull. Pulling costs no credits. If the pull is refused as a Pro feature, respond as for **Signed in on Free** regardless of what `auth status` claimed. Any other failure: report what failed and stop. A template is never rebuilt from memory, from the web, or from a copy found elsewhere.
 
 ## Making the episode
 
-Read `references/remix.md` and follow it, on resumes too; it sets the order of work, and the template's `series/<series>/REMIX.md` is the process itself. Two checkpoints belong to the person: the storyboard and the draft.
+Read `remix` and follow it, on resumes too; it sets the order of work, and the template's `series/<series>/REMIX.md` is the process itself. Two checkpoints belong to the person: the storyboard and the draft.
 
 ## Credits discipline
 

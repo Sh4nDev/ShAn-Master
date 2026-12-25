@@ -93,9 +93,9 @@ Never state a price, rate, or cost estimate — not Gateway's, and not a provide
 
 ### Run the CLI with the project's package runner
 
-```bash
+`bash
 npx @openuidev/cli@latest <command>
-```
+`
 
 Substitute `pnpm dlx`, `bunx`, or `yarn dlx` for `npx` when the project uses that package manager, and use `npx` when no project exists yet.
 
@@ -198,9 +198,9 @@ New apps and integrations start on a free model, its id ending in `-free`. Do no
 
 On hitting an OpenUI bug or something confusing, or when the user asks, offer to send anonymous feedback to the OpenUI team: a few generic sentences about OpenUI's packages and behaviour, with nothing from the user's project — no names, paths, URLs, keys, code, or logs. Show the user the exact text and send only after an explicit yes:
 
-```bash
+`bash
 npx @openuidev/cli@latest feedback --category bug "<approved text>"
-```
+`
 
 `--category` is one of `bug`, `feature`, `docs`, or `other`.
 

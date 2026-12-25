@@ -266,9 +266,9 @@ Tailwind's radius values only.
 
 **Nested radius:** when a shape sits inside another with a gap **under 32px** between them,
 
-```
+`
 inner radius = outer radius − gap
-```
+`
 
 Apply the formula only when the result is **greater than 2**; below that, leave the inner shape square or unchanged. Example: an outer card at `rounded-2xl` (16px) with 8px of internal padding gives its inner element an 8px radius, `rounded-lg`.
 

@@ -1,6 +1,6 @@
 ---
 name: captions-overlay
-description: How captions behave in HyperFrames videos — the drop / rail / embed model, and the principle that captions composite over the film as an overlay instead of occupying a reserved bottom band that pushes content up. Load it when captioning a talking-head or launch video, when deciding whether a phrase gets dropped, rides the verbatim rail, or earns promotion to a scarce embedded climax, when laying out a composition that will carry captions (reserve no keep-out band), or when centring a composition on the true frame centre beneath captions. It sits on top of the `/hyperframes` skill's references/captions.md.
+description: How captions behave in HyperFrames videos — the drop / rail / embed model, and the principle that captions composite over the film as an overlay instead of occupying a reserved bottom band that pushes content up. Load it when captioning a talking-head or launch video, when deciding whether a phrase gets dropped, rides the verbatim rail, or earns promotion to a scarce embedded climax, when laying out a composition that will carry captions (reserve no keep-out band), or when centring a composition on the true frame centre beneath captions. It sits on top of the `/hyperframes` skill's captions.
 metadata:
   internal: true
 ---
@@ -9,7 +9,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-> **This doctrine supplements the upstream `/hyperframes` skill's `references/captions.md` and applies on top of it; do not expect it merged into that skill.**
+> **This doctrine supplements the upstream `/hyperframes` skill's `captions` and applies on top of it; do not expect it merged into that skill.**
 
 Two principles work together. The first is a **model** for sorting speech: every phrase is `drop`, `rail` or `embed`, and embed is a rare, earned peak rather than the default. The second is the **overlay principle**: a caption line composites on top of the film; it is not a reserved zone, so content never shifts up and no dead band is left to "make room". They reinforce each other — because captions ride as layers (the verbatim rail in front, the occasional embed behind the subject), the composition keeps its whole frame and centres on the true vertical middle.
 

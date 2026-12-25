@@ -20,12 +20,12 @@ Two rules govern everything below:
 
 Before choosing a route, collect four facts:
 
-```bash
+`bash
 git remote get-url origin 2>/dev/null                       # is there a git remote?
 cat .vercel/project.json 2>/dev/null || cat .vercel/repo.json 2>/dev/null   # already linked?
 vercel whoami 2>/dev/null                                    # CLI installed + signed in?
 vercel teams list --format json 2>/dev/null                  # which teams exist?
-```
+`
 
 What the link files mean:
 
@@ -40,9 +40,9 @@ Either file present = linked. When linked, the `orgId` inside already settles wh
 
 When the account belongs to several teams and the project isn't linked yet, list the team slugs as bullets and ask which one should receive the deploy. The moment the user answers, move on — no second confirmation round. From then on, attach `--scope <team-slug>` to every CLI call (`deploy`, `link`, `inspect`, …):
 
-```bash
+`bash
 vercel deploy [path] -y --no-wait --scope <team-slug>
-```
+`
 
 One team only, or just a personal account? Skip the question and use it.
 
@@ -53,30 +53,30 @@ This is the healthy state; the git integration does the work.
 1. **Get permission before pushing.** Pushing is never assumed:
    > This project is connected to Vercel through git. I can commit and push to trigger a deployment — shall I?
 2. **Commit and push:**
-   ```bash
+   `bash
    git add .
    git commit -m "deploy: <what changed>"
    git push
-   ```
+   `
    Vercel builds from the push automatically. The production branch (normally `main`) produces a production deployment; any other branch produces a preview.
 3. **Fetch the preview URL.** With an authenticated CLI:
-   ```bash
+   `bash
    sleep 5
    vercel ls --format json
-   ```
+   `
    Look at the newest entry in the `deployments` array; its `url` is the link to hand over. Without CLI auth, point the user at the Vercel dashboard or the commit status checks on their git host instead.
 
 ## Route B — linked, no git remote: deploy from the CLI
 
-```bash
+`bash
 vercel deploy [path] -y --no-wait
-```
+`
 
 `--no-wait` matters: the command returns the deployment URL right away rather than blocking for the whole build. Follow up with `vercel inspect <deployment-url>` to report build status. Production, only when explicitly requested:
 
-```bash
+`bash
 vercel deploy [path] --prod -y --no-wait
-```
+`
 
 ## Route C — not linked, CLI authenticated: link, then deploy
 
@@ -96,27 +96,27 @@ This is the chance to set the user up properly.
 2. Sign in: `vercel login` — the user finishes auth in their browser. In a non-interactive environment where that can't happen, drop to the no-auth fallback below.
 3. Ask for the team (bulleted slugs from `vercel teams list --format json`), skipping the question for a single team/personal account, and proceed as soon as it's answered.
 4. Link with the team scope — `--repo` when a git remote exists, plain otherwise:
-   ```bash
+   `bash
    vercel link --repo --scope <team-slug>   # git remote exists
    vercel link --scope <team-slug>          # no git remote
-   ```
+   `
 5. Deploy via git push or `vercel deploy -y --no-wait --scope <team-slug>` + `vercel inspect <url>`, as above.
 
 ## No-auth fallback — claude.ai sandbox
 
 Last resort when the CLI can't be installed or authenticated inside the claude.ai sandbox. No credentials needed; you get back a **Preview URL** (the live site) and a **Claim URL** (to transfer it into the user's Vercel account).
 
-```bash
+`bash
 bash /mnt/skills/user/deploy-to-vercel/resources/deploy.sh [path]
-```
+`
 
 `path` is a directory or a `.tgz` file; omitted, it means the current directory:
 
-```bash
+`bash
 bash /mnt/skills/user/deploy-to-vercel/resources/deploy.sh
 bash /mnt/skills/user/deploy-to-vercel/resources/deploy.sh /path/to/project
 bash /mnt/skills/user/deploy-to-vercel/resources/deploy.sh /path/to/project.tgz
-```
+`
 
 The script works out the framework from `package.json`, bundles the project while leaving out `node_modules`, `.git`, and `.env`, uploads it, and waits for the build. Report both links: "Your deployment is ready at [previewUrl]. Claim it at [claimUrl] to manage your deployment."
 
@@ -127,12 +127,12 @@ Codex runs sandboxed by default, so try the CLI first and only fall back if auth
 1. Check for the CLI (no escalation needed for the check): `command -v vercel`
 2. Installed? Try `vercel deploy [path] -y --no-wait`.
 3. Missing, or it fails with "No existing credentials found"? Use the bundled script:
-   ```bash
+   `bash
    skill_dir="<path-to-skill>"
    bash "$skill_dir/resources/deploy-codex.sh"                    # current directory
    bash "$skill_dir/resources/deploy-codex.sh" /path/to/project   # specific project
    bash "$skill_dir/resources/deploy-codex.sh" /path/to/project.tgz
-   ```
+   `
    It detects the framework, packages, deploys, waits for the build, and returns JSON containing `previewUrl` and `claimUrl`. Give the user both.
 4. Escalate network access (`sandbox_permissions=require_escalated`) only for the actual deploy command if the sandbox blocks it — never for the `command -v vercel` check.
 
@@ -149,7 +149,7 @@ The user always gets the deployment URL:
 - **Git push:** from `vercel ls --format json`; if the CLI isn't authenticated, send them to the dashboard or commit status checks.
 - **CLI deploy:** the URL `vercel deploy --no-wait` returned, plus build status from `vercel inspect <url>`.
 - **No-auth fallback:** both URLs, e.g.
-  ```
+  `
   Deployment successful!
 
   Preview URL: https://my-app-abc123.vercel.app
@@ -157,7 +157,7 @@ The user always gets the deployment URL:
 
   View your site at the Preview URL.
   To transfer this deployment to your Vercel account, visit the Claim URL.
-  ```
+  `
 
 Don't curl or fetch the deployed URL to "verify" it — just hand over the link.
 

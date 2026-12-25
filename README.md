@@ -10,28 +10,28 @@ The skills are generic. They serve the person who installs them and refer to tha
 
 ### Claude Code
 
-```sh
+`sh
 git clone https://github.com/Sh4nDev/ShAn-Master.git shan-master
 mkdir -p ~/.claude/skills
 cp -r shan-master/skills/* ~/.claude/skills/
-```
+`
 
 For a single project instead of your whole account, copy into the project's skills folder:
 
-```sh
+`sh
 mkdir -p .claude/skills
 cp -r shan-master/skills/* .claude/skills/
-```
+`
 
 ### Muse
 
 Copy the skills into your Muse workspace's custom-skills folder:
 
-```sh
+`sh
 git clone https://github.com/Sh4nDev/ShAn-Master.git shan-master
 mkdir -p ~/workspace/custom-skills
 cp -r shan-master/skills/* ~/workspace/custom-skills/
-```
+`
 
 ### ChatGPT or another AI without a skills folder
 
@@ -44,10 +44,10 @@ There is no folder to copy into, so give the AI the files directly:
 
 From inside the cloned repository, count the skill folders — it must be **369**:
 
-```sh
+`sh
 ls skills | wc -l
 # 369
-```
+`
 
 Every skill is plain markdown. There is nothing to run or install beyond copying the files above; no script, installer, or hook is executed at any point. Some skills describe working with an outside service (for example an API or a platform account) — having the skill file does not enable that service; it only tells the agent how to use it with the user's own account and permission.
 
@@ -169,7 +169,7 @@ Every skill is plain markdown. There is nothing to run or install beyond copying
 - [`scaffold_exercises`](skills/scaffold_exercises/SKILL.md) — Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.
 - [`schema`](skills/schema/SKILL.md) — When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema," "review schema," "breadcrumb schema," "Google rich results,"…
 - [`security_and_hardening`](skills/security_and_hardening/SKILL.md) — Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted…
-- [`semgrep`](skills/semgrep/SKILL.md) — Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-scans.sh, which batches the semgrep processes and writes scans.json, and merges the output to SARIF. Supports two scan…
+- [`semgrep`](skills/semgrep/SKILL.md) — Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through run scans, which batches the semgrep processes and writes scans.json, and merges the output to SARIF. Supports two scan…
 - [`semgrep_rule_creator`](skills/semgrep_rule_creator/SKILL.md) — Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns. Use when writing Semgrep rules or building custom static analysis detections.
 - [`semgrep_rule_variant_creator`](skills/semgrep_rule_variant_creator/SKILL.md) — Creates language variants of existing Semgrep rules. Use when porting a Semgrep rule to specified target languages. Takes an existing rule and target languages as input, produces independent rule+test directories for each language.
 - [`sentry`](skills/sentry/SKILL.md) — Use when the user asks to inspect Sentry issues or events, summarize recent production errors, or pull basic Sentry health data via the Sentry CLI; perform read-only queries using the `sentry` command.
@@ -275,7 +275,7 @@ Every skill is plain markdown. There is nothing to run or install beyond copying
 - [`sibling_sweep`](skills/sibling_sweep/SKILL.md) — Turn one reported defect in ffmpeg-skill into the full list of places the same thing happens — naming the defect's class (an input property, a shared step, a convention that differs between two code paths, an FFmpeg-version behaviour), sweeping every tool with tests/sweep.py and a path-parity…
 - [`slack_gif_creator`](skills/slack_gif_creator/SKILL.md) — Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a GIF of X doing Y for Slack.
 - [`slideshow`](skills/slideshow/SKILL.md) — Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather than a rendered video.
-- [`speech`](skills/speech/SKILL.md) — Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio API; run the bundled CLI (`scripts/text_to_speech.py`) with built-in voices and require `OPENAI_API_KEY` for live calls. Custom voice creation is…
+- [`speech`](skills/speech/SKILL.md) — Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio API; run the bundled CLI (`text to speech`) with built-in voices and require `OPENAI_API_KEY` for live calls. Custom voice creation is…
 - [`taste_copywriting`](skills/taste_copywriting/SKILL.md) — Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, forms, errors and dashboards. Keep facts precise and match the reader's language. Works independently of the design skill.
 - [`transcribe`](skills/transcribe/SKILL.md) — Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in interviews or meetings.
 - [`uploaded_video_voice_edit`](skills/uploaded_video_voice_edit/SKILL.md) — Edit an uploaded clip per speaker, muting, keeping or replacing named voices and fitting the named story or reel format, then listen-check before presenting.
@@ -394,7 +394,7 @@ Every skill is plain markdown. There is nothing to run or install beyond copying
 - [`openui`](skills/openui/SKILL.md) — Generative UI with OpenUI: build apps and agents whose model responses render as live interfaces. Use when the user asks to set up OpenUI or get started with it, or when the task involves OpenUI, OpenUI Lang, `@openuidev/*` packages, OpenUI Gateway, OpenUI Dashboards, Autofix, OpenUI Reliability…
 - [`photographic`](skills/photographic/SKILL.md) — Frame photos or film for Taste Skill on phones and desktops.
 - [`react_view_transitions`](skills/react_view_transitions/SKILL.md) — Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element…
-- [`review_page_ui`](skills/review_page_ui/SKILL.md) — Build or change the standalone review page (scripts/_review.py, `npx ffmpeg-skill review`) — the editor-style screen where a person looks at a render project and its result and composes an instruction for their agent. Covers the fixed constraints (one offline HTML file, nothing executed, no new…
+- [`review_page_ui`](skills/review_page_ui/SKILL.md) — Build or change the standalone review page ( review, `npx ffmpeg-skill review`) — the editor-style screen where a person looks at a render project and its result and composes an instruction for their agent. Covers the fixed constraints (one offline HTML file, nothing executed, no new…
 - [`shadcn`](skills/shadcn/SKILL.md) — Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project…
 - [`stitch_design_taste`](skills/stitch_design_taste/SKILL.md) — Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance.
 - [`style_sampling`](skills/style_sampling/SKILL.md) — Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for "an episode of", "in the style of", "sample this style", 「用这个风格做一集」. One video to copy is reverse-any-video.

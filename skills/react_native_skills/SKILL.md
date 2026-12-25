@@ -102,10 +102,10 @@ A rule set for React Native and Expo covering performance, animation, interface 
 
 Each rule has its own file with the reasoning and code:
 
-```
+`
 rules/list-performance-virtualize.md
 rules/animation-gpu-properties.md
-```
+`
 
 Inside a rule file you will find why it matters, an incorrect example with its explanation, a correct example with its explanation, and further context or references.
 

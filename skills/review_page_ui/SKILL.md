@@ -1,6 +1,6 @@
 ---
 name: building-the-review-page
-description: Build or modify the standalone review page (scripts/_review.py, `npx ffmpeg-skill review`) — the editor-style screen where a person examines a render project and its result, then composes an instruction for their agent. Covers the fixed constraints (one offline HTML file, nothing executed, no new dependency, not a contract tool), the 16:10 three-column layout, the numbering every element carries (S, C, T, A, M, R, P, #), the instruction composer, options read from the contract, playback and waveforms, the interface checklist, and verifying a change in a real browser. Use when adding a panel, control, or field to the review page, changing its HTML/CSS/JS, or reviewing such a change.
+description: Build or modify the standalone review page ( review, `npx ffmpeg-skill review`) — the editor-style screen where a person examines a render project and its result, then composes an instruction for their agent. Covers the fixed constraints (one offline HTML file, nothing executed, no new dependency, not a contract tool), the 16:10 three-column layout, the numbering every element carries (S, C, T, A, M, R, P, #), the instruction composer, options read from the contract, playback and waveforms, the interface checklist, and verifying a change in a real browser. Use when adding a panel, control, or field to the review page, changing its HTML/CSS/JS, or reviewing such a change.
 ---
 
 # Building the review page
@@ -15,7 +15,7 @@ The review page serves someone fluent in Premiere or DaVinci who directs an agen
 - **The page executes nothing.** It writes text — an instruction, an edited project JSON. Rendering again is `render.py`, started by the person or their agent.
 - **No new dependencies.** Plain HTML, CSS, and JavaScript; no framework, no build step. Third-party editor kits such as Remotion or Editframe are excluded for exactly this reason.
 - **Standalone only (#633).** It is not a contract tool and is not listed by the MCP server.
-- **Shipped Python stays small** — its size is reported on every PR. Markup, CSS, and JS live in `scripts/_review.html`; `_review.py` only measures and inserts one JSON document where the template marks `/*DATA*/`. Anything new the page shows is derived in the template's script from that document; Python changes only when something new must be measured.
+- **Shipped Python stays small** — its size is reported on every PR. Markup, CSS, and JS live in ` review`; `_review.py` only measures and inserts one JSON document where the template marks `/*DATA*/`. Anything new the page shows is derived in the template's script from that document; Python changes only when something new must be measured.
 - **The page measures nothing itself.** A row is green only where the run's own `ok` is true or `check.py` reported PASS. A missing value reads "not measured".
 - **Every write is guarded.** The page, each still, and the marker all pass through `write_new()` and `is_input()` in `_review.py`: staged beside the target, replaced by name, and refused when the target is an input, whether matched by name or by file identity. Any new output file uses the same two calls.
 
@@ -61,7 +61,7 @@ Numbers are stable within a single page build. A work step shows the tool, one l
 
 ## Options come from the contract
 
-The choices offered for a work step are that tool's real flags, read from `python3 scripts/_contract.py --json` — never a hand-maintained list. The default shown is the contract's default. An option enters the instruction only once the person sets it, and a flag the tool does not have is never offered.
+The choices offered for a work step are that tool's real flags, read from `python3  contract --json` — never a hand-maintained list. The default shown is the contract's default. An option enters the instruction only once the person sets it, and a flag the tool does not have is never offered.
 
 ## Playback and waveforms
 

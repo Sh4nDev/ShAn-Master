@@ -218,7 +218,7 @@ Exactness rules:
 centerline halfway across the stroke, rounded corner's centerline radius = outline inner
 radius + half the stroke. UI connectors are mostly straight runs and arcs, so paths stay short:
 
-```html
+`html
 <svg class="ly" viewBox="0 0 1440 990" style="left:0;top:0;width:1440px;height:990px">
   <mask id="draw1">
     <path d="M193 832 V700 A45 45 0 0 1 238 655 H380" fill="none" stroke="#fff" stroke-width="8"
@@ -226,7 +226,7 @@ radius + half the stroke. UI connectors are mostly straight runs and arcs, so pa
   </mask>
   <image href="data:image/png;base64,..." x="192" y="653" width="190" height="181" mask="url(#draw1)"/>
 </svg>
-```
+`
 
 `stroke-dashoffset` animates 1 → 0 on the JS clock; `pathLength="1"` removes length
 measuring; the wide mask stroke covers antialiasing. Travelling pulses read positions via
@@ -281,16 +281,16 @@ into it. Nested content (trays, toolbars, inner panels) loads like any element.
 Clip pattern keeping stage coordinates valid inside the clip; for separate cards the
 card's unit wraps its clip so card and contents move together:
 
-```html
+`html
 <div class="clip" style="left:113px;top:138px;width:305px;height:907px;border-radius:16px 0 0 16px">
   <div class="cin" style="left:-113px;top:-138px"><!-- units in stage coordinates --></div>
 </div>
-```
+`
 
-```css
+`css
 .clip { position: absolute; overflow: hidden; isolation: isolate; }
 .cin  { position: absolute; width: var(--stage-w); height: var(--stage-h); }
-```
+`
 
 ## A6. Page architecture (showcase)
 
@@ -438,7 +438,7 @@ and the older ones settle back"), from this table or invented in the same spirit
   before the dissolve.
 - Stories are eased keyframe tracks on the JS clock (A6), keeping capture deterministic:
 
-```js
+`js
 // [[time, value], ...] eased per segment; values numbers or arrays
 function track(keys, t, ease = easeInOut) {
   if (t <= keys[0][0]) return keys[0][1];
@@ -453,7 +453,7 @@ function track(keys, t, ease = easeInOut) {
 }
 // a slot scrubbing along a curve, returning to its design position
 slot.style.transform = `translate(${track([[0, [0, 0]], [1.2, [46, -18]], [2.6, [46, -18]], [3.8, [0, 0]]], t).join('px,')}px)`;
-```
+`
 
 **Accents** layer over stories, never replace them:
 
@@ -550,7 +550,7 @@ Run on recorded frames (C1) before encoding.
 Never real-time screen recording: a fake clock stepped, every frame screenshotted. Loop
 smoothness and a clean seam hinge on three details, all in the snippet.
 
-```js
+`js
 await page.clock.install({ time: 0 });
 await page.goto(url + '?capture', { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
@@ -572,7 +572,7 @@ for (let i = 0; i < frames; i++) {
   }, [i, PRE, dt]));
   await page.screenshot({ path: `${out}/${String(i).padStart(5, '0')}.png` });
 }
-```
+`
 
 Page side, in `?capture`:
 
@@ -601,7 +601,7 @@ the frames.
 | `<name>-loop.gif` | 960px wide, 15–20fps, ~2–3MB, for the website |
 | `<name>-800x500.gif` | Always delivered. Wide empty borders (most card/bento frames): crop to content at exactly 1.6:1, ~40 CSS px margin on the tighter axis, other axis growing to the ratio. Content filling the frame: fit and pad with page background colour. Photo background: always crop, no flat band beside the photo. 20fps, 12fps if heavy |
 
-```bash
+`bash
 ffmpeg -start_number $A -framerate 60 -i frames/%05d.png -frames:v $N \
   -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -preset slow -crf 15 \
   -pix_fmt yuv420p -movflags +faststart name-x.mp4
@@ -610,7 +610,7 @@ ffmpeg -start_number $A -framerate 60 -i frames/%05d.png -filter_complex \
   "trim=end_frame=$N,fps=20,scale=960:-2:flags=lanczos,split[a][b];\
    [a]palettegen=max_colors=192:stats_mode=diff[p];\
    [b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 name-loop.gif
-```
+`
 
 800×500 GIF: `scale=800:500:force_original_aspect_ratio=decrease,pad=800:500:(ow-iw)/2:(oh-ih)/2:color=<page bg>`
 added before `split`.

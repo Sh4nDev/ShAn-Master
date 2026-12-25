@@ -18,29 +18,29 @@ Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `
 
 ## Writing principles
 
-**Peer, not vendor.** Contractions, plain speech, read aloud; if it sounds like marketing copy, rewrite. **Every sentence earns its place** — cut anything not moving the reader toward replying; the best cold emails feel like they could have been shorter. **Personalisation must connect to the problem:** if removing the personalised opening leaves the email intact, it is decoration; the observation should lead naturally into the reason for writing (four-level system and signals in [personalization.md](references/personalization.md)). **Lead with their world:** "you/your" dominates "I/we"; never open with who you are or what your company does. **One low-friction ask:** interest-based CTAs ("Worth exploring?", "Would this be useful?") beat meeting requests; one CTA per email, answerable in one line.
+**Peer, not vendor.** Contractions, plain speech, read aloud; if it sounds like marketing copy, rewrite. **Every sentence earns its place** — cut anything not moving the reader toward replying; the best cold emails feel like they could have been shorter. **Personalisation must connect to the problem:** if removing the personalised opening leaves the email intact, it is decoration; the observation should lead naturally into the reason for writing (four-level system and signals in personalization). **Lead with their world:** "you/your" dominates "I/we"; never open with who you are or what your company does. **One low-friction ask:** interest-based CTAs ("Worth exploring?", "Would this be useful?") beat meeting requests; one CTA per email, answerable in one line.
 
 Voice target: a smart colleague sharing something relevant — conversational, not sloppy; confident, not pushy. Calibrate: C-suite gets ultra-brief, peer-level, understated; mid-level gets more specific value and detail; technical readers get precision without fluff. Avoid template-with-fields feel, compressed pitch decks, stranger-LinkedIn-DM tone, and AI markers such as "I hope this email finds you well", "I came across your profile", "leverage", "synergy", "best-in-class".
 
 ## Structures that work
 
-No single right shape; freeform is fine when it flows. Proven forms: observation → problem → proof → ask ("noticed X, which usually means Y; we helped Z; interested?"); question → value → ask; trigger → insight → ask ("congrats on X; that usually creates Y; we have helped similar companies; curious?"); story → bridge → ask (similar company, problem, solution, relevance). Full catalogue: [frameworks.md](references/frameworks.md).
+No single right shape; freeform is fine when it flows. Proven forms: observation → problem → proof → ask ("noticed X, which usually means Y; we helped Z; interested?"); question → value → ask; trigger → insight → ask ("congrats on X; that usually creates Y; we have helped similar companies; curious?"); story → bridge → ask (similar company, problem, solution, relevance). Full catalogue: frameworks.
 
-Subject lines are short, boring, internal-looking — their only job is the open. Two to four words, lowercase, no punctuation tricks, colleague-like ("reply rates", "hiring ops", "Q2 forecast"), no pitch, urgency, emojis, or the prospect's first name. Data: [subject-lines.md](references/subject-lines.md).
+Subject lines are short, boring, internal-looking — their only job is the open. Two to four words, lowercase, no punctuation tricks, colleague-like ("reply rates", "hiring ops", "Q2 forecast"), no pitch, urgency, emojis, or the prospect's first name. Data: subject lines.
 
-Follow-ups each add something new — different angle, fresh proof, useful resource; "just checking in" gives no reason to respond. Three to five emails total with widening gaps, each standing alone, and the breakup email is genuinely the last touch. Cadence and templates: [follow-up-sequences.md](references/follow-up-sequences.md).
+Follow-ups each add something new — different angle, fresh proof, useful resource; "just checking in" gives no reason to respond. Three to five emails total with widening gaps, each standing alone, and the breakup email is genuinely the last touch. Cadence and templates: follow up sequences.
 
 ## Deliverability before copy
 
-Send from secondary domains, never the primary, with SPF, DKIM, and DMARC configured and mailboxes warmed 3–4 weeks. Verify every list immediately before upload and keep bounces under 2%. Turn off open and click tracking; measure replies. Include a plain-text opt-out line and postal address in every email. Domain/mailbox maths, Google/Yahoo/Microsoft rules, monitoring, and stop-loss thresholds: [deliverability.md](references/deliverability.md).
+Send from secondary domains, never the primary, with SPF, DKIM, and DMARC configured and mailboxes warmed 3–4 weeks. Verify every list immediately before upload and keep bounces under 2%. Turn off open and click tracking; measure replies. Include a plain-text opt-out line and postal address in every email. Domain/mailbox maths, Google/Yahoo/Microsoft rules, monitoring, and stop-loss thresholds: deliverability.
 
 ## Beyond email
 
-Most working outbound in 2026 is multichannel. LinkedIn profile, limits, engage-then-connect sequence, message copy, and the automation decision: [linkedin-outreach.md](references/linkedin-outreach.md). How email, LinkedIn, calls, video, and ads combine by tier, with a reply on any channel stopping all of them: [multichannel-cadence.md](references/multichannel-cadence.md) (call scripts in **sales-enablement**). Plays — value-first teardowns for services, product-led outbound for self-serve SaaS, problem-led with a free sample, founder-led: [outbound-plays.md](references/outbound-plays.md).
+Most working outbound in 2026 is multichannel. LinkedIn profile, limits, engage-then-connect sequence, message copy, and the automation decision: linkedin outreach. How email, LinkedIn, calls, video, and ads combine by tier, with a reply on any channel stopping all of them: multichannel cadence (call scripts in **sales-enablement**). Plays — value-first teardowns for services, product-led outbound for self-serve SaaS, problem-led with a free sample, founder-led: outbound plays.
 
 ## Handling replies
 
-Classify every reply: positive, information request, objection, not now, referral, out of office, unsubscribe. Answer positives within minutes and book with two proposed times plus a link. What an agent may handle alone vs what needs a human: [reply-handling.md](references/reply-handling.md).
+Classify every reply: positive, information request, objection, not now, referral, out of office, unsubscribe. Answer positives within minutes and book with two proposed times plus a link. What an agent may handle alone vs what needs a human: reply handling.
 
 ## Quality check and avoid list
 
@@ -52,7 +52,7 @@ AI tells prospects delete on sight: contrast reveals ("It's not about X, it's ab
 
 ## Reference data
 
-[benchmarks.md](references/benchmarks.md) (reply rates, funnels, expert methods, mistakes), [deliverability.md](references/deliverability.md), [linkedin-outreach.md](references/linkedin-outreach.md), [multichannel-cadence.md](references/multichannel-cadence.md), [outbound-plays.md](references/outbound-plays.md), [reply-handling.md](references/reply-handling.md), [personalization.md](references/personalization.md), [subject-lines.md](references/subject-lines.md), [follow-up-sequences.md](references/follow-up-sequences.md), [frameworks.md](references/frameworks.md). Let data inform choices; it is not a checklist to satisfy.
+benchmarks (reply rates, funnels, expert methods, mistakes), deliverability, linkedin outreach, multichannel cadence, outbound plays, reply handling, personalization, subject lines, follow up sequences, frameworks. Let data inform choices; it is not a checklist to satisfy.
 
 ## Tools
 

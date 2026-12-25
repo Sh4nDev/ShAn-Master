@@ -24,9 +24,9 @@ metadata:
 
 Before any setup, migration, or deployment, check whether the [skills maintained inside vinext](https://github.com/cloudflare/vinext/tree/main/.agents/skills) are present. If they are not, install them:
 
-```sh
+`sh
 npx skills add cloudflare/vinext
-```
+`
 
 Then read the applicable upstream `SKILL.md` and its references, and follow them. Where the skills do not cover a workflow, the current [vinext docs](https://github.com/cloudflare/vinext#quick-start) are the authority:
 

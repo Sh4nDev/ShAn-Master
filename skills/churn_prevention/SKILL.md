@@ -46,7 +46,7 @@ A discount will not save someone who never uses the product; a roadmap will not 
 
 Offer mechanics: discounts of 20–30% for 2–3 months are the sweet spot; 50%+ trains cancel-for-deals behaviour; time-limit the offer and show dollars saved, not only percentage. Pauses cap at 1–3 months (longer rarely reactivates); 60–80% of pausers return; auto-reactivate with advance notice and keep data/settings intact. Downgrades show what is kept vs lost, framed as right-sizing, with an easy path back up. Feature unlocks or higher-tier trial extensions suit "not enough value". High-value accounts (top 10–20% by MRR) get personal outreach — customer-success call, or a founder email at smaller companies.
 
-UI principles: keep "continue cancelling" visible (no dark patterns), one primary offer plus one fallback rather than a wall of options, specific dollar savings, personalisation with name/account data where possible, mobile-friendly since many cancellations happen there. A typical flow shows the reason list with Continue and "Never mind, keep my subscription", then for "too expensive" a card such as "25% off for the next 3 months — save $XX/month" with Accept, a downgrade alternative, and "No thanks, continue cancelling". Patterns by industry/provider: [references/cancel-flow-patterns.md](references/cancel-flow-patterns.md).
+UI principles: keep "continue cancelling" visible (no dark patterns), one primary offer plus one fallback rather than a wall of options, specific dollar savings, personalisation with name/account data where possible, mobile-friendly since many cancellations happen there. A typical flow shows the reason list with Continue and "Never mind, keep my subscription", then for "too expensive" a card such as "25% off for the next 3 months — save $XX/month" with Accept, a downgrade alternative, and "No thanks, continue cancelling". Patterns by industry/provider: cancel flow patterns.
 
 ## Predicting churn before the click
 
@@ -74,7 +74,7 @@ Retries by decline type: soft declines (insufficient funds, processor timeout) r
 
 Dunning emails: day 0 friendly alert ("Your payment didn't go through. Update your card."), day 3 helpful reminder, day 7 urgency (account paused in 3 days), day 10 final warning. Link directly to payment update, ideally without login; show what they lose (data, team access); never blame ("your payment failed", not "you failed to pay"); include support contact; plain text outperforms designed email here.
 
-Benchmarks — poor/average/good: soft-decline recovery under 40% / 50–60% / 70%+; hard-decline under 10% / 20–30% / 40%+; overall payment recovery under 30% / 40–50% / 60%+; pre-dunning prevention none / 10–15% / 20–30%. Full provider playbook: [references/dunning-playbook.md](references/dunning-playbook.md).
+Benchmarks — poor/average/good: soft-decline recovery under 40% / 50–60% / 70%+; hard-decline under 10% / 20–30% / 40%+; overall payment recovery under 30% / 40–50% / 60%+; pre-dunning prevention none / 10–15% / 20–30%. Full provider playbook: dunning playbook.
 
 ## Metrics
 

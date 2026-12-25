@@ -13,17 +13,17 @@ The authoritative Turborepo documentation travels with the installed `turbo` pac
 
 Begin here:
 
-```text
+`text
 node_modules/turbo/docs/README.md
-```
+`
 
 That index lets you pick the smallest page that covers the question. Read it before touching Turborepo configuration, package scripts, or CI workflows.
 
 When the package manager's layout is not flat, or `turbo` is a workspace link, locate the package first:
 
-```sh
+`sh
 node -p "require.resolve('turbo/package.json')"
-```
+`
 
 Then open `docs/README.md` relative to the directory that command resolves to.
 

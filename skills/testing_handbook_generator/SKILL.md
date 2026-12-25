@@ -24,7 +24,7 @@ This skill creates and maintains Claude Code skills derived from the Trail of Bi
 
 ## Finding the handbook
 
-The Testing Handbook repository must be available; [discovery.md](discovery.md) has the full details.
+The Testing Handbook repository must be available; discovery has the full details.
 
 **In short:** check `./testing-handbook`, `../testing-handbook`, `~/testing-handbook` → ask the user → clone only as a last resort.
 
@@ -32,7 +32,7 @@ The Testing Handbook repository must be available; [discovery.md](discovery.md) 
 
 ## Workflow at a glance
 
-```
+`
 Phase 0: Setup              Phase 1: Discovery
 ┌─────────────────┐        ┌─────────────────┐
 │ Locate handbook │   →    │ Analyze handbook│
@@ -55,7 +55,7 @@ Phase 4: Testing           Phase 5: Finalize
 │ - Test activation│       │ - Update X-refs │
 │ - Fix issues    │        │ - Self-improve  │
 └─────────────────┘        └─────────────────┘
-```
+`
 
 ## Scope limits
 
@@ -106,7 +106,7 @@ Do not scan or load into context any skill outside `testing-handbook-skills/`. G
 
 **Starting generation?**
 
-```
+`
 ├─ Need to analyze handbook and build plan?
 │  └─ Read: discovery.md
 │     (Handbook analysis methodology, plan format)
@@ -117,13 +117,13 @@ Do not scan or load into context any skill outside `testing-handbook-skills/`. G
 │
 ├─ Generating a specific skill type?
 │  └─ Read appropriate template:
-│     ├─ Tool (Semgrep, CodeQL) → templates/tool-skill.md
-│     ├─ Fuzzer (libFuzzer, AFL++) → templates/fuzzer-skill.md
-│     ├─ Technique (harness, coverage) → templates/technique-skill.md
-│     └─ Domain (crypto, web) → templates/domain-skill.md
+│     ├─ Tool (Semgrep, CodeQL) → tool skill
+│     ├─ Fuzzer (libFuzzer, AFL++) → fuzzer skill
+│     ├─ Technique (harness, coverage) → technique skill
+│     └─ Domain (crypto, web) → domain skill
 │
 ├─ Validating generated skills?
-│  └─ Run: scripts/validate-skills.py
+│  └─ Run: validate skills
 │     Then read: testing.md for activation testing
 │
 ├─ Finalizing after generation?
@@ -132,7 +132,7 @@ Do not scan or load into context any skill outside `testing-handbook-skills/`. G
 │
 └─ Quick generation from specific section?
    └─ Use Quick Reference above, apply template directly
-```
+`
 
 ## Two-pass generation (Phase 3)
 
@@ -142,7 +142,7 @@ Generation runs in **two passes** to avoid forward references — skills pointin
 
 Generate every skill concurrently, **without** its Related Skills section:
 
-```
+`
 Pass 1 - Generating 5 skills in parallel:
 ├─ Agent 1: libfuzzer (fuzzer) → skills/libfuzzer/SKILL.md
 ├─ Agent 2: aflpp (fuzzer) → skills/aflpp/SKILL.md
@@ -151,7 +151,7 @@ Pass 1 - Generating 5 skills in parallel:
 └─ Agent 5: wycheproof (domain) → skills/wycheproof/SKILL.md
 
 Each agent uses: pass=1 (content only, Related Skills left empty)
-```
+`
 
 **Pass 1 agents:**
 
@@ -163,7 +163,7 @@ Each agent uses: pass=1 (content only, Related Skills left empty)
 
 Once all Pass 1 agents finish, populate Related Skills:
 
-```
+`
 Pass 2 - Populating cross-references:
 ├─ Read all generated skill names from skills/*/SKILL.md
 ├─ For each skill, determine related skills based on:
@@ -171,7 +171,7 @@ Pass 2 - Populating cross-references:
 │   ├─ Skill type relationships (fuzzers → techniques)
 │   └─ Explicit mentions in content
 └─ Update each SKILL.md's Related Skills section
-```
+`
 
 **Pass 2 steps:**
 
@@ -182,7 +182,7 @@ Pass 2 - Populating cross-references:
 
 ### Agent prompt template
 
-**[agent-prompt.md](agent-prompt.md)** holds the full template, including:
+**agent prompt** holds the full template, including:
 
 - Variable substitution reference (including the `pass` variable)
 - Pre-write validation checklist
@@ -209,13 +209,13 @@ After Pass 1, aggregate the output reports and confirm every skill was generated
 
 ### Regenerating a single skill
 
-```
+`
 # Regenerate single skill (Pass 1 - content only)
 "Use testing-handbook-generator to regenerate the {skill-name} skill from section {section_path}"
 
 # Example:
 "Use testing-handbook-generator to regenerate the libfuzzer skill from section fuzzing/c-cpp/10-libfuzzer"
-```
+`
 
 **Workflow:**
 
@@ -223,13 +223,13 @@ After Pass 1, aggregate the output reports and confirm every skill was generated
 2. Apply the appropriate template
 3. Write to `skills/{skill-name}/SKILL.md`, overwriting the existing file
 4. Re-run Pass 2 for that skill only
-5. Validate just it: `uv run scripts/validate-skills.py --skill {skill-name}`
+5. Validate just it: `uv run validate skills --skill {skill-name}`
 
 ## Where output lands
 
-```
+`
 skills/[skill-name]/SKILL.md
-```
+`
 
 Each skill gets its own directory (as a sibling of testing-handbook-generator) so supporting files have somewhere to live.
 
@@ -241,8 +241,8 @@ Before delivering generated skills:
 - [ ] Plan shown to the user before generation (Phase 2)
 - [ ] Parallel agents launched, one per skill (Phase 3)
 - [ ] Correct template applied per skill type
-- [ ] Validator passes: `uv run scripts/validate-skills.py`
-- [ ] Activation testing passed — see [testing.md](testing.md)
+- [ ] Validator passes: `uv run validate skills`
+- [ ] Activation testing passed — see testing
 - [ ] Main `README.md` updated with the generated-skills table
 - [ ] `README.md` Skills Cross-Reference graph updated
 - [ ] Self-improvement notes captured
@@ -254,15 +254,15 @@ Before delivering generated skills:
 
 List the generated skills in the repository's main `README.md`, in the same "Available Plugins" table, directly after `testing-handbook-skills`. The author column reads plain `testing-handbook-generator`, with no link.
 
-```markdown
+`markdown
 | Plugin | Description | Author |
 |--------|-------------|--------|
 | ... other plugins ... |
-| [testing-handbook-skills](plugins/testing-handbook-skills/) | Meta-skill that generates skills from the Testing Handbook | Paweł Płatek |
-| [libfuzzer](plugins/testing-handbook-skills/skills/libfuzzer/) | Coverage-guided fuzzing with libFuzzer for C/C++ | testing-handbook-generator |
-| [aflpp](plugins/testing-handbook-skills/skills/aflpp/) | Multi-core fuzzing with AFL++ | testing-handbook-generator |
-| [semgrep](plugins/testing-handbook-skills/skills/semgrep/) | Fast static analysis for finding bugs | testing-handbook-generator |
-```
+| testing-handbook-skills | Meta-skill that generates skills from the Testing Handbook | Paweł Płatek |
+| libfuzzer | Coverage-guided fuzzing with libFuzzer for C/C++ | testing-handbook-generator |
+| aflpp | Multi-core fuzzing with AFL++ | testing-handbook-generator |
+| semgrep | Fast static analysis for finding bugs | testing-handbook-generator |
+`
 
 ### 2. Update the Skills Cross-Reference
 
@@ -307,16 +307,16 @@ After each run, reflect on what would make the next one better, capturing improv
 
 **Example:**
 
-```
+`
 Issue: libFuzzer skill missing sanitizer flags table
-Fix: Updated templates/fuzzer-skill.md to include ## Compiler Flags section
-```
+Fix: Updated fuzzer skill to include ## Compiler Flags section
+`
 
 ## Example usage
 
 ### Full discovery and generation
 
-```
+`
 User: "Generate skills from the testing handbook"
 
 1. Locate handbook (check common locations, ask user, or clone)
@@ -330,20 +330,20 @@ User: "Generate skills from the testing handbook"
 9. Update README.md Skills Cross-Reference graph from Related Skills sections
 10. Self-improve: note any template/discovery issues for future runs
 11. Report results
-```
+`
 
 ### Single section
 
-```
+`
 User: "Create a skill for the libFuzzer section"
 
 1. Read /testing-handbook/content/docs/fuzzing/c-cpp/10-libfuzzer/
 2. Identify type: Fuzzer Skill
-3. Read templates/fuzzer-skill.md
+3. Read fuzzer skill
 4. Extract content, apply template
 5. Write to skills/libfuzzer/SKILL.md
 6. Validate and report
-```
+`
 
 ## Tips
 
@@ -365,8 +365,8 @@ User: "Create a skill for the libFuzzer section"
 
 ---
 
-**First time here?** Start with [discovery.md](discovery.md) for the handbook analysis process.
+**First time here?** Start with discovery for the handbook analysis process.
 
-**Templates:** see the [templates/](templates/) directory.
+**Templates:** see the templates directory.
 
-**Validation:** see [testing.md](testing.md) for the QA methodology.
+**Validation:** see testing for the QA methodology.

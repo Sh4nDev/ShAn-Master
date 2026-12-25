@@ -63,7 +63,7 @@ The fastest route to unique marketing visuals: original images from text prompts
 
 ### Picking between them
 
-```
+`
 Text or headlines inside the image?
 ├── Yes → Ideogram 3.0 (best), Gemini (good), GPT Image / ChatGPT Images (decent)
 └── No ↓
@@ -86,17 +86,17 @@ Highest visual quality and art direction?
 
 Volume at low cost?
 └── Flux Schnell, Gemini Flash, Stable Diffusion (self-hosted)
-```
+`
 
 ### Prompting basics
 
 A strong prompt names **subject + setting + style + lighting + composition + technical details**:
 
-```
+`
 A laptop on a minimal white desk showing a dashboard UI,
 soft directional lighting from the left, shallow depth of field,
 clean commercial photography style, 16:9 aspect ratio, 4K
-```
+`
 
 Mistakes to avoid:
 
@@ -105,7 +105,7 @@ Mistakes to avoid:
 - Asking for complex text — beyond short headlines, overlay text afterwards.
 - No style direction — say "photorealistic", "flat illustration", "3D render".
 
-Per-model prompting guides live in [references/ai-image-prompting.md](references/ai-image-prompting.md).
+Per-model prompting guides live in ai image prompting.
 
 ## Design tools
 
@@ -153,11 +153,11 @@ The image topping every post: it sets the tone, drives shareability, and doubles
 
 A reliable prompt shape:
 
-```
+`
 [Visual metaphor for topic], clean modern style,
 bright natural lighting, shallow depth of field,
 professional blog header aesthetic, 1200x630
-```
+`
 
 ### Social media graphics
 
@@ -241,7 +241,7 @@ Every image on a site affects page speed, which affects SEO and conversions.
 
 ### Handy commands
 
-```bash
+`bash
 # Convert to WebP (using cwebp)
 cwebp -q 80 input.png -o output.webp
 
@@ -253,7 +253,7 @@ jpegoptim --max=80 --strip-all *.jpg
 
 # Check image sizes on a page
 curl -s https://yoursite.com | grep -oP 'src="[^"]+\.(jpg|png|webp)"' | head -20
-```
+`
 
 ## OG and social preview images
 
@@ -261,13 +261,13 @@ The image shown when a URL is shared on social media, Slack, Discord, and the li
 
 ### Required meta tags
 
-```html
+`html
 <meta property="og:image" content="https://yoursite.com/og/page-name.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://yoursite.com/og/page-name.jpg" />
-```
+`
 
 ### Dynamic OG images
 

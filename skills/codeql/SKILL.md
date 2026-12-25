@@ -90,7 +90,7 @@ Set `USER_SPECIFIED_DIR` to the literal path from the user's prompt
 before running this, or leave it unset to auto-increment. Nothing else
 assigns it.
 
-```bash
+`bash
 # Resolve output directory
 USER_SPECIFIED_DIR="${USER_SPECIFIED_DIR:-}"   # substitute the user's path here, if any
 if [ -n "$USER_SPECIFIED_DIR" ]; then
@@ -104,12 +104,12 @@ else
   OUTPUT_DIR="${BASE}_${N}"
 fi
 mkdir -p "$OUTPUT_DIR"
-```
+`
 
 Resolve the directory **once**, before any workflow runs. Every
 workflow receives `$OUTPUT_DIR` and stores its artifacts there:
 
-```
+`
 $OUTPUT_DIR/
 ├── rulesets.txt                 # selected query packs (logged after Step 3)
 ├── codeql.db/                   # CodeQL database (holds codeql-database.yml)
@@ -122,7 +122,7 @@ $OUTPUT_DIR/
 │   └── run-all.qls | important-only.qls
 └── results/                     # final results (filtered for important-only, copied for run-all)
     └── results.sarif
-```
+`
 
 ### Finding existing databases
 
@@ -136,7 +136,7 @@ array **in the same block that selects from it**: each Bash call is a
 fresh shell, so an array built in an earlier call is empty by the next,
 and the run concludes no database exists.
 
-```bash
+`bash
 # Command substitution, not `done < <(...)`: a process substitution discards the script's
 # exit status, so "codeql is not on this shell's PATH" (exit 2) would arrive as an empty
 # list and route to "build a new database" with three good ones sitting on disk.
@@ -161,7 +161,7 @@ for db in "${FOUND_DBS[@]}"; do
   CREATED=$(grep '^creationMetadata:' -A5 "$db/codeql-database.yml" 2>/dev/null | grep 'creationTime' | awk '{print $2}')
   echo "$db — language: $CODEQL_LANG, created: $CREATED"
 done
-```
+`
 
 Never assume a database is called `codeql.db`; discover it by its
 marker file.
@@ -177,7 +177,7 @@ the user already stated which database to use, or to build a new one.**
 
 For the common case — "scan this codebase for vulnerabilities":
 
-```bash
+`bash
 # Verify CodeQL is installed. Stop here if it is not: every later command
 # fails less informatively, and the run wastes a build cycle first.
 if ! command -v codeql >/dev/null 2>&1; then
@@ -205,7 +205,7 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 codeql --version
-```
+`
 
 Then resolve `OUTPUT_DIR` with the block under
 [Where output goes](#where-output-goes) — it honours a user-specified
@@ -237,7 +237,7 @@ Each of these loses findings. Do not accept them:
 - **"The build fails on macOS, just use build-mode=none"** — exit code
   137 comes from an `arm64e`/`arm64` mismatch, not a fundamental build
   failure. See
-  [macos-arm64e-workaround.md](references/macos-arm64e-workaround.md).
+  macos arm64e workaround.
 - **"No findings means secure code"** — run `check_db_quality.py` and
   `verify_query_suite.py` and report that they passed. Without them,
   zero findings and a database that extracted nothing look identical.
@@ -263,21 +263,21 @@ track progress with the task tools, judging which steps merit tracking.
 
 | Workflow | Purpose |
 |---|---|
-| [build-database](workflows/build-database.md) | Create the CodeQL database, trying build methods in sequence |
-| [create-data-extensions](workflows/create-data-extensions.md) | Detect or generate data extension models for project APIs |
-| [run-analysis](workflows/run-analysis.md) | Select rulesets, execute queries, process results |
+| build-database | Create the CodeQL database, trying build methods in sequence |
+| create-data-extensions | Detect or generate data extension models for project APIs |
+| run-analysis | Select rulesets, execute queries, process results |
 
 ### Building unattended
 
 The plugin ships `/static-analysis:codeql-build`, which runs the
 build-database steps end to end: detecting language and toolchain,
 walking the method ladder while applying fixes from
-[build-fixes.md](references/build-fixes.md) between rungs, and
+build fixes between rungs, and
 enforcing the quality gate.
 
-```
+`
 /static-analysis:codeql-build {"target": "/abs/path", "lang": "cpp"}
-```
+`
 
 It asks nothing. Total method failure, and a database built below the
 quality threshold, return as statuses — `no-method-succeeded` and
@@ -287,7 +287,7 @@ is a judgement call the run cannot make.
 
 Use it when the build is the long, uncertain part and you want it
 driven to a conclusion. Work
-[build-database.md](workflows/build-database.md) by hand when you want
+build database by hand when you want
 a say in which method is tried, or when failures need interpreting as
 they happen.
 
@@ -338,24 +338,24 @@ found and the resolved `$OUTPUT_DIR`.
 | File | Content |
 |---|---|
 | **Scripts** | |
-| [scripts/verify_query_suite.py](scripts/verify_query_suite.py) | Fails a suite resolving to zero queries. Generation scripts run it; invoke by hand only for reused or hand-edited suites |
-| [scripts/check_db_quality.py](scripts/check_db_quality.py) | Fails a database with no analysable source. Run after every build |
-| [scripts/build_log.sh](scripts/build_log.sh) | `log_step`/`run_logged` helpers; source before any build step |
-| [scripts/find_databases.sh](scripts/find_databases.sh) | Prints every database `codeql resolve database` accepts, one per line. Build your array from it in the block that reads it |
-| [scripts/generate_suite.sh](scripts/generate_suite.sh) | Writes the run-all or important-only `.qls` and verifies a non-zero query count |
+| verify query suite | Fails a suite resolving to zero queries. Generation scripts run it; invoke by hand only for reused or hand-edited suites |
+| check db quality | Fails a database with no analysable source. Run after every build |
+| build log | `log_step`/`run_logged` helpers; source before any build step |
+| find databases | Prints every database `codeql resolve database` accepts, one per line. Build your array from it in the block that reads it |
+| generate suite | Writes the run-all or important-only `.qls` and verifies a non-zero query count |
 | **References** — workflows are listed under [Choosing a workflow](#choosing-a-workflow) | |
-| [references/macos-arm64e-workaround.md](references/macos-arm64e-workaround.md) | Apple Silicon build-tracing workarounds |
-| [references/build-fixes.md](references/build-fixes.md) | Catalogue of build-failure fixes |
-| [references/quality-assessment.md](references/quality-assessment.md) | Database quality metrics and improvements |
-| [references/extension-yaml-format.md](references/extension-yaml-format.md) | Data extension YAML columns and examples |
-| [references/sarif-processing.md](references/sarif-processing.md) | jq commands for processing SARIF output |
-| [references/diagnostic-query-templates.md](references/diagnostic-query-templates.md) | QL queries enumerating sources and sinks |
-| [references/important-only-suite.md](references/important-only-suite.md) | Important-only suite template and generation |
-| [references/run-all-suite.md](references/run-all-suite.md) | Run-all suite template |
-| [references/ruleset-catalog.md](references/ruleset-catalog.md) | Query packs available per language |
-| [references/threat-models.md](references/threat-models.md) | Threat model configuration |
-| [references/language-details.md](references/language-details.md) | Per-language build and extraction details |
-| [references/performance-tuning.md](references/performance-tuning.md) | Memory, threading and timeout configuration |
+| macos arm64e workaround | Apple Silicon build-tracing workarounds |
+| build fixes | Catalogue of build-failure fixes |
+| quality assessment | Database quality metrics and improvements |
+| extension yaml format | Data extension YAML columns and examples |
+| sarif processing | jq commands for processing SARIF output |
+| diagnostic query templates | QL queries enumerating sources and sinks |
+| important only suite | Important-only suite template and generation |
+| run all suite | Run-all suite template |
+| ruleset catalog | Query packs available per language |
+| threat models | Threat model configuration |
+| language details | Per-language build and extraction details |
+| performance tuning | Memory, threading and timeout configuration |
 
 ## What a complete run satisfies
 

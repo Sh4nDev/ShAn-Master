@@ -50,24 +50,24 @@ Any task touching auth, RLS, views, storage, or user data gets checked against t
   - **Views bypass RLS by default.** On Postgres 15+, create them `WITH (security_invoker = true)`. On older Postgres, revoke `anon`/`authenticated` access or keep views in an unexposed schema.
   - **UPDATE needs a SELECT policy.** RLS must SELECT a row before updating it; without a SELECT policy, updates silently affect 0 rows — no error, no change.
   - **`auth.role()` is deprecated; use the `TO` clause.** Name the target role on the policy (`TO authenticated`, `TO anon`). Beyond deprecation, `auth.role() = 'authenticated'` breaks silently with anonymous sign-ins, because anonymous users hold the `authenticated` Postgres role and pass the check whether or not they truly signed in.
-    ```sql
+    `sql
     -- Deprecated (do not use)
     create policy "example" on table_name for select
     using ( auth.role() = 'authenticated' );
-    ```
+    `
   - **`TO authenticated` alone is authentication without authorization (BOLA / IDOR).** It checks the role, not which rows the user may touch. Combine it with an ownership predicate in `USING`:
-    ```sql
+    `sql
     create policy "example" on table_name for select
     to authenticated
     using ( (select auth.uid()) = user_id );
-    ```
+    `
   - **UPDATE policies need both `USING` and `WITH CHECK`.** Without `WITH CHECK`, a user can reassign a row's `user_id` to someone else:
-    ```sql
+    `sql
     create policy "example" on table_name for update
     to authenticated
     using ( (select auth.uid()) = user_id )
     with check ( (select auth.uid()) = user_id );
-    ```
+    `
   - **`SECURITY DEFINER` functions bypass RLS.** They run with the creator's privileges — typically a `bypassrls` role such as `postgres`. Never add `SECURITY DEFINER` to make a permission error go away; it removes access control without fixing the cause. Prefer `SECURITY INVOKER`.
   - **`SECURITY DEFINER` functions in `public` are callable by everyone.** Postgres grants `EXECUTE` to `PUBLIC` on new functions by default, so such a function is a public API endpoint for `anon` and `authenticated` (which inherit from `PUBLIC`) with no extra grant. When `SECURITY DEFINER` is genuinely required (e.g. bypassing RLS on an internal lookup table), keep it in a non-exposed schema, always check `auth.uid()` inside the body, and run `supabase db advisors` afterwards.
 
@@ -83,11 +83,11 @@ For anything not covered here, fetch the product security index: `https://supaba
 
 Discover commands with `--help`; never guess, because the CLI structure changes between versions.
 
-```bash
+`bash
 supabase --help                    # All top-level commands
 supabase <group> --help            # Subcommands (e.g., supabase db --help)
 supabase <group> <command> --help  # Flags for a specific command
-```
+`
 
 **Known gotchas:**
 
@@ -154,5 +154,5 @@ On any Supabase error — REST API, Postgres, or PostgREST error codes, empty re
 
 ## Reference guides
 
-- **Skill Feedback** → [references/skill-feedback.md](references/skill-feedback.md)
+- **Skill Feedback** → skill feedback
   **Read this** whenever the user reports this skill gave wrong guidance or is missing information.

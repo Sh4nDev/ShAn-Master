@@ -32,7 +32,7 @@ Open `brand-profile.md` and `voice.md` first. An opening in the wrong voice fail
 
 ## 1. Fix the format and its cutoff
 
-A caption opener and a video opener are different crafts. Name the format and respect the constraint it imposes (detail in `references/formats.md`):
+A caption opener and a video opener are different crafts. Name the format and respect the constraint it imposes (detail in `formats`):
 
 - **Caption** — a single line before the "…more" fold, roughly 125 characters on Instagram.
 - **Video** — the first 1–3 seconds across three channels at once: the picture, the first spoken words, and the on-screen text. It has to work with the sound off.
@@ -55,11 +55,11 @@ That element is the raw material. Building from it is what keeps the hook honest
 
 ## 3. Draft widely, across mechanisms
 
-Write 5–10 candidates, each deliberately using a different mechanism from `references/mechanisms.md` — curiosity gap, contrarian, stakes, specificity, identity, story, mistake, transformation, question, timeliness, authority. The spread is the point: you are hunting for the strongest angle, not rewording one idea ten times.
+Write 5–10 candidates, each deliberately using a different mechanism from `mechanisms` — curiosity gap, contrarian, stakes, specificity, identity, story, mistake, transformation, question, timeliness, authority. The spread is the point: you are hunting for the strongest angle, not rewording one idea ten times.
 
 ## 4. Score, then cut without mercy
 
-Put the candidates through the rubric in `references/scoring.md` and keep only the best one or two. The rubric asks: is a real gap opened, is it specific, is it true to the content, does it fit the format's cutoff, does it sound like this brand, and would a stranger need the next beat? Expect most drafts to die here. That is the process working.
+Put the candidates through the rubric in `scoring` and keep only the best one or two. The rubric asks: is a real gap opened, is it specific, is it true to the content, does it fit the format's cutoff, does it sound like this brand, and would a stranger need the next beat? Expect most drafts to die here. That is the process working.
 
 ## 5. Tune for format and voice, verify the payoff
 
@@ -98,7 +98,7 @@ If a stranger would not need the next beat, it is not a hook yet.
 
 ## Reference files
 
-- `references/mechanisms.md` — the mechanism taxonomy and why each one works.
-- `references/formats.md` — hook craft per format and the cutoffs that govern each.
-- `references/scoring.md` — the rubric, the generate-and-select method, anti-patterns.
-- `references/examples.md` — content → many hooks → scored → chosen, worked end to end.
+- `mechanisms` — the mechanism taxonomy and why each one works.
+- `formats` — hook craft per format and the cutoffs that govern each.
+- `scoring` — the rubric, the generate-and-select method, anti-patterns.
+- `examples` — content → many hooks → scored → chosen, worked end to end.

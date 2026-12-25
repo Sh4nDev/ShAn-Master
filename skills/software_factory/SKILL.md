@@ -51,7 +51,7 @@ _Avoid_: observability, logs, monitoring, dashboard
 
 A design has two halves: the **services**, each a slot to fill with a product, and the **tasks**, whose runs move work through those services.
 
-Begin from the user's actual problem rather than from the factory: tickets nobody triages, PRs waiting on automated review, a stricter check to migrate toward, bug reports nobody reads. When the user names a problem, or does not know what to build, consult [EXAMPLE-TASKS.md](EXAMPLE-TASKS.md) for tasks that address common ones.
+Begin from the user's actual problem rather than from the factory: tickets nobody triages, PRs waiting on automated review, a stricter check to migrate toward, bug reports nobody reads. When the user names a problem, or does not know what to build, consult EXAMPLE TASKS for tasks that address common ones.
 
 ### Start slow
 
@@ -78,10 +78,10 @@ Each service is a slot; a single product may fill several, and one server may ho
 
 When the user is picking a product for a slot, read that slot's survey to get oriented, then research the current options yourself. Each survey groups choices by type and lists the questions that decide the slot:
 
-- [TICKET-TRACKERS.md](TICKET-TRACKERS.md)
-- [GIT-HOSTS.md](GIT-HOSTS.md)
-- [RUNNERS.md](RUNNERS.md)
-- [OBSERVABILITY-PLATFORMS.md](OBSERVABILITY-PLATFORMS.md)
+- TICKET TRACKERS
+- GIT HOSTS
+- RUNNERS
+- OBSERVABILITY PLATFORMS
 
 Buy the services, build the tasks: the tasks embody the user's design, while the services are generic. Prefer an off-the-shelf ticket tracker — it is battle-tested, people already know it, and letting outside users in is easy.
 

@@ -13,7 +13,7 @@ This is the *active* discipline of building a domain model while you design: cha
 
 Most repos hold a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
-```
+`
 /
 ├── GLOSSARY.md
 ├── docs/
@@ -21,11 +21,11 @@ Most repos hold a single [bounded context](https://martinfowler.com/bliki/Bounde
 │       ├── 0001-event-sourced-orders.md
 │       └── 0002-postgres-for-write-model.md
 └── src/
-```
+`
 
 A `GLOSSARY-MAP.md` at the root signals multiple contexts; the map points to where each lives:
 
-```
+`
 /
 ├── GLOSSARY-MAP.md
 ├── docs/
@@ -37,7 +37,7 @@ A `GLOSSARY-MAP.md` at the root signals multiple contexts; the map points to whe
 │   └── billing/
 │       ├── GLOSSARY.md
 │       └── docs/adr/
-```
+`
 
 Create files lazily, only when there's something to write: `GLOSSARY.md` appears when the first term is resolved, `docs/adr/` when the first ADR is needed.
 
@@ -53,7 +53,7 @@ Create files lazily, only when there's something to write: `GLOSSARY.md` appears
 
 **Cross-check against the code.** When the user describes how something works, verify the code agrees. Contradiction found? Surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-**Update `GLOSSARY.md` inline.** The moment a term resolves, write it in — don't batch these up for later. Follow the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md). Keep the glossary free of implementation details: it is not a spec, not a scratch pad, and not a repository for implementation decisions. A glossary, nothing else.
+**Update `GLOSSARY.md` inline.** The moment a term resolves, write it in — don't batch these up for later. Follow the format in GLOSSARY FORMAT. Keep the glossary free of implementation details: it is not a spec, not a scratch pad, and not a repository for implementation decisions. A glossary, nothing else.
 
 **Offer ADRs sparingly.** Propose one only when all three hold:
 
@@ -61,4 +61,4 @@ Create files lazily, only when there's something to write: `GLOSSARY.md` appears
 2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
 3. **A real trade-off** — genuine alternatives existed, and one was picked for specific reasons.
 
-Any of the three missing? Skip the ADR. When one is warranted, use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+Any of the three missing? Skip the ADR. When one is warranted, use the format in ADR FORMAT.

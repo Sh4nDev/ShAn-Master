@@ -16,7 +16,7 @@ errors, runtime bugs and production incidents alike.
 
 When a CLI captures or transforms evidence, apply the support criteria
 and failure-preserving patterns in
-`references/shared/agent-first-clis.md`.
+`agent first clis`.
 
 ## When to apply it
 
@@ -31,14 +31,14 @@ and failure-preserving patterns in
 
 Anything unexpected triggers this sequence:
 
-```
+`
 1. STOP adding features or making changes
 2. PRESERVE evidence (error output, logs, repro steps)
 3. DIAGNOSE with the triage checklist
 4. FIX the root cause
 5. GUARD against recurrence
 6. RESUME only after verification passes
-```
+`
 
 **Never push past a failing test or broken build toward the next
 feature.** Errors compound: an unfixed bug in Step 3 makes Steps 4–6
@@ -53,18 +53,18 @@ Work the steps in sequence; skip none.
 Make the failure happen reliably. Without reproduction, no fix carries
 confidence.
 
-```
+`
 Can you reproduce the failure?
 ├── YES → proceed to Step 2
 └── NO
     ├── Gather more context (logs, environment details)
     ├── Try a minimal environment
     └── Truly non-reproducible → document conditions and monitor
-```
+`
 
 **When a bug will not reproduce on demand:**
 
-```
+`
 Cannot reproduce on demand:
 ├── Timing-dependent?
 │   ├── Timestamp logs around the suspected area
@@ -82,13 +82,13 @@ Cannot reproduce on demand:
     ├── Defensive logging at the suspected location
     ├── An alert on the specific error signature
     └── Document observed conditions; revisit on recurrence
-```
+`
 
 For test failures (npm shown — substitute the repository's own test
 command, per the test-driven-development skill's Discover the Stack
 First section):
 
-```bash
+`bash
 # The specific failing test
 npm test -- --grep "test name"
 
@@ -97,13 +97,13 @@ npm test -- --verbose
 
 # In isolation, ruling out test pollution
 npm test -- specific-file --runInBand
-```
+`
 
 ### Step 2: Localise
 
 Narrow down where the failure lives:
 
-```
+`
 Which layer is failing?
 ├── UI/Frontend      → console, DOM, network tab
 ├── API/Backend      → server logs, request/response
@@ -111,18 +111,18 @@ Which layer is failing?
 ├── Build tooling    → config, dependencies, environment
 ├── External service → connectivity, API changes, rate limits
 └── The test itself  → is the test correct? (false negative)
-```
+`
 
 **Regression bugs get bisection:**
 
-```bash
+`bash
 # Find the commit that introduced the bug
 git bisect start
 git bisect bad                    # current commit is broken
 git bisect good <known-good-sha> # this commit worked
 # Git checks out midpoints; run your test at each
 git bisect run npm test -- --grep "failing test"  # substitute the repo's focused-test command
-```
+`
 
 ### Step 3: Reduce
 
@@ -137,7 +137,7 @@ fixing symptoms instead of causes.
 
 ### Step 4: Fix the cause, not the symptom
 
-```
+`
 Symptom: "The user list shows duplicate entries"
 
 Symptom fix (bad):
@@ -146,7 +146,7 @@ Symptom fix (bad):
 Root cause fix (good):
   → The API endpoint's JOIN produces duplicates
   → Fix the query, add DISTINCT, or fix the data model
-```
+`
 
 Keep asking "why does this happen?" until you reach the actual cause,
 not merely where it manifests.
@@ -155,7 +155,7 @@ not merely where it manifests.
 
 Write a test catching this specific failure:
 
-```typescript
+`typescript
 // The bug: task titles with special characters broke search
 it('finds tasks with special characters in title', async () => {
   await createTask({ title: 'Fix "quotes" & <brackets>' });
@@ -163,7 +163,7 @@ it('finds tasks with special characters in title', async () => {
   expect(results).toHaveLength(1);
   expect(results[0].title).toBe('Fix "quotes" & <brackets>');
 });
-```
+`
 
 That test prevents the same bug returning. It must fail without the fix
 and pass with it.
@@ -172,7 +172,7 @@ and pass with it.
 
 With the repository's own commands (npm shown):
 
-```bash
+`bash
 # The specific test
 npm test -- --grep "specific test"
 
@@ -184,13 +184,13 @@ npm run build
 
 # Manual spot check where applicable
 npm run dev  # verify in browser
-```
+`
 
 ## Patterns by error kind
 
 ### Test failures
 
-```
+`
 Test fails after code change:
 ├── Changed code the test covers?
 │   └── YES → test wrong, or code wrong?
@@ -200,22 +200,22 @@ Test fails after code change:
 │   └── YES → likely a side effect: shared state, imports, globals
 └── Test already flaky?
     └── Timing issues, order dependence, external dependencies
-```
+`
 
 ### Build failures
 
-```
+`
 Build fails:
 ├── Type error       → read the error; check types at the cited location
 ├── Import error     → module exists? exports match? paths correct?
 ├── Config error     → build config syntax/schema
 ├── Dependency error → package.json; run npm install
 └── Environment error→ Node version, OS compatibility
-```
+`
 
 ### Runtime errors
 
-```
+`
 Runtime error:
 ├── TypeError: Cannot read property 'x' of undefined
 │   └── Something null/undefined that should not be
@@ -226,11 +226,11 @@ Runtime error:
 │   └── Error boundary, console, component tree
 └── Unexpected behaviour, no error
     └── Log at key points; verify data at each step
-```
+`
 
 ## Safe fallbacks under time pressure
 
-```typescript
+`typescript
 // Safe default plus warning, instead of crashing
 function getConfig(key: string): string {
   const value = process.env[key];
@@ -253,7 +253,7 @@ function renderChart(data: ChartData[]) {
     return <ErrorState message="Unable to display chart" />;
   }
 }
-```
+`
 
 ## Instrumentation
 

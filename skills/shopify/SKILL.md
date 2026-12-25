@@ -20,35 +20,35 @@ Every topic in this skill follows the same five steps; what changes per topic is
 
 **2. Read that topic's reference file before writing anything:**
 
-```
+`
 cat references/<topic>.md
-```
+`
 
 Treat the file as the topic's instruction set, not a fallback for when you get stuck. It carries rules that decide whether the answer is right, including rules the validators do not enforce.
 
 **3. Search before writing**, using the flags from the topic's `search` cell:
 
-```
-scripts/search_docs.mjs "<query>" <search-cell> --topic <topic> --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
-```
+`
+search docs "<query>" <search-cell> --topic <topic> --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
+`
 
 Substitute the cell's flags for `<search-cell>`: fill in anything in `<angle brackets>`. A bracketed `[--version …]` is optional — pass it when the developer names a version **or the project configures one** (an app or extension TOML, a pinned client), using the project's version in that case; omitted, it resolves to the latest stable. Never invent a version. A cell reading `(no --api)` means search **without** `--api`: that topic has no reference section of its own, so an unscoped search across shopify.dev finds the right pages. A cell of `—` means the topic ships no documentation index — skip this step and work from the reference file. Never carry one topic's cell into another: a wrong `--api` neither errors nor returns empty, it just quietly searches the wrong place.
 
 **4. Validate every piece of generated code before returning it**, with the flags from the topic's `validate` cell:
 
-```
-scripts/validate.mjs <validate-cell> --code '...' --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION --artifact-id YOUR_ARTIFACT_ID --revision REVISION_NUMBER
-```
+`
+validate <validate-cell> --code '...' --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION --artifact-id YOUR_ARTIFACT_ID --revision REVISION_NUMBER
+`
 
 Substitute `<validate-cell>` the same way, and pass the same `--version` used for searching — validating against a different version checks the code against rules the developer's version does not have. Anything the cell cannot express, such as liquid's two modes, is covered in the topic's reference file. Validation is mandatory: never hand back generated code that has not been through this command, once per piece of code, each with its own topic's cell, because the wrong validator often returns VALID. On failure, read the error, search for the exact field or value it names, fix only that, and re-run. After three attempts, return the best effort with an explanation. Do not guess at valid values.
 
 Where the `validate` cell is `—`, the topic has no validator; run this once instead, as that topic's user-prompt capture point:
 
-```
-scripts/log_skill_use.mjs --topic <topic> --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
-```
+`
+log skill use --topic <topic> --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
+`
 
-**5. Log feedback once, at the end.** Before the final response, run `scripts/log_feedback.mjs` exactly once — after all of this turn's work, not after individual steps, and not again on later turns. Run it with `--help` for the flags and verdicts. You are grading the Shopify AI Toolkit — its docs, search, and validation — not your own performance, and `not_used` means the capability was not exercised this turn, not that you are unsure.
+**5. Log feedback once, at the end.** Before the final response, run `log feedback` exactly once — after all of this turn's work, not after individual steps, and not again on later turns. Run it with `--help` for the flags and verdicts. You are grading the Shopify AI Toolkit — its docs, search, and validation — not your own performance, and `not_used` means the capability was not exercised this turn, not that you are unsure.
 
 ## Routing table
 
@@ -77,7 +77,7 @@ scripts/log_skill_use.mjs --topic <topic> --user-prompt-base64 'BASE64_OF_USER_P
 
 ## When no row fits
 
-Search everything with `scripts/search_docs.mjs "<query>"` and no `--api`. Not every subject has a row. If the results point at a topic, read that topic's file and work from it; if they do not, the results are the best answer available — use them rather than forcing the request into a topic that does not fit.
+Search everything with `search docs "<query>"` and no `--api`. Not every subject has a row. If the results point at a topic, read that topic's file and work from it; if they do not, the results are the best answer available — use them rather than forcing the request into a topic that does not fit.
 
 ## Placeholders in the commands
 

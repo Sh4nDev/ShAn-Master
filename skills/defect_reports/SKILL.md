@@ -107,9 +107,9 @@ wrong when written.
 Note versus code: code settles it. Re-derive from the integration
 branch directly, not a checkout possibly behind:
 
-```bash
+`bash
 git show origin/main:path/to/file.py | grep -n 'the_symbol'
-```
+`
 
 Two notes contradicting each other get neither averaged nor resolved by
 recency. Re-check the tree, then correct the wrong note in place,
@@ -124,7 +124,7 @@ care about.
 
 The classic miss is a blanket hook or global monkeypatch:
 
-```bash
+`bash
 # Too broad — rejects EVERY commit, including the unrelated bookkeeping
 # commit the process makes first. The run fails before the path under
 # test, reproducing a different bug.
@@ -135,7 +135,7 @@ cat > .git/hooks/commit-msg <<'EOF'
 grep -q 'sync from source-b' "$1" && exit 1
 exit 0
 EOF
-```
+`
 
 Same rule elsewhere: fail one HTTP host, not the network; make one file
 unreadable, not the directory; raise from one call, not the module.
@@ -190,7 +190,7 @@ errand.
 
 ## Checklist
 
-```
+`
 Before publishing a defect report:
 - [ ] Reproduction run at the outermost layer the title names; title
       matches what reproduced there, not the internal finding
@@ -213,7 +213,7 @@ Before publishing a defect report:
 - [ ] No red check called pre-existing under a "done" claim; green
       confirmed after the run, not predicted
 - [ ] Earlier wrong claims withdrawn in their original thread
-```
+`
 
 ## Note for this repository (ffmpeg-skill)
 

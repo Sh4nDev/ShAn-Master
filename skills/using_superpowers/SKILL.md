@@ -53,12 +53,12 @@ Catching yourself thinking any of these means you are talking yourself out of th
 
 If your harness is listed here, open the matching reference for its specific instructions:
 
-- Claude Code: `references/claude-code-tools.md`
-- Codex: `references/codex-tools.md`
-- Pi: `references/pi-tools.md`
-- Antigravity: `references/antigravity-tools.md`
-- Hermes Agent: `references/hermes-tools.md`
-- Muse: `references/muse-tools.md`
+- Claude Code: `claude code tools`
+- Codex: `codex tools`
+- Pi: `pi tools`
+- Antigravity: `antigravity tools`
+- Hermes Agent: `hermes tools`
+- Muse: `muse tools`
 
 ## Where user instructions rank
 

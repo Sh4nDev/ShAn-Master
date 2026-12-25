@@ -73,14 +73,14 @@ analysis.
 
 ## The format
 
-[ANALYSIS_FORMAT.md](resources/ANALYSIS_FORMAT.md) defines it, and
-[FUNCTION_MICRO_ANALYSIS_EXAMPLE.md](resources/FUNCTION_MICRO_ANALYSIS_EXAMPLE.md)
+ANALYSIS FORMAT defines it, and
+FUNCTION MICRO ANALYSIS EXAMPLE
 works examples in C and Solidity. Read them when extending this plugin
 or deciding whether a record deserves trust.
 
 The format stays the same whatever the target; what changes is what
 fills each slot and what counts as a call you cannot see inside.
-[DOMAIN_NOTES.md](resources/DOMAIN_NOTES.md) maps that across smart
+DOMAIN NOTES maps that across smart
 contracts, C and C++, decompiled firmware and web services — read it
 when the target is not plain source code.
 

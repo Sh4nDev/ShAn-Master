@@ -41,20 +41,20 @@ Change how the code expresses itself, never what it does. Inputs,
 outputs, side effects, error behaviour and edge cases all remain the
 same. Unsure a simplification preserves behaviour? Do not make it.
 
-```
+`
 ASK BEFORE EVERY CHANGE:
 → Same output for every input?
 → Same error behaviour?
 → Same side effects, in the same order?
 → Every existing test still passing, unmodified?
-```
+`
 
 ### 2. Follow the project's conventions
 
 Simplifying means making code more consistent with its codebase, not
 imposing outside taste. Before starting:
 
-```
+`
 1. Read CLAUDE.md / project conventions
 2. Study how neighbouring code handles similar patterns
 3. Match the project's style for:
@@ -63,7 +63,7 @@ imposing outside taste. Before starting:
    - Naming conventions
    - Error handling patterns
    - Depth of type annotation
-```
+`
 
 A simplification that breaks project consistency is not simplification;
 it is churn.
@@ -73,7 +73,7 @@ it is churn.
 Explicit beats compact whenever the compact form makes a reader pause
 to parse it.
 
-```typescript
+`typescript
 // UNCLEAR: dense ternary chain
 const label = isNew ? 'New' : isUpdated ? 'Updated' : isArchived ? 'Archived' : 'Active';
 
@@ -84,9 +84,9 @@ function getStatusLabel(item: Item): string {
   if (item.isArchived) return 'Archived';
   return 'Active';
 }
-```
+`
 
-```typescript
+`typescript
 // UNCLEAR: chained reduce with inline logic
 const result = items.reduce((acc, item) => ({
   ...acc,
@@ -98,7 +98,7 @@ const countById = new Map<string, number>();
 for (const item of items) {
   countById.set(item.id, (countById.get(item.id) ?? 0) + 1);
 }
-```
+`
 
 ### 4. Keep the balance
 
@@ -127,7 +127,7 @@ Before changing or removing anything, learn why it exists. A fence
 across a road whose purpose you do not understand does not get torn
 down; first find the reason, then judge whether it still applies.
 
-```
+`
 BEFORE SIMPLIFYING, ANSWER:
 - What is this code responsible for?
 - What calls it, and what does it call?
@@ -136,7 +136,7 @@ BEFORE SIMPLIFYING, ANSWER:
 - Why might it be written this way? Performance? A platform
   constraint? History?
 - What does git blame say about the original context?
-```
+`
 
 Cannot answer these? Not ready. Read more context first.
 
@@ -179,13 +179,13 @@ Each pattern below is a concrete signal, not a vague smell.
 One simplification at a time, tests after each. **Refactoring ships
 separately from features and bug fixes** — a PR doing both is two PRs.
 
-```
+`
 FOR EACH SIMPLIFICATION:
 1. Make the change
 2. Run the test suite
 3. Pass → commit, or move to the next simplification
 4. Fail → revert and reconsider
-```
+`
 
 Never batch several simplifications into one untested change; when
 something breaks you must know which one did it.
@@ -199,13 +199,13 @@ review.
 
 Step back and assess the whole:
 
-```
+`
 COMPARE BEFORE AND AFTER:
 - Genuinely easier to understand?
 - Any new patterns inconsistent with the codebase?
 - Diff clean and reviewable?
 - Would a teammate approve this?
-```
+`
 
 If the "simplified" version is harder to understand or review, revert.
 Not every attempt succeeds.
@@ -214,7 +214,7 @@ Not every attempt succeeds.
 
 ### TypeScript / JavaScript
 
-```typescript
+`typescript
 // SIMPLIFY: unnecessary async wrapper
 // Before
 async function getUser(id: string): Promise<User> {
@@ -259,11 +259,11 @@ function isValid(input: string): boolean {
 function isValid(input: string): boolean {
   return input.length > 0 && input.length < 100;
 }
-```
+`
 
 ### Python
 
-```python
+`python
 # SIMPLIFY: verbose dictionary building
 # Before
 result = {}
@@ -294,11 +294,11 @@ def process(data):
     if not data.has_permission():
         raise PermissionError("No permission")
     return do_work(data)
-```
+`
 
 ### React / JSX
 
-```tsx
+`tsx
 // SIMPLIFY: verbose conditional rendering
 // Before
 function UserBadge({ user }: Props) {
@@ -318,7 +318,7 @@ function UserBadge({ user }: Props) {
 // SIMPLIFY: prop drilling through intermediate components
 // Before — would context or composition serve better? A judgement
 // call: flag it, do not auto-refactor.
-```
+`
 
 ## Excuses that do not hold
 

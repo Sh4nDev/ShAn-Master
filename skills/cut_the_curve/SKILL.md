@@ -9,7 +9,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-Five seam techniques share one principle: **cut at peak velocity, with direction and speed matched on both sides of the cut** — and two further techniques work inside a scene (§6 arrivals, §7 slides). The seam law itself — vector law, the current, the ledger, the Seam Gate — lives in `motion-doctrine`; read that first. This skill holds the parameters and mechanics. Every GSAP template, worker and registry alike, is in `examples/gsap-implementation.md`.
+Five seam techniques share one principle: **cut at peak velocity, with direction and speed matched on both sides of the cut** — and two further techniques work inside a scene (§6 arrivals, §7 slides). The seam law itself — vector law, the current, the ledger, the Seam Gate — lives in `motion-doctrine`; read that first. This skill holds the parameters and mechanics. Every GSAP template, worker and registry alike, is in `gsap implementation`.
 
 ## The catalog
 
@@ -214,4 +214,4 @@ Rules:
 
 ## Code
 
-All GSAP templates — worker-authored versions, registry `gsap_template`s, the combined cut-the-curve + zoom, waterfall DOM/CSS/JS, rack-focus — live in `examples/gsap-implementation.md`.
+All GSAP templates — worker-authored versions, registry `gsap_template`s, the combined cut-the-curve + zoom, waterfall DOM/CSS/JS, rack-focus — live in `gsap implementation`.

@@ -39,7 +39,7 @@ element is plain. Where design context reused a Figma component, the motion node
 
 - This skill is for motion code landing in the user's repository.
 - Creating or editing animations inside Figma itself belongs to
-  [figma-use](../figma-use/SKILL.md).
+  figma-use.
 - Coverage is **animations** as `get_motion_context` emits them — snippets plus fallback
   keyframe tracks, preset-authored motion resolved into those forms included. Broader
   interactive variant flows may still need product-specific state handling in code.
@@ -68,9 +68,9 @@ in one call.
 
 ### Step 1: static design context in hand
 
-```
+`
 get_design_context(fileKey=":fileKey", nodeId="<node-id>")
-```
+`
 
 Already called for this node? Reuse the output. Otherwise call it now, normally.
 
@@ -80,9 +80,9 @@ values come from `get_motion_context` (Step 2).
 
 ### Step 2: authoritative motion data
 
-```
+`
 get_motion_context(fileKey=":fileKey", nodeId="<node-id>", recursive=true)
-```
+`
 
 One entry per animated node:
 
@@ -144,7 +144,7 @@ Details that matter:
   `p`, `span`, component root). Plain element, snippet targeting it → convert to the right
   `motion.{tag}` or add a motion wrapper, preserving text, children, classes/styles,
   attributes and `data-node-id`. Worked examples:
-  [references/examples-and-anti-examples.md](references/examples-and-anti-examples.md).
+  examples and anti examples.
 - **Componentized child motion usually matches by fallback.** An instance extracted into a
   reusable React component holds backing component ids (`4002:3957`) in its body while
   motion context reports live instance ids (`I4005:6111;30:8005`): find the component-body
@@ -160,7 +160,7 @@ Details that matter:
   the wrapper's `inset` into a positioned box reparents children into something smaller,
   rendering them too small and shifted inward. Animated group: `display: contents` can't
   carry a transform, so it becomes a real positioned wrapper holding the group motion.
-  Load [references/gotchas.md](references/gotchas.md) before implementing that case.
+  Load gotchas before implementing that case.
 - **`get_motion_context` is the complete inventory.** Animated nodes can render as plain
   elements — component instance roots (positioning `<div>`), text (`<p>`), masks — still
   carrying `data-node-id`. Walk every motion node; apply motion to the matching element,
@@ -174,7 +174,7 @@ Details that matter:
   Motion targeting a vector's path (`PATH_TRIM`, `motion.path`, `stroke-dasharray`) while
   design context renders an `<img>`: inline the SVG, apply the snippet to the `<path>`,
   keep the layout wrapper. Full how-to:
-  [references/svg-and-path-motion.md](references/svg-and-path-motion.md) (motion.path,
+  svg and path motion (motion.path,
   `pathLength="1"`, wrapper+path layering, CSS path-trim).
 
 #### Interleaved transforms
@@ -211,7 +211,7 @@ the base transform.
 - **motion.dev snippets:** verbatim for React targets, imported from `motion/react` —
   unless the codebase already runs another motion library (Framer Motion, React Spring,
   GSAP), in which case adapt. Adapting or choosing:
-  [references/framework-recommendations.md](references/framework-recommendations.md).
+  framework recommendations.
 - **CSS keyframes:** vanilla/non-React targets, or a codebase with no React motion library.
 - **No snippets (bindings only):** equivalent motion.dev/CSS built from
   `keyframeBindings` + `motionSummary`, loop timing from the cohort's `durationMs` /
@@ -223,7 +223,7 @@ the base transform.
 - Existing motion imports/conventions read before new ones are added; Framer Motion /
   React Spring / anime.js already in use → adapt, don't force motion.dev.
 - One animation spot-checked end-to-end (reload, observe, iterate) before batching across nodes.
-- [references/gotchas.md](references/gotchas.md) loaded — known Figma motion bugs and
+- gotchas loaded — known Figma motion bugs and
   edge cases — and any such cases in the generated code corrected.
 
 ## Critical rules
@@ -277,7 +277,7 @@ Rule 2 is the posture — existing stack first. With none, defaults:
   (`get_motion_context` emits no SwiftUI code; SwiftUI/iOS clients still get CSS;
   `keyframeBindings` / `motionSummary` / cohort only when snippet-less). **Real SwiftUI
   APIs only** — no modifier takes a Figma/CSS easing directly, so load
-  [references/framework-recommendations.md](references/framework-recommendations.md#swiftui-translation),
+  framework recommendations,
   map the easing to its SwiftUI equivalent, verify rather than invent. The path is
   evolving; confirm with the user if unsure.
 
@@ -285,12 +285,12 @@ Rule 2 is the posture — existing stack first. With none, defaults:
 confetti, particle systems, physics-based interactions, scroll-linked motion all have
 battle-tested implementations handling cross-browser quirks, accessibility and performance
 better than generated keyframes. The library-by-effect-class table:
-[references/framework-recommendations.md](references/framework-recommendations.md).
+framework recommendations.
 Recommendations, not mandates; the user decides.
 
 ## Examples
 
-[references/examples-and-anti-examples.md](references/examples-and-anti-examples.md) —
+examples and anti examples —
 worked examples and failure patterns: the simple merge, plain text needing `motion.*`,
 interleaved static+animated transforms, SVG path-level motion, anti-examples for DOM
 rebuilding, node-id/position drift, missing per-element `transformOrigin`.
@@ -301,25 +301,25 @@ Six deep dives, fetched on demand, focused on Figma-specific signal (general fro
 concerns — performance, units, accessibility mechanics — are covered by the critical rules
 above). A file named in an inline instruction gets loaded before that part of the task.
 
-- [references/examples-and-anti-examples.md](references/examples-and-anti-examples.md) —
+- examples and anti examples —
   worked examples, failure patterns; load for the merge workflow, interleaved transforms,
   or checking for rebuilt DOM, swapped node positions, dropped `transformOrigin`.
-- [references/gotchas.md](references/gotchas.md) — Figma motion bugs and fixes: nested
+- gotchas — Figma motion bugs and fixes: nested
   rotation/scale origin, HOLD easing, CUSTOM_SPRING preservation, independent axis scaling
   ambiguity, colour interpolation. Load when runtime behaviour surprises. **Always with
-  [references/motion-lint-rules.md](references/motion-lint-rules.md)** — gotcha entries
+  motion lint rules** — gotcha entries
   cite lint rules that must reach the user.
-- [references/svg-and-path-motion.md](references/svg-and-path-motion.md) — motion
+- svg and path motion — motion
   targeting an SVG vector path (inline asset, `motion.path`, `pathLength="1"`,
   wrapper+path layering, CSS path-trim). Load when a snippet targets the path.
-- [references/framework-recommendations.md](references/framework-recommendations.md) —
+- framework recommendations —
   motion.dev, CSS keyframes, SwiftUI defaults, library-by-effect-class table. Load before
   hand-rolling an effect.
-- [references/unsupported-and-fallbacks.md](references/unsupported-and-fallbacks.md) —
+- unsupported and fallbacks —
   features that don't export cleanly (text animations, path animations, masks/booleans,
   variants/transitions), video/lottie fallback guidance. Load when the response seems
   incomplete. **Always with
-  [references/motion-lint-rules.md](references/motion-lint-rules.md)**.
-- [references/motion-lint-rules.md](references/motion-lint-rules.md) — known export
+  motion lint rules**.
+- motion lint rules — known export
   limitations (errors and warnings) to surface. Load when generating motion code, to check
   which limitations apply.

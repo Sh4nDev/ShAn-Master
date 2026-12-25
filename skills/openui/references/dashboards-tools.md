@@ -43,7 +43,7 @@ Data tools come in two kinds, and the difference decides how the dashboard model
 
 **A dynamic output** depends on the query, as with a tool that runs SQL. The model can't know the columns from `output`, so it runs each query during the build and writes the dashboard from the real result. That's why tool rounds must stay on for these tools. Add one when users will ask questions you didn't plan for, next to the fixed tools or instead of them:
 
-```ts
+`ts
 const querySchema = z.object({
   sql: z.string().describe("One SELECT, with values as $1, $2, …"),
   params: z.array(z.union([z.string(), z.number(), z.null()])).nullish().describe("The values for $1, $2, …"),
@@ -61,7 +61,7 @@ const postgresQuery: DataTool<Context> = {
     return readOnlyQuery(sql, params ?? [], { accountId: context.accountId, maxRows: 10_000, signal });
   },
 };
-```
+`
 
 The description carries what the model can't see in the code:
 - the dialect, with a few functions it will need and what the database rejects, such as MySQL's `ONLY_FULL_GROUP_BY`;
@@ -121,7 +121,7 @@ Use `dashboards.tools()` unless it doesn't fit: to word the descriptions for the
 
 Your descriptions then replace the ones from `dashboards.tools()`, so carry over their guidance: when to create and when to edit, what to put in a prompt, and to say when a build fails. Start from this wording and adapt it to the app:
 
-```ts title="lib/dashboard-tools.ts"
+`ts title="lib/dashboard-tools.ts"
 import { tool } from "ai";
 import { z } from "zod";
 import type { Context } from "@/lib/data";
@@ -146,6 +146,6 @@ export const createDashboard = (context: Context) =>
     execute: ({ title, prompt }, { abortSignal }) =>
       dashboards.create({ title, prompt }, context, { stream: true, signal: abortSignal }),
   });
-```
+`
 
 For `edit_dashboard`, describe `prompt` as the one change to make, written to stand alone, because the dashboard model sees the dashboard but not the chat. https://www.openui.com/docs/dashboards/add-to-your-agent shows all three tools written out.

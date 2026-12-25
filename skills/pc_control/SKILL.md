@@ -11,9 +11,9 @@ You become the eyes and the hands. The working loop never changes: **screenshot 
 
 ## Seeing the screen
 
-```powershell
+`powershell
 powershell -File <skill>\scripts\screenshot.ps1 -Out "$env:TEMP\oc-screen.png"
-```
+`
 
 Open that image with the `read` tool and study it — current UI state, open dialogs, visible buttons. One screenshot is one look; take another whenever the state may have changed.
 
@@ -26,7 +26,7 @@ Setup:
 - Resolve must be **installed and already running**. Launch it with `Start-Process "Resolve"`, or from the Start Menu as "DaVinci Resolve".
 - Add the scripting modules to Python's path once per script:
 
-```python
+`python
 import sys, os
 sys.path.append(os.path.expandvars(
     r"%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Support\Developer\Scripting\Modules"))
@@ -35,7 +35,7 @@ resolve = dvr.scriptapp("Resolve")
 pm = resolve.GetProjectManager()
 proj = pm.GetCurrentProject()
 mp  = proj.GetMediaPool()
-```
+`
 
 - Everyday operations:
   - `mp.ImportMedia(["C:\\vid\\a.mp4", ...])` brings files in as media items.

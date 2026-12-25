@@ -38,7 +38,7 @@ Write no code yet. Instead:
 
 Work out what rests on what:
 
-```
+`
 Database schema
     │
     ├── API models/types
@@ -52,7 +52,7 @@ Database schema
     │       └── Validation logic
     │
     └── Seed data / migrations
-```
+`
 
 Build order follows the graph from the bottom up: foundations first.
 
@@ -61,20 +61,20 @@ Build order follows the graph from the bottom up: foundations first.
 Resist building all the database, then all the API, then all the UI. Build one complete feature path at a time.
 
 **Horizontal (avoid):**
-```
+`
 Task 1: Build entire database schema
 Task 2: Build all API endpoints
 Task 3: Build all UI components
 Task 4: Connect everything
-```
+`
 
 **Vertical (prefer):**
-```
+`
 Task 1: User can create an account (schema + API + UI for registration)
 Task 2: User can log in (auth schema + API + UI for login)
 Task 3: User can create a task (task schema + API + UI for creation)
 Task 4: User can view task list (query + API + UI for list view)
-```
+`
 
 Each vertical slice ends with something working and testable.
 
@@ -82,7 +82,7 @@ Each vertical slice ends with something working and testable.
 
 The same structure applies whether tasks live in the markdown list or as items in an external tracker:
 
-```markdown
+`markdown
 ## Task [N]: [Short descriptive title]
 
 **Description:** One paragraph explaining what this task accomplishes.
@@ -103,7 +103,7 @@ The same structure applies whether tasks live in the markdown list or as items i
 - `tests/path/to/test.ts`
 
 **Estimated scope:** [Small: 1-2 files | Medium: 3-5 files | Large: 5+ files]
-```
+`
 
 ### Step 5 — Order the tasks and add checkpoints
 
@@ -116,13 +116,13 @@ Sequence them so that:
 
 Write checkpoints explicitly into the task list target:
 
-```markdown
+`markdown
 ## Checkpoint: After Tasks 1-3
 - [ ] All tests pass
 - [ ] Application builds without errors
 - [ ] Core user flow works end-to-end
 - [ ] Review with human before proceeding
-```
+`
 
 ## How big should a task be?
 
@@ -168,7 +168,7 @@ With an external tracker, say so in `tasks/plan.md` ("Tasks tracked in Linear pr
 
 ## Plan document template
 
-```markdown
+`markdown
 # Implementation Plan: [Feature/Project Name]
 
 Source spec: [path to the spec this plan was generated from, e.g. SPEC.md or SPEC-<change>.md; omit if no spec]
@@ -211,7 +211,7 @@ Source spec: [path to the spec this plan was generated from, e.g. SPEC.md or SPE
 
 ## Open Questions
 - [Question needing human input]
-```
+`
 
 When tasks live in a tracker, that Task List section stays an ordered index of IDs or links, not a second copy of the checklist.
 
@@ -255,4 +255,4 @@ With several agents or sessions available:
 - [ ] Checkpoints separate the major phases
 - [ ] A human has reviewed and approved the plan
 
-Acceptance criteria answer the per-task question "did we build the right thing?" They rest on the project-wide Definition of Done, the standing bar every task must clear before it counts as done. See `references/shared/definition-of-done.md`.
+Acceptance criteria answer the per-task question "did we build the right thing?" They rest on the project-wide Definition of Done, the standing bar every task must clear before it counts as done. See `definition of done`.

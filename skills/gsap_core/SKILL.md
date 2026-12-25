@@ -121,11 +121,11 @@ Relative values work (`x: "+=20"`, `rotation: "-=30"`); x/y default to px, rotat
   style on completion, for when a class or other CSS takes over. Clearing any
   transform-related property (`x`, `scale`, `rotation`) clears the **whole** transform.
 
-```javascript
+`javascript
 gsap.to(".box", { x: 100, rotation: "360_cw", duration: 1 });
 gsap.to(".fade", { autoAlpha: 0, duration: 0.5, clearProps: "visibility" });
 gsap.to(svgEl, { rotation: 90, svgOrigin: "100 100" });
-```
+`
 
 ## Targets
 
@@ -134,12 +134,12 @@ are handled natively; stagger supplies the offsets.
 
 ## Stagger
 
-```javascript
+`javascript
 gsap.to(".item", {
   y: -20,
   stagger: 0.1   // each item starts 0.1s after the previous
 });
-```
+`
 
 Object syntax unlocks more: how the stagger amount spreads across the targets array via
 `from: "random" | "start" | "center" | "end" | "edges" | (index)`.
@@ -150,18 +150,18 @@ More: https://gsap.com/resources/getting-started/Staggers
 
 String eases unless a custom curve is genuinely needed:
 
-```javascript
+`javascript
 ease: "power1.out"     // the default feel
 ease: "power3.inOut"
 ease: "back.out(1.7)"  // overshoot
 ease: "elastic.out(1, 0.3)"
 ease: "none"           // linear
-```
+`
 
 Built-ins come as base (same as `.out`), `.in`, `.out`, `.inOut`; "power" is curve
 strength, 1 gradual to 4 steepest:
 
-```
+`
 base (out)        .in                .out               .inOut
 "none"
 "power1"          "power1.in"        "power1.out"       "power1.inOut"
@@ -174,29 +174,29 @@ base (out)        .in                .out               .inOut
 "elastic"         "elastic.in"       "elastic.out"     "elastic.inOut"
 "expo"            "expo.in"          "expo.out"        "expo.inOut"
 "sine"            "sine.in"          "sine.out"        "sine.inOut"
-```
+`
 
 ### Custom curves: CustomEase (plugin)
 
 Plain cubic-bezier values, CSS-style:
 
-```javascript
+`javascript
 const myEase = CustomEase.create("my-ease", ".17,.67,.83,.67");
 gsap.to(".item", {x: 100, ease: myEase, duration: 1});
-```
+`
 
 Or a complex curve with any number of control points, as normalised SVG path data:
 
-```javascript
+`javascript
 const myEase = CustomEase.create("hop", "M0,0 C0,0 0.056,0.442 0.175,0.442 0.294,0.442 0.332,0 0.332,0 0.332,0 0.414,1 0.671,1 0.991,1 1,0 1,0");
 gsap.to(".item", {x: 100, ease: myEase, duration: 1});
-```
+`
 
 ## Controlling a tween
 
 Every tween method returns a **Tween**. Keep it when playback control is needed:
 
-```javascript
+`javascript
 const tween = gsap.to(".box", { x: 100, duration: 1, repeat: 1, yoyo: true });
 tween.pause();
 tween.play();
@@ -205,36 +205,36 @@ tween.kill();
 tween.progress(0.5);
 tween.time(0.2);
 tween.totalTime(1.5);
-```
+`
 
 ## Function-based values
 
 A function as a vars value is called **once per target** when the tween first renders;
 its return value becomes the animation value:
 
-```javascript
+`javascript
 gsap.to(".item", {
   x: (i, target, targetsArray) => i * 50, // targets land at 0, 50, 100, …
   stagger: 0.1
 });
-```
+`
 
 ## Relative values
 
 Prefix with `+=`, `-=`, `*=` or `/=`. This animates x to 20px less than its value at
 first render:
 
-```javascript
+`javascript
 gsap.to(".class", {x: "-=20" });
-```
+`
 
 `"+=20"` adds 20, `"*=2"` doubles, `"/=2"` halves.
 
 ## Project-wide defaults
 
-```javascript
+`javascript
 gsap.defaults({ duration: 0.6, ease: "power2.out" });
-```
+`
 
 ## Responsive and reduced motion: gsap.matchMedia()
 
@@ -252,7 +252,7 @@ when it stops matching, every animation and ScrollTrigger created in that run is
 **Conditions syntax** — several named queries in one object, no duplicated code; the
 handler receives a context whose `context.conditions` holds a boolean per condition:
 
-```javascript
+`javascript
 mm.add(
   {
     isDesktop: "(min-width: 800px)",
@@ -268,7 +268,7 @@ mm.add(
     return () => { /* optional cleanup when no condition matches */ };
   }
 );
-```
+`
 
 Honouring **prefers-reduced-motion** matters for people with vestibular disorders:
 `duration: 0`, or skip the animation, when `reduceMotion` is true. Never nest

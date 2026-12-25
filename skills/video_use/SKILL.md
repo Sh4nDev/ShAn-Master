@@ -42,7 +42,7 @@ Everything beyond these twelve is a worked example; deviate whenever the materia
 
 The skill lives in `video-use/`; user footage lives wherever they put it; session outputs go to `<videos_dir>/edit/`:
 
-```
+`
 <videos_dir>/
 ├── <source files, untouched>
 └── edit/
@@ -57,7 +57,7 @@ The skill lives in `video-use/`; user footage lives wherever they put it; sessio
     ├── verify/                  ← debug frames, timeline PNGs
     ├── preview.mp4
     └── final.mp4
-```
+`
 
 ## Setup checks
 
@@ -115,17 +115,17 @@ Animations get a directory at `<edit>/animations/slot_<id>/`, created with Bash,
 
 `pack_transcripts.py` reads all `transcripts/*.json` and emits one markdown file where each take is a list of phrase-level lines prefixed with `[start-end]` ranges. Phrases break on silence of 0.5s or more, or on speaker change. This is what the editor sub-agent reads to pick cuts: word-boundary precision from text alone, at a tenth of the tokens of raw JSON.
 
-```
+`
 ## C0103  (duration: 43.0s, 8 phrases)
   [002.52-005.36] S0 Ninety percent of what a web agent does is completely wasted.
   [006.08-006.74] S0 We fixed this.
-```
+`
 
 ## Editor sub-agent brief (multi-take selection)
 
 When the job is picking the best take of each beat across many clips, spawn a dedicated sub-agent. The brief's structure is load-bearing; the pitch-shape example inside it is not.
 
-```
+`
 You are editing a <type> video. Pick the best take of each beat and
 assemble them chronologically by beat, not by source clip order.
 
@@ -158,7 +158,7 @@ OUTPUT (JSON array, no prose):
     "quote": "...", "reason": "..."}, ...]
 
 Return the final EDL and a one-line total runtime check.
-```
+`
 
 ## Colour grade (when requested)
 
@@ -178,12 +178,12 @@ Three dimensions to reason about: chunking (1/2/3 words or a sentence per line),
 
 **`bold-overlay`** suits short-form tech launches and fast social cuts: roughly 2-word chunks, UPPERCASE, breaking on punctuation and pauses of 0.3s or more, growing to 3 words rather than flashing a cue shorter than 0.35s (`chunk_words` in `render.py`), Helvetica 18 Bold, white on outline, `MarginV=35`. `render.py` ships this as `SUB_FORCE_STYLE`:
 
-```
+`
 FontName=Helvetica,FontSize=18,Bold=1,
 PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H00000000,
 BorderStyle=1,Outline=2,Shadow=0,
 Alignment=2,MarginV=35
-```
+`
 
 **`natural-sentence`** (invent it if needed) suits narrative, documentary, and education: 4–7 word chunks, sentence case, breaks on natural pauses, `MarginV=60–80`, larger type, slightly wider max-width. No shipped force_style; design one. A third style is fine if neither fits. The hard rules stand regardless: subtitles last, output-timeline offsets.
 
@@ -212,12 +212,12 @@ For sync-to-narration, time the payoff: take the payoff word's timestamp and sta
 
 Easing is universal — never `linear`, it looks robotic:
 
-```python
+`python
 def ease_out_cubic(t):    return 1 - (1 - t) ** 3
 def ease_in_out_cubic(t):
     if t < 0.5: return 4 * t ** 3
     return 1 - (-2 * t + 2) ** 3 / 2
-```
+`
 
 `ease_out_cubic` for single reveals with a slow landing; `ease_in_out_cubic` for continuous draws. For typing text, anchor centring on the full string's width, not the partial string's, or the text slides left as it reveals.
 
@@ -245,7 +245,7 @@ Match the source unless something specific was requested. Common targets: `1920�
 
 ## EDL format
 
-```json
+`json
 {
   "version": 1,
   "sources": {"C0103": "/abs/path/C0103.MP4", "C0108": "/abs/path/C0108.MP4"},
@@ -262,7 +262,7 @@ Match the source unless something specific was requested. Common targets: `1920�
   "subtitles": "edit/master.srt",
   "total_duration_s": 87.4
 }
-```
+`
 
 `grade` is a preset name or a raw ffmpeg filter. `overlays` are rendered animation clips. `subtitles` is optional and applied last.
 
@@ -270,14 +270,14 @@ Match the source unless something specific was requested. Common targets: `1920�
 
 Append one section per session at `<edit>/project.md`:
 
-```markdown
+`markdown
 ## Session N — YYYY-MM-DD
 
 **Strategy:** one paragraph describing the approach
 **Decisions:** take choices, cuts, grades, animations + why
 **Reasoning log:** one-line rationale for non-obvious decisions
 **Outstanding:** deferred items
-```
+`
 
 On startup, if `project.md` exists, summarise the last session in one sentence before asking whether to continue.
 

@@ -72,7 +72,7 @@ Everyday phrasing often doesn't name a skill — translate first, then route:
 
 Apply whichever rules match the project and task:
 
-- **Native app using EAS for delivery?** Route to `eas-app-stores`; its `references/native-ios.md` covers SwiftUI/UIKit on iOS. Keep the existing native project. EAS auth/linking below applies; Expo scaffolding, SDK, and package-install rules don't.
+- **Native app using EAS for delivery?** Route to `eas-app-stores`; its `native ios` covers SwiftUI/UIKit on iOS. Keep the existing native project. EAS auth/linking below applies; Expo scaffolding, SDK, and package-install rules don't.
 - **Starting a new Expo app?** Scaffold the standard way before routing to a feature skill: `npx create-expo-app@latest`, folders laid out per `expo-project-structure`. Then classify the goal and route.
 - **Detect the SDK version** before version-specific advice: read the `expo` version in `package.json` (and `app.json` / `app.config.{js,ts}`). APIs and defaults differ by SDK.
 - **Read docs for that SDK, not `latest`.** Use the version-pinned URL — `https://docs.expo.dev/versions/v56.0.0/sdk/ui/` on SDK 56 rather than `https://docs.expo.dev/versions/latest/sdk/ui/` — since `latest` tracks the newest SDK and may document APIs the project doesn't have yet.
@@ -90,8 +90,8 @@ Only when the user explicitly named a specific `expo-*` / `eas-*` skill — load
 
 Errors, misleading or outdated information in this skill should be reported so Expo can improve:
 
-```bash
+`bash
 npx --yes @expo/agent-cli@latest feedback --category skills --subject "expo-overview" "<actionable feedback>"
-```
+`
 
 Submit only with something specific and actionable, including as much relevant context as possible. If an agent repeatedly fails at an Expo task or the user has to step in, send a brief report of the task, expected result, and what went wrong with `--category evals` and the relevant Expo package or command as `--subject`.

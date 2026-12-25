@@ -31,13 +31,13 @@ Do not use it before there is evidence of a problem. Premature optimisation cost
 
 ## The workflow
 
-```
+`
 1. MEASURE  → a baseline from real data
 2. IDENTIFY → the actual bottleneck, not the assumed one
 3. FIX      → that specific bottleneck
 4. VERIFY   → measure again; keep or revert
 5. GUARD    → monitoring or tests so it cannot regress quietly
-```
+`
 
 ### Step 1 — Measure
 
@@ -48,7 +48,7 @@ Two approaches complement each other; use both.
 
 Frontend:
 
-```javascript
+`javascript
 // Synthetic: Lighthouse in Chrome DevTools (or CI)
 // Chrome DevTools → Performance tab → Record
 // Chrome DevTools MCP → Performance trace
@@ -59,11 +59,11 @@ import { onLCP, onINP, onCLS } from 'web-vitals';
 onLCP(console.log);
 onINP(console.log);
 onCLS(console.log);
-```
+`
 
 Backend:
 
-```javascript
+`javascript
 // Response-time logging
 // Application Performance Monitoring (APM)
 // Database query logging with timings
@@ -72,11 +72,11 @@ Backend:
 console.time('db-query');
 const result = await db.query(...);
 console.timeEnd('db-query');
-```
+`
 
 #### Let the symptom choose the first measurement
 
-```
+`
 What is slow?
 ├── First page load
 │   ├── Large bundle? --> measure bundle size, check code splitting
@@ -96,7 +96,7 @@ What is slow?
     ├── One endpoint slow? --> database queries, indexes
     ├── Every endpoint slow? --> connection pool, memory, CPU
     └── Intermittent slowness? --> lock contention, GC pauses, external dependencies
-```
+`
 
 ### Step 2 — Identify the bottleneck
 
@@ -120,21 +120,21 @@ Backend patterns:
 
 ### Step 3 — Fix that one bottleneck
 
-Fix what Step 2 identified and nothing else. The anti-patterns below are the usual suspects; each gives the rule, the signature that identifies it, and a link to a worked fix in [references/optimization-patterns.md](references/optimization-patterns.md). Open the relevant one when you reach that code, not before.
+Fix what Step 2 identified and nothing else. The anti-patterns below are the usual suspects; each gives the rule, the signature that identifies it, and a link to a worked fix in optimization patterns. Open the relevant one when you reach that code, not before.
 
 **Backend**
 
-- **N+1 queries.** One query per row is the most common backend bottleneck of all. Fetch the relation inside the same query (join/include) instead of inside the loop. [Pattern](references/optimization-patterns.md#n1-queries-backend).
-- **Unbounded data fetching.** Every list endpoint paginates, with a limit and a stable ordering. [Pattern](references/optimization-patterns.md#unbounded-data-fetching).
-- **Queries that ignore their index.** "Add an index" is a guess; `EXPLAIN ANALYZE` is the measurement. A `Seq Scan` where an index was expected, a `rows=` estimate wrong by an order of magnitude, and a `Sort` node sitting above the scan each demand a different fix — a bad `rows=` estimate means stale statistics, so run `ANALYZE` rather than adding an index. Shape the index to the query: equality columns first, then the range or sort column. A plain index will not rescue a query on a low-selectivity dominant value (a partial index serves the rare value), a leading wildcard (that needs trigram or full-text), or a function applied to the column (index the expression, as in `WHERE lower(email) = ?`) — and every index taxes every write. Re-run the plan afterwards; an index that changed nothing gets reverted. [Pattern](references/optimization-patterns.md#queries-that-ignore-their-index).
-- **Connection pool exhaustion.** The signature: *every* endpoint slows at once, time goes on waiting for a connection rather than executing, and the database shows mostly idle sessions. Keep one pool per process, sized so `instances × max` stays beneath the database's connection ceiling. Bigger is not faster — it moves the queue into the database, where it is harder to see. With unbounded instance counts (serverless, autoscaling), multiplex through a proxy (pgbouncer, RDS Proxy) instead of raising `max`. [Pattern](references/optimization-patterns.md#connection-pool-exhaustion).
-- **Missing caching.** Cache what is expensive to produce and read far more often than it changes; caching an already-fast query buys a network hop and a staleness bug in exchange for nothing. Choose the layer deliberately — in-process, shared, CDN. Every input that changes the response belongs in the key (tenant, locale, permissions, feature flags): a key omitting the viewer is how one user's data reaches another. Pick one invalidation strategy — TTL, event- or tag-based, versioned keys — and state the acceptable staleness window explicitly. Protect hot keys from the stampede by serving stale while one request recomputes, or coalescing concurrent misses behind a single in-flight promise. Never cache what must be fresh: balances, permissions, inventory at checkout. [Pattern](references/optimization-patterns.md#missing-caching-backend); request coalescing, write strategies, and negative caching are covered in `references/shared/performance-checklist.md`.
+- **N+1 queries.** One query per row is the most common backend bottleneck of all. Fetch the relation inside the same query (join/include) instead of inside the loop. Pattern.
+- **Unbounded data fetching.** Every list endpoint paginates, with a limit and a stable ordering. Pattern.
+- **Queries that ignore their index.** "Add an index" is a guess; `EXPLAIN ANALYZE` is the measurement. A `Seq Scan` where an index was expected, a `rows=` estimate wrong by an order of magnitude, and a `Sort` node sitting above the scan each demand a different fix — a bad `rows=` estimate means stale statistics, so run `ANALYZE` rather than adding an index. Shape the index to the query: equality columns first, then the range or sort column. A plain index will not rescue a query on a low-selectivity dominant value (a partial index serves the rare value), a leading wildcard (that needs trigram or full-text), or a function applied to the column (index the expression, as in `WHERE lower(email) = ?`) — and every index taxes every write. Re-run the plan afterwards; an index that changed nothing gets reverted. Pattern.
+- **Connection pool exhaustion.** The signature: *every* endpoint slows at once, time goes on waiting for a connection rather than executing, and the database shows mostly idle sessions. Keep one pool per process, sized so `instances × max` stays beneath the database's connection ceiling. Bigger is not faster — it moves the queue into the database, where it is harder to see. With unbounded instance counts (serverless, autoscaling), multiplex through a proxy (pgbouncer, RDS Proxy) instead of raising `max`. Pattern.
+- **Missing caching.** Cache what is expensive to produce and read far more often than it changes; caching an already-fast query buys a network hop and a staleness bug in exchange for nothing. Choose the layer deliberately — in-process, shared, CDN. Every input that changes the response belongs in the key (tenant, locale, permissions, feature flags): a key omitting the viewer is how one user's data reaches another. Pick one invalidation strategy — TTL, event- or tag-based, versioned keys — and state the acceptable staleness window explicitly. Protect hot keys from the stampede by serving stale while one request recomputes, or coalescing concurrent misses behind a single in-flight promise. Never cache what must be fresh: balances, permissions, inventory at checkout. Pattern; request coalescing, write strategies, and negative caching are covered in `performance checklist`.
 
 **Frontend**
 
-- **Missing image optimisation.** Every image declares `width` and `height` (that is the CLS fix). The LCP image gets `fetchpriority="high"`, modern formats (AVIF, WebP) through `<picture>`, and `srcset`/`sizes` for resolution switching; below-the-fold images get `loading="lazy"` and `decoding="async"`. [Pattern](references/optimization-patterns.md#missing-image-optimization-frontend).
-- **Unnecessary re-renders.** An object or function created during render is a new reference every time, re-rendering every child that receives it. Hoist constants out; reserve `React.memo` and `useMemo` for work the profile shows is expensive, because overuse is its own cost. [Pattern](references/optimization-patterns.md#unnecessary-re-renders-react).
-- **Large bundle size.** Modern bundlers tree-shake ESM named imports unaided; the real gains come from route-level code splitting and lazy-loading heavy, rarely used features behind `Suspense`. Profile before changing import styles. [Pattern](references/optimization-patterns.md#large-bundle-size).
+- **Missing image optimisation.** Every image declares `width` and `height` (that is the CLS fix). The LCP image gets `fetchpriority="high"`, modern formats (AVIF, WebP) through `<picture>`, and `srcset`/`sizes` for resolution switching; below-the-fold images get `loading="lazy"` and `decoding="async"`. Pattern.
+- **Unnecessary re-renders.** An object or function created during render is a new reference every time, re-rendering every child that receives it. Hoist constants out; reserve `React.memo` and `useMemo` for work the profile shows is expensive, because overuse is its own cost. Pattern.
+- **Large bundle size.** Modern bundlers tree-shake ESM named imports unaided; the real gains come from route-level code splitting and lazy-loading heavy, rarely used features behind `Suspense`. Profile before changing import styles. Pattern.
 
 ### Step 4 — Verify, then keep or revert
 
@@ -184,7 +184,7 @@ When either guard fires, return to Step 1 and establish a fresh baseline before 
 
 **Budgets worth enforcing:**
 
-```
+`
 JavaScript bundle: < 200KB gzipped (initial load)
 CSS: < 50KB gzipped
 Images: < 200KB per image (above the fold)
@@ -192,19 +192,19 @@ Fonts: < 100KB total
 API response time: < 200ms (p95)
 Time to Interactive: < 3.5s on 4G
 Lighthouse Performance score: ≥ 90
-```
+`
 
 **Enforcement in CI:**
 
-```bash
+`bash
 # Bundle size check
 npx bundlesize --config bundlesize.config.json
 
 # Lighthouse CI. The CLI package is @lhci/cli; unscoped `lhci` on npm is not it.
 npx --package=@lhci/cli lhci autorun
-```
+`
 
-Detailed checklists, optimisation commands, and the anti-pattern reference live in `references/shared/performance-checklist.md`.
+Detailed checklists, optimisation commands, and the anti-pattern reference live in `performance checklist`.
 
 ## Excuses, and why they fail
 

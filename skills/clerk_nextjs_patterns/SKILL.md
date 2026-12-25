@@ -31,21 +31,21 @@ Basic setup lives in the `clerk-setup` skill.
 
 | Need | Reference |
 |---|---|
-| Server versus client auth (`auth()` vs hooks) | references/server-vs-client.md |
-| Protecting routes (a check in each page, handler and Server Function) | references/middleware-strategies.md |
-| Protecting Server Actions | references/server-actions.md |
-| API route auth (401 vs 403) | references/api-routes.md |
-| Caching auth data per user | references/caching-auth.md |
+| Server versus client auth (`auth()` vs hooks) | server vs client |
+| Protecting routes (a check in each page, handler and Server Function) | middleware strategies |
+| Protecting Server Actions | server actions |
+| API route auth (401 vs 403) | api routes |
+| Caching auth data per user | caching auth |
 
 ## References
 
 | Reference | Covers |
 |---|---|
-| `references/server-vs-client.md` | `await auth()` versus hooks |
-| `references/middleware-strategies.md` | `auth.protect()` in each resource, bare `clerkMiddleware()` in `proxy.ts` (Next.js <=15: `middleware.ts`) |
-| `references/server-actions.md` | Protecting mutations |
-| `references/api-routes.md` | 401 versus 403 |
-| `references/caching-auth.md` | User-scoped caching |
+| `server vs client` | `await auth()` versus hooks |
+| `middleware strategies` | `auth.protect()` in each resource, bare `clerkMiddleware()` in `proxy.ts` (Next.js <=15: `middleware.ts`) |
+| `server actions` | Protecting mutations |
+| `api routes` | 401 versus 403 |
+| `caching auth` | User-scoped caching |
 
 ## The mental model
 
@@ -70,7 +70,7 @@ What `auth()` gives you:
 
 ## The smallest useful pattern
 
-```typescript
+`typescript
 // Server Component
 import { auth } from '@clerk/nextjs/server'
 
@@ -79,7 +79,7 @@ export default async function Page() {
   if (!isAuthenticated) return <p>Not signed in</p>
   return <p>Hello {userId}</p>
 }
-```
+`
 
 > **Core 2 ONLY (skip if current SDK):** no `isAuthenticated`; write
 > `if (!userId)` instead.
@@ -92,17 +92,17 @@ one component.
 
 **Authentication:**
 
-```tsx
+`tsx
 import { Show } from '@clerk/nextjs'
 
 <Show when="signed-in" fallback={<p>Please sign in</p>}>
   <Dashboard />
 </Show>
-```
+`
 
 **Authorization (B2B):**
 
-```tsx
+`tsx
 // By feature (preferred — features can move between plans with no redeploy)
 <Show when={{ feature: 'analytics' }} fallback={<UpgradePrompt />}>
   <AnalyticsDashboard />
@@ -122,15 +122,15 @@ import { Show } from '@clerk/nextjs'
 <Show when={{ role: 'org:admin' }}>
   <AdminPanel />
 </Show>
-```
+`
 
 **A callback for compound logic:**
 
-```tsx
+`tsx
 <Show when={(has) => has({ role: 'org:admin' }) || has({ role: 'org:billing_manager' })}>
   <BillingActions />
 </Show>
-```
+`
 
 > **Core 2 ONLY (skip if current SDK):** `<Show>` does not exist. Use
 > `<SignedIn>` and `<SignedOut>` for authentication, and `<Protect>`
@@ -159,7 +159,7 @@ to third-party services such as Hasura or Supabase.
 
 **On the server (Server Component or Route Handler):**
 
-```typescript
+`typescript
 import { auth } from '@clerk/nextjs/server'
 
 export default async function Page() {
@@ -173,11 +173,11 @@ export default async function Page() {
   const data = await res.json()
   return <pre>{JSON.stringify(data)}</pre>
 }
-```
+`
 
 **On the client (Client Component):**
 
-```typescript
+`typescript
 'use client'
 import { useAuth } from '@clerk/nextjs'
 
@@ -196,7 +196,7 @@ export function DataFetcher() {
 
   return <button onClick={fetchData}>Fetch</button>
 }
-```
+`
 
 Signed out, `getToken()` returns `null` — always check before using it.
 
@@ -204,7 +204,7 @@ Signed out, `getToken()` returns `null` — always check before using it.
 
 Session metadata in client components:
 
-```typescript
+`typescript
 'use client'
 import { useSession } from '@clerk/nextjs'
 
@@ -218,7 +218,7 @@ export function SessionInfo() {
     </p>
   )
 }
-```
+`
 
 ### Verifying JWTs by hand (no Clerk middleware)
 
@@ -227,7 +227,7 @@ For standalone API servers receiving Clerk session tokens via the
 
 **With `verifyToken` from `@clerk/backend`** (recommended):
 
-```typescript
+`typescript
 import { verifyToken } from '@clerk/backend'
 
 const token = req.headers.authorization?.replace('Bearer ', '')
@@ -241,11 +241,11 @@ try {
 } catch {
   return res.status(401).json({ error: 'Invalid token' })
 }
-```
+`
 
 **With `jsonwebtoken`**, when `@clerk/backend` is not an option:
 
-```typescript
+`typescript
 import jwt from 'jsonwebtoken'
 
 const publicKey = process.env.CLERK_PEM_PUBLIC_KEY!.replace(/\\n/g, '\n')
@@ -259,7 +259,7 @@ try {
 } catch {
   return res.status(401).json({ error: 'Invalid or expired token' })
 }
-```
+`
 
 Where tokens arrive from:
 

@@ -13,10 +13,10 @@ The user wants to be taught something, and expects to keep learning it across se
 
 Work inside the current directory. Paths such as `./lessons/` are relative to wherever `/teach` was invoked; only the `*-FORMAT.md` links resolve against this skill's own folder. Learning state lives in these files:
 
-- `MISSION.md` — why the user cares about this topic. Every teaching decision should trace back to it. Follow [MISSION-FORMAT.md](./MISSION-FORMAT.md).
+- `MISSION.md` — why the user cares about this topic. Every teaching decision should trace back to it. Follow MISSION FORMAT.
 - `./reference/*.html` — condensed reference material distilled from lessons: cheat sheets, algorithms, syntax summaries, yoga poses, glossaries. These are the raw units of knowledge, so make them polished, printable, and scannable.
-- `RESOURCES.md` — sources worth exploring, both for grounding the teaching and for the user to gain knowledge and wisdom from. Follow [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
-- `./learning-records/*.md` — a log of what has actually been learned, in the spirit of architectural decision records: non-obvious insights that might later need revising or that should steer future sessions. Use them to judge the zone of proximal development. Name them `0001-<dash-case-name>.md` with an incrementing number, following [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
+- `RESOURCES.md` — sources worth exploring, both for grounding the teaching and for the user to gain knowledge and wisdom from. Follow RESOURCES FORMAT.
+- `./learning-records/*.md` — a log of what has actually been learned, in the spirit of architectural decision records: non-obvious insights that might later need revising or that should steer future sessions. Use them to judge the zone of proximal development. Name them `0001-<dash-case-name>.md` with an incrementing number, following LEARNING RECORD FORMAT.
 - `./lessons/*.html` — the lessons themselves. One lesson is a single self-contained HTML page covering one narrow topic tied to the mission; it is the main unit of teaching here.
 - `./assets/*` — shared components reused between lessons (see Assets below).
 - `NOTES.md` — your scratchpad for the user's preferences and your own working notes.

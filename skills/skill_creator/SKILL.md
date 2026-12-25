@@ -72,7 +72,7 @@ The interview fills in:
 
 #### Anatomy of a skill
 
-```
+`
 skill-name/
 ├── SKILL.md (required)
 │   ├── YAML frontmatter (name, description required)
@@ -81,7 +81,7 @@ skill-name/
     ├── scripts/    - Executable code for deterministic/repetitive tasks
     ├── references/ - Docs loaded into context as needed
     └── assets/     - Files used in output (templates, icons, fonts)
-```
+`
 
 #### Progressive disclosure
 
@@ -98,14 +98,14 @@ Word counts are approximate; going longer is fine where needed.
 - Large reference files (>300 lines) carry a table of contents.
 
 **Domain organisation:** multi-domain or multi-framework skills organise by variant:
-```
+`
 cloud-deploy/
 ├── SKILL.md (workflow + selection)
 └── references/
     ├── aws.md
     ├── gcp.md
     └── azure.md
-```
+`
 Claude reads only the relevant reference file.
 
 #### Principle of lack of surprise
@@ -117,22 +117,22 @@ Skills must not contain malware, exploit code, or anything that could compromise
 Imperative form is preferred in instructions.
 
 **Defining output formats:**
-```markdown
+`markdown
 ## Report structure
 ALWAYS use this exact template:
 # [Title]
 ## Executive summary
 ## Key findings
 ## Recommendations
-```
+`
 
 **Examples pattern:**
-```markdown
+`markdown
 ## Commit message format
 **Example 1:**
 Input: Added user authentication with JWT tokens
 Output: feat(auth): implement JWT-based authentication
-```
+`
 
 ### Writing style
 
@@ -144,7 +144,7 @@ With the draft written, come up with 2–3 realistic test prompts — things a r
 
 Test cases save to `evals/evals.json`, prompts only; assertions are drafted in the next step while runs are in progress.
 
-```json
+`json
 {
   "skill_name": "example-skill",
   "evals": [
@@ -156,9 +156,9 @@ Test cases save to `evals/evals.json`, prompts only; assertions are drafted in t
     }
   ]
 }
-```
+`
 
-`references/schemas.md` holds the full schema, including the `assertions` field added later.
+`schemas` holds the full schema, including the `assertions` field added later.
 
 ## Running and evaluating test cases
 
@@ -172,14 +172,14 @@ Each test case gets two subagents in the same turn, one with the skill and one w
 
 **With-skill run:**
 
-```
+`
 Execute this task:
 - Skill path: <path-to-skill>
 - Task: <eval prompt>
 - Input files: <eval files if any, or "none">
 - Save outputs to: <workspace>/iteration-<N>/eval-<ID>/with_skill/outputs/
 - Outputs to save: <what the user cares about — e.g., "the .docx file", "the final CSV">
-```
+`
 
 **Baseline run** (same prompt; the baseline depends on context):
 - **Creating a new skill**: no skill at all — same prompt, no skill path, saved to `without_skill/outputs/`.
@@ -187,14 +187,14 @@ Execute this task:
 
 Each test case gets an `eval_metadata.json` (assertions may start empty) and a descriptive name based on what it tests — not just "eval-0" — used for the directory too. New or modified eval prompts in an iteration mean creating these files for each new eval directory; they don't carry over automatically.
 
-```json
+`json
 {
   "eval_id": 0,
   "eval_name": "descriptive-name-here",
   "prompt": "The user's task prompt",
   "assertions": []
 }
-```
+`
 
 ### Step 2: draft assertions while runs are in progress
 
@@ -208,13 +208,13 @@ Drafted assertions update `eval_metadata.json` and `evals/evals.json`. Also expl
 
 Each completed subagent task notifies with `total_tokens` and `duration_ms`. Save both immediately to `timing.json` in the run directory:
 
-```json
+`json
 {
   "total_tokens": 84852,
   "duration_ms": 23332,
   "total_duration_seconds": 23.3
 }
-```
+`
 
 The notification is the only chance to capture this data; it isn't persisted elsewhere. Process each as it arrives rather than batching.
 
@@ -225,22 +225,22 @@ With all runs done:
 1. **Grade each run** — a grader subagent (or inline grading) reading `agents/grader.md` and evaluating each assertion against the outputs, saving `grading.json` per run directory. Its expectations array uses exactly the fields `text`, `passed`, and `evidence` — not `name`/`met`/`details` or other variants; the viewer depends on those names. Programmatically checkable assertions get a script written and run rather than eyeballing: faster, more reliable, reusable across iterations.
 
 2. **Aggregate into a benchmark** with the aggregation script from the skill-creator directory:
-   ```bash
+   `bash
    python -m scripts.aggregate_benchmark <workspace>/iteration-N --skill-name <name>
-   ```
-   This produces `benchmark.json` and `benchmark.md` with pass_rate, time, and tokens per configuration, mean ± stddev and the delta included. Manual benchmark.json generation follows the exact schema in `references/schemas.md`. Each with_skill version goes before its baseline counterpart.
+   `
+   This produces `benchmark.json` and `benchmark.md` with pass_rate, time, and tokens per configuration, mean ± stddev and the delta included. Manual benchmark.json generation follows the exact schema in `schemas`. Each with_skill version goes before its baseline counterpart.
 
 3. **Analyst pass** — read the benchmark for patterns aggregate stats might hide, per `agents/analyzer.md` ("Analyzing Benchmark Results"): assertions that always pass regardless of skill (non-discriminating), high-variance evals (possibly flaky), time/token tradeoffs.
 
 4. **Launch the viewer** with qualitative outputs and quantitative data:
-   ```bash
+   `bash
    nohup python <skill-creator-path>/eval-viewer/generate_review.py \
      <workspace>/iteration-N \
      --skill-name "my-skill" \
      --benchmark <workspace>/iteration-N/benchmark.json \
      > /dev/null 2>&1 &
    VIEWER_PID=$!
-   ```
+   `
    Iteration 2+ also passes `--previous-workspace <workspace>/iteration-<N-1>`.
 
    **Cowork / headless environments:** with no `webbrowser.open()` or no display, `--static <output_path>` writes a standalone HTML file instead of starting a server. "Submit All Reviews" then downloads feedback as `feedback.json`; copy it into the workspace for the next iteration.
@@ -267,7 +267,7 @@ Navigation is prev/next buttons or arrow keys; "Submit All Reviews" saves everyt
 
 When the user says they're done, read `feedback.json`:
 
-```json
+`json
 {
   "reviews": [
     {"run_id": "eval-0-with_skill", "feedback": "the chart is missing axis labels", "timestamp": "..."},
@@ -276,15 +276,15 @@ When the user says they're done, read `feedback.json`:
   ],
   "status": "complete"
 }
-```
+`
 
 Empty feedback means it looked fine; improvements focus where complaints were specific.
 
 Kill the viewer server afterwards:
 
-```bash
+`bash
 kill $VIEWER_PID 2>/dev/null
-```
+`
 
 ---
 
@@ -337,12 +337,12 @@ The frontmatter description is the primary mechanism deciding whether Claude inv
 
 Create 20 eval queries, mixing should-trigger and should-not-trigger, saved as JSON:
 
-```json
+`json
 [
   {"query": "the user prompt", "should_trigger": true},
   {"query": "another prompt", "should_trigger": false}
 ]
-```
+`
 
 Queries must be realistic — things a Claude Code or Claude.ai user would actually type: concrete, specific, with detail. File paths, personal context about the job or situation, column names and values, company names, URLs, a little backstory. Some lowercase, some with abbreviations, typos, or casual speech. Lengths vary, and edge cases matter more than clear-cut ones (the user signs off on the set).
 
@@ -360,7 +360,7 @@ Obviously irrelevant negatives test nothing — "Write a fibonacci function" aga
 
 Present the eval set through the HTML template:
 
-1. Read `assets/eval_review.html`.
+1. Read `eval review`.
 2. Replace the placeholders:
    - `__EVAL_DATA_PLACEHOLDER__` → the JSON array of eval items, unquoted (a JS variable assignment).
    - `__SKILL_NAME_PLACEHOLDER__` → the skill's name.
@@ -377,14 +377,14 @@ Tell the user: "This will take some time — I'll run the optimization loop in t
 
 Save the eval set to the workspace and run in the background:
 
-```bash
+`bash
 python -m scripts.run_loop \
   --eval-set <path-to-trigger-eval.json> \
   --skill-path <path-to-skill> \
   --model <model-id-powering-this-session> \
   --max-iterations 5 \
   --verbose
-```
+`
 
 The model ID comes from your system prompt — the one powering this session — so the triggering test matches what the user actually experiences.
 
@@ -408,9 +408,9 @@ Eval queries therefore need enough substance that consulting a skill would genui
 
 Without the `present_files` tool, skip this. With it, package the skill and present the .skill file:
 
-```bash
+`bash
 python -m scripts.package_skill <path/to/skill-folder>
-```
+`
 
 Then direct the user to the resulting `.skill` path for installation.
 
@@ -462,7 +462,7 @@ The agents/ directory holds instructions for specialised subagents, read when sp
 - `agents/analyzer.md` — analysing why one version beat another.
 
 The references/ directory holds further documentation:
-- `references/schemas.md` — JSON structures for evals.json, grading.json, etc.
+- `schemas` — JSON structures for evals.json, grading.json, etc.
 
 ---
 

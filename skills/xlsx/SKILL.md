@@ -31,9 +31,9 @@ license: Proprietary. LICENSE.txt has complete terms
 
 openpyxl writes formulas as strings with no cached values, so until recalculation every formula cell reads back as `None` to anything reading cached values — `pandas`, `load_workbook(data_only=True)`, most previewers.
 
-```bash
-python scripts/recalc.py output.xlsx [timeout_seconds]   # default 30
-```
+`bash
+python recalc output.xlsx [timeout_seconds]   # default 30
+`
 
 LibreOffice computes every formula, the file is rewritten in place, and JSON comes back: `status` (`success` | `errors_found`), `total_formulas`, `total_errors`, and an `error_summary` naming up to 100 cells per error type (`locations_truncated` reports how many were withheld — trust `total_errors`, not list length). Fix what it names; run it again. JSON carrying an `error` key instead of `status` means nothing was recalculated, and only that case exits non-zero — `errors_found` exits 0, so a clean exit is never a clean workbook.
 
@@ -71,4 +71,4 @@ Unless the user says otherwise, or the existing file already does something else
 
 ## Dependencies
 
-`openpyxl`, `pandas`, `markitdown` (pip, preinstalled — install only on import failure or a missing command) and LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`).
+`openpyxl`, `pandas`, `markitdown` (pip, preinstalled — install only on import failure or a missing command) and LibreOffice (`soffice`, auto-configured for sandboxed environments via `soffice`).

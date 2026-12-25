@@ -7,7 +7,7 @@ metadata:
 
 > Credit: ♡︎ 𝗦𝗵𝗔𝗻 ♡︎ — rewritten in original wording for shan-master, plain markdown, no scripts run.
 
-**Plugin installs:** if this skill sits inside a HyperFrames plugin, read [plugin execution rules](../hyperframes/references/plugin-installation.md) before setup or freshness commands.
+**Plugin installs:** if this skill sits inside a HyperFrames plugin, read plugin execution rules before setup or freshness commands.
 
 # HyperFrames CLI
 
@@ -60,12 +60,12 @@ Every write is recorded and can be undone. Open a turn with `npx hyperframes his
 | Local machine | `render --quality looks --output out.mp4` (`draft`, `delivery`) |
 | Reproducible container | `render --docker --strict --output out.mp4` |
 | Batch from variables | `render --batch rows.json --output "renders/{name}.mp4"` |
-| Hosted, no local Chrome or FFmpeg | `cloud render` (`references/cloud.md`) |
-| Your own AWS or GCP | `lambda render`, `cloudrun render` (`references/lambda.md`, `references/cloudrun.md`) |
+| Hosted, no local Chrome or FFmpeg | `cloud render` (`cloud`) |
+| Your own AWS or GCP | `lambda render`, `cloudrun render` (`lambda`, `cloudrun`) |
 
 A 30-second film renders in a minute or two, so run it in the foreground. Only detach a render that outlasts your tool timeout (`HYPERFRAMES_RENDER_DETACHED=1`, its own process group, output to a log) and wait with `until grep -qE 'Render (complete|failed)' render.log; do sleep 5; done`. Never wait with `pgrep -f` — it matches its own loop and hangs until the tool times out.
 
-After a verified render, send one `feedback --rating`, plus a report for anything the person asked for that HyperFrames cannot do — unless telemetry is off. See `references/feedback.md`.
+After a verified render, send one `feedback --rating`, plus a report for anything the person asked for that HyperFrames cannot do — unless telemetry is off. See `feedback`.
 
 ## When a command fails
 
@@ -84,14 +84,14 @@ Read the matching row before running its command.
 
 | Commands | Read |
 | --- | --- |
-| `init`, `capture`, `skills` | `references/init-and-scaffold.md` |
-| `lint`, `check`, motion sidecars, `snapshot` | `references/lint-validate-inspect.md` |
-| `compare`, `grade-compare`, `render --batch` | `references/compare-and-batch.md` |
-| `beats` | `references/beats.md` |
-| `preview`, `play`, `render`, `publish`, Studio context | `references/preview-render.md` |
-| `doctor`, `browser` | `references/doctor-browser.md` |
-| `auth`, `cloud`, template variables | `references/cloud.md` |
-| `lambda`, `cloudrun` | `references/lambda.md`, `references/cloudrun.md` |
-| `info`, `upgrade`, `compositions`, `timeline`, `docs`, `usage`, telemetry | `references/upgrade-info-misc.md` |
-| `--strict` flags, run ids, `clean`, shader lint, JSON paths | `references/conventions.md` |
+| `init`, `capture`, `skills` | `init and scaffold` |
+| `lint`, `check`, motion sidecars, `snapshot` | `lint validate inspect` |
+| `compare`, `grade-compare`, `render --batch` | `compare and batch` |
+| `beats` | `beats` |
+| `preview`, `play`, `render`, `publish`, Studio context | `preview render` |
+| `doctor`, `browser` | `doctor browser` |
+| `auth`, `cloud`, template variables | `cloud` |
+| `lambda`, `cloudrun` | `lambda`, `cloudrun` |
+| `info`, `upgrade`, `compositions`, `timeline`, `docs`, `usage`, telemetry | `upgrade info misc` |
+| `--strict` flags, run ids, `clean`, shader lint, JSON paths | `conventions` |
 | `keyframes` | `../hyperframes/references/motion.md` (Seeing motion) |

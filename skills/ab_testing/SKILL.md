@@ -33,13 +33,13 @@ Establish three things:
 
 Use this shape:
 
-```text
+`text
 Because [evidence or observation],
 we believe [the change]
 will produce [expected effect]
 for [audience].
 We will judge it by [metric and threshold].
-```
+`
 
 Weak: "A different button colour might get more clicks."
 
@@ -65,7 +65,7 @@ Approximate visitors required per variant:
 | 5% | 27k | 7k | 1.2k |
 | 10% | 12k | 3k | 550 |
 
-Calculators: [Evan Miller](https://www.evanmiller.org/ab-testing/sample-size.html) and [Optimizely](https://www.optimizely.com/sample-size-calculator/). Deeper tables and duration maths live in [references/sample-size-guide.md](references/sample-size-guide.md).
+Calculators: [Evan Miller](https://www.evanmiller.org/ab-testing/sample-size.html) and [Optimizely](https://www.optimizely.com/sample-size-calculator/). Deeper tables and duration maths live in sample size guide.
 
 ## Picking metrics
 
@@ -124,13 +124,13 @@ Work through these questions:
 
 ## Recording every test
 
-Log the hypothesis, variants with screenshots, results (sample, metrics, significance), the decision, and the lesson. Templates are in [references/test-templates.md](references/test-templates.md).
+Log the hypothesis, variants with screenshots, results (sample, metrics, significance), the decision, and the lesson. Templates are in test templates.
 
 ## Running experimentation as a programme
 
 Single tests help; a steady programme compounds. The loop:
 
-```text
+`text
 1. Generate hypotheses from data, research, competitors, customer feedback
 2. Rank them with ICE scoring
 3. Design and run the test
@@ -138,7 +138,7 @@ Single tests help; a steady programme compounds. The loop:
 5. Add winners to a playbook
 6. Turn learnings into new hypotheses
 → repeat
-```
+`
 
 Where hypotheses come from:
 
@@ -157,7 +157,7 @@ Healthy programme benchmarks: 4–8 experiments launched monthly for most teams;
 
 When a test wins, capture the reusable pattern, not just the change:
 
-```text
+`text
 ## [Experiment name]
 Date: [date]
 Hypothesis: [statement]
@@ -169,7 +169,7 @@ Why it worked/failed: [analysis]
 Pattern: [reusable insight, e.g. "social proof near pricing CTAs lifts plan selection"]
 Apply to: [other pages/flows]
 Status: [implemented / parked / needs follow-up]
-```
+`
 
 Cadence: weekly 30-minute check on running tests for faults and guardrails (stop only for serious guardrail harm, never to call a winner early); every two weeks, close finished tests, update the playbook, launch the next from the backlog; monthly, review velocity, win rate, and cumulative lift, refill and re-rank the backlog; quarterly, audit which playbook patterns were applied widely, which winners were never scaled, and which funnel areas are under-tested.
 

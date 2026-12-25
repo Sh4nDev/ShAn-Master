@@ -17,7 +17,7 @@ This skill covers navigation and routing in Expo Router apps. Screen styling, co
 
 Consult as needed:
 
-```
+`
 references/
   route-structure.md     Route conventions, dynamic routes, groups, folder organization
   tabs.md                NativeTabs, migration from JS tabs, iOS 26 features
@@ -25,7 +25,7 @@ references/
   form-sheet.md          Form sheets: configuration, footers, background interaction
   search.md              Search bar with headers, useSearch hook, filtering patterns
   zoom-transitions.md    Apple Zoom: fluid zoom transitions with Link.AppleZoom (iOS 18+)
-```
+`
 
 ## Code style
 
@@ -57,7 +57,7 @@ Detailed conventions live in `./references/route-structure.md`. The essentials:
 
 Navigate between routes with `<Link href="/path" />` from 'expo-router':
 
-```tsx
+`tsx
 import { Link } from 'expo-router';
 
 // Basic link
@@ -67,7 +67,7 @@ import { Link } from 'expo-router';
 <Link href="/path" asChild>
   <Pressable>...</Pressable>
 </Link>
-```
+`
 
 Include a `<Link.Preview>` whenever possible, following iOS conventions, and add context menus and previews frequently — they make navigation feel native.
 
@@ -80,15 +80,15 @@ Include a `<Link.Preview>` whenever possible, following iOS conventions, and add
 
 Set it with `Stack.Title`:
 
-```tsx
+`tsx
 <Stack.Title>Home</Stack.Title>
-```
+`
 
 ## Context menus
 
 Attach long-press context menus to Link components:
 
-```tsx
+`tsx
 import { Link } from "expo-router";
 
 <Link href="/settings" asChild>
@@ -120,13 +120,13 @@ import { Link } from "expo-router";
     </Link.Menu>
   </Link.Menu>
 </Link>;
-```
+`
 
 ## Link previews
 
 Use previews frequently to enrich navigation; they combine fine with context menus:
 
-```tsx
+`tsx
 <Link href="/settings">
   <Link.Trigger>
     <Pressable>
@@ -135,21 +135,21 @@ Use previews frequently to enrich navigation; they combine fine with context men
   </Link.Trigger>
   <Link.Preview />
 </Link>
-```
+`
 
 ## Modal
 
 Present a screen as a modal rather than building a custom modal component:
 
-```tsx
+`tsx
 <Stack.Screen name="modal" options={{ presentation: "modal" }} />
-```
+`
 
 ## Sheet
 
 Present a screen as a dynamic form sheet:
 
-```tsx
+`tsx
 <Stack.Screen
   name="sheet"
   options={{
@@ -159,7 +159,7 @@ Present a screen as a dynamic form sheet:
     contentStyle: { backgroundColor: "transparent" },
   }}
 />
-```
+`
 
 `contentStyle: { backgroundColor: "transparent" }` gives the background a liquid-glass look on iOS 26+.
 
@@ -167,16 +167,16 @@ Present a screen as a dynamic form sheet:
 
 Tabs at the root, a stack inside each tab:
 
-```
+`
 app/
   _layout.tsx — <NativeTabs />
   (index,search)/
     _layout.tsx — <Stack />
     index.tsx — Main list
     search.tsx — Search view
-```
+`
 
-```tsx
+`tsx
 // app/_layout.tsx
 import { NativeTabs } from "expo-router/unstable-native-tabs";
 import { ThemeProvider, DarkTheme, DefaultTheme } from "expo-router/react-navigation";
@@ -196,11 +196,11 @@ export default function Layout() {
     </ThemeProvider>
   );
 }
-```
+`
 
 A shared group route lets both tabs push common screens:
 
-```tsx
+`tsx
 // app/(index,search)/_layout.tsx
 import { Stack } from "expo-router/stack";
 import { colors } from "@/theme/colors";
@@ -227,7 +227,7 @@ export default function Layout({ segment }) {
     </Stack>
   );
 }
-```
+`
 
 Note the option name: `headerLargeTitleEnabled` is SDK 56+; older SDKs used `headerLargeTitle`, now deprecated upstream.
 
@@ -235,8 +235,8 @@ Note the option name: `headerLargeTitleEnabled` is SDK 56+; older SDKs used `hea
 
 Errors, misleading or outdated information in this skill should be reported so Expo can improve:
 
-```bash
+`bash
 npx --yes @expo/agent-cli@latest feedback --category skills --subject "expo-router" "<actionable feedback>"
-```
+`
 
 Submit only with something specific and actionable, with as much relevant context as possible. If an agent repeatedly fails at an Expo task or the user has to step in, send a brief report of the task, expected result, and what went wrong with `--category evals` and the relevant Expo package or command as `--subject`.

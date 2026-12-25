@@ -51,7 +51,7 @@ Check for product marketing context first — `.agents/product-marketing.md`, or
 
 ### Feature lock
 
-```
+`
 [Lock Icon]
 This feature is available on Pro
 
@@ -63,11 +63,11 @@ This feature is available on Pro
 
 [Upgrade to Pro - $X/mo]
 [Maybe Later]
-```
+`
 
 ### Usage limit
 
-```
+`
 You've reached your free limit
 
 [Progress bar at 100%]
@@ -75,11 +75,11 @@ You've reached your free limit
 Free: 3 projects | Pro: Unlimited
 
 [Upgrade to Pro]  [Delete a project]
-```
+`
 
 ### Trial expiration
 
-```
+`
 Your trial ends in 3 days
 
 What you'll lose:
@@ -91,7 +91,7 @@ What you've accomplished:
 
 [Continue with Pro]
 [Remind me later]  [Downgrade]
-```
+`
 
 ## Timing and frequency
 
@@ -105,7 +105,7 @@ From paywall to payment, minimise steps, stay in context where possible, and pre
 
 ## Testing
 
-Worth A/B testing: trigger timing, headline and copy, price presentation, trial length, which features get emphasised, and the design or layout itself. Track paywall impression rate, click-through to upgrade, completion rate, revenue per user, and churn after upgrading. A fuller experiment catalogue lives in [references/experiments.md](references/experiments.md).
+Worth A/B testing: trigger timing, headline and copy, price presentation, trial length, which features get emphasised, and the design or layout itself. Track paywall impression rate, click-through to upgrade, completion rate, revenue per user, and churn after upgrading. A fuller experiment catalogue lives in experiments.
 
 ## Anti-patterns
 

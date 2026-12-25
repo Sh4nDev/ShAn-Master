@@ -28,12 +28,12 @@ Work from the app directory, using its own package manager. Check `next analyze 
 
 The pipeline, in Bash:
 
-```bash
+`bash
 set -o pipefail
 # Capture only when a new baseline is needed
 pnpm exec next analyze --output --snapshot 'audit-before-unique-1'
 pnpm exec next analyze export --snapshot 'audit-before-unique-1' | gzip > /tmp/analyze-app-before.jsonl.gz
-```
+`
 
 `--output` builds and saves the binary/UI artifacts without serving anything. `next analyze export` replays a saved snapshot without building; stdout carries one typed JSON record per line and errors go to stderr. Leave `--route` off for whole-app analysis and add it for a user-specified route — bearing in mind the route filter retains the whole-app module graph, so the scoping happens in the next step.
 
@@ -45,9 +45,9 @@ With a custom `distDir`, replay needs `--dist-dir <configured-directory>` (relat
 
 Resolve the schema from the app's **installed Next.js**, through its Node launcher:
 
-```bash
+`bash
 pnpm exec node -p "require.resolve('next/analyze/graph-v1.schema.json')"
-```
+`
 
 Its descriptions define record meanings, joins, attribution, and coverage — read them. Stream the dump with `gzip -dc /tmp/analyze-app-before.jsonl.gz` into a line-oriented analysis script instead of loading it all into context. Use the schema to interpret client and server contributions across every route in scope, and to choose the metric you will judge by.
 
@@ -59,7 +59,7 @@ Inspect the real project source and the exact importers. Rank client-output cont
 
 ### The community → min-cut pass
 
-For a broad audit hunting opportunities across several features, or facing a long contributor list, follow the initial ranking with **community detection → target selection → directed min-cut → source validation**. Read [Graph methods](references/graph-methods.md) before building any graph or running solvers.
+For a broad audit hunting opportunities across several features, or facing a long contributor list, follow the initial ranking with **community detection → target selection → directed min-cut → source validation**. Read Graph methods before building any graph or running solvers.
 
 1. Rank the detected communities by scoped client-output attribution and inspect their inbound importers.
 2. Pick large communities — or optional feature regions inside them — that could plausibly wait for interaction. Record why each chosen region is optional under the route's render conditions.
@@ -79,7 +79,7 @@ Complete this for every candidate before proposing an edit. Mark inapplicable it
 - **Source checks** — inspect import triggers, mount-time preloading, module side effects, and shared routes. Record the conditions under which an async import actually executes. The graph establishes indexed reachability; only an after snapshot verifies emitted outputs and attribution changes.
 - **Method** — record the chosen method, its parameters, and why it fits this candidate.
 
-For lazy interaction features, duplicate packages, server-rendered display work, or other attributed assets, read the matching section of [Fix patterns](references/fix-patterns.md) before proposing an edit.
+For lazy interaction features, duplicate packages, server-rendered display work, or other attributed assets, read the matching section of Fix patterns before proposing an edit.
 
 **Done when:** the paired pass and the disposition of its targets are recorded — or the narrow-scope skip reason or blocker is explicit. Every candidate has a completed checklist, its exact source and importer, a proposed edit, and named behaviour checks. Label heuristics as heuristics, and qualify any conclusion an evidence gap touches. Reporting (step 6) is what completes **audit** mode.
 

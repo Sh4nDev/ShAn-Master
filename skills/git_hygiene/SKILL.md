@@ -15,12 +15,12 @@ Two kinds of files keep ending up in repos: **secrets** and **dev artifacts**. B
 
 To stop tracking a file while keeping your local copy:
 
-```bash
+`bash
 git rm --cached path/to/file        # untrack; working-tree copy stays
 git rm -r --cached some/dir/        # directory version
 echo "path/to/file" >> .gitignore   # ignore it so it doesn't return
 git commit -m "Stop tracking <file>; add to .gitignore"
-```
+`
 
 `--cached` is the flag that matters — plain `git rm` deletes the working copy too.
 
@@ -28,12 +28,12 @@ git commit -m "Stop tracking <file>; add to .gitignore"
 
 Don't trust `.gitignore` to tell you what's clean; read the index directly:
 
-```bash
+`bash
 git ls-files | grep -iE '\.(env|pem|key|p12|profraw|log|bak|db|sqlite3?)$'
 git ls-files | grep -iE '(^|/)(\.DS_Store|~\$|todo\.db|node_modules/|__pycache__/)'
 git ls-files '*.db' '*.sqlite*'                 # scratch databases
 git ls-files | xargs -I{} du -h {} | sort -rh | head   # surprisingly large tracked files
-```
+`
 
 The usual suspects across real repos:
 
@@ -60,14 +60,14 @@ In public repos — especially static sites deployed with `path: '.'`, where Git
 
 Per-developer noise — editor files, OS files, tool scratch DBs like `todo.db` — belongs in a **global** ignore, not repeated in every project's `.gitignore`, so it never lands anywhere:
 
-```bash
+`bash
 git config --global core.excludesFile ~/.gitignore_global
 printf '%s\n' '.DS_Store' '*.swp' 'todo.db' '*.profraw' >> ~/.gitignore_global
-```
+`
 
 Block secrets at commit time with a pre-commit hook, before they reach history:
 
-```yaml
+`yaml
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/gitleaks/gitleaks
@@ -76,11 +76,11 @@ repos:
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
     hooks: [{id: detect-secrets, args: ["--baseline", ".secrets.baseline"]}]
-```
+`
 
 And a starter project `.gitignore`, committed to the repo:
 
-```gitignore
+`gitignore
 # Secrets / local config
 .env
 .env.*
@@ -108,7 +108,7 @@ htmlcov/
 *.backup
 .DS_Store
 ~$*
-```
+`
 
 ## Verification can dirty the tree
 
@@ -116,7 +116,7 @@ Compilers, test runners, and asset pipelines often write into the checkout even 
 
 Bracket verification with status checks, and stage only reviewed paths:
 
-```bash
+`bash
 git status --short
 make test                         # or the project's real build command
 git status --short
@@ -124,28 +124,28 @@ git diff -- path/you/changed
 git add path/you/changed          # never sweep generated files in with git add -A
 git diff --cached --check
 git diff --cached --stat
-```
+`
 
 When a tool necessarily produces noisy output, run it in a disposable copy of the checkout — a real build, with generated files kept away from the patch:
 
-```bash
+`bash
 scratch_dir=$(mktemp -d)
 rsync -a --exclude .git ./ "$scratch_dir/"
 (cd "$scratch_dir" && make build)
-```
+`
 
 Verification modified a tracked generated output that's intentionally out of scope? Restore **that exact path only, after reviewing its diff**:
 
-```bash
+`bash
 git diff -- docs/manual.pdf
 git restore -- docs/manual.pdf
-```
+`
 
 Never clean up with a broad restore/reset — the checkout may contain someone else's work. And don't lean on `git stash` for untracked artifacts: ordinary stashes omit them, and even `--include-untracked` can collide with files regenerated before `stash pop`. Prevent or remove known generated paths explicitly instead.
 
 ## Checklist
 
-```
+`
 Audit:
 - [ ] `git ls-files` reviewed for secrets, build output, scratch DBs, OS files
 - [ ] No live credentials in tracked source or .env
@@ -162,12 +162,12 @@ Prevent:
 - [ ] Global core.excludesFile catches per-developer scratch files
 - [ ] gitleaks / detect-secrets pre-commit hook installed
 - [ ] Verification bracketed by `git status --short`; only reviewed paths staged
-```
+`
 
 For scanning source code for vulnerabilities and hardcoded-secret *patterns* — as opposed to what git tracks — use the `/security-review` skill already available in this session.
 
 ## Note for this repository (ffmpeg-skill)
 
-`.gitignore` already covers `__pycache__/`, and `package.json`'s `"files"` list is the real publish gate — but this session hit exactly the "verification dirties the tree" case: running `python3 scripts/proxy.py` and the test suites locally created `__pycache__/*.pyc` files that surfaced in an `npm publish --dry-run` listing before being deleted. The concrete fix is the `git status --short` bracket-and-check habit above (or, cheaper here, re-running the dry-run after deleting stray `__pycache__/` directories). This repo holds no secrets or `.env`-shaped files — no cloud/API keys by design — so the credential-rotation half doesn't currently apply; the dev-artifact half is the one to watch.
+`.gitignore` already covers `__pycache__/`, and `package.json`'s `"files"` list is the real publish gate — but this session hit exactly the "verification dirties the tree" case: running `python3 proxy` and the test suites locally created `__pycache__/*.pyc` files that surfaced in an `npm publish --dry-run` listing before being deleted. The concrete fix is the `git status --short` bracket-and-check habit above (or, cheaper here, re-running the dry-run after deleting stray `__pycache__/` directories). This repo holds no secrets or `.env`-shaped files — no cloud/API keys by design — so the credential-rotation half doesn't currently apply; the dev-artifact half is the one to watch.
 
 Source: [wdm0006/python-skills](https://github.com/wdm0006/python-skills) (MIT).

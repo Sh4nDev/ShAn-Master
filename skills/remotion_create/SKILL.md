@@ -20,20 +20,20 @@ Skip this section when a project already exists. First confirm Node.js and Git a
 
 Empty, or holding nothing but disposable OS metadata such as `.DS_Store`: create the project right here. Delete only those disposable metadata files first, because `create-video` refuses non-empty folders. Not every hidden file is disposable — `.env` and `.git` are meaningful contents.
 
-```bash
+`bash
 npx create-video@latest --yes --blank --no-tailwind .
 npm i
-```
+`
 
 ### The folder has contents
 
 When the folder holds meaningful files and no project exists yet, scaffold into a new subfolder, replacing `my-video` with a suitable project name:
 
-```bash
+`bash
 npx create-video@latest --yes --blank --no-tailwind my-video
 cd my-video
 npm i
-```
+`
 
 ## Preview before building
 
@@ -41,7 +41,7 @@ The moment the project can run, open Remotion Studio in the browser — before w
 
 ## Designing the video
 
-Keep the scaffold and add React markup on top. Follow the Remotion React Markup Best Practices and the [Video Layout Rules](video-layout.md) for video-first layout and text sizing. Before writing the root that registers `<Composition>` or `<Still>` elements, follow the Compositions and stills guidance.
+Keep the scaffold and add React markup on top. Follow the Remotion React Markup Best Practices and the Video Layout Rules for video-first layout and text sizing. Before writing the root that registers `<Composition>` or `<Still>` elements, follow the Compositions and stills guidance.
 
 Two shapes need their own guidance before you write code:
 
@@ -50,7 +50,7 @@ Two shapes need their own guidance before you write code:
 
 Structuring the markup per Remotion Interactivity Best Practices lets the user edit in the Studio with changes written back to code.
 
-If TailwindCSS is requested, see [tailwind.md](tailwind.md) for using it inside Remotion.
+If TailwindCSS is requested, see tailwind for using it inside Remotion.
 
 ## Follow-up
 

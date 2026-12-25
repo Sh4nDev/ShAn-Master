@@ -45,9 +45,9 @@ If the user names a ticker but gives no prices, look up the current price with a
 
 ### 2. Run the calculation
 
-From the repository root the script lives at `skills/position-sizer/scripts/position_sizer.py`; from an installed skill folder, `python3 scripts/position_sizer.py` with the same arguments.
+From the repository root the script lives at `skills/position-sizer/scripts/position_sizer.py`; from an installed skill folder, `python3 position sizer` with the same arguments.
 
-```bash
+`bash
 # Fixed fractional — the everyday case
 python3 skills/position-sizer/scripts/position_sizer.py \
   --account-size 100000 \
@@ -92,11 +92,11 @@ python3 skills/position-sizer/scripts/position_sizer.py \
   --avg-win 2.5 \
   --avg-loss 1.0 \
   --output-dir reports/
-```
+`
 
 ### 3. Ground the explanation
 
-Read `references/sizing_methodologies.md` before presenting results, so the method choice, risk guidelines, and portfolio-constraint advice rest on the documented methodology rather than improvisation.
+Read `sizing methodologies` before presenting results, so the method choice, risk guidelines, and portfolio-constraint advice rest on the documented methodology rather than improvisation.
 
 ### 4. Show scenarios, not just one number
 
@@ -106,7 +106,7 @@ When comparison is useful, run the variants the available inputs support: fixed 
 
 When the user provides portfolio context, caps and current sector exposure are expressed as percentages of equity. Confirm existing sector exposure before relying on a sector cap — the CLI assumes zero exposure if it is omitted and never looks holdings up from `--sector`.
 
-```bash
+`bash
 python3 skills/position-sizer/scripts/position_sizer.py \
   --account-size 100000 \
   --entry 155 \
@@ -116,7 +116,7 @@ python3 skills/position-sizer/scripts/position_sizer.py \
   --max-sector-pct 30 \
   --current-sector-exposure 22 \
   --output-dir reports/
-```
+`
 
 Always name which constraint binds and why it, rather than the risk budget, sets the final size.
 
@@ -145,14 +145,14 @@ Rounding and precedence details worth knowing:
 
 ### JSON report
 
-The v1.0 schema lives at `references/position-sizer.schema.json` and covers both modes. Inside `calculations`, only the active method carries a value; the others are null. When present, `exact_input_decimals` preserves the Kelly input digits so the run can be replayed exactly.
+The v1.0 schema lives at `position sizer.schema` and covers both modes. Inside `calculations`, only the active method carries a value; the others are null. When present, `exact_input_decimals` preserves the Kelly input digits so the run can be replayed exactly.
 
 - `budget` mode returns `recommended_risk_budget` and `recommended_risk_budget_pct`, with no share or cap fields.
 - `shares` mode returns the final size after caps. Without a stop, both `final_risk_*` fields are null and `risk_note` explains why. A null `binding_constraint` means no cap was reported as binding.
 
 The first fixed-fractional command above produces:
 
-```json
+`json
 {
   "schema_version": "1.0",
   "mode": "shares",
@@ -180,7 +180,7 @@ The first fixed-fractional command above produces:
   "final_risk_pct": 0.99,
   "binding_constraint": null
 }
-```
+`
 
 ### Markdown report
 
@@ -188,8 +188,8 @@ The `.md` companion summarises parameters and the active method, showing either 
 
 ## Resources
 
-- `references/sizing_methodologies.md` — the three methods in depth, with examples, a comparison table, and risk-management principles
-- `scripts/position_sizer.py` — the calculator CLI
+- `sizing methodologies` — the three methods in depth, with examples, a comparison table, and risk-management principles
+- `position sizer` — the calculator CLI
 
 ## Principles that govern every answer
 

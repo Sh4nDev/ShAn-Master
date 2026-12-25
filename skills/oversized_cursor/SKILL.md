@@ -20,7 +20,7 @@ It earns its place because big cursor movement is among the cheapest high-yield 
 - **Brand-motif cursors are the power play.** The macOS arrow is the default, not a mandate. When the subject brand has a recognisable cursor identity — a collaborative design tool's coloured multiplayer arrow with a name tag (Figma-style), a creative suite's precision crosshair, a distinctive product pointer — use that cursor instead; it speaks the brand's language instantly to anyone who knows the product. Every law below still applies unchanged (oversized scale, physical entry and exit, tip-targeting, click-ignition), and a name-tag variant travels as one rigid unit with the tag trailing the arrow. Only reach for a motif that is genuinely referenceable — an unrecognisable cursor is just a weird arrow, so fall back to macOS.
 - Styling: `filter: drop-shadow(0 4px 6px rgba(0,0,0,.3))`, `pointer-events: none`, `z-index` above all scene content, `will-change: transform`.
 
-```css
+`css
 #root .cursor {
   position: absolute;
   left: 48%;
@@ -32,7 +32,7 @@ It earns its place because big cursor movement is among the cheapest high-yield 
   pointer-events: none;
   will-change: transform;
 }
-```
+`
 
 ## Entry: physical, never revealed
 
@@ -41,14 +41,14 @@ The cursor always enters from off-screen — canonically from below, `top:115–
 - Default path is straight up the y-axis to the target, no fragmented diagonals. A diagonal is fine when it is the story (entering toward an off-axis target), but either way it is one continuous vector.
 - Timing: `duration: 0.4–0.92s`, `ease: power3.out`, with `immediateRender: false` on the fromTo.
 
-```js
+`js
 tl.fromTo(
   cursor,
   { left: "48.6%", top: "115%" },
   { left: "48.6%", top: "55%", duration: 0.85, ease: "power3.out", immediateRender: false },
   0.25,
 );
-```
+`
 
 ## Tip-targeting and the click tap
 
@@ -56,14 +56,14 @@ The hot-spot is the arrow's tip, not the centre of its box. Land the tip on the 
 
 A click is an asymmetric compress-and-release; the 1:2 ratio is what reads as a real tap:
 
-```js
+`js
 tl.to(cursor, { scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "21% 14%" }, t);
 tl.to(
   cursor,
   { scale: 1, duration: 0.22, ease: "power2.out", transformOrigin: "21% 14%" },
   t + 0.1,
 );
-```
+`
 
 The target's reaction is its own parallel tween starting at the same `t` (a button might take `scale: 0.94` plus a press colour or shadow). Cursor-only taps — focusing a text input, say — get no target reaction at all. Pair with `cursor-click-ripple` / `press-release-spring` for the target side.
 
@@ -86,13 +86,13 @@ Two sanctioned exits, both physical; an opacity fade in place is never one of th
 1. **Leave the frame:** accelerate off the nearest edge with `power2.in` (`left:'118%'`, `left:'-12%'`, or `top:'116%'`) over 0.5–0.7s.
 2. **Cut-the-curve handoff:** in the final ~0.3s before a hard cut, the cursor starts accelerating (`power2.in`) toward the next scene's first click point, covering roughly the first third of that path. The next composition `gsap.set`s its cursor at the handoff pose and continues with `power2.out` at matched velocity. The cursor itself becomes the carrier element stitching the seam:
 
-```js
+`js
 // scene A, last 0.3s — start the journey:
 tl.to(cursor, { left: "40.7%", top: "63.7%", duration: 0.3, ease: "power2.in" }, CUT - 0.3);
 // scene B, t=0 — finish it at matched velocity:
 gsap.set(cursorB, { left: "40.7%", top: "63.7%" });
 tl.to(cursorB, { left: "22%", top: "45%", duration: 0.6, ease: "power2.out" }, 0);
-```
+`
 
 ## Checklist
 

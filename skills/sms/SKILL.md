@@ -49,7 +49,7 @@ Where most customers sit outside the US — LATAM, Europe, Africa, the Middle Ea
 - Blocks and reports lower the quality rating and can shrink daily messaging limits
 - Meta currently does not deliver marketing templates to US numbers, so US marketing stays on SMS
 
-Window mechanics, templates, opt-in, quality tiers, pricing, click-to-WhatsApp ads and playbooks: [references/whatsapp.md](references/whatsapp.md).
+Window mechanics, templates, opt-in, quality tiers, pricing, click-to-WhatsApp ads and playbooks: whatsapp.
 
 ## Compliance before anything else
 
@@ -63,7 +63,7 @@ This is the foundation, not an afterthought — a single TCPA class-action settl
 
 **Canada, CASL.** Express consent, sender identification and an unsubscribe in every message; implied consent covers existing business relationships within 24 months; penalties reach CAD $10M per violation.
 
-Full detail, edge cases, opt-in copy and STOP/HELP templates: [references/compliance.md](references/compliance.md).
+Full detail, edge cases, opt-in copy and STOP/HELP templates: compliance.
 
 ## Number types in the US
 
@@ -105,7 +105,7 @@ Rule of thumb by list size: under 10K use 10DLC, 10K–100K toll-free, 100K+ a s
 
 **Transactional** messages (order updates, shipping, delivery, auth codes, account alerts) sit in a separate compliance bucket: generally acceptable without marketing consent when tied to a transaction the user initiated, but still subject to A2P 10DLC registration in the US.
 
-Full templates with copy and timing: [references/sequence-templates.md](references/sequence-templates.md).
+Full templates with copy and timing: sequence templates.
 
 ## Copy rules
 
@@ -115,7 +115,7 @@ Length economics: 160 GSM-7 characters is one segment and the target; emojis, ac
 
 Voice: conversational rather than corporate, like texting a friend; no subject line, formatting or marketing-speak; emojis sparingly, one per message at most; ALL CAPS reads as shouting except for codes such as ACME10.
 
-Personalise with a first-name token where available (worth roughly 20% CTR), recent product or category browsing, and location-based offers. Do not fake intimacy — "Hey friend!" backfires. Copy patterns with character counts: [references/sequence-templates.md](references/sequence-templates.md).
+Personalise with a first-name token where available (worth roughly 20% CTR), recent product or category browsing, and location-based offers. Do not fake intimacy — "Hey friend!" backfires. Copy patterns with character counts: sequence templates.
 
 ## Platforms
 
@@ -129,7 +129,7 @@ Personalise with a first-name token where available (worth roughly 20% CTR), rec
 | SimpleTexting | SMB simplicity | No | $ |
 | Customer.io | Behaviour-based automation with SMS | No | $$ |
 
-Quick picks: Klaviyo email plus DTC means Klaviyo SMS; Shopify wanting deeper SMS features means Postscript; custom product messaging or B2B transactional/auth means Twilio, or Customer.io for behaviour-driven flows. Deep dives: [references/platforms.md](references/platforms.md).
+Quick picks: Klaviyo email plus DTC means Klaviyo SMS; Shopify wanting deeper SMS features means Postscript; custom product messaging or B2B transactional/auth means Twilio, or Customer.io for behaviour-driven flows. Deep dives: platforms.
 
 ## Measurement
 

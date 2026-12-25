@@ -13,13 +13,13 @@ metadata:
 
 Describe a sound in words and get the effect back, with control over looping, length and how closely the result follows your prompt.
 
-> **Setup first, before writing code:** if this project has no `ELEVENLABS_API_KEY` set, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody pastes one by hand. Otherwise see the [Installation Guide](references/installation.md). In JavaScript, use `@elevenlabs/*` packages only.
+> **Setup first, before writing code:** if this project has no `ELEVENLABS_API_KEY` set, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody pastes one by hand. Otherwise see the Installation Guide. In JavaScript, use `@elevenlabs/*` packages only.
 
 ## Quick start
 
 ### Python
 
-```python
+`python
 from elevenlabs import ElevenLabs
 
 client = ElevenLabs()
@@ -31,11 +31,11 @@ audio = client.text_to_sound_effects.convert(
 with open("thunder.mp3", "wb") as f:
     for chunk in audio:
         f.write(chunk)
-```
+`
 
 ### JavaScript
 
-```javascript
+`javascript
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { createWriteStream } from "fs";
 
@@ -44,15 +44,15 @@ const audio = await client.textToSoundEffects.convert({
   text: "Thunder rumbling in the distance with light rain",
 });
 audio.pipe(createWriteStream("thunder.mp3"));
-```
+`
 
 ### CLI
 
-```bash
+`bash
 elevenlabs text-to-sound-effects convert \
   --text "Thunder rumbling in the distance with light rain" \
   --output thunder.mp3
-```
+`
 
 ## Parameters
 
@@ -66,7 +66,7 @@ elevenlabs text-to-sound-effects convert \
 
 ## Using the parameters
 
-```python
+`python
 # Ten seconds of looping ambience
 audio = client.text_to_sound_effects.convert(
     text="Gentle forest ambiance with birds chirping",
@@ -81,7 +81,7 @@ audio = client.text_to_sound_effects.convert(
     duration_seconds=1.0,
     prompt_influence=0.8,
 )
-```
+`
 
 ## Output formats
 
@@ -105,12 +105,12 @@ The full set: `mp3_22050_32`, `mp3_24000_48`, `mp3_44100_32`, `mp3_44100_64`, `m
 
 ## Errors
 
-```python
+`python
 try:
     audio = client.text_to_sound_effects.convert(text="Explosion")
 except Exception as e:
     print(f"API error: {e}")
-```
+`
 
 The usual ones:
 
@@ -120,4 +120,4 @@ The usual ones:
 
 ## References
 
-- [Installation Guide](references/installation.md)
+- Installation Guide

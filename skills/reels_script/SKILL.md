@@ -30,7 +30,7 @@ Reels are how Instagram finds people new audiences: most Reel reach comes from n
 4. **Eligibility gates come before ranking:** original content, no TikTok/CapCut watermarks, has audio, under the length cap, clear niche. A watermarked reupload is throttled at the gate.
 5. **The Reel also lives on the grid.** Plan the cover frame — it cannot be edited after publishing.
 
-Full mechanics: `references/reels-mechanics.md`.
+Full mechanics: `reels mechanics`.
 
 ## Before writing
 
@@ -40,19 +40,19 @@ Load `brand-profile.md` and `voice.md`. Voice carries into the spoken script, th
 
 - **One idea** — a Reel does one thing.
 - **Goal** — reach, sends, saves, follows or comments; it shapes the close and CTA.
-- **Length tier** — roughly 15–35s is the reach sweet spot; up to ~90s for tutorials or storytelling that earns it; up to ~3 minutes stays recommendation-eligible. Let the idea pick the length and never pad. See `references/reels-mechanics.md`.
+- **Length tier** — roughly 15–35s is the reach sweet spot; up to ~90s for tutorials or storytelling that earns it; up to ~3 minutes stays recommendation-eligible. Let the idea pick the length and never pad. See `reels mechanics`.
 
 ## 2. Decide the audio — and write sound-off anyway
 
-**Original audio** (your own voice) suits most founder/brand content. A **trending audio** works where it genuinely fits, but Instagram's licensed library is native-only: the script names the audio direction and the human adds the track in-app, because WoopSocial cannot attach trending audio. Either way the Reel must work on mute. For live trend research, use `trend-jacking`. See `references/formats-and-audio.md`.
+**Original audio** (your own voice) suits most founder/brand content. A **trending audio** works where it genuinely fits, but Instagram's licensed library is native-only: the script names the audio direction and the human adds the track in-app, because WoopSocial cannot attach trending audio. Either way the Reel must work on mute. For live trend research, use `trend-jacking`. See `formats and audio`.
 
 ## 3. Write the 3-second hook
 
-Use `hook-writer`. Fire all three channels at once — verbal, bold on-screen text, a striking first frame — with no intro, no logo, no "hey guys". The on-screen text hook must work silently, and the hook must be true: a bait-and-switch creates a mid-video retention cliff the algorithm punishes. See `references/hooks-and-retention.md`.
+Use `hook-writer`. Fire all three channels at once — verbal, bold on-screen text, a striking first frame — with no intro, no logo, no "hey guys". The on-screen text hook must work silently, and the hook must be true: a bait-and-switch creates a mid-video retention cliff the algorithm punishes. See `hooks and retention`.
 
 ## 4. Structure for watch-through and sends
 
-Front-load the value, open a loop early, change the visual every ~2–4 seconds, cut all dead air, and engineer a loop or rewatch trigger so the ending feeds the start. Then ask the sends question: **who would DM this to whom, and why?** Relatable, useful-reference or conversation-starting beats travel; generic tips do not. See `references/hooks-and-retention.md`.
+Front-load the value, open a loop early, change the visual every ~2–4 seconds, cut all dead air, and engineer a loop or rewatch trigger so the ending feeds the start. Then ask the sends question: **who would DM this to whom, and why?** Relatable, useful-reference or conversation-starting beats travel; generic tips do not. See `hooks and retention`.
 
 ## 5. Production doc and cover brief
 
@@ -64,7 +64,7 @@ Instagram search is keyword-based now, so place the target keyword in the first 
 
 ## 7. Test with Trial Reels; film first, or use the Veo pack
 
-For unproven hooks or formats, recommend a Trial Reel — shown to non-followers first, a free test that never touches follower-facing stats. Default to native filming for faces and voices. For faceless niches, b-roll or unfilmable shots, use the bundled Veo prompt pack (`references/veo-prompt-pack.md`; API layer in `tools/integrations/veo.md`) and follow Meta's AI-labelling rules for generated media — disclosure on Instagram is native/manual, not automatic.
+For unproven hooks or formats, recommend a Trial Reel — shown to non-followers first, a free test that never touches follower-facing stats. Default to native filming for faces and voices. For faceless niches, b-roll or unfilmable shots, use the bundled Veo prompt pack (`veo prompt pack`; API layer in `tools/integrations/veo.md`) and follow Meta's AI-labelling rules for generated media — disclosure on Instagram is native/manual, not automatic.
 
 ## 8. Hand off
 
@@ -103,8 +103,8 @@ For unproven hooks or formats, recommend a Trial Reel — shown to non-followers
 
 ## Reference files
 
-- `references/reels-mechanics.md` — the discovery engine, signals, gates, length tiers, Trial Reels, the grid.
-- `references/hooks-and-retention.md` — the 3-second hook, sound-off design, watch-through tactics, the sends lever.
-- `references/formats-and-audio.md` — Reels formats and original vs trending audio, including the native-only limit.
-- `references/veo-prompt-pack.md` — AI-video pack for faceless/b-roll, with disclosure and film-first caveats.
-- `references/examples.md` — worked production docs with cover briefs, sends design and IG keywords.
+- `reels mechanics` — the discovery engine, signals, gates, length tiers, Trial Reels, the grid.
+- `hooks and retention` — the 3-second hook, sound-off design, watch-through tactics, the sends lever.
+- `formats and audio` — Reels formats and original vs trending audio, including the native-only limit.
+- `veo prompt pack` — AI-video pack for faceless/b-roll, with disclosure and film-first caveats.
+- `examples` — worked production docs with cover briefs, sends design and IG keywords.

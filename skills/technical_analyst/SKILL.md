@@ -43,9 +43,9 @@ Confirm how many chart images arrived, note any specific focus the user asked fo
 
 Before analysing anything, read the framework reference:
 
-```
-Read: references/technical_analysis_framework.md
-```
+`
+Read: technical analysis framework
+`
 
 It defines how trends are classified, how support and resistance are identified, how moving averages and volume are interpreted, which chart and candlestick patterns matter, how scenarios and probabilities are built, and the discipline rules that keep the read objective.
 
@@ -80,9 +80,9 @@ A sensible starting frame, adjusted to the evidence: base case 40–60% (the mos
 
 Use the bundled template as the skeleton:
 
-```
-Read and use as template: assets/analysis_template.md
-```
+`
+Read and use as template: analysis template
+`
 
 All ten sections are mandatory: 1. Chart Overview, 2. Trend Analysis, 3. Support and Resistance Levels, 4. Moving Average Analysis, 5. Volume Analysis, 6. Chart Patterns and Price Action, 7. Current Market Assessment, 8. Scenario Analysis, 9. Summary, 10. Disclaimer. Save as `[SYMBOL]_technical_analysis_[YYYY-MM-DD].md`.
 
@@ -114,13 +114,13 @@ This mode is **additive** and separate from the chart workflow above. It switche
 
 ### What it decides
 
-Whether the **weekly** chart shows price-action evidence that a crowded market is reversing: a weekly key reversal, an intraweek failed extreme, or a confirmed-then-rejected failed breakout — subject to a continuation veto when price makes a new closing extreme in the crowd's direction more recently than any signal found. The full, word-for-word methodology shared by chart mode and script mode lives in `references/contrarian-confirmation-checklist.md`.
+Whether the **weekly** chart shows price-action evidence that a crowded market is reversing: a weekly key reversal, an intraweek failed extreme, or a confirmed-then-rejected failed breakout — subject to a continuation veto when price makes a new closing extreme in the crowd's direction more recently than any signal found. The full, word-for-word methodology shared by chart mode and script mode lives in `contrarian confirmation checklist`.
 
 ### Inputs
 
 - **Crowd direction** — `CROWDED_LONG` or `CROWDED_SHORT`, from the user or a prior `cot-contrarian-detector` report.
 - **Chart image (primary)** — a user-supplied weekly chart, read under the strict definitions below.
-- **Script fallback** — `scripts/check_weekly_price_action.py` when no chart is supplied, or when an auditable, deterministic result is wanted instead of, or alongside, the visual read.
+- **Script fallback** — `check weekly price action` when no chart is supplied, or when an auditable, deterministic result is wanted instead of, or alongside, the visual read.
 
 ### The three checks, the veto, and swing levels
 
@@ -130,11 +130,11 @@ Whether the **weekly** chart shows price-action evidence that a crowded market i
 4. **Continuation veto** — a new **closing** extreme in the crowd's direction, strictly more recent than the newest triggered signal, vetoes confirmation no matter what triggered.
 5. **Swing levels** — the nearest fractal swing high/low (5-week pivot, with a documented fallback) supplies `stop_reference`: the nearest swing high when fading a crowded long, the nearest swing low when fading a crowded short.
 
-Every comparison is a strict inequality, and window truncation is applied per evaluated week, not per run. Full definitions, the direction-mirror table, worked examples, and the confidence-HIGH rule are in `references/contrarian-confirmation-checklist.md` — read it before issuing a chart-mode verdict, so chart and script judge identically.
+Every comparison is a strict inequality, and window truncation is applied per evaluated week, not per run. Full definitions, the direction-mirror table, worked examples, and the confidence-HIGH rule are in `contrarian confirmation checklist` — read it before issuing a chart-mode verdict, so chart and script judge identically.
 
 ### Output contract
 
-```yaml
+`yaml
 symbol: BT
 direction: CROWDED_LONG
 mode: data # "chart" for a Claude chart-image read
@@ -171,7 +171,7 @@ run_context:
     detector_age_days,
     schema_version,
   }
-```
+`
 
 **Invariant:** `checks` and `swing_levels` are `null` whenever the verdict is `INSUFFICIENT_DATA`, whatever the reason (`no_price_source`, `insufficient_weekly_bars`, a detector-json refusal, and so on). A downstream consumer can check `verdict` alone before trusting `checks.*`, without branching on `verdict_reason`.
 
@@ -181,21 +181,21 @@ run_context:
 
 Chart images stay the primary input, matching this skill's identity. Run the script instead of, or alongside, a chart read when no chart exists or a deterministic, auditable result is preferred:
 
-```bash
+`bash
 python3 skills/technical-analyst/scripts/check_weekly_price_action.py \
   --symbol BT --direction CROWDED_LONG --as-of 2026-07-15 \
   --output-dir reports/
-```
+`
 
 Direction can also be resolved straight from a detector report:
 
-```bash
+`bash
 python3 skills/technical-analyst/scripts/check_weekly_price_action.py \
   --symbol BT --detector-json reports/cot_crowding_2026-07-12.json \
   --as-of 2026-07-15 --output-dir reports/
-```
+`
 
-The script fetches weekly-resampled OHLC through a documented futures-to-ETF fallback chain (see the module docstring in `scripts/check_weekly_price_action.py`), truncates daily bars to `--as-of` **before** resampling so there is no lookahead, and fails closed to `INSUFFICIENT_DATA` — never a crash — on an unreadable (missing), syntactically invalid, stale, or structurally malformed `--detector-json`, too little price history (`--min-weeks`, default 30), or no usable price source.
+The script fetches weekly-resampled OHLC through a documented futures-to-ETF fallback chain (see the module docstring in `check weekly price action`), truncates daily bars to `--as-of` **before** resampling so there is no lookahead, and fails closed to `INSUFFICIENT_DATA` — never a crash — on an unreadable (missing), syntactically invalid, stale, or structurally malformed `--detector-json`, too little price history (`--min-weeks`, default 30), or no usable price source.
 
 ### When the two modes disagree
 
@@ -207,29 +207,29 @@ If chart mode and script mode both produce results for the same symbol and direc
 - **`INSUFFICIENT_DATA` never advances the pipeline.** Every degraded input fails closed, always exits 0, and always writes a report.
 - **Weekly timeframe only.**
 - **The chart workflow above is untouched** — this mode activates only on an explicit contrarian-confirmation request.
-- **A single-signal MEDIUM verdict is deliberately weak evidence** — see the Confidence section of `references/contrarian-confirmation-checklist.md`.
+- **A single-signal MEDIUM verdict is deliberately weak evidence** — see the Confidence section of `contrarian confirmation checklist`.
 
 ## Resources
 
-### `references/technical_analysis_framework.md`
+### `technical analysis framework`
 The full methodology: trend criteria and classification, support/resistance technique, moving-average interpretation, volume principles, pattern recognition, scenario and probability construction, and objectivity reminders. Read it before analysing, every time, to keep the approach systematic.
 
-### `assets/analysis_template.md`
+### `analysis template`
 The report skeleton with all required sections. Use its structure for every report and fill it with chart-specific findings.
 
-### `references/contrarian-confirmation-checklist.md`
+### `contrarian confirmation checklist`
 The complete Contrarian Confirmation methodology: direction convention, window and truncation rules, the three signal checks plus continuation veto, fractal swing-level rules, verdict synthesis, confidence rules, the output contract, a chart-mode walkthrough, and the disagreement rule. Read before issuing any verdict in that mode.
 
-### `scripts/check_weekly_price_action.py`
+### `check weekly price action`
 The data-driven fallback CLI: weekly-resampled OHLC via the futures-to-ETF fallback chain, `--as-of` cutoff applied before resampling, the three checks plus veto and swing detection, writing `ta_confirmation_<SYMBOL>_<as-of>.json`/`.md` to `reports/`. Run it when no chart is supplied or a deterministic result is wanted.
 
 ### Generated FMP transport for weekly confirmation
 
-The data CLI uses the bundled generated `scripts/fmp_client.py` against the stable full-OHLC endpoint with explicit `from`/`to` dates. Futures-to-ETF source order and the `--as-of` cutoff are unchanged, and no local legacy endpoint is used. The chart-image workflow still needs no API key; the data CLI requires an FMP key, where `--api-key` takes precedence over `FMP_API_KEY`, and a whitespace-only explicit key counts as missing. Manual and help paths do not import the optional transport.
+The data CLI uses the bundled generated `fmp client` against the stable full-OHLC endpoint with explicit `from`/`to` dates. Futures-to-ETF source order and the `--as-of` cutoff are unchanged, and no local legacy endpoint is used. The chart-image workflow still needs no API key; the data CLI requires an FMP key, where `--api-key` takes precedence over `FMP_API_KEY`, and a whitespace-only explicit key counts as missing. Manual and help paths do not import the optional transport.
 
 Transport behaviour follows the common client policy: one retry on HTTP 429 after a 60-second wait, after which a client-wide daily-limit flag blocks further HTTP calls, including ETF fallbacks. Malformed JSON is retried once. Other HTTP or connection failures are redacted and returned immediately so the next configured source can be tried — this replaces the older five-attempt exponential retry loop for 5xx and network errors. `--sleep-seconds` controls ordinary request pacing, and response counts follow the common client's accounting. Empty lists still advance the source chain; malformed 200 response shapes are explicit errors. No price is ever invented or defaulted.
 
-### `scripts/fmp_client.py`
+### `fmp client`
 Generated common FMP transport for the optional data CLI, included in the standalone skill package. Do not hand-edit it — edit the canonical FMP client generator sources in the repository and regenerate.
 
 ---

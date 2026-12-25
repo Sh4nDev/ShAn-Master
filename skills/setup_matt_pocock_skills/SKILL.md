@@ -87,7 +87,7 @@ An existing `## Agent skills` block is updated in place rather than duplicated, 
 
 The block:
 
-```markdown
+`markdown
 ## Agent skills
 
 ### Issue tracker
@@ -101,7 +101,7 @@ The block:
 ### Domain docs
 
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
-```
+`
 
 On GitLab, the `### Issue tracker` summary ends with: "Write merge request (MR) descriptions with the `pr` skill."
 
@@ -111,11 +111,11 @@ Where Section B ran on GitHub or GitLab, create each configured label the tracke
 
 The docs files are then written from the seed templates in this skill folder:
 
-- [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker
-- [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
-- [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
-- [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
-- [domain.md](./domain.md): domain doc consumer rules + layout
+- issue tracker github: GitHub issue tracker
+- issue tracker gitlab: GitLab issue tracker
+- issue tracker local: local-markdown issue tracker
+- triage labels: label mapping (only if `triage` is installed)
+- domain: domain doc consumer rules + layout
 
 For "other" issue trackers, `docs/agents/issue-tracker.md` is written from scratch from the user's description.
 

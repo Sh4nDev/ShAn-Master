@@ -28,18 +28,18 @@ One bug in hand usually means more of the same root cause elsewhere, and the sib
 Read each step's reference when you arrive at that step, not all up front.
 
 **1. Understand the original.** Extract the root cause — why the code is wrong, not merely what it does — and list the directions a variant could hide in: related identifiers, other manifestations of the same mistake, data-type edge cases.
-→ [references/root-cause.md](references/root-cause.md)
+→ root cause
 
 **2. Match it exactly.** Write a pattern that hits only the known instance and confirm it actually hits. A pattern matching nothing means the bug is misunderstood, and every search built on it would be calibrated against the wrong code.
 
 **3–4. Widen one element at a time.** Climb from the exact match toward the full pattern family, running the search and reading every match after each single change. When more than half the matches are noise, stop widening.
-→ [references/searching.md](references/searching.md) — the abstraction ladder, tool selection, false-positive filters.
+→ searching — the abstraction ladder, tool selection, false-positive filters.
 
 **5. Triage.** Decide which candidates are real, and attach a severity to each verdict.
-→ [references/triage.md](references/triage.md)
+→ triage
 
 **Then write it up**, including the patterns that failed and a CI rule that prevents regression.
-→ [references/reporting.md](references/reporting.md)
+→ reporting
 
 ## Running it as a workflow
 

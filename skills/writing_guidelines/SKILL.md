@@ -24,9 +24,9 @@ Audit files for compliance with the Writing Guidelines, working from the current
 
 Fetch fresh rules before each review; do not rely on a cached copy:
 
-```
+`
 https://raw.githubusercontent.com/vercel-labs/writing-guidelines/main/command.md
-```
+`
 
 Retrieve it with WebFetch. The fetched content carries both the rules and the output-format instructions, so follow those for the report shape.
 

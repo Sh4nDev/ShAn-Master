@@ -88,12 +88,12 @@ Every piece must be one, the other, or both — prioritised in that order, becau
 - "Client collaboration for freelancers"
 
 **Hub and spoke** — the hub is a comprehensive overview; spokes are related subtopics.
-```
+`
 /topic (hub)
 ├── /topic/subtopic-1 (spoke)
 ├── /topic/subtopic-2 (spoke)
 └── /topic/subtopic-3 (spoke)
-```
+`
 Build the hub first, then the spokes, interlinking strategically.
 
 **Note:** most content sits happily under `/blog`. Dedicated hub/spoke URL structures suit only major topics with layered depth (Atlassian's `/agile` guide, say). Typical posts need nothing beyond `/blog/post-title`.
@@ -148,7 +148,7 @@ Usually everything can live under `/blog` with good internal linking. Dedicated 
 
 ### Pillar structure
 
-```
+`
 Pillar Topic (Hub)
 ├── Subtopic Cluster 1
 │   ├── Article A
@@ -162,7 +162,7 @@ Pillar Topic (Hub)
     ├── Article G
     ├── Article H
     └── Article I
-```
+`
 
 ### What makes a good pillar
 
@@ -310,8 +310,8 @@ A visual or structured view of how the content interconnects.
 
 ## References
 
-- **[Content Distribution Spine](references/content-distribution.md)** — Create Once Distribute Twice, ORB as a funnel, the ownership paradox, platform half-lives, the Content Distribution Flywheel, per-flagship atomisation checklist
-- **[Headless CMS Guide](references/headless-cms.md)** — CMS selection, content modelling for marketing, editorial workflows, platform comparison (Sanity, Contentful, Strapi)
+- **Content Distribution Spine** — Create Once Distribute Twice, ORB as a funnel, the ownership paradox, platform half-lives, the Content Distribution Flywheel, per-flagship atomisation checklist
+- **Headless CMS Guide** — CMS selection, content modelling for marketing, editorial workflows, platform comparison (Sanity, Contentful, Strapi)
 
 ---
 

@@ -83,7 +83,7 @@ Borrow the one-question-at-a-time discipline from `interview-me`, with
 one change: every question carries a default, so "I don't know" is a
 complete answer still producing a working config.
 
-```
+`
 Q1: Beyond the floor, which of these should be enforced?
     (a) Test coverage on new code
     (b) Security scanning
@@ -94,25 +94,25 @@ GUESS: (a) and (b) — a test runner exists and user input is handled.
 DEFAULT if unsure: (a) and (b).
 State each pick's cost: (c) and (d) need a running URL, (e) needs a
 rules file written.
-```
+`
 
-```
+`
 Q2: A check fails mid-task — block, or warn?
 GUESS: Block. Agents run unattended; an unread warning is just a warning.
 DEFAULT if unsure: block on the floor, warn on the rest for two weeks.
-```
+`
 
-```
+`
 Q3: Target numbers in mind, or measure today and hold that line?
 GUESS: Measure. Most teams have no number, and invented ones get ignored.
 DEFAULT if unsure: measure and hold. See "Ratchets" below.
-```
+`
 
-```
+`
 Q4: Slowest tolerable check before the agent hands work back?
 GUESS: About 90 seconds. Longer and it stops being run.
 DEFAULT if unsure: 90 seconds at task end, unlimited in CI.
-```
+`
 
 Stop at four. A twelve-question intake yields a config nobody
 understands and a user who regrets starting.
@@ -122,7 +122,7 @@ understands and a user who regrets starting.
 One file at the repo root. Any agent on any harness can read it, and
 changes to it surface in review where they belong.
 
-```markdown
+`markdown
 # Constraints
 
 Last reviewed: <YYYY-MM-DD> by @<owner>
@@ -163,7 +163,7 @@ number and no command is an aspiration, not a constraint.
 | ID | Rule | Path | Reason | Owner | Expires |
 |----|------|------|--------|-------|---------|
 | W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @<owner> | <YYYY-MM-DD> |
-```
+`
 
 Then add one line to `AGENTS.md` and `CLAUDE.md`:
 `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
@@ -214,24 +214,24 @@ Five traps:
    format and JSON output if legal cares.
 
 `semgrep scan` and `axe` can exit 0 despite findings; copy
-[scripts/quality-gate.mjs](scripts/quality-gate.mjs) into the project's
+quality gate into the project's
 `scripts/` to enforce these thresholds, keeping the scanner before `&&`
 so a failed scan stops the command.
 
 Wire each check into the project's own scripts, reproducible without an
 agent:
 
-```json
+`json
 {
   "scripts": {
     "check:fast": "tsc --noEmit && eslint . && gitleaks dir . --redact --no-banner",
     "check:task": "npm run check:fast && vitest run --coverage",
-    "check:security": "semgrep scan --config p/default --strict --json > semgrep-results.json && node scripts/quality-gate.mjs semgrep semgrep-results.json",
-    "check:a11y": "axe \"$PREVIEW_URL\" --tags wcag2a,wcag2aa,wcag21aa --stdout > axe-results.json && node scripts/quality-gate.mjs axe axe-results.json",
+    "check:security": "semgrep scan --config p/default --strict --json > semgrep-results.json && node quality gate semgrep semgrep-results.json",
+    "check:a11y": "axe \"$PREVIEW_URL\" --tags wcag2a,wcag2aa,wcag21aa --stdout > axe-results.json && node quality gate axe axe-results.json",
     "check:full": "npm run check:task && npm run check:security && osv-scanner scan source -r ."
   }
 }
-```
+`
 
 The mapping matters more than the tools: `check:fast` after an edit,
 `check:task` when the agent thinks it is done, `check:full` in CI.
@@ -302,7 +302,7 @@ Unlike the numbered dimensions, the floor has no de facto tool, so an
 agent asked to enforce it tends to write a checker from scratch — and
 two agents write two different ones. A reference implementation of
 these five checks ships with this skill in
-[references/floor-guard.md](references/floor-guard.md) (diff-scoped,
+floor guard (diff-scoped,
 exit `0`/`1`/`2`, patterns adaptable per ecosystem). Adapt that rather
 than reinventing it, for the same reason every dimension names a de
 facto tool: one mechanism across runs and stacks.
@@ -368,7 +368,7 @@ Constraints bite at three levels. Start at the first.
 3. **Tool-backed.** A dedicated runner handling diff scoping, budgets,
    ratchets and guard checks, once config outgrows a shell script. The
    floor-guard reference in
-   [references/floor-guard.md](references/floor-guard.md) starts the
+   floor guard starts the
    guard-checks half.
 
 Most projects stop at 2; move to 3 past roughly thirty lines of

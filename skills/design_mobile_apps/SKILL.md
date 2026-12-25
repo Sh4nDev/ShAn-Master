@@ -42,12 +42,12 @@ One run can do both — "design me a fitness app and build it in Expo" is a desi
 then an implementation pass. Decide from the artefact in front of you, not from a single
 reading of the request at the start:
 
-**Designing** — you're about to send Sleek a chat message. Read [designing.md](designing.md)
+**Designing** — you're about to send Sleek a chat message. Read designing
 first: the create → chat → screenshot loop, authoring a style direction, and when to seed
 one from a reference instead.
 
 **Implementing** — before writing code from a Sleek design, read
-[implementing.md](implementing.md) for version selection, native conversion, working
+implementing for version selection, native conversion, working
 features and acceptance checks.
 
 ## Two kinds of screenshot
@@ -74,7 +74,7 @@ hands:
 3. Poll `POST https://sleek.design/api/v1/device/poll` with `{"deviceCode": "..."}` every
    `interval` seconds. `pending` means keep waiting. On `approved`, store `data.key`
    privately as `SLEEK_API_KEY` immediately — it's handed over exactly once. On `expired`
-   or `404 NOT_FOUND`, start a fresh flow. Response contract: [Device: Poll](endpoints.md#device-poll).
+   or `404 NOT_FOUND`, start a fresh flow. Response contract: Device: Poll.
 
 Fallback: **https://sleek.design/agents/setup** handles sign-in, plan upgrade and key
 creation in one place; ask the user to paste the key back. Keys are also managed at
@@ -112,7 +112,7 @@ yearly option included, so the payment step never ambushes them.
 
 Mint keys with only the scopes the task actually uses.
 
-[endpoints.md](endpoints.md) specifies every row in full — request body, response shape,
+endpoints specifies every row in full — request body, response shape,
 field defaults, status codes. The table is enough to choose an endpoint; open the
 reference for contract details it doesn't carry.
 
@@ -120,7 +120,7 @@ reference for contract details it doesn't carry.
 
 ## Error shapes
 
-```json
+`json
 {
   "defined": true,
   "code": "FORBIDDEN",
@@ -128,7 +128,7 @@ reference for contract details it doesn't carry.
   "message": "...",
   "data": { "url": "https://sleek.design/..." }
 }
-```
+`
 
 | HTTP | Code                    | When                                                                     |
 | ---- | ----------------------- | ------------------------------------------------------------------------ |
@@ -153,5 +153,5 @@ Chat run-level errors arrive inside `data.error`:
 | `request_message_persist_failed`  | The run failed before reaching the AI; the message was never stored |
 
 For `out_of_credits`, relay `error.url` and wait for the user to resolve it. After either
-recoverable failure, [Safe retries](designing.md#2-send-a-chat-message) says whether to
+recoverable failure, Safe retries says whether to
 replay or make a new attempt.

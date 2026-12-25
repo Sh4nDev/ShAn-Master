@@ -15,7 +15,7 @@ Take audio or video into another language while the original speakers keep their
 
 > **Important:** use the Dubbing Projects API — `elevenlabs.dubbing.project.*` in the SDKs, `/v1/dubbing/project` over REST. Avoid the legacy v1 dubbing surface (`client.dubbing.create()`, `client.dubbing.get()`, `client.dubbing.audio.get()`, bare `/v1/dubbing` routes); that is the older API, now filed under Legacy in the reference.
 
-> **Setup before writing code:** if this project has no `ELEVENLABS_API_KEY`, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody copies one by hand. Otherwise see the [Installation Guide](references/installation.md). The `elevenlabs` CLI and SDKs read `ELEVENLABS_API_KEY` automatically; the REST base URL is `https://api.elevenlabs.io`, with your key in the `xi-api-key` header.
+> **Setup before writing code:** if this project has no `ELEVENLABS_API_KEY`, run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow its output — it signs the user in and stores a project key, so nobody copies one by hand. Otherwise see the Installation Guide. The `elevenlabs` CLI and SDKs read `ELEVENLABS_API_KEY` automatically; the REST base URL is `https://api.elevenlabs.io`, with your key in the `xi-api-key` header.
 
 ## Concepts
 
@@ -42,7 +42,7 @@ Take audio or video into another language while the original speakers keep their
 
 ## Quick start (Python)
 
-```python
+`python
 import os
 import time
 import requests
@@ -88,11 +88,11 @@ while True:
 audio = requests.get(language.outputs.lossless_audio)
 with open("promo_es.wav", "wb") as f:
     f.write(audio.content)
-```
+`
 
 ## Quick start (JavaScript)
 
-```typescript
+`typescript
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { writeFile } from "fs/promises";
 
@@ -129,13 +129,13 @@ while (true) {
 // 5. Download the dubbed audio from the signed URL
 const response = await fetch(language.outputs!.losslessAudio!);
 await writeFile("promo_es.wav", Buffer.from(await response.arrayBuffer()));
-```
+`
 
 ## Quick start (CLI)
 
 The `elevenlabs` CLI reads `ELEVENLABS_API_KEY` from the environment on its own.
 
-```bash
+`bash
 # 1. Create a project (use --source-url "https://..." instead of --file to dub from a URL)
 elevenlabs dubbing project create --file promo.mp4 --source-language en
 # → {"project_id": "proj_...", "status": "queued", ...}
@@ -148,7 +148,7 @@ elevenlabs dubbing project language create --project-id proj_... --target-langua
 
 # 4. Poll the language until "completed", then download outputs.lossless_audio
 elevenlabs dubbing project language get --project-id proj_... --language-id lang_...
-```
+`
 
 ## Create options
 
@@ -168,7 +168,7 @@ elevenlabs dubbing project language get --project-id proj_... --language-id lang
 
 Once the project is `ready`, read the transcript and correct it before adding languages. Every edit bumps the project's `revision`; each segment has a stable `id` for editing or deleting it. (Enterprise workspaces only.)
 
-```python
+`python
 # Read the source transcript
 transcript = elevenlabs.dubbing.project.transcript.get(project_id)
 
@@ -190,21 +190,21 @@ added = elevenlabs.dubbing.project.transcript.create_segment(
 
 # Delete a segment
 elevenlabs.dubbing.project.transcript.delete_segment(project_id, segment_id=added.segment.id)
-```
+`
 
 From the CLI: `elevenlabs dubbing project transcript get --project-id proj_...`, then update a segment with only the changed fields (`--text`, `--speaker-id`, `--start-s`, `--end-s`):
 
-```bash
+`bash
 elevenlabs dubbing project transcript update_segment \
   --project-id proj_... --segment-id seg_... \
   --text "Welcome to our latest product demo."
-```
+`
 
 ## Refining translations and regenerating
 
 A language's transcript pairs each source segment with its `translation` (`null` means not yet translated; segment ids match the source). Edit one translation, then regenerate. (Enterprise workspaces only.)
 
-```python
+`python
 # Read the language's translations
 target = elevenlabs.dubbing.project.language.transcript.get(project_id, language_id)
 
@@ -218,7 +218,7 @@ elevenlabs.dubbing.project.language.transcript.update_segment(
 
 # Regenerate the dub from the current transcript (charged like a generation)
 elevenlabs.dubbing.project.language.transcript.regenerate(project_id, language_id)
-```
+`
 
 CLI equivalent: `elevenlabs dubbing project language transcript update_segment --project-id proj_... --language-id lang_... --segment-id seg_... --translation "..."`, then `elevenlabs dubbing project language transcript regenerate --project-id proj_... --language-id lang_...` (returns `202 Accepted`).
 
@@ -228,7 +228,7 @@ A translation edit touches only that language. Afterwards a `completed` language
 
 Add one target per language; each generates independently. Track them together with `language.list` rather than polling one by one:
 
-```python
+`python
 for lang in ["es", "fr", "de", "ja"]:
     elevenlabs.dubbing.project.language.create(project_id, target_language=lang)
 
@@ -237,7 +237,7 @@ while True:
     if not any(l.status in ("queued", "processing") for l in result.languages):
         break
     time.sleep(5)
-```
+`
 
 ## States
 
@@ -271,5 +271,5 @@ A language can be added before the project is `ready`; it waits in `queued` and 
 
 ## References
 
-- [Installation Guide](references/installation.md)
-- [API Reference](references/api-reference.md) — every endpoint with full request/response schemas and SDK method names
+- Installation Guide
+- API Reference — every endpoint with full request/response schemas and SDK method names

@@ -14,7 +14,7 @@ metadata:
 3. Run `npx auth@latest migrate` (built-in adapter), or generate and push for Drizzle/Prisma
 4. Confirm the user table now has a `twoFactorSecret` column
 
-```ts
+`ts
 import { betterAuth } from "better-auth";
 import { twoFactor } from "better-auth/plugins";
 
@@ -26,11 +26,11 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`
 
 ### Client setup
 
-```ts
+`ts
 import { createAuthClient } from "better-auth/client";
 import { twoFactorClient } from "better-auth/client/plugins";
 
@@ -43,13 +43,13 @@ export const authClient = createAuthClient({
     }),
   ],
 });
-```
+`
 
 ## Turning 2FA on for a user
 
 Password verification is required. The call returns a TOTP URI (for the QR code) and backup codes.
 
-```ts
+`ts
 const enable2FA = async (password: string) => {
   const { data, error } = await authClient.twoFactor.enable({
     password,
@@ -60,7 +60,7 @@ const enable2FA = async (password: string) => {
     // data.backupCodes — display to user
   }
 };
-```
+`
 
 `twoFactorEnabled` only becomes `true` after the first successful TOTP verification. `skipVerificationOnEnable: true` overrides that, but is not recommended.
 
@@ -68,43 +68,43 @@ const enable2FA = async (password: string) => {
 
 ### Showing the QR code
 
-```tsx
+`tsx
 import QRCode from "react-qr-code";
 
 const TotpSetup = ({ totpURI }: { totpURI: string }) => {
   return <QRCode value={totpURI} />;
 };
-```
+`
 
 ### Verifying a code
 
 Codes from one period either side of the current time are accepted:
 
-```ts
+`ts
 const verifyTotp = async (code: string) => {
   const { data, error } = await authClient.twoFactor.verifyTotp({
     code,
     trustDevice: true,
   });
 };
-```
+`
 
 ### TOTP options
 
-```ts
+`ts
 twoFactor({
   totpOptions: {
     digits: 6, // 6 or 8 digits (default: 6)
     period: 30, // Code validity period in seconds (default: 30)
   },
 });
-```
+`
 
 ## OTP over email/SMS
 
 ### Configuring delivery
 
-```ts
+`ts
 import { betterAuth } from "better-auth";
 import { twoFactor } from "better-auth/plugins";
 import { sendEmail } from "./email";
@@ -127,7 +127,7 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`
 
 ### Sending and verifying
 
@@ -135,17 +135,17 @@ Send with `authClient.twoFactor.sendOtp()`; verify with `authClient.twoFactor.ve
 
 ### How OTP codes are stored
 
-```ts
+`ts
 twoFactor({
   otpOptions: {
     storeOTP: "encrypted", // Options: "plain", "encrypted", "hashed"
   },
 });
-```
+`
 
 Custom encryption is supported too:
 
-```ts
+`ts
 twoFactor({
   otpOptions: {
     storeOTP: {
@@ -154,7 +154,7 @@ twoFactor({
     },
   },
 });
-```
+`
 
 ## Backup codes
 
@@ -162,7 +162,7 @@ These are generated automatically when 2FA is enabled, and each works exactly on
 
 ### Displaying them
 
-```tsx
+`tsx
 const BackupCodes = ({ codes }: { codes: string[] }) => {
   return (
     <div>
@@ -175,35 +175,35 @@ const BackupCodes = ({ codes }: { codes: string[] }) => {
     </div>
   );
 };
-```
+`
 
 ### Regenerating
 
 Regeneration invalidates every previous code:
 
-```ts
+`ts
 const regenerateBackupCodes = async (password: string) => {
   const { data, error } = await authClient.twoFactor.generateBackupCodes({
     password,
   });
   // data.backupCodes contains the new codes
 };
-```
+`
 
 ### Recovering with a backup code
 
-```ts
+`ts
 const verifyBackupCode = async (code: string) => {
   const { data, error } = await authClient.twoFactor.verifyBackupCode({
     code,
     trustDevice: true,
   });
 };
-```
+`
 
 ### Backup code options
 
-```ts
+`ts
 twoFactor({
   backupCodeOptions: {
     amount: 10, // Number of codes to generate (default: 10)
@@ -211,7 +211,7 @@ twoFactor({
     storeBackupCodes: "encrypted", // Options: "plain", "encrypted"
   },
 });
-```
+`
 
 ## 2FA during sign-in
 
@@ -225,7 +225,7 @@ When 2FA is required, the response carries `twoFactorRedirect: true`.
 4. Verify via TOTP, OTP, or backup code
 5. Successful verification creates the session cookie
 
-```ts
+`ts
 const signIn = async (email: string, password: string) => {
   const { data, error } = await authClient.signIn.email(
     { email, password },
@@ -238,7 +238,7 @@ const signIn = async (email: string, password: string) => {
     }
   );
 };
-```
+`
 
 Server-side, with `auth.api.signInEmail`, check `"twoFactorRedirect" in response`.
 
@@ -252,23 +252,23 @@ Pass `trustDevice: true` while verifying. Trust lasts 30 days by default (`trust
 
 The sequence runs: credentials → session removed → temporary 2FA cookie (10 minutes by default) → verify → session created.
 
-```ts
+`ts
 twoFactor({
   twoFactorCookieMaxAge: 600, // 10 minutes in seconds (default)
 });
-```
+`
 
 ### Rate limiting
 
 Built in: 3 requests per 10 seconds across all 2FA endpoints. OTP adds its own attempt limit:
 
-```ts
+`ts
 twoFactor({
   otpOptions: {
     allowedAttempts: 5, // Max attempts per OTP code (default: 5)
   },
 });
-```
+`
 
 ### Encryption at rest
 
@@ -280,17 +280,17 @@ Note that 2FA can only be enabled on credential (email/password) accounts.
 
 Password confirmation is required, and trusted-device records are revoked:
 
-```ts
+`ts
 const disable2FA = async (password: string) => {
   const { data, error } = await authClient.twoFactor.disable({
     password,
   });
 };
-```
+`
 
 ## A complete configuration
 
-```ts
+`ts
 import { betterAuth } from "better-auth";
 import { twoFactor } from "better-auth/plugins";
 import { sendEmail } from "./email";
@@ -330,4 +330,4 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`

@@ -25,13 +25,13 @@ Before coding, write what is being built, why, and how you will know it is finis
 
 Four phases, preceded by a scope check (Phase 0) that activates only when one request bundles several independently testable capabilities. Never advance before the human validates the current phase.
 
-```
+`
 SPECIFY ──→ PLAN + TASKS ──→ IMPLEMENT
    │             │               │
    ▼             ▼               ▼
  Human         Human           Human
  reviews       reviews         reviews
-```
+`
 
 ### Phase 0 — Scope check
 
@@ -45,7 +45,7 @@ Most requests describe one capability and skip this phase entirely. Phase 0 exis
 
 **Propose a capability map before any spec** — small and reviewable, a module table plus build order, not a project plan:
 
-```markdown
+`markdown
 # Capability Map: [Initiative Name]
 
 | Module id | Responsibility | Depends on |
@@ -56,7 +56,7 @@ Most requests describe one capability and skip this phase entirely. Phase 0 exis
 | reporting | Usage dashboards | billing, notifications |
 
 Build order: identity → billing, notifications → reporting
-```
+`
 
 - **Stable module ids:** kebab-case, chosen once, never renamed mid-initiative. Specs, plans, and downstream commands select work by id instead of guessing which spec is active.
 - **One-way dependencies, no cycles:** if two modules each need the other, they are one module.
@@ -72,14 +72,14 @@ Start from the high-level vision; ask clarifying questions until requirements ar
 
 **Surface assumptions immediately**, before writing spec content:
 
-```
+`
 ASSUMPTIONS I'M MAKING:
 1. This is a web application (not native mobile)
 2. Authentication uses session-based cookies (not JWT)
 3. The database is PostgreSQL (based on existing Prisma schema)
 4. We're targeting modern browsers only (no IE11)
 → Correct me now or I'll proceed with these.
-```
+`
 
 Never fill ambiguous requirements silently. The spec exists to surface misunderstandings before code exists, and unspoken assumptions are the most dangerous kind.
 
@@ -87,21 +87,21 @@ Never fill ambiguous requirements silently. The spec exists to surface misunders
 
 1. **Objective** — what and why, who the user is, what success looks like.
 2. **Commands** — full executable commands with flags, not tool names.
-   ```
+   `
    Build: npm run build
    Test: npm test -- --coverage
    Lint: npm run lint -- --fix
    Dev: npm run dev
-   ```
+   `
 3. **Project Structure** — where source, tests, and docs belong.
-   ```
+   `
    src/           → Application source code
    src/components → React components
    src/lib        → Shared utilities
    tests/         → Unit and integration tests
    e2e/           → End-to-end tests
    docs/          → Documentation
-   ```
+   `
 4. **Code Style** — one real snippet beats three paragraphs. Naming conventions, formatting rules, examples of good output.
 5. **Testing Strategy** — framework, test locations, coverage expectations, which levels cover which concerns.
 6. **Boundaries** — three tiers:
@@ -111,7 +111,7 @@ Never fill ambiguous requirements silently. The spec exists to surface misunders
 
 **Spec template:**
 
-```markdown
+`markdown
 # Spec: [Project/Feature Name] — V[N]
 
 ## Objective
@@ -145,13 +145,13 @@ Never fill ambiguous requirements silently. The spec exists to surface misunders
 
 ## Open Questions
 [Anything unresolved that needs human input]
-```
+`
 
 **Existing spec tools:** if the project uses OpenSpec or another system, keep its artifact format and storage conventions instead of duplicating with `SPEC.md`. This skill owns clarification, content, and approval gates; the tool owns representation.
 
 **Reframe vague requirements as success criteria:**
 
-```
+`
 REQUIREMENT: "Make the dashboard faster"
 
 REFRAMED SUCCESS CRITERIA:
@@ -159,7 +159,7 @@ REFRAMED SUCCESS CRITERIA:
 - Initial data load completes in < 500ms
 - No layout shift during load (CLS < 0.1)
 → Are these the right targets?
-```
+`
 
 Concrete targets let you loop toward a goal instead of debating what "faster" meant.
 
@@ -181,12 +181,12 @@ Break the plan into discrete tasks: each completable in one focused session, wit
 
 > `planning-and-task-breakdown` is canonical for task sizing and ordering; this template is a lightweight inline form.
 
-```markdown
+`markdown
 - [ ] Task: [Description]
   - Acceptance: [What must be true when done]
   - Verify: [How to confirm — test command, build, manual check]
   - Files: [Which files will be touched]
-```
+`
 
 ### Phase 4 — Implement
 
@@ -213,7 +213,7 @@ During Specify, ideas that miss this version go under **Out of Scope (Deferred)*
 
 After shipping, a new requirement — swapping storage, replacing a manual step with OCR, promoting a deferred item — gets its own small spec covering only what changes, not a hand-edit of the shipped one:
 
-```markdown
+`markdown
 # Spec Delta: [Change Name]
 
 Status: proposed
@@ -232,7 +232,7 @@ Status: proposed
 
 ## Boundaries
 [Only deltas from the original spec's boundaries; everything else inherits.]
-```
+`
 
 Save it beside the original (`SPEC-postgres-migration.md` next to `SPEC.md`) and run the same gated workflow. `/build auto` accepts a root-level `SPEC-<change>.md` as a follow-up spec and treats it as a planning artifact in its clean-baseline check. One change per delta keeps each cycle small and reviewable.
 

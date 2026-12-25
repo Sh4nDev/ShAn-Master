@@ -20,17 +20,17 @@ scroll-driven work in **gsap-scrolltrigger**; Vue, Svelte and friends in **gsap-
 
 ## Installing
 
-```bash
+`bash
 npm install gsap
 npm install @gsap/react
-```
+`
 
 ## Prefer useGSAP()
 
 With **@gsap/react** available, GSAP setup belongs in **useGSAP()**, not `useEffect()`. The
 hook handles cleanup for you and supplies a scope plus **contextSafe** for callbacks.
 
-```javascript
+`javascript
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP); // register before useGSAP or any GSAP code runs
@@ -41,7 +41,7 @@ useGSAP(() => {
   gsap.to(".box", { x: 100 });
   gsap.from(".item", { opacity: 0, stagger: 0.1 });
 }, { scope: containerRef });
-```
+`
 
 - ✅ Pass a **scope** (ref or element) so selectors like `.box` only search inside that root.
 - ✅ Unmount cleanup — reverting animations and ScrollTriggers — happens automatically.
@@ -62,7 +62,7 @@ By default useGSAP() hands its internal useEffect()/useLayoutEffect() an empty d
 array, so it doesn't re-run on every render. The optional second argument is either a
 dependency array, useEffect-style, or a config object:
 
-```javascript
+`javascript
 useGSAP(() => {
 		// gsap code here, just like in a useEffect()
 	},{
@@ -70,7 +70,7 @@ useGSAP(() => {
   scope: container,     // scope selector text (optional, recommended)
   revertOnUpdate: true  // revert the context and run cleanup on every re-sync (any dependency change)
 });
-```
+`
 
 ## gsap.context() inside useEffect
 
@@ -79,7 +79,7 @@ Without @gsap/react — or when you need an effect's own dependency/trigger beha
 **ctx.revert()** in the cleanup, so animations and ScrollTriggers die and inline styles
 roll back. Skip it and you get leaks and updates landing on detached nodes.
 
-```javascript
+`javascript
 useEffect(() => {
   const ctx = gsap.context(() => {
     gsap.to(".box", { x: 100 });
@@ -87,7 +87,7 @@ useEffect(() => {
   }, containerRef);
   return () => ctx.revert();
 }, []);
-```
+`
 
 - ✅ Second argument is the **scope** (ref or element); selectors stay inside that node.
 - ✅ Cleanup always calls **ctx.revert()**.
@@ -98,7 +98,7 @@ Anything created in functions that run *after* useGSAP finishes — pointer hand
 is outside the context and won't be reverted on unmount or re-render. Wrap those functions
 in **contextSafe**:
 
-```javascript
+`javascript
 const container = useRef();
 const badRef = useRef();
 const goodRef = useRef();
@@ -125,7 +125,7 @@ useGSAP((context, contextSafe) => {
 		goodRef.current.removeEventListener('click', onClickGood);
 	};
 },{ scope: container });
-```
+`
 
 ## Server-side rendering (Next.js etc.)
 

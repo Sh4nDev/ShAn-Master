@@ -40,11 +40,11 @@ The frameworks below optimise a price, but on day one there is no price to optim
 
 **The $10 / $100 / $1,000 rule of thumb.** With nothing else to go on, choose the order of magnitude that matches who you serve: roughly **$10/mo** for prosumer or individual products with high volume and low touch; **$100/mo** for SMB and team tools, the SaaS default; **$1,000/mo** for mid-market, business-critical, or sales-assisted products. Pick the bucket by customer and value delivered, start near the round number, and move within the bucket once signal arrives.
 
-**Avoid the $9 trap.** Pricing ultra-low to reduce friction backfires twice: it creates false traction — signups that look like validation from people who would never pay a real price — and it traps you, because raising a price 5–10× later is far harder than starting higher, while the cheapest customers churn most and complain loudest (see [references/pricing-models.md](references/pricing-models.md) on low-price retention). Round and slightly higher beats clever and cheap.
+**Avoid the $9 trap.** Pricing ultra-low to reduce friction backfires twice: it creates false traction — signups that look like validation from people who would never pay a real price — and it traps you, because raising a price 5–10× later is far harder than starting higher, while the cheapest customers churn most and complain loudest (see pricing models on low-price retention). Round and slightly higher beats clever and cheap.
 
 **"Just charge $50 and see what happens."** When early Intercom agonised over pricing, Jason Fried's advice was essentially that. Stop modelling and get a real signal: if people pay without flinching, raise it; if nobody bites, a week taught you what a quarter of analysis would not.
 
-The eight ways to structure charging — flat, usage, tier, user, feature, credit, outcome, hybrid — and the value/price ratio are covered in [references/pricing-models.md](references/pricing-models.md).
+The eight ways to structure charging — flat, usage, tier, user, feature, credit, outcome, hybrid — and the value/price ratio are covered in pricing models.
 
 ## Value metrics
 
@@ -59,13 +59,13 @@ The value metric is what you charge for, and it should grow as the value custome
 | Per transaction | Payments, marketplaces | Stripe |
 | Flat fee | Simple products | Basecamp |
 
-The test is one question: as a customer uses more of this metric, do they get more value? Yes means the metric works; no means price and value have come apart. The metric then picks the model — flat, usage, tier, user, feature, credit, outcome, or hybrid — as laid out in [references/pricing-models.md](references/pricing-models.md).
+The test is one question: as a customer uses more of this metric, do they get more value? Yes means the metric works; no means price and value have come apart. The metric then picks the model — flat, usage, tier, user, feature, credit, outcome, or hybrid — as laid out in pricing models.
 
 ## Tier structure
 
 The good-better-best frame: a **Good** entry tier with core features, limited usage, and a low price; a **Better** recommended tier with full features, reasonable limits, and the anchor price; and a **Best** premium tier with everything, advanced features, at 2–3× the Better price.
 
-Tiers can differ by feature gating (basic versus advanced), usage limits on the same features, support level (email to priority to dedicated), or access (API, SSO, custom branding). Detailed structures and persona-based packaging live in [references/tier-structure.md](references/tier-structure.md).
+Tiers can differ by feature gating (basic versus advanced), usage limits on the same features, support level (email to priority to dedicated), or access (API, SSO, custom branding). Detailed structures and persona-based packaging live in tier structure.
 
 ## Pricing research
 
@@ -73,7 +73,7 @@ Tiers can differ by feature gating (basic versus advanced), usage limits on the 
 
 **MaxDiff analysis** finds which features customers value most: show sets of features, ask most and least important, and let the results shape tier packaging.
 
-Full research methods: [references/research-methods.md](references/research-methods.md).
+Full research methods: research methods.
 
 ## Raising prices
 
@@ -105,7 +105,7 @@ When the ask is auditing an existing page for clarity, transparency, and AI-read
 
 The fast check is the **paste test**: give the pricing URL to a browsing-capable AI, or paste the rendered page text, and ask "what are the plans and prices?" A clean miss suggests agents fetching the page will struggle too — a heuristic, not proof that every agent fails.
 
-AI-readiness fixes are usually high-impact and low-effort: prices in text, `Offer` schema. Hand implementation to **schema** for Product/Offer JSON-LD and **ai-seo** for extractability, AI-bot access, and `llms.txt`. The full 10-dimension rubric, scoring, and report template are in [references/pricing-page-teardown.md](references/pricing-page-teardown.md). *(The AI-agent-readiness lens is adapted from Kyle Poyar / Growth Unhinged.)*
+AI-readiness fixes are usually high-impact and low-effort: prices in text, `Offer` schema. Hand implementation to **schema** for Product/Offer JSON-LD and **ai-seo** for extractability, AI-bot access, and `llms.txt`. The full 10-dimension rubric, scoring, and report template are in pricing page teardown. *(The AI-agent-readiness lens is adapted from Kyle Poyar / Growth Unhinged.)*
 
 ## Checklist
 

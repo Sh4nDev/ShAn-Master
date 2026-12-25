@@ -4,9 +4,9 @@ Use this for colors, fonts, radii, and light/dark mode in `@openuidev/react-ui`:
 
 ## The API
 
-```tsx
+`tsx
 import { ThemeProvider, createTheme, useTheme, type ThemeMode, type ThemeProps } from "@openuidev/react-ui";
-```
+`
 
 | `ThemeProvider` prop | Meaning |
 | --- | --- |
@@ -39,7 +39,7 @@ A nested provider starts from the built-in defaults plus its own overrides, not 
 
 Create themes with `createTheme()` at module scope, or memoize them. A new object on every render makes the provider rewrite its styles.
 
-```tsx
+`tsx
 import { createTheme } from "@openuidev/react-ui";
 
 export const brandLight = createTheme({
@@ -53,7 +53,7 @@ export const brandLight = createTheme({
   chatUserResponseBg: "var(--app-user-bubble)",
   radiusM: "10px",
 });
-```
+`
 
 - Map roles, not only the brand color: surfaces, primary and secondary text, every accent state, text on accent, borders, chat bubbles.
 - Changing `fontBody` alone does not update compound typography tokens such as `textBodyDefault`; override those too.
@@ -63,14 +63,14 @@ export const brandLight = createTheme({
 
 `ThemeProvider` takes only `"light"` or `"dark"`. To offer Light / Dark / System with a saved choice, use `useThemeModePreference()`:
 
-```tsx
+`tsx
 import { AgentInterface, useThemeModePreference } from "@openuidev/react-ui";
 
 export function Chat() {
   const { preference, setPreference, mode } = useThemeModePreference();
   return <AgentInterface llm={llm} theme={{ mode, lightTheme: brandLight, darkTheme: brandDark }} />;
 }
-```
+`
 
 - `preference` is `"light"`, `"dark"`, or `"system"`. `setPreference` saves it to localStorage and sets `data-openui-theme` on `<html>`. `mode` is the resolved scheme to pass on.
 - `useSystemThemeMode()` returns only the OS scheme.

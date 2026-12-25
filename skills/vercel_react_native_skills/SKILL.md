@@ -88,9 +88,9 @@ Rules grouped by impact, covering performance, animation, UI patterns and platfo
 
 Each rule file explains the reasoning with wrong and right examples plus references:
 
-```
+`
 rules/list-performance-virtualize.md
 rules/animation-gpu-properties.md
-```
+`
 
 Every rule expanded in one place: `AGENTS.md`.

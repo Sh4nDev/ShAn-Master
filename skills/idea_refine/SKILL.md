@@ -29,12 +29,12 @@ Raw ideas become sharp, actionable concepts worth building, by thinking divergen
 
 Primarily an interactive dialogue: invoke it with an idea and the agent guides the process.
 
-```bash
+`bash
 # Optional. Run from the project root so this creates ./docs/ideas.
 # <skill-dir> is the directory that contains this SKILL.md
 # (for example .agents/skills/idea-refine or .cursor/skills/idea-refine).
 bash <skill-dir>/scripts/idea-refine.sh
-```
+`
 
 ## Output
 
@@ -118,7 +118,7 @@ Once the user has reacted to Phase 1 — which ideas resonate, where they push b
 
 Produce a concrete artifact — a markdown one-pager that moves work forward:
 
-```markdown
+`markdown
 # [Idea Name]
 
 ## Problem Statement
@@ -142,7 +142,7 @@ Produce a concrete artifact — a markdown one-pager that moves work forward:
 
 ## Open Questions
 - [Question that needs answering before building]
-```
+`
 
 **The "Not Doing" list is arguably the most valuable part.** Focus means saying no to good ideas; make the trade-offs explicit.
 

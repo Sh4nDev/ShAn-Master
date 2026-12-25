@@ -32,7 +32,7 @@ Rule of thumb: Flux TTS is the recommended family for new English builds — voi
 
 ## First request: Aura over REST
 
-```bash
+`bash
 curl --request POST \
   --url "https://api.deepgram.com/v1/speak?model=aura-2-thalia-en&encoding=linear16&container=wav" \
   --header "Authorization: Token $DEEPGRAM_API_KEY" \
@@ -40,7 +40,7 @@ curl --request POST \
   --data '{"text": "Hello, how can I help you today?"}' \
   --output hello.wav \
   --fail-with-body --silent || echo "Request failed"
-```
+`
 
 What to expect:
 
@@ -63,11 +63,11 @@ Connect to `wss://api.deepgram.com/v2/speak?model=flux-haley-en`. `model` is req
 
 A session is a sequence of turns. Stream tokens in, then end the turn:
 
-```json
+`json
 {"type": "Speak", "text": "Sure, I can "}
 {"type": "Speak", "text": "help you cancel your subscription."}
 {"type": "Flush"}
-```
+`
 
 - Audio starts streaming before you `Flush`. `Flush` ends the turn; the server then sends `Flushed` and `SpeechMetadata` with billing and timing. Treat `SpeechMetadata` as the turn's end — `Flushed` arrives earlier.
 - The server assigns `speech_id` per turn in `SpeechStarted` and `SpeechMetadata`. Never send one.
@@ -122,7 +122,7 @@ Billing is per 1,000 characters of input text, for Flux TTS, Aura-2 and Aura-1 a
 
 ## Use a different skill when
 
-- Every parameter, enum or message schema: `api`, file `references/speak.md`.
+- Every parameter, enum or message schema: `api`, file `speak`.
 - A docs page you cannot name: `docs`.
 - A runnable app: `starters`. Features are `text-to-speech` (Aura REST), `live-text-to-speech` (Aura WebSocket) and `flux-tts` (node, flask, fastapi, django, java only).
 - A snippet under 50 lines: `recipes`. Recipes cover Aura on `/v1/speak` only; no Flux TTS recipes exist yet.

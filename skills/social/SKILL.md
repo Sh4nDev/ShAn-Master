@@ -32,7 +32,7 @@ Read `.agents/product-marketing.md` if present (older setups: `.claude/product-m
 | TikTok | Awareness, younger audiences | 1–4x/day | Short-form video |
 | Facebook | Communities, local businesses | 1–2x/day | Groups, native video |
 
-Deeper platform strategy, including Telegram: [references/platforms.md](references/platforms.md). Hashtag limits and character counts: [references/platform-limits.md](references/platform-limits.md). For X specifically, [references/x-algorithm.md](references/x-algorithm.md) covers the For You feed signals from xAI's open-sourced algorithm and the ten posting rules they imply; use it whenever X posting is involved.
+Deeper platform strategy, including Telegram: platforms. Hashtag limits and character counts: platform limits. For X specifically, x algorithm covers the For You feed signals from xAI's open-sourced algorithm and the ten posting rules they imply; use it whenever X posting is involved.
 
 ## Content pillars
 
@@ -49,7 +49,7 @@ The opening line decides whether the rest gets read. Useful shapes:
 - **Value** — "How to [desirable outcome] (without [common pain]):" / "[Number] [things] that [outcome]:" / "Stop [common mistake]. Do this instead:"
 - **Contrarian** — "Unpopular opinion: [bold statement]" / "[Common advice] cost us [specific result]." / "I stopped [common practice] and [positive result]."
 
-More templates: [references/post-templates.md](references/post-templates.md).
+More templates: post templates.
 
 ### Avoiding AI tells
 
@@ -59,7 +59,7 @@ Never write contrast reveals ("It's not X, it's Y", "Not because X. Because Y.")
 
 Social-specific tells: broetry, meaning one short sentence per line for the entire post — write paragraphs and break lines where a person would pause; engagement bait such as "Agree?", "Thoughts?", "Let that sink in", "Read that again" — end on the point or a real question; manufactured vulnerability with no real story behind it; and emoji used as bullets leading every line. Keep fragments and lists of three to one per post. The full blacklist lives in the **copywriting** skill's AI-tells reference.
 
-For carousels and LinkedIn document posts, [references/carousel-frameworks.md](references/carousel-frameworks.md) gives five slide-by-slide architectures — Value-Stack, Problem-Proof, Hack List, Rant Callout, Demo Walkthrough — with selection guidance, per-slide copy slots, platform notes and a production checklist. Choose the framework before writing slides.
+For carousels and LinkedIn document posts, carousel frameworks gives five slide-by-slide architectures — Value-Stack, Problem-Proof, Hack List, Rant Callout, Demo Walkthrough — with selection guidance, per-slide copy slots, platform notes and a production checklist. Choose the framework before writing slides.
 
 ## Repurposing system
 
@@ -81,7 +81,7 @@ Batch in 2–3 hours weekly: review pillar topics, write five LinkedIn posts, wr
 
 ## Engagement
 
-A 30-minute daily routine: reply to all comments on your posts (5 min), comment on 5–10 posts from target accounts (15 min), share or repost with added insight (5 min), and send 2–3 DMs to new connections (5 min). LinkedIn as an outbound channel — limits, sequences, connection and message copy — is covered in the cold-email skill's LinkedIn outreach reference. For choosing which posts to comment on, including top-10 daily lists, brand and competitor monitoring and intent-signal triage with a scoring rubric and curl recipes for Reddit, Hacker News and Bluesky, see [references/listening.md](references/listening.md).
+A 30-minute daily routine: reply to all comments on your posts (5 min), comment on 5–10 posts from target accounts (15 min), share or repost with added insight (5 min), and send 2–3 DMs to new connections (5 min). LinkedIn as an outbound channel — limits, sequences, connection and message copy — is covered in the cold-email skill's LinkedIn outreach reference. For choosing which posts to comment on, including top-10 daily lists, brand and competitor monitoring and intent-signal triage with a scoring rubric and curl recipes for Reddit, Hacker News and Bluesky, see listening.
 
 Quality comments add new insight rather than "Great post!", share a related experience, ask a thoughtful follow-up, or respectfully disagree with nuance. Build relationships by identifying 20–50 accounts in the space, engaging consistently, sharing their content with credit, and eventually collaborating on podcasts or co-created content.
 
@@ -103,7 +103,7 @@ Drafts and a calendar still need a tool to reach accounts. If the user has a sch
 
 ## Learning from viral content
 
-Rather than guessing, study what works for top creators in the niche: find 10–20 high-engagement accounts, collect 500+ posts, analyse hook, format and CTA patterns, codify a repeatable playbook, layer your own voice over the patterns, and bridge attention to business results. Full framework: [references/reverse-engineering.md](references/reverse-engineering.md).
+Rather than guessing, study what works for top creators in the niche: find 10–20 high-engagement accounts, collect 500+ posts, analyse hook, format and CTA patterns, codify a repeatable playbook, layer your own voice over the patterns, and bridge attention to business results. Full framework: reverse engineering.
 
 ## Short-form video
 
@@ -117,7 +117,7 @@ Captions lift watch time by roughly 25–40% because most viewing is muted: maxi
 
 Ideas by business type: SaaS feature demos showing the outcome first, before/after, "watch me do X in Y seconds"; e-commerce unboxing, comparisons, how it's made, customer reviews; services process reveals, client transformations, myth-busting; personal brand lessons, controversial takes, day-in-the-life.
 
-Avoid slow hooks that build up to the point, missing text overlays, poor audio (it kills retention instantly), overlong videos, absent CTAs, and ignoring comments in the first hour. Hook formulas and scripting templates: [references/short-form-video.md](references/short-form-video.md).
+Avoid slow hooks that build up to the point, missing text overlays, poor audio (it kills retention instantly), overlong videos, absent CTAs, and ignoring comments in the first hour. Hook formulas and scripting templates: short form video.
 
 ## Questions and neighbours
 

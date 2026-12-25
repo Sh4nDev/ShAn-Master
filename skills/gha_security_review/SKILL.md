@@ -65,15 +65,15 @@ For each workflow, identify its triggers and load the matching reference — sel
 
 | Trigger / pattern | Reference |
 |---|---|
-| `pull_request_target` | `references/pwn-request.md` |
-| `issue_comment` with command parsing | `references/comment-triggered-commands.md` |
-| `${{ }}` in `run:` blocks | `references/expression-injection.md` |
-| PATs / deploy keys / elevated credentials | `references/credential-escalation.md` |
-| Checkout of PR code + config file loading | `references/ai-prompt-injection-via-ci.md` |
-| Third-party actions (especially unpinned) | `references/supply-chain.md` |
-| `permissions:` block or secrets usage | `references/permissions-and-secrets.md` |
-| Self-hosted runners, cache/artifact usage | `references/runner-infrastructure.md` |
-| Any confirmed finding | `references/real-world-attacks.md` |
+| `pull_request_target` | `pwn request` |
+| `issue_comment` with command parsing | `comment triggered commands` |
+| `${{ }}` in `run:` blocks | `expression injection` |
+| PATs / deploy keys / elevated credentials | `credential escalation` |
+| Checkout of PR code + config file loading | `ai prompt injection via ci` |
+| Third-party actions (especially unpinned) | `supply chain` |
+| `permissions:` block or secrets usage | `permissions and secrets` |
+| Self-hosted runners, cache/artifact usage | `runner infrastructure` |
+| Any confirmed finding | `real world attacks` |
 
 ## Step 2: Check each vulnerability class
 
@@ -127,7 +127,7 @@ Any broken link → MEDIUM (needs verification) or drop the finding. **No check 
 
 ## Step 4: Report
 
-````markdown
+markdown
 ## GitHub Actions Security Review
 
 ### Findings
@@ -146,6 +146,6 @@ Any broken link → MEDIUM (needs verification) or drop the finding. **No check 
 
 ### Reviewed and Cleared
 [Workflows reviewed and confirmed safe]
-````
+
 
 No findings: "No exploitable vulnerabilities identified. All workflows reviewed and cleared."

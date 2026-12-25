@@ -30,10 +30,10 @@ And set honest expectations up front:
 1. Check the target URL is public and actually reachable.
 2. Run the extraction:
 
-```bash
+`bash
 npx playwright install chromium
 npx extract-design-system <url>
-```
+`
 
 3. Read `.extract-design-system/normalized.json` and summarise what came out:
 
@@ -43,16 +43,16 @@ npx extract-design-system <url>
 
 4. Extraction artifacts only, no starter files:
 
-```bash
+`bash
 npx extract-design-system <url> --extract-only
-```
+`
 
 5. Already have `.extract-design-system/normalized.json` and just want the starter token
    files regenerated:
 
-```bash
+`bash
 npx extract-design-system init
-```
+`
 
 6. Walk the user through what was generated:
 

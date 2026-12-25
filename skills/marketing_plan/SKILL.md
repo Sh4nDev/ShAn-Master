@@ -22,19 +22,19 @@ Not for a single-channel execution document (use `emails`, `ads`, `seo-audit`, `
 
 ## Invocation and resumption
 
-```
+`
 /marketing-plan {client-name-or-domain}
-```
+`
 
-For example `/marketing-plan quietude.app` or `/marketing-plan acme-saas`; bare `/marketing-plan` prompts for the client name. On invocation, read `~/marketing-plans/{client-slug}/progress.md` and resume per the state machine in `references/methodology.md` Step 1.1.2 (fresh → INIT → REVIEW → FINALIZE → finalized). A finalized plan is never silently overwritten: ask whether to revise as v{N+1}, start fresh, or re-open a section.
+For example `/marketing-plan quietude.app` or `/marketing-plan acme-saas`; bare `/marketing-plan` prompts for the client name. On invocation, read `~/marketing-plans/{client-slug}/progress.md` and resume per the state machine in `methodology` Step 1.1.2 (fresh → INIT → REVIEW → FINALIZE → finalized). A finalized plan is never silently overwritten: ask whether to revise as v{N+1}, start fresh, or re-open a section.
 
 **Path safety:** build `{client-slug}` only by slugifying the client name to lowercase `[a-z0-9-]`, stripping everything else; reject `..`, `/` and absolute paths; never read or write outside `~/marketing-plans/`. On a shared machine this keeps one client's data out of another's context.
 
 ## The three phases
 
-Full workflow: `references/methodology.md`.
+Full workflow: `methodology`.
 
-**Phase 1 — INIT (research and intake).** Read everything available about the client and pull from wired tools (Ahrefs, GA4 MCP, Stripe MCP and similar). Structured intake: client overview, ICP, funnel state, funding state, team composition, marketing budget, active channels, what is done, in flight, or stuck, and the tooling stack. Save to `research.md`. Score Section 3 against the embedded 17-section rubric in `references/current-state-rubric.md`, each section 0–5 against available materials.
+**Phase 1 — INIT (research and intake).** Read everything available about the client and pull from wired tools (Ahrefs, GA4 MCP, Stripe MCP and similar). Structured intake: client overview, ICP, funnel state, funding state, team composition, marketing budget, active channels, what is done, in flight, or stuck, and the tooling stack. Save to `research.md`. Score Section 3 against the embedded 17-section rubric in `current state rubric`, each section 0–5 against available materials.
 
 **Phase 2 — REVIEW (13 sections, interactively).** Draft each section in chat; the user approves ("good", "next"), adjusts ("change X to Y"), adds observations, or asks to go deeper. Save each confirmed section to the progress file as you go. Interrupted? Re-running `/marketing-plan client-name` resumes at the next unfinished section.
 
@@ -42,7 +42,7 @@ Full workflow: `references/methodology.md`.
 
 ## The 13 sections
 
-Template: `references/plan-template.md`.
+Template: `plan template`.
 
 1. **Executive summary** — three big bets, 90-day priorities, 12-month outcome; liftable into an investor or board update.
 2. **Strategic frame** — category claim, distilled ICP, business-model logic, brand-voice non-negotiables.
@@ -60,7 +60,7 @@ Template: `references/plan-template.md`.
 
 ## Why AARRR
 
-It replaces "channels and tactics" thinking by forcing every recommendation to carry a funnel stage, which makes the plan executable in priority order. Primer: `references/aarrr-framework.md`. In short: Acquisition takes strangers to aware; Activation takes aware to a first valued experience; Retention keeps repeat users; Referral turns retained users into recruiters; Revenue monetises. Brand and content are cross-cutting — they serve every stage and are not a stage themselves.
+It replaces "channels and tactics" thinking by forcing every recommendation to carry a funnel stage, which makes the plan executable in priority order. Primer: `aarrr framework`. In short: Acquisition takes strangers to aware; Activation takes aware to a first valued experience; Retention keeps repeat users; Referral turns retained users into recruiters; Revenue monetises. Brand and content are cross-cutting — they serve every stage and are not a stage themselves.
 
 One measurement rule: stage rates divide matching closed windows. An activation rate counts only cohorts whose observation window has ended; a trial still inside its window is pending, not failed — exclude it from the denominator and label it pending.
 
@@ -83,19 +83,19 @@ Before planning *how* to market, check *what* is being marketed. Score the core 
 | **Large problem** | Winnable but expensive to stay top-of-mind; long cycles, retargeting-heavy | **Best quadrant — build here; marketing compounds** |
 | **Small problem** | Weakest; hard to justify attention or spend | Habit-forming but price-fragile; needs strong retention |
 
-Apply it as a gate in Section 2: name the quadrant. A weaker quadrant constrains realistic CAC, channel mix and budget math, and belongs in Section 13's open decisions, not papered over. If the gate raises "is this market big enough?", size it via `references/market-sizing.md`: TAM/SAM/SOM by four triangulated methods (bottom-up, search-led, competitor-led, channel-led), a 10-factor attractiveness scorecard, and confidence-labelled ranges instead of false precision.
+Apply it as a gate in Section 2: name the quadrant. A weaker quadrant constrains realistic CAC, channel mix and budget math, and belongs in Section 13's open decisions, not papered over. If the gate raises "is this market big enough?", size it via `market sizing`: TAM/SAM/SOM by four triangulated methods (bottom-up, search-led, competitor-led, channel-led), a 10-factor attractiveness scorecard, and confidence-labelled ranges instead of false precision.
 
 ## Current state, cross-references, operations stack
 
-Section 3 scores against the embedded 17-section rubric (`references/current-state-rubric.md`) — the source of truth, not a derivative of any external skill. Ingest a separately scored audit directly if one exists; otherwise score from materials and mark the header "scored from materials" so the team can push back with better data.
+Section 3 scores against the embedded 17-section rubric (`current state rubric`) — the source of truth, not a derivative of any external skill. Ingest a separately scored audit directly if one exists; otherwise score from materials and mark the header "scored from materials" so the team can push back with better data.
 
-Three integrations matter: **`marketing-ideas`** supplies the 139 tactics cross-referenced in Section 12 (`references/idea-cross-reference.md`); **`product-marketing`** sets the foundational `.agents/product-marketing.md` context that Section 2 builds on — read it first; and **stage skills** (`onboarding`, `signup`, `emails`, `referrals`, `pricing`) execute their stages. The plan is opinionated about which skills serve which stages; mapping in `references/ops-stack-mapping.md`.
+Three integrations matter: **`marketing-ideas`** supplies the 139 tactics cross-referenced in Section 12 (`idea cross reference`); **`product-marketing`** sets the foundational `.agents/product-marketing.md` context that Section 2 builds on — read it first; and **stage skills** (`onboarding`, `signup`, `emails`, `referrals`, `pricing`) execute their stages. The plan is opinionated about which skills serve which stages; mapping in `ops stack mapping`.
 
 The operations stack is what separates an fCMO plan from a generic one: it names not just what to do but which skills and tooling execute it, stage by stage. A small team plus an fCMO plus this skills library plus MCP integrations can output the work of a 15–20-person traditional marketing org — show that stack explicitly.
 
 ## Funding unlocks and budget math
 
-Every plan states what changes when funding closes. It reads well to founders mid-raise and keeps the plan honest about not spending $50K/mo before the round lands. Anchors from `references/funding-stage-unlocks.md`, adjusted by category (consumer apps and ecommerce spend more, deep-tech B2B less):
+Every plan states what changes when funding closes. It reads well to founders mid-raise and keeps the plan honest about not spending $50K/mo before the round lands. Anchors from `funding stage unlocks`, adjusted by category (consumer apps and ecommerce spend more, deep-tech B2B less):
 
 - **Pre-seed / bootstrapped:** $0–$2K/mo; organic only.
 - **Seed close:** $5–$15K/mo paid test budget; first marketing hire.
@@ -103,15 +103,15 @@ Every plan states what changes when funding closes. It reads well to founders mi
 - **Series A:** $50–$150K/mo paid; performance, content, designer; international considered.
 - **Series B+:** $150K+/mo paid; brand campaigns, PR firm, full-stack org.
 
-To set the actual number defensibly (`references/budget-planning.md`): **revenue-based** (5–40% of ARR; start from comfortable spend, forecast revenue; best with historical CAC) or **goal-based** (reverse-engineer from the revenue target: `[(New ARR / (ARPC × 12)) × CAC] / annual retention rate`; best for fundraising or fixed goals). Always add 10–20% experimental budget — CAC is the key dependency, and the experimental layer funds the next channel before the current one plateaus. For VC-backed Series A+, anchor the outlook to the **3-3-2-2-2 rule** (3× in years 1–2, 2× in years 3–7 from $1M ARR).
+To set the actual number defensibly (`budget planning`): **revenue-based** (5–40% of ARR; start from comfortable spend, forecast revenue; best with historical CAC) or **goal-based** (reverse-engineer from the revenue target: `[(New ARR / (ARPC × 12)) × CAC] / annual retention rate`; best for fundraising or fixed goals). Always add 10–20% experimental budget — CAC is the key dependency, and the experimental layer funds the next channel before the current one plateaus. For VC-backed Series A+, anchor the outlook to the **3-3-2-2-2 rule** (3× in years 1–2, 2× in years 3–7 from $1M ARR).
 
 ## The real shape of growth
 
-Decks show hockey sticks; reality is S-curves with plateaus (`references/growth-patterns.md`). Name the phase in Section 3 — $0–10K ARR grueling, $10K–100K the treacherous middle, $100K–1M acceleration — and sequence the next in Section 10. Expect linear growth punctuated by step-functions (enterprise tier, new segment, channel breakthrough), and describe both honestly rather than promising exponential. Layer S-curves across channel, product and market: start the next while the current still grows, because riding one to its ceiling first buys multi-month plateaus. Allocate effort 70/20/10 across current, next and experimental so the next curve is funded early, and review leading indicators weekly — a flattening curve means shift weight, not push harder.
+Decks show hockey sticks; reality is S-curves with plateaus (`growth patterns`). Name the phase in Section 3 — $0–10K ARR grueling, $10K–100K the treacherous middle, $100K–1M acceleration — and sequence the next in Section 10. Expect linear growth punctuated by step-functions (enterprise tier, new segment, channel breakthrough), and describe both honestly rather than promising exponential. Layer S-curves across channel, product and market: start the next while the current still grows, because riding one to its ceiling first buys multi-month plateaus. Allocate effort 70/20/10 across current, next and experimental so the next curve is funded early, and review leading indicators weekly — a flattening curve means shift weight, not push harder.
 
 ## Team and agencies
 
-Strategy stays in-house; execution can and often should be outsourced (`references/team-and-agency-model.md`). First hire is a strategist, not a tactician — a **π-shaped marketer** with two deep skills (Product Marketing + Growth, Product Marketing + Content, or Growth + Content are the high-leverage pairings). Title conservatively: Manager or Lead, almost never VP or CMO, or the org paints itself into a corner. Pre-Series-A, rely on individual contractors for nearly all outsourced work; deepen agency relationships through Growth and Scale stages.
+Strategy stays in-house; execution can and often should be outsourced (`team and agency model`). First hire is a strategist, not a tactician — a **π-shaped marketer** with two deep skills (Product Marketing + Growth, Product Marketing + Content, or Growth + Content are the high-leverage pairings). Title conservatively: Manager or Lead, almost never VP or CMO, or the org paints itself into a corner. Pre-Series-A, rely on individual contractors for nearly all outsourced work; deepen agency relationships through Growth and Scale stages.
 
 ## Customisation is mandatory
 
@@ -121,7 +121,7 @@ Anything unconfirmable in INIT goes to Section 13's open decisions, never glosse
 
 ## Client-type variations
 
-Structure holds; emphasis shifts (`references/client-types.md`). **B2B SaaS:** SEO, content, outbound, LinkedIn; activation is signup plus trial; retention is engagement plus CSM; referral is advocacy; revenue is expansion/NRR. **D2C consumer app:** App Store, paid social, influencer, PR; onboarding, first session, paywall; lifecycle email and push; sharing mechanics; subscription plus upsell. **Hardware-led:** PR, retail, Amazon, Shopify SEO; unboxing and setup; software companion and community; gifting and reviews; blended hardware, accessories and subscription LTV. **Marketplace:** two-sided activation (supply and demand), repeat transaction frequency, take-rate × GMV. **Developer tool:** technical content, DevRel, documentation SEO; first build or integration; integration depth; team adoption.
+Structure holds; emphasis shifts (`client types`). **B2B SaaS:** SEO, content, outbound, LinkedIn; activation is signup plus trial; retention is engagement plus CSM; referral is advocacy; revenue is expansion/NRR. **D2C consumer app:** App Store, paid social, influencer, PR; onboarding, first session, paywall; lifecycle email and push; sharing mechanics; subscription plus upsell. **Hardware-led:** PR, retail, Amazon, Shopify SEO; unboxing and setup; software companion and community; gifting and reviews; blended hardware, accessories and subscription LTV. **Marketplace:** two-sided activation (supply and demand), repeat transaction frequency, take-rate × GMV. **Developer tool:** technical content, DevRel, documentation SEO; first build or integration; integration depth; team adoption.
 
 ## Quality bar
 
@@ -133,7 +133,7 @@ Failure modes: tactics without sequencing; recommendations the team cannot execu
 
 Deliverable: `~/marketing-plans/{client-slug}/final_plan.md`, H2 section headers (`## 1. Executive summary`) for clean Notion paste, tables for structured comparisons, a status legend for the idea bank, and `§N` cross-references. Expect ~8,000–12,000 words; shorter for early-stage clients, longer where history demands acknowledgement. Default comprehensive — founders share this with team and investors, and brevity is false economy — but dense, not bloated: a section with nothing to say says so ("Q4+ — long-game / not in scope for this 12-month plan").
 
-```
+`
 ~/marketing-plans/
 └── {client-slug}/
     ├── materials/         # Client files: decks, audits, brand-voice doc
@@ -143,15 +143,15 @@ Deliverable: `~/marketing-plans/{client-slug}/final_plan.md`, H2 section headers
     │   ├── 01.md          # Approved sections as canonical artifacts, zero-padded
     │   └── ...
     └── final_plan.md      # Compiled deliverable
-```
+`
 
-`progress.md` schema and the resumption decision tree: `references/methodology.md` Steps 1.1.1 and 1.1.2.
+`progress.md` schema and the resumption decision tree: `methodology` Steps 1.1.1 and 1.1.2.
 
 ## Related skills and intake
 
 **product-marketing** first (positioning, ICP, voice) · **marketing-ideas** (Section 12's tactics) · **customer-research** (ICP and voice-of-customer for Section 2) · **onboarding** (Section 5) · **emails** (Section 6, plus onboarding email in 5) · **referrals** (Section 7) · **pricing** (Section 8) · **seo-audit** / **ai-seo** / **programmatic-seo** (SEO in Section 4) · **ads** / **ad-creative** (paid in Section 4 once budget unlocks) · **launch** (launch moments in Sections 4 and 9).
 
-The full intake lives in `references/methodology.md`; the questions that matter most: funding state, raised, burn, runway, upcoming rounds; everyone touching marketing and what they own; monthly spend by paid, tools, retainers, headcount, and what unlocks next round; channels working, failing, untried; past campaigns and PR to acknowledge; drafted-but-unshipped work and its blockers; tooling stack (Customer.io/Mailchimp/Resend, Shopify/Stripe/App Store Connect, GA4/Mixpanel/Amplitude, GitHub/Notion/Figma); beta or GA, timeline and gates; the one thing to fix this quarter; and the one thing to deliberately ignore.
+The full intake lives in `methodology`; the questions that matter most: funding state, raised, burn, runway, upcoming rounds; everyone touching marketing and what they own; monthly spend by paid, tools, retainers, headcount, and what unlocks next round; channels working, failing, untried; past campaigns and PR to acknowledge; drafted-but-unshipped work and its blockers; tooling stack (Customer.io/Mailchimp/Resend, Shopify/Stripe/App Store Connect, GA4/Mixpanel/Amplitude, GitHub/Notion/Figma); beta or GA, timeline and gates; the one thing to fix this quarter; and the one thing to deliberately ignore.
 
 ## Tone
 

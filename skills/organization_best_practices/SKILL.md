@@ -13,7 +13,7 @@ metadata:
 
 Four steps: add the `organization()` plugin to the server config, add `organizationClient()` to the client config, run `npx auth@latest migrate` with the built-in adapter (or generate and push for Drizzle/Prisma), then verify the organization, member and invitation tables exist.
 
-```ts
+`ts
 import { betterAuth } from "better-auth";
 import { organization } from "better-auth/plugins";
 
@@ -26,24 +26,24 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`
 
 Client side:
 
-```ts
+`ts
 import { createAuthClient } from "better-auth/client";
 import { organizationClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
   plugins: [organizationClient()],
 });
-```
+`
 
 ## Creating organizations
 
 The creator automatically receives the `owner` role.
 
-```ts
+`ts
 const createOrg = async () => {
   const { data, error } = await authClient.organization.create({
     name: "My Company",
@@ -52,11 +52,11 @@ const createOrg = async () => {
     metadata: { plan: "pro" },
   });
 };
-```
+`
 
 Creation rights and limits can depend on the user — for example requiring a verified email, or giving premium users more organizations:
 
-```ts
+`ts
 organization({
   allowUserToCreateOrganization: async (user) => {
     return user.emailVerified === true;
@@ -66,11 +66,11 @@ organization({
     return user.plan === "premium" ? 20 : 3;
   },
 });
-```
+`
 
 Administrators can also create an organization for someone else, server-side only. Note that `userId` is required here and cannot be combined with session headers.
 
-```ts
+`ts
 await auth.api.createOrganization({
   body: {
     name: "Client Organization",
@@ -78,19 +78,19 @@ await auth.api.createOrganization({
     userId: "user-id-who-will-be-owner", // `userId` is required
   },
 });
-```
+`
 
 ## The active organization
 
 The active organization lives in the session and scopes subsequent API calls, so set it once the user picks one:
 
-```ts
+`ts
 const setActive = async (organizationId: string) => {
   const { data, error } = await authClient.organization.setActive({
     organizationId,
   });
 };
-```
+`
 
 Many endpoints fall back to the active organization when `organizationId` is omitted (`listMembers`, `listInvitations`, `inviteMember`, and others). `getFullOrganization()` returns the active org together with all its members, invitations and teams.
 
@@ -98,7 +98,7 @@ Many endpoints fall back to the active organization when `organizationId` is omi
 
 Add members directly from the server; from the client, go through invitations instead.
 
-```ts
+`ts
 await auth.api.addMember({
   body: {
     userId: "user-id",
@@ -106,11 +106,11 @@ await auth.api.addMember({
     organizationId: "org-id",
   },
 });
-```
+`
 
 A member can hold several roles at once:
 
-```ts
+`ts
 await auth.api.addMember({
   body: {
     userId: "user-id",
@@ -118,11 +118,11 @@ await auth.api.addMember({
     organizationId: "org-id",
   },
 });
-```
+`
 
 Removal uses `removeMember({ memberIdOrEmail })`, with one guard: the last owner cannot be removed, so ownership must move to another member first. Role changes use `updateMemberRole({ memberId, role })`. Membership caps can vary by plan:
 
-```ts
+`ts
 organization({
   membershipLimit: async (user, organization) => {
     if (organization.metadata?.plan === "enterprise") {
@@ -131,13 +131,13 @@ organization({
     return 50;
   },
 });
-```
+`
 
 ## Invitations
 
 Wire up the invitation email through `sendInvitationEmail`:
 
-```ts
+`ts
 import { betterAuth } from "better-auth";
 import { organization } from "better-auth/plugins";
 import { sendEmail } from "./email";
@@ -162,20 +162,20 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`
 
 Sending is one call:
 
-```ts
+`ts
 await authClient.organization.inviteMember({
   email: "newuser@example.com",
   role: "member",
 });
-```
+`
 
 For shareable links instead of email, `getInvitationURL` returns a URL to distribute through any channel. It does not trigger `sendInvitationEmail` — delivery is yours to handle.
 
-```ts
+`ts
 const { data } = await authClient.organization.getInvitationURL({
   email: "newuser@example.com",
   role: "member",
@@ -183,23 +183,23 @@ const { data } = await authClient.organization.getInvitationURL({
 });
 
 // Share data.url via any channel
-```
+`
 
 Tune expiry, pending-invite caps and re-invite behaviour in config:
 
-```ts
+`ts
 organization({
   invitationExpiresIn: 60 * 60 * 24 * 7, // 7 days (default: 48 hours)
   invitationLimit: 100, // Max pending invitations per org
   cancelPendingInvitationsOnReInvite: true, // Cancel old invites when re-inviting
 });
-```
+`
 
 ## Roles and permissions
 
 Three roles ship by default: `owner` with full access, `admin` managing members, invitations and settings, and `member` with basic access. Check permissions through the endpoint:
 
-```ts
+`ts
 const { data } = await authClient.organization.hasPermission({
   permission: "member:write",
 });
@@ -207,7 +207,7 @@ const { data } = await authClient.organization.hasPermission({
 if (data?.hasPermission) {
   // User can manage members
 }
-```
+`
 
 For client-side UI rendering, `checkRolePermission({ role, permissions })` works statically; anything dynamic should go through `hasPermission`.
 
@@ -215,7 +215,7 @@ For client-side UI rendering, `checkRolePermission({ role, permissions })` works
 
 Enable teams in the plugin options, then create and manage them through the client:
 
-```ts
+`ts
 import { organization } from "better-auth/plugins";
 
 export const auth = betterAuth({
@@ -227,17 +227,17 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`
 
-```ts
+`ts
 const { data } = await authClient.organization.createTeam({
   name: "Engineering",
 });
-```
+`
 
 `addTeamMember({ teamId, userId })` requires the user to already belong to the organization; `removeTeamMember({ teamId, userId })` removes them from the team while keeping them in the org. `setActiveTeam({ teamId })` sets the active team. Limits are configurable:
 
-```ts
+`ts
 organization({
   teams: {
       maximumTeams: 20, // Max teams per org
@@ -245,13 +245,13 @@ organization({
       allowRemovingAllTeams: false, // Prevent removing last team
   }
 });
-```
+`
 
 ## Dynamic access control
 
 For custom roles defined at runtime, enable dynamic access control:
 
-```ts
+`ts
 import { organization } from "better-auth/plugins";
 import { dynamicAccessControl } from "@better-auth/organization/addons";
 
@@ -264,9 +264,9 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`
 
-```ts
+`ts
 await authClient.organization.createRole({
   role: "moderator",
   permission: {
@@ -274,7 +274,7 @@ await authClient.organization.createRole({
     invitation: ["read"],
   },
 });
-```
+`
 
 Roles are managed with `updateRole({ roleId, permission })` and `deleteRole({ roleId })`. Two constraints: the predefined owner, admin and member roles cannot be deleted, and a role still assigned to members cannot be deleted until they are reassigned.
 
@@ -282,7 +282,7 @@ Roles are managed with `updateRole({ roleId, permission })` and `deleteRole({ ro
 
 Hooks run custom logic around organization, member and invitation events — validating or enriching data before creation, provisioning resources afterwards, archiving before deletion, notifying admins, logging invitations:
 
-```ts
+`ts
 organization({
   hooks: {
     organization: {
@@ -316,13 +316,13 @@ organization({
     },
   },
 });
-```
+`
 
 ## Schema customisation
 
 Table names, field names and extra fields are all adjustable — here the organization table becomes `workspace` with a renamed name field and an optional billing id, and members gain department and title:
 
-```ts
+`ts
 organization({
   schema: {
     organization: {
@@ -351,13 +351,13 @@ organization({
     },
   },
 });
-```
+`
 
 ## Security notes
 
 **Owner protection.** The last owner cannot be removed, cannot leave, and cannot lose the owner role. Transfer ownership before demoting or removing the current owner:
 
-```ts
+`ts
 // Transfer ownership first
 await authClient.organization.updateMemberRole({
   memberId: "new-owner-member-id",
@@ -365,19 +365,19 @@ await authClient.organization.updateMemberRole({
 });
 
 // Then the previous owner can be demoted or removed
-```
+`
 
 **Deletion.** Deleting an organization removes its members, invitations and teams with it. Prevent accidents either by disabling deletion outright:
 
-```ts
+`ts
 organization({
   disableOrganizationDeletion: true, // Disable via config
 });
-```
+`
 
 or by soft-deleting through a hook that archives and then throws:
 
-```ts
+`ts
 organization({
   hooks: {
     organization: {
@@ -389,13 +389,13 @@ organization({
     },
   },
 });
-```
+`
 
 **Invitations.** They expire after 48 hours by default, only the invited email address can accept, and admins can cancel pending invitations.
 
 ## A complete configuration
 
-```ts
+`ts
 import { betterAuth } from "better-auth";
 import { organization } from "better-auth/plugins";
 import { sendEmail } from "./email";
@@ -434,4 +434,4 @@ export const auth = betterAuth({
     }),
   ],
 });
-```
+`

@@ -13,31 +13,31 @@ Svelte-specific help comes from the `@sveltejs/mcp` CLI, invoked through `npx`:
 
 ### See what documentation exists
 
-```bash
+`bash
 npx @sveltejs/mcp list-sections
-```
+`
 
 Prints every Svelte 5 and SvelteKit documentation section with its title and path.
 
 ### Fetch documentation
 
-```bash
+`bash
 npx @sveltejs/mcp get-documentation "<section1>,<section2>,..."
-```
+`
 
 Returns the full text of the named sections. Use `list-sections` first to find the right ones.
 
 **Example:**
 
-```bash
+`bash
 npx @sveltejs/mcp get-documentation "$state,$derived,$effect"
-```
+`
 
 ### Check code with the autofixer
 
-```bash
+`bash
 npx @sveltejs/mcp svelte-autofixer "<code_or_path>" [options]
-```
+`
 
 Analyses Svelte code and proposes fixes for common problems.
 
@@ -48,7 +48,7 @@ Analyses Svelte code and proposes fixes for common problems.
 
 **Examples:**
 
-```bash
+`bash
 # Analyse inline code (escape $ as \$)
 npx @sveltejs/mcp svelte-autofixer '<script>let count = \$state(0);</script>'
 
@@ -57,7 +57,7 @@ npx @sveltejs/mcp svelte-autofixer ./src/lib/Component.svelte
 
 # Target Svelte 4
 npx @sveltejs/mcp svelte-autofixer ./Component.svelte --svelte-version 4
-```
+`
 
 **Watch out:** rune names (`$state`, `$derived`, …) passed through the terminal need their `$` escaped as `\$`, or the shell will try to substitute a variable.
 

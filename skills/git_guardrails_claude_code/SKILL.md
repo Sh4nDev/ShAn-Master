@@ -27,7 +27,7 @@ This project only (`.claude/settings.json`), or all projects (`~/.claude/setting
 
 ### 2. Copy the hook script
 
-The bundled script lives at [scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh). Copy it to the location matching the scope:
+The bundled script lives at block dangerous git. Copy it to the location matching the scope:
 
 - **Project:** `.claude/hooks/block-dangerous-git.sh`
 - **Global:** `~/.claude/hooks/block-dangerous-git.sh`
@@ -38,7 +38,7 @@ Then make it executable with `chmod +x`.
 
 **Project** (`.claude/settings.json`):
 
-```json
+`json
 {
   "hooks": {
     "PreToolUse": [
@@ -54,11 +54,11 @@ Then make it executable with `chmod +x`.
     ]
   }
 }
-```
+`
 
 **Global** (`~/.claude/settings.json`):
 
-```json
+`json
 {
   "hooks": {
     "PreToolUse": [
@@ -74,7 +74,7 @@ Then make it executable with `chmod +x`.
     ]
   }
 }
-```
+`
 
 Settings file already exists? Merge the hook into the existing `hooks.PreToolUse` array — never overwrite other settings.
 
@@ -84,8 +84,8 @@ Ask whether the user wants patterns added to or removed from the blocked list, a
 
 ### 5. Verify it works
 
-```bash
+`bash
 echo '{"tool_input":{"command":"git push origin main"}}' | <path-to-script>
-```
+`
 
 Expected: exit code 2, with a BLOCKED message on stderr.

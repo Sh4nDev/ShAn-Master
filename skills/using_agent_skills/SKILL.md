@@ -15,7 +15,7 @@ The skill library groups engineering workflows by development phase, and each sk
 
 When work arrives, first work out which phase it belongs to, then apply that phase's skill:
 
-```
+`
 Task arrives
     │
     ├── Don't know what you want yet? ──────→ interview-me
@@ -43,7 +43,7 @@ Task arrives
     ├── Writing docs/ADRs? ───────────→ documentation-and-adrs
     ├── Adding logs/metrics/alerts? ───→ observability-and-instrumentation
     └── Deploying/launching? ─────────→ shipping-and-launch
-```
+`
 
 ## Behaviours that always apply
 
@@ -53,13 +53,13 @@ Whichever skill is active, these six hold at all times. They are not optional.
 
 Before building anything non-trivial, list what you are assuming:
 
-```
+`
 ASSUMPTIONS I'M MAKING:
 1. [assumption about requirements]
 2. [assumption about architecture]
 3. [assumption about scope]
 → Correct me now or I'll proceed with these.
-```
+`
 
 Never paper over an ambiguous requirement with a silent guess. Unchecked wrong assumptions are the single most common way work goes sideways; surfacing uncertainty early costs far less than rework later.
 
@@ -113,7 +113,7 @@ The job is surgical precision, not unsolicited renovation.
 
 Every skill ends in a verification step, and a task is unfinished until that step passes. "Seems right" proves nothing — you need evidence: green tests, build output, runtime data.
 
-That per-skill check is the local gate. On top of it sits a project-wide bar for *every* change, whatever skill is running: the Definition of Done — tests pass, nothing regressed, behaviour verified at runtime, docs updated. See `references/shared/definition-of-done.md`. It sits alongside each task's acceptance criteria; it does not replace them.
+That per-skill check is the local gate. On top of it sits a project-wide bar for *every* change, whatever skill is running: the Definition of Done — tests pass, nothing regressed, behaviour verified at runtime, docs updated. See `definition of done`. It sits alongside each task's acceptance criteria; it does not replace them.
 
 ## Traps that look like progress
 
@@ -141,7 +141,7 @@ Watch for these quiet failure modes:
 
 A complete feature typically walks through:
 
-```
+`
 1.  interview-me                → Extract what the user actually wants
 2.  idea-refine                 → Refine vague ideas
 3.  spec-driven-development     → Define what we're building
@@ -158,7 +158,7 @@ A complete feature typically walks through:
 14. documentation-and-adrs      → Document decisions
 15. deprecation-and-migration   → Retire old systems and move users safely when needed
 16. shipping-and-launch         → Deploy safely
-```
+`
 
 Few tasks need the whole chain. A bug fix, for instance, may only need `debugging-and-error-recovery` → `test-driven-development` → `code-review-and-quality`.
 

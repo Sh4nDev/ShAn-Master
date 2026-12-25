@@ -17,7 +17,7 @@ Plan structure so people can find things without thinking and search engines can
 Check `.agents/product-marketing.md` before asking (older setups: `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), then fill gaps:
 
 - **Business** — what the company does, who the primary audiences are, and the site's top three goals (conversions, SEO traffic, education, support)
-- **Current state** — new build or restructure; if restructuring, what is broken (bounce, poor SEO, users unable to find things); URLs that must be preserved for redirects; current platform and whether changing it is on the table. Platform choice, adding a section to an existing site, and migration detail live in [references/platforms-and-migration.md](references/platforms-and-migration.md)
+- **Current state** — new build or restructure; if restructuring, what is broken (bounce, poor SEO, users unable to find things); URLs that must be preserved for redirects; current platform and whether changing it is on the table. Platform choice, adding a section to an existing site, and migration detail live in platforms and migration
 - **Site type** — SaaS marketing, content/blog, e-commerce, documentation, hybrid SaaS-plus-content, or small business/local
 - **Inventory** — pages existing or planned, the most important ones by traffic, conversions or business value, and any planned expansions
 
@@ -32,7 +32,7 @@ Check `.agents/product-marketing.md` before asking (older setups: `.claude/produ
 | Hybrid SaaS + content | 3–4 levels | Home, Product, Blog, Resources, Docs | `/product/feature`, `/blog/slug` |
 | Small business | 1–2 levels | Home, Services, About, Contact | `/services/name` |
 
-Full hierarchy templates: [references/site-type-templates.md](references/site-type-templates.md).
+Full hierarchy templates: site type templates.
 
 ## Designing the hierarchy
 
@@ -44,7 +44,7 @@ Levels run L0 homepage (`/`), L1 primary sections (`/features`, `/blog`, `/prici
 
 Present hierarchies as an ASCII tree for quick drafts and text-only contexts:
 
-```
+`
 Homepage (/)
 ├── Features (/features)
 │   ├── Analytics (/features/analytics)
@@ -63,7 +63,7 @@ Homepage (/)
 ├── About (/about)
 │   └── Careers (/about/careers)
 └── Contact (/contact)
-```
+`
 
 Switch to Mermaid when the audience needs a visual, relationships are complex, or navigation zones and linking patterns must be shown.
 
@@ -82,7 +82,7 @@ Header rules: 4–7 primary items at most, since more invites decision paralysis
 
 Footer links group into columns — Product (Features, Pricing, Integrations, Changelog), Resources (Blog, Case Studies, Templates, Docs), Company (About, Careers, Contact, Press), Legal (Privacy, Terms, Security).
 
-Breadcrumbs mirror the URL hierarchy, e.g. `Home > Features > Analytics` or `Home > Blog > SEO Category > Post Title`, with every segment clickable except the current page. Detailed patterns: [references/navigation-patterns.md](references/navigation-patterns.md).
+Breadcrumbs mirror the URL hierarchy, e.g. `Home > Features > Analytics` or `Home > Blog > SEO Category > Post Title`, with every segment clickable except the current page. Detailed patterns: navigation patterns.
 
 ## URL design
 
@@ -98,7 +98,7 @@ Breadcrumb trails should track the URL path: `/features/analytics` gives Home > 
 
 Use `graph TD` so hierarchy reads top-down, with subgraphs to annotate navigation zones:
 
-```mermaid
+`mermaid
 graph TD
     HOME[Homepage] --> FEAT[Features]
     HOME --> PRICE[Pricing]
@@ -111,9 +111,9 @@ graph TD
 
     BLOG --> B1[Post 1]
     BLOG --> B2[Post 2]
-```
+`
 
-```mermaid
+`mermaid
 graph TD
     subgraph Header Nav
         HOME[Homepage]
@@ -137,25 +137,25 @@ graph TD
 
     FEAT --> F1[Analytics]
     FEAT --> F2[Automation]
-```
+`
 
-More templates: [references/mermaid-templates.md](references/mermaid-templates.md).
+More templates: mermaid templates.
 
 ## Internal linking
 
-Link types: navigational (header, footer, sidebar movement between sections); contextual (related material inside text, e.g. "Learn more about [analytics](/features/analytics)"); hub-and-spoke (cluster content pointing at a pillar page); and cross-section (a feature page linking to a related case study).
+Link types: navigational (header, footer, sidebar movement between sections); contextual (related material inside text, e.g. "Learn more about analytics"); hub-and-spoke (cluster content pointing at a pillar page); and cross-section (a feature page linking to a related case study).
 
 Rules: no orphan pages — every page needs at least one inbound internal link; anchor text descriptive ("our analytics features", never "click here"); roughly 5–10 internal links per 1000 words as a guideline; important pages such as the homepage, key features and pricing linked most often; breadcrumbs everywhere as free internal links; related-content sections ("Related Posts", "You might also like") at page bottoms.
 
 For content-heavy sites, organise around hubs:
 
-```
+`
 Hub: /blog/seo-guide (comprehensive overview)
 ├── Spoke: /blog/keyword-research (links back to hub)
 ├── Spoke: /blog/on-page-seo (links back to hub)
 ├── Spoke: /blog/technical-seo (links back to hub)
 └── Spoke: /blog/link-building (links back to hub)
-```
+`
 
 Each spoke links back to the hub, the hub links to every spoke, and spokes link to each other where relevant.
 

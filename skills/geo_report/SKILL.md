@@ -42,9 +42,9 @@ Then compute the composite score and write **GEO-CLIENT-REPORT.md** following th
 | Schema & Structured Data | 15% | geo-schema |
 | Brand Authority & Entity Presence | 15% | geo-platform-optimizer (entity signals) |
 
-```
+`
 GEO Score = Platform×0.25 + Content×0.25 + Technical×0.20 + Schema×0.15 + Brand×0.15
-```
+`
 
 Round to a whole number; cap at 100.
 

@@ -87,7 +87,7 @@ Pass all three and it stays. Pass two, sharpen the weak one. Pass one or none, r
 ### Clarity beats cleverness
 Forced to choose between clear and creative, choose clear — clarity converts too. Clearer positioning and copy is associated with +81% conversions, a 38% shorter sales cycle, 28% lower CAC and 175% more referrals. A reader decoding your line is a reader lost.
 
-**Message-market fit tools** — the "Now you can" test, the Human Action Model (discomfort → vision → path), the Perception Gap, the clarity metrics — live in [references/copy-frameworks.md](references/copy-frameworks.md#clarity--message-market-fit).
+**Message-market fit tools** — the "Now you can" test, the Human Action Model (discomfort → vision → path), the Perception Gap, the clarity metrics — live in copy frameworks.
 
 ### Benefits over features
 A feature is what it does; a benefit is what that means for the customer. Write the second.
@@ -152,11 +152,11 @@ Buyers reject copy that reads as AI-written, and a spotted tell makes a reader d
 
 ### Check before delivering
 
-Run the self-check in [references/ai-tells.md](references/ai-tells.md#the-self-check) before handing over any draft: search for the banned patterns, read every sentence over 20 words, read it aloud. Fix from the facts — synonym-swapping breeds new tells — and flag missing proof as `[NEED: ...]` rather than inventing it.
+Run the self-check in ai tells before handing over any draft: search for the banned patterns, read every sentence over 20 words, read it aloud. Fix from the facts — synonym-swapping breeds new tells — and flag missing proof as `[NEED: ...]` rather than inventing it.
 
-**The full blacklist, with examples and rewrites:** [references/ai-tells.md](references/ai-tells.md).
+**The full blacklist, with examples and rewrites:** ai tells.
 
-Removing tells leaves copy clean but flat. For a full rewrite, build a writer first — who is writing, what they know cold, what they would cut, what they think — and check for second-generation tells such as wisdom-shaped sentences and tidy closers. See [references/ai-tells.md](references/ai-tells.md#build-a-writer).
+Removing tells leaves copy clean but flat. For a full rewrite, build a writer first — who is writing, what they know cold, what they would cut, what they think — and check for second-generation tells such as wisdom-shaped sentences and tidy closers. See ai tells.
 
 ---
 
@@ -197,11 +197,11 @@ Puns and wit make copy memorable when they suit the brand and cost no clarity.
 - "Never {unpleasant event} again"
 - "{Question highlighting main pain point}"
 
-**Comprehensive headline formulas:** [references/copy-frameworks.md](references/copy-frameworks.md).
+**Comprehensive headline formulas:** copy frameworks.
 
-**Shape the hero as a transformation** — current discomfort, better vision, path to action (the Human Action Model) — then run every headline through the "Now you can" test. See [references/copy-frameworks.md](references/copy-frameworks.md#clarity--message-market-fit).
+**Shape the hero as a transformation** — current discomfort, better vision, path to action (the Human Action Model) — then run every headline through the "Now you can" test. See copy frameworks.
 
-**Natural transition phrases:** [references/natural-transitions.md](references/natural-transitions.md).
+**Natural transition phrases:** natural transitions.
 
 **Subheadline** — expands the headline, adds specificity, two sentences at most.
 
@@ -218,7 +218,7 @@ Puns and wit make copy memorable when they suit the brand and cost no clarity.
 | Objection Handling | FAQ, comparisons, guarantees |
 | Final CTA | Recap value, repeat CTA, risk reversal |
 
-**Detailed section types and page templates:** [references/copy-frameworks.md](references/copy-frameworks.md).
+**Detailed section types and page templates:** copy frameworks.
 
 ---
 

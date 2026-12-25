@@ -14,9 +14,9 @@ One agent carries the whole job: idea in, finished MP4 out, with a thumbnail and
 1. **Idea into script.** Settle the title, write a hook that lands inside five seconds, then draft narration scene by scene. Plan on about 150 spoken words a minute, so a five-minute piece needs roughly 750 words in Hindi or English. Keep a scene table with columns `# | seconds | visual description | on-screen text`.
 
 2. **Narration** — free, after a one-time `pip install edge-tts`:
-```powershell
+`powershell
 edge-tts --voice hi-IN-SwaraNeural --file script.txt --write-media voice.mp3 --write-subtitles voice.srt --rate=+5%
-```
+`
    Useful voices: `hi-IN-SwaraNeural`, `hi-IN-NeerjaNeural`, `en-US-GuyNeural`, `en-US-AriaNeural`.
 
 3. **Pictures and clips.**

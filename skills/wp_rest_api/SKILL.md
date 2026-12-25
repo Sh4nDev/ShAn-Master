@@ -16,16 +16,16 @@ Inputs needed: repo root and target plugin/theme/mu-plugin entrypoint; desired n
 
 ## 0. Triage and existing REST usage
 
-```bash
+`bash
 node skills/wp-project-triage/scripts/detect_wp_project.mjs
-```
+`
 
 Then search the codebase for `register_rest_route`, `WP_REST_Controller`, `rest_api_init`, and `show_in_rest` / `rest_base` / `rest_controller_class`. In a full site repo, pick the specific plugin or theme first.
 
 ## 1. Pick the approach
 
-- **Expose a CPT/taxonomy under `wp/v2`:** `show_in_rest => true`, `rest_base` if needed, optionally `rest_controller_class`. See `references/custom-content-types.md`.
-- **Custom endpoints:** `register_rest_route()` on `rest_api_init`, with a `WP_REST_Controller` subclass for anything non-trivial. See `references/routes-and-endpoints.md` and `references/schema.md`.
+- **Expose a CPT/taxonomy under `wp/v2`:** `show_in_rest => true`, `rest_base` if needed, optionally `rest_controller_class`. See `custom content types`.
+- **Custom endpoints:** `register_rest_route()` on `rest_api_init`, with a `WP_REST_Controller` subclass for anything non-trivial. See `routes and endpoints` and `schema`.
 
 ## 2. Register routes safely
 
@@ -34,11 +34,11 @@ Then search the codebase for `register_rest_route`, `WP_REST_Controller`, `rest_
 - Method constants from `WP_REST_Server::READABLE/CREATABLE/EDITABLE/DELETABLE`.
 - Data returned via `rest_ensure_response()` or `WP_REST_Response`; errors via `WP_Error` with an explicit `status`.
 
-Detail: `references/routes-and-endpoints.md`.
+Detail: `routes and endpoints`.
 
 ## 3. Validate and sanitize arguments
 
-`args` definitions carry `type`, `default`, `required`, `validate_callback` and `sanitize_callback`. JSON Schema validation via `rest_validate_value_from_schema`, then `rest_sanitize_value_from_schema`, is preferred. Endpoints read `WP_REST_Request`, never `$_GET`/`$_POST` directly. See `references/schema.md`.
+`args` definitions carry `type`, `default`, `required`, `validate_callback` and `sanitize_callback`. JSON Schema validation via `rest_validate_value_from_schema`, then `rest_sanitize_value_from_schema`, is preferred. Endpoints read `WP_REST_Request`, never `$_GET`/`$_POST` directly. See `schema`.
 
 ## 4. Responses, fields, links
 
@@ -47,15 +47,15 @@ Detail: `references/routes-and-endpoints.md`.
 - Unfiltered post content (e.g. ToC plugins injecting HTML) comes from `?context=edit` exposing `content.raw`, auth required; pair with `_fields=content.raw` to keep responses small.
 - Related-resource links via `WP_REST_Response::add_link()`.
 
-See `references/responses-and-fields.md`.
+See `responses and fields`.
 
 ## 5. Authentication and authorization
 
-wp-admin/JS clients: cookie auth plus `X-WP-Nonce` (action `wp_rest`). External clients: application passwords (basic auth) or an auth plugin. `permission_callback` performs capability checks — authorization, not merely "logged in". See `references/authentication.md`.
+wp-admin/JS clients: cookie auth plus `X-WP-Nonce` (action `wp_rest`). External clients: application passwords (basic auth) or an auth plugin. `permission_callback` performs capability checks — authorization, not merely "logged in". See `authentication`.
 
 ## 6. Client-facing behaviour
 
-Discovery must work (`Link` header or `<link rel="https://api.w.org/">`). Support `_fields`, `_embed`, `_method`, `_envelope` and pagination headers; remember `per_page` caps at 100. See `references/discovery-and-params.md`.
+Discovery must work (`Link` header or `<link rel="https://api.w.org/">`). Support `_fields`, `_embed`, `_method`, `_envelope` and pagination headers; remember `per_page` caps at 100. See `discovery and params`.
 
 ## Verification
 

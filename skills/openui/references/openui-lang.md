@@ -6,13 +6,13 @@ Use this when reading, writing, validating, or debugging OpenUI Lang by hand: pr
 
 A program is one statement per line: `name = expression`.
 
-```text
+`text
 root = Card([header, chart])
 header = Header("Monthly Revenue", "Last 6 months")
 chart = BarChart(labels, [series])
 labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 series = Series("Revenue", [12000, 15000, 14000, 18000, 21000, 25000])
-```
+`
 
 - **Entry.** Rendering starts at `root`, and whatever it reaches renders. Write `root` first, so the page shape streams before its contents. With no `root`, the first value statement that calls the library's root component is the entry, with a warning.
 - **Positional arguments** follow the order of the component's props. Optional arguments at the end can be left out; `null` skips one in the middle.
@@ -42,10 +42,10 @@ Built-ins start with `@`; without the `@`, a call is read as a plain reference.
 | Math | `@Round(n, decimals?)`, `@Abs`, `@Floor`, `@Ceil` |
 | Iteration | `@Each(list, "item", template)` |
 
-```text
+`text
 urgent = @Filter(tickets.rows, "priority", "==", "high")
 rows = @Each(@Sort(urgent, "createdAt", "desc"), "t", Row(t.title, Tag(t.priority)))
-```
+`
 
 A library can add **custom functions**, called the same way (`@Percent(done, total)`); they are pure and run in the browser. An unknown `@Name` evaluates to null and reports `unknown-function`.
 
@@ -53,11 +53,11 @@ A library can add **custom functions**, called the same way (`@Percent(done, tot
 
 `$name` holds state that the user or an action writes.
 
-```text
+`text
 $days = "7"
 filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
 label = TextContent("Showing " + $days + " days")
-```
+`
 
 - Passing `$days` to a prop whose signature shows `$binding<type>` binds it both ways. Anything that reads it updates when it changes.
 - An undeclared `$name` starts as `null`.
@@ -65,11 +65,11 @@ label = TextContent("Showing " + $days + " days")
 
 ## Queries and mutations
 
-```text
+`text
 tickets = Query("list_tickets", { status: $status }, { rows: [] })
 create = Mutation("create_ticket", { title: $title })
 saveBtn = Button("Create", Action([@Run(create), @Run(tickets), @Reset($title)]))
-```
+`
 
 - `Query(tool, args, defaults, refreshSeconds?)` runs when the stream ends, and again when a `$variable` written directly in `args` changes. Until data arrives, the defaults are shown.
 - `Mutation(tool, args)` runs only through `@Run`. Its value is `{ status, data, error }`, where `status` is `idle`, `loading`, `success`, or `error`.
@@ -79,11 +79,11 @@ saveBtn = Button("Create", Action([@Run(create), @Run(tickets), @Reset($title)])
 
 ## Actions
 
-```text
+`text
 askBtn = Button("Explain", @ToAssistant("Explain the revenue chart", { chart: "revenue" }))
 docsBtn = Button("Docs", @OpenUrl("https://example.com/docs"))
 closeBtn = Button("Close", Action([@Run(save), @Set($open, false), @ToAssistant("Closed")]))
-```
+`
 
 - **Built-in actions:** `@ToAssistant(message, context?)`, `@OpenUrl(url)`, `@Set($var, value)`, `@Reset($a, …)`, and `@Run(queryOrMutation)`.
 - **Wrapping:** one action needs no wrapper; several go in `Action([...])` and run in order. A failed mutation stops the rest.
@@ -91,10 +91,10 @@ closeBtn = Button("Close", Action([@Run(save), @Set($open, false), @ToAssistant(
 
 The host receives events of this shape:
 
-```json
+`json
 { "type": "continue_conversation", "humanFriendlyMessage": "Closed",
   "params": { "context": { "chart": "revenue" } }, "formName": "ticket", "formState": { … } }
-```
+`
 
 `open_url` events carry `params.url`.
 
@@ -111,11 +111,11 @@ In edit mode (`editMode` prompt option), the model answers with only the changed
 
 - The host merges them into the current program with `mergeStatements`, after the patch finishes streaming:
 
-  ```ts
+  `ts
   import { mergeStatements } from "@openuidev/react-lang"; // also exported by @openuidev/lang-core
 
   const next = mergeStatements(currentProgram, patchText); // patchText may be fenced
-  ```
+  `
 - Merging replaces statements by name, appends new ones, and removes statements `root` no longer reaches.
 - `name = null` deletes a statement.
 
@@ -123,14 +123,14 @@ In edit mode (`editMode` prompt option), the model answers with only the changed
 
 The host stores a response with marker lines the model never sees:
 
-```text
+`text
 ]]>openui:content?library=support%401.2.0
 root = Card([title])
 title = TextContent("Order")
 ]]>openui:context
 {"formState": {"note": "rush"}}
 ]]>openui:end
-```
+`
 
 - `content` holds the program, `context` holds host JSON such as form state, and `end` marks a completed stream.
 - Strip every marker line before sending history to the model.
@@ -155,7 +155,7 @@ A mistake removes the smallest broken piece, and the rest renders. Each error ca
 
 ## Validate a program
 
-```ts
+`ts
 import { createParser } from "@openuidev/react-lang";
 import { openuiChatLibrary } from "@openuidev/react-ui";
 
@@ -166,7 +166,7 @@ const ok =
   result.meta.errors.length === 0 &&
   result.meta.unresolved.length === 0 &&
   result.meta.orphaned.length === 0;
-```
+`
 
 - Pass the library's root: `"Card"` for `openuiChatLibrary`, `"Stack"` for `openuiLibrary`, or a custom library's `root`. From a spec file, use `createParser(spec.schema, spec.root)`.
 - Errors are in `result.meta.errors`; there is no top-level `result.errors`.

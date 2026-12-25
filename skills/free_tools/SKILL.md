@@ -16,13 +16,13 @@ Read `.agents/product-marketing.md` (or `.claude/product-marketing.md`, legacy `
 
 ## Principles
 
-Bezos said "your margin is my opportunity"; the engineering-as-marketing version is "your product is my marketing opportunity" — take a capability others monetise and give away a free version as an acquisition channel. Unsplash gave away the stock photos Getty sold, and Getty acquired it. Sourced cases and measurement limits: [references/tool-benchmarks.md](references/tool-benchmarks.md).
+Bezos said "your margin is my opportunity"; the engineering-as-marketing version is "your product is my marketing opportunity" — take a capability others monetise and give away a free version as an acquisition channel. Unsplash gave away the stock photos Getty sold, and Getty acquired it. Sourced cases and measurement limits: tool benchmarks.
 
 A tool must solve a real problem genuinely, useful even without your main product. It should sit adjacent to the core product, with a natural path from tool to purchase and education about the problem you solve. Keep it simple and focused — one thing done well, low friction, immediate value. And it must be worth it: lead value × expected leads should exceed build cost plus maintenance.
 
 ## Tool types
 
-Calculators (ROI, savings, pricing estimators) suit numeric decisions. Generators (templates, policies, names) suit quick creation. Analysers (website graders, SEO auditors) evaluate existing work. Testers (meta-tag preview, speed tests) check whether something works. Libraries (icon sets, templates, snippets) serve as reference. Interactive tools (tutorials, playgrounds, quizzes) teach. Detail: [references/tool-types.md](references/tool-types.md); sourced cases (Unsplash, HubSpot Website Grader, Buffer, Shopify) and evidence requirements: [references/tool-benchmarks.md](references/tool-benchmarks.md).
+Calculators (ROI, savings, pricing estimators) suit numeric decisions. Generators (templates, policies, names) suit quick creation. Analysers (website graders, SEO auditors) evaluate existing work. Testers (meta-tag preview, speed tests) check whether something works. Libraries (icon sets, templates, snippets) serve as reference. Interactive tools (tutorials, playgrounds, quizzes) teach. Detail: tool types; sourced cases (Unsplash, HubSpot Website Grader, Buffer, Shopify) and evidence requirements: tool benchmarks.
 
 ## Finding and validating ideas
 

@@ -32,15 +32,15 @@ Read `.agents/product-marketing.md` first if it exists (or `.claude/product-mark
 | Launches | 77-86 | Product Hunt, lifetime deals, giveaways |
 | Product-Led | 87-96 | Viral loops, powered-by marketing, free migrations |
 | Content Formats | 97-109 | Podcasts, courses, annual reports, year wraps |
-| Unconventional | 110-122 | Awards, challenges, [guerrilla marketing](references/guerrilla-marketing.md) |
+| Unconventional | 110-122 | Awards, challenges, guerrilla marketing |
 | Platforms | 123-130 | App marketplaces, review sites, YouTube |
 | International | 131-132 | Expansion, price localisation |
 | Developer | 133-136 | DevRel, certifications |
 | Audience-Specific | 137-139 | Referrals, podcast tours, customer language |
 
-The full list with descriptions: [references/ideas-by-category.md](references/ideas-by-category.md).
+The full list with descriptions: ideas by category.
 
-One idea has a deep dive: **guerrilla marketing (#121)** in [references/guerrilla-marketing.md](references/guerrilla-marketing.md) — the direct-mail three-rule framework (relevance, relationship-building, precision targeting), ROI discipline, thinking in stories rather than campaigns, testing small before going big, and a named case library (WePay, Xero, Red Bull, Antimetal, Arrows, ProfitWell, Buzzsprout, Wistia).
+One idea has a deep dive: **guerrilla marketing (#121)** in guerrilla marketing — the direct-mail three-rule framework (relevance, relationship-building, precision targeting), ROI discipline, thinking in stories rather than campaigns, testing small before going big, and a named case library (WePay, Xero, Red Bull, Antimetal, Arrows, ProfitWell, Buzzsprout, Wistia).
 
 ## Choosing by situation
 

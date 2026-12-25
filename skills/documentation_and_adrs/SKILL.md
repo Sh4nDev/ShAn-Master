@@ -33,7 +33,7 @@ If the evidence conflicts, surface the conflict rather than silently starting an
 
 Store ADRs in `docs/decisions/` with sequential numbering, unless the project already uses another location:
 
-```markdown
+`markdown
 # ADR-001: Use PostgreSQL for primary database
 
 ## Status
@@ -74,13 +74,13 @@ Use PostgreSQL with Prisma ORM.
 - We can use PostgreSQL's full-text search instead of adding Elasticsearch
 - Team needs PostgreSQL knowledge (standard skill, low risk)
 - Hosting on managed service (Supabase, Neon, or RDS)
-```
+`
 
 ### ADR lifecycle
 
-```
+`
 PROPOSED → ACCEPTED → (SUPERSEDED or DEPRECATED)
-```
+`
 
 Never delete an old ADR — it holds historical context. When a decision changes, write a new ADR that references and supersedes the old one.
 
@@ -88,7 +88,7 @@ Never delete an old ADR — it holds historical context. When a decision changes
 
 Comment the *why*, not the *what*:
 
-```typescript
+`typescript
 // BAD: restates the code
 // Increment counter by 1
 counter += 1;
@@ -101,11 +101,11 @@ if (now - windowStart > WINDOW_SIZE_MS) {
   counter = 0;
   windowStart = now;
 }
-```
+`
 
 And know when not to comment at all:
 
-```typescript
+`typescript
 // Self-explanatory code needs no comment
 function calculateTotal(items: CartItem[]): number {
   return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -116,11 +116,11 @@ function calculateTotal(items: CartItem[]): number {
 
 // No commented-out code — delete it; git keeps the history
 // const oldImplementation = () => { ... }
-```
+`
 
 Document known gotchas where they bite:
 
-```typescript
+`typescript
 /**
  * IMPORTANT: This function must be called before the first render.
  * If called after hydration, it causes a flash of unstyled content
@@ -131,13 +131,13 @@ Document known gotchas where they bite:
 export function initializeTheme(theme: Theme): void {
   // ...
 }
-```
+`
 
 ## API documentation
 
 For public APIs — REST, GraphQL, library interfaces — prefer documentation inline with the types in TypeScript:
 
-```typescript
+`typescript
 /**
  * Creates a new task.
  *
@@ -153,11 +153,11 @@ For public APIs — REST, GraphQL, library interfaces — prefer documentation i
 export async function createTask(input: CreateTaskInput): Promise<Task> {
   // ...
 }
-```
+`
 
 For REST APIs, an OpenAPI/Swagger description:
 
-```yaml
+`yaml
 paths:
   /api/tasks:
     post:
@@ -177,13 +177,13 @@ paths:
                 $ref: '#/components/schemas/Task'
         '422':
           description: Validation error
-```
+`
 
 ## README structure
 
 Every project README should cover:
 
-```markdown
+`markdown
 # Project Name
 
 One-paragraph description of what this project does.
@@ -208,13 +208,13 @@ Link to ADRs for details.
 
 ## Contributing
 How to contribute, coding standards, PR process.
-```
+`
 
 ## Changelog maintenance
 
 For shipped features, keep a changelog like:
 
-```markdown
+`markdown
 # Changelog
 
 ## [1.2.0] - 2025-01-20
@@ -227,7 +227,7 @@ For shipped features, keep a changelog like:
 
 ### Changed
 - Task list now loads 50 items per page (was 20) for better UX (#126)
-```
+`
 
 ## Documentation for agents
 
@@ -245,7 +245,7 @@ Once the technical content checks out, review the prose for its readers. Clearer
 
 A doc that was true when written still sounds authoritative after the code moves on. Judge staleness from version control, not from how confident the prose feels:
 
-```bash
+`bash
 code=$(git log -1 --format=%H -- src/rate-limiter.js)
 doc=$(git log -1 --format=%H -- docs/rate-limiter.md)
 shallow=$(git rev-parse --git-path shallow)
@@ -256,7 +256,7 @@ elif [ "$code" = "$doc" ]; then echo "current: changed together"
 elif git merge-base --is-ancestor "$doc" "$code"; then echo "stale: code changed after the doc"
 elif git merge-base --is-ancestor "$code" "$doc"; then echo "current: doc changed after the code"
 else echo "can't tell"; fi
-```
+`
 
 Unordered history — divergent branches, a rebase, a pair cut apart by a shallow boundary — means "can't tell". Say exactly that; never report it as current. A shallow clone fails at its boundary, where git treats the oldest fetched commit as a root: every path last changed below the cut resolves to that commit, so two such paths compare equal and the check reports "current: changed together" for files that never moved together. With `--depth 1` the boundary is the tip, which is why every path resolves to it. When both commits are newer than the boundary, nothing the check reads was cut off and the normal answer stands — so don't bail out merely because the clone is shallow. CI checkouts are shallow by default, so fetch history (`git fetch --unshallow`) before answering when the answer matters. Two empty answers — a renamed path, a typo, an untracked file — are likewise no evidence of a shared change.
 

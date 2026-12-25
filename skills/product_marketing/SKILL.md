@@ -37,7 +37,7 @@ Throughout, push for **verbatim customer language**. Exact phrases beat polished
 7. **Objections and anti-personas** — the top three sales objections with responses, and who is explicitly not a good fit.
 8. **Switching dynamics** — the JTBD four forces: Push (frustrations driving them from the current solution), Pull (what attracts them to you), Habit (what keeps them stuck), Anxiety (what worries them about switching).
 9. **Customer language** — verbatim descriptions of the problem and of your solution, words to use, words to avoid, and a glossary of product-specific terms.
-10. **Brand voice** — 3-5 attributes, each with what it means, what it does not mean, and a real line from existing copy; tone by context (support, launches, errors, sales, social); terms owned and words never used, with reasons. Build this from copy that already performed and the founder's own writing, not adjectives chosen in a meeting — see [references/brand-voice.md](references/brand-voice.md) for extraction steps, a worked profile, before/after examples and per-person voice guides.
+10. **Brand voice** — 3-5 attributes, each with what it means, what it does not mean, and a real line from existing copy; tone by context (support, launches, errors, sales, social); terms owned and words never used, with reasons. Build this from copy that already performed and the founder's own writing, not adjectives chosen in a meeting — see brand voice for extraction steps, a worked profile, before/after examples and per-person voice guides.
 11. **Proof points** — metrics worth citing, notable customers and logos, testimonial snippets, value themes with supporting evidence.
 12. **Goals** — primary business goal, key conversion action, current metrics if known.
 13. **Paid ads (optional, only if ads run)** — the **ads** skill reads this so the account never needs re-explaining: margin reality (target CPA or ROAS, and the hard floor to flag immediately); monthly budget and acceptable daily variance; conversion truth (which actions count, their values, known tracking weaknesses such as lag, double counting and offline gaps, and what separates a good lead from a form fill); campaign naming convention with one line per campaign; and the agent's remit — may read, compare, flag, draft and recommend, but may not change budgets or bids, pause or launch, edit tracking, or publish without approval.
@@ -45,7 +45,7 @@ Throughout, push for **verbatim customer language**. Exact phrases beat polished
 
 ## Step 3: The document template
 
-```markdown
+`markdown
 # Product Marketing Context
 
 **Document version:** v1
@@ -168,7 +168,7 @@ Throughout, push for **verbatim customer language**. Exact phrases beat polished
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
 - v1 ([date]) — Initial context.
-```
+`
 
 ## Step 4: Confirm, version, save
 

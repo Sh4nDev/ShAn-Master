@@ -21,9 +21,9 @@ What is wrong with `as` in tests:
 
 ## Installing
 
-```bash
+`bash
 npm i @total-typescript/shoehorn
-```
+`
 
 ## The three conversions
 
@@ -31,7 +31,7 @@ npm i @total-typescript/shoehorn
 
 Before:
 
-```ts
+`ts
 type Request = {
   body: { id: string };
   headers: Record<string, string>;
@@ -48,11 +48,11 @@ it("gets user by id", () => {
     // ...fake all 20 properties
   });
 });
-```
+`
 
 After:
 
-```ts
+`ts
 import { fromPartial } from "@total-typescript/shoehorn";
 
 it("gets user by id", () => {
@@ -62,39 +62,39 @@ it("gets user by id", () => {
     }),
   );
 });
-```
+`
 
 ### `as Type` becomes `fromPartial()`
 
 Before:
 
-```ts
+`ts
 getUser({ body: { id: "123" } } as Request);
-```
+`
 
 After:
 
-```ts
+`ts
 import { fromPartial } from "@total-typescript/shoehorn";
 
 getUser(fromPartial({ body: { id: "123" } }));
-```
+`
 
 ### `as unknown as Type` becomes `fromAny()`
 
 Before:
 
-```ts
+`ts
 getUser({ body: { id: 123 } } as unknown as Request); // wrong type on purpose
-```
+`
 
 After:
 
-```ts
+`ts
 import { fromAny } from "@total-typescript/shoehorn";
 
 getUser(fromAny({ body: { id: 123 } }));
-```
+`
 
 ## Choosing between them
 

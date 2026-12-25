@@ -74,7 +74,7 @@ If you cannot name a feature's trust boundaries, you are not ready to secure it.
 
 ## The controls themselves
 
-What follows is the workflow; a concrete implementation of each control lives in [references/hardening-patterns.md](references/hardening-patterns.md). Open the section you need when you reach that code, not before.
+What follows is the workflow; a concrete implementation of each control lives in hardening patterns. Open the section you need when you reach that code, not before.
 
 ### Injection, XSS, and access control
 
@@ -82,14 +82,14 @@ What follows is the workflow; a concrete implementation of each control lives in
 - Encode output through the framework's auto-escaping. If raw HTML is unavoidable, run it through an allowlist sanitizer first.
 - Check **authorization** on every request, not just authentication: the authenticated user must own, or be permitted on, the specific resource (A01:2025, IDOR).
 
-Patterns: [Injection](references/hardening-patterns.md#injection), [XSS](references/hardening-patterns.md#cross-site-scripting-xss), [Access control](references/hardening-patterns.md#broken-access-control).
+Patterns: Injection, XSS, Access control.
 
 ### Authentication and sessions
 
 - Hash passwords with bcrypt (at least 12 rounds), scrypt, or argon2. The session secret comes from the environment, never from code.
 - Session cookies are `httpOnly`, `secure`, and `sameSite: 'lax'` or `'strict'` — that is the CSRF defence, since `'none'` sends the cookie on cross-site requests — with a bounded `maxAge`.
 
-Pattern: [Authentication](references/hardening-patterns.md#broken-authentication).
+Pattern: Authentication.
 
 ### Headers, CORS, and responses
 
@@ -97,38 +97,38 @@ Pattern: [Authentication](references/hardening-patterns.md#broken-authentication
 - CORS restricted to an explicit origin list from configuration. Never `*` together with credentials.
 - Strip sensitive fields (`passwordHash`, reset tokens) before any response leaves. Error bodies stay generic; internals go to server logs only.
 
-Patterns: [Misconfiguration](references/hardening-patterns.md#security-misconfiguration), [Sensitive data exposure](references/hardening-patterns.md#sensitive-data-exposure).
+Patterns: Misconfiguration, Sensitive data exposure.
 
 ### Input validation and uploads
 
 - Validate at the boundary against a schema: allowlisted shape, lengths, enums, formats. Reject with 422 and structured details, and let downstream code use only the parsed, typed value.
 - Uploads: allowlist MIME types, cap the size, and verify content by magic bytes when it matters. The extension proves nothing.
 
-Patterns: [Schema validation](references/hardening-patterns.md#schema-validation-at-boundaries), [File upload](references/hardening-patterns.md#file-upload-safety).
+Patterns: Schema validation, File upload.
 
 ### Server-side fetches (SSRF)
 
 Any URL the user can influence — webhooks, import-from-URL, image proxies, link previews — can be aimed at internal services. Allowlist the scheme and host, resolve **all** DNS records and reject any private or reserved address (loopback, the link-local `169.254.169.254`, private and unique-local ranges, for IPv4 and IPv6 alike), and forbid redirects. Even that leaves a DNS-rebinding TOCTOU gap; on high-risk surfaces, pin the resolved IP or put a filtering agent in front.
 
-Pattern: [SSRF](references/hardening-patterns.md#server-side-request-forgery-ssrf).
+Pattern: SSRF.
 
 ### Destructive operations on derived paths
 
 A delete, move, or overwrite is only as safe as the value naming its target, and trust follows who *wrote* that value: another process's command line is as attacker-controlled as a form field. A shape check proves well-formedness, not authorization. Before the call, require all three: the resolved target, symlinks resolved, sits under an **allowlisted root**; it is at least one level **below** that root; and it carries **ownership evidence read before the operation**. On refusal, log the rejected target and stop — never fall back to a broader default path.
 
-Why the check is weaker than it reads (marker self-attestation, check/use races): [Destructive paths](references/hardening-patterns.md#destructive-operations-on-derived-paths). Worked code: `references/shared/security-checklist.md`.
+Why the check is weaker than it reads (marker self-attestation, check/use races): Destructive paths. Worked code: `security checklist`.
 
 ### Rate limiting
 
 Limit the API generally and auth endpoints strictly — about 10 attempts per 15 minutes. Once more than one process serves traffic, in-memory counters silently become `max × instances`, or never fire at all on serverless, so back the limiter with a shared store.
 
-Pattern: [Rate limiting](references/hardening-patterns.md#rate-limiting).
+Pattern: Rate limiting.
 
 ### Secrets
 
 Secrets come from the environment. `.env.example` is committed with placeholders; real `.env*` files and key material are gitignored; grep the staged diff before committing. **A secret that reaches a remote is compromised the moment it lands: rotate it first, then purge history.**
 
-Pattern: [Secrets management](references/hardening-patterns.md#secrets-management).
+Pattern: Secrets management.
 
 ### Dependencies and supply chain
 
@@ -137,7 +137,7 @@ Pattern: [Secrets management](references/hardening-patterns.md#secrets-managemen
 3. **Run the native audit against the committed lockfile before every release.** Triage critical and high findings by **reachability** — runtime, build, test, and deploy paths — and by whether a fix exists. Never apply forced remediation (`npm audit fix --force` or its equivalent) automatically, since forced fixes may cross declared dependency ranges; preview, read changelogs, and test each upgrade. Document every deferral with a reason and a review date.
 4. **Audits only match known advisories.** They cannot catch a newly malicious or typosquatted package (`cross-env` versus `crossenv`). Review new dependencies, lockfile diffs, and script-policy changes together: ownership, maintenance, release age, provenance, transitive graph. Verify registry signatures where supported (`npm audit signatures`, `pnpm audit signatures`) and treat their absence as a signal to investigate, not automatic proof of compromise (A03:2025, LLM03).
 
-Triage decision tree: [Dependency audit triage](references/hardening-patterns.md#dependency-audit-triage). Manager matrix and install-script gate: `references/shared/security-checklist.md`.
+Triage decision tree: Dependency audit triage. Manager matrix and install-script gate: `security checklist`.
 
 ### Personal data and privacy
 
@@ -149,7 +149,7 @@ Hardening asks "can an attacker read it?" Privacy asks "should *we* hold it at a
 - **Support the data-subject rights your jurisdiction requires** (GDPR, CCPA, and kin): export, correct, delete. Design the schema so a user's data is findable and erasable rather than smeared irreversibly across systems.
 - **Consent gates collection and third-party sharing, and is auditable.** Sending PII to an analytics, ad, or LLM vendor is sharing, and the vendor needs a data-processing agreement. Make region a configurable policy, not a hardcoded assumption.
 
-Classification table: [Data classification](references/hardening-patterns.md#data-classification). A privacy incident starts the breach-notification clock; run the postmortem with the `debugging-and-error-recovery` skill.
+Classification table: Data classification. A privacy incident starts the breach-notification clock; run the postmortem with the `debugging-and-error-recovery` skill.
 
 ### AI and LLM features
 
@@ -159,11 +159,11 @@ Calling an LLM — chatbots, summarizers, agents, RAG — adds a new attack surf
 - **Prompts can be hijacked** (LLM01). Untrusted text in the context — a user message, a fetched page, a PDF — can carry instructions. The system prompt is not a security boundary; enforce permissions in code.
 - **Keep secrets, other tenants' data, and the full system prompt out of the context window** (LLM02, LLM07). Scope tool permissions, validate every tool argument, and confirm destructive actions (LLM06). Cap tokens, request rate, and recursion depth (LLM10). Partition RAG embeddings per tenant and validate documents before indexing (LLM08).
 
-Pattern: [LLM output handling](references/hardening-patterns.md#llm-output-handling).
+Pattern: LLM output handling.
 
 ## Reviewing before sign-off
 
-Walk `references/shared/security-checklist.md`: it covers authentication, authorization, input, data protection and privacy, headers and CORS, dependencies and supply chain, AI/LLM, and error handling, plus the OWASP quick-reference tables.
+Walk `security checklist`: it covers authentication, authorization, input, data protection and privacy, headers and CORS, dependencies and supply chain, AI/LLM, and error handling, plus the OWASP quick-reference tables.
 
 ## Rationalisations that do not survive contact
 

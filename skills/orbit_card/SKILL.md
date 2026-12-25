@@ -16,22 +16,22 @@ A single feature card sits centred in frame, with a circular cut-out that frames
 ## What ships with it
 
 - `orbit-card.html` (3 KB)
-- `assets/orbit-motion.js` (59 KB) and `assets/orbit-scene.js` (8 KB)
-- `assets/three.core.min.js` (554 KB), `assets/three.module.min.js` (468 KB), `assets/Three-LICENSE.txt` (1 KB)
-- `assets/gsap-3.14.2.min.js` (128 KB), `assets/GSAP-NOTICE.txt` (1 KB)
-- `assets/archivo-regular.ttf` (108 KB), `assets/archivo-semibold.ttf` (109 KB), `assets/Archivo-LICENSE.txt` (4 KB)
+- `orbit motion` (59 KB) and `orbit scene` (8 KB)
+- `three.core.min` (554 KB), `three.module.min` (468 KB), `Three LICENSE` (1 KB)
+- `gsap 3.14.2.min` (128 KB), `GSAP NOTICE` (1 KB)
+- `archivo regular` (108 KB), `archivo semibold` (109 KB), `Archivo LICENSE` (4 KB)
 
 ## Installing and mounting
 
 Wherever the commands below say `npx hyperframes`, expand that to `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs"` run from the project folder, with `<SKILLS>` replaced by the absolute path of the installed HyperFrames skills. If that launcher is missing, stop and ask for the skill instead of improvising.
 
-```sh
+`sh
 npx hyperframes add orbit-card
-```
+`
 
 Files land in `compositions/orbit-card/` by default. Mount the block from the host `index.html`:
 
-```html
+`html
 <div
   data-composition-id="orbit-card"
   data-composition-src="compositions/orbit-card/orbit-card.html"
@@ -41,13 +41,13 @@ Files land in `compositions/orbit-card/` by default. Mount the block from the ho
   data-width="1920"
   data-height="1080"
 ></div>
-```
+`
 
 Render with different values by targeting the composition file directly:
 
-```sh
+`sh
 npx hyperframes render 'compositions/orbit-card/orbit-card.html' --variables '{"feature1Title":"Always in sync","feature1Desc":"Changes reach every screen the moment they happen."}'
-```
+`
 
 ## Variables
 
@@ -65,7 +65,7 @@ Declared on the composition root as `data-composition-variables` (single-quoted 
 - One paused GSAP timeline registered as `window.__timelines["orbit-card"]`.
 - Re-syncs on the `hf-seek` CustomEvent; every frame is a closed-form function of time — seeded PRNG only, no `requestAnimationFrame` loops, no `Date.now`.
 - Renderer: GSAP. No external runtime dependencies; everything is served locally.
-- Local fonts: `assets/archivo-regular.ttf`, `assets/archivo-semibold.ttf`.
+- Local fonts: `archivo regular`, `archivo semibold`.
 
 ## Rules when editing
 

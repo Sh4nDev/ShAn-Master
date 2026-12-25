@@ -134,7 +134,7 @@ work from the philosophy and the instructions below only.
 
 **Before writing any HTML:**
 
-1. **Read** `templates/viewer.html`
+1. **Read** `viewer`
 2. **Study** its exact structure, styling and Anthropic branding
 3. **Use it as the literal starting point**, not mere inspiration
 4. **Keep every fixed section exactly as shown** — header, sidebar structure, Anthropic
@@ -156,16 +156,16 @@ Gallery-quality computational art that lives and breathes, on the philosophy's f
 
 **Seeded randomness (the Art Blocks pattern):**
 
-```javascript
+`javascript
 // Always a seed, for reproducibility
 let seed = 12345; // or a hash of user input
 randomSeed(seed);
 noiseSeed(seed);
-```
+`
 
 **Parameters follow the philosophy.** Ask: "What qualities of this system can be adjusted?"
 
-```javascript
+`javascript
 let params = {
   seed: 12345,  // always, for reproducibility
   // colours
@@ -177,7 +177,7 @@ let params = {
   // - angles (what direction?)
   // - thresholds (when does behaviour change?)
 };
-```
+`
 
 Design parameters around what the system needs tunable, not around "pattern types".
 
@@ -196,7 +196,7 @@ drive creative, original choices for this particular request.
 
 **Canvas setup**, standard p5.js:
 
-```javascript
+`javascript
 function setup() {
   createCanvas(1200, 1200);
   // initialise the system
@@ -205,7 +205,7 @@ function setup() {
 function draw() {
   // the generative algorithm; static (noLoop) or animated
 }
-```
+`
 
 ### Craftsmanship requirements
 
@@ -223,7 +223,7 @@ controlled chaos, refined through deep expertise.
 
 1. **The algorithmic philosophy** — markdown or text explaining the generative aesthetic
 2. **One HTML artifact** — self-contained interactive generative art built from
-   `templates/viewer.html`
+   `viewer`
 
 The artifact holds everything — p5.js from CDN, algorithm, parameter controls, UI — in one
 file that runs immediately in claude.ai artifacts or any browser. Start from the template.
@@ -232,7 +232,7 @@ file that runs immediately in claude.ai artifacts or any browser. Start from the
 
 ## The interactive artifact
 
-`templates/viewer.html` is the foundation, with the exact structure and styling needed.
+`viewer` is the foundation, with the exact structure and styling needed.
 One self-contained HTML file, working immediately in claude.ai or any browser, no setup,
 everything embedded inline.
 
@@ -267,7 +267,7 @@ specific seed; 100 variations (seeds 1–100) when requested.
 
 **3. Single-artifact structure:**
 
-```html
+`html
 <!DOCTYPE html>
 <html>
 <head>
@@ -287,7 +287,7 @@ specific seed; 100 variations (seeds 1–100) when requested.
   </script>
 </body>
 </html>
-```
+`
 
 One artifact: no external files, no imports beyond the p5.js CDN, everything inline.
 
@@ -296,13 +296,13 @@ One artifact: no external files, no imports beyond the p5.js CDN, everything inl
 1. **Seed (fixed)** — display plus Prev/Next/Random/Jump, exactly as shown
 2. **Parameters (variable)** — one control-group per parameter:
 
-```html
+`html
 <div class="control-group">
     <label>Parameter Name</label>
     <input type="range" id="param" min="..." max="..." step="..." value="..." oninput="updateParam('param', this.value)">
     <span class="value-display" id="param-value">...</span>
 </div>
-```
+`
 
 3. **Colors (optional)** — pickers if the palette is user-controlled; skipped for fixed
    colours or monochrome
@@ -349,11 +349,11 @@ outcome. Trust creativity; let the philosophy lead.
 
 ## Resources
 
-- **templates/viewer.html** — required starting point for every HTML artifact. Keep layout,
+- **viewer** — required starting point for every HTML artifact. Keep layout,
   sidebar organisation, Anthropic colours/fonts, seed controls and action buttons
   unchanged; replace the algorithm, parameter definitions and Parameters-section controls.
   Its comments mark exactly what to keep versus replace.
-- **templates/generator_template.js** — p5.js best practices and code structure: organising
+- **generator template** — p5.js best practices and code structure: organising
   parameters, seeded randomness, structuring classes. Principles for building unique
   algorithms, not a pattern menu. Algorithms embed inline in the HTML; no separate .js files.
 

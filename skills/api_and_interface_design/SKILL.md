@@ -55,7 +55,7 @@ version exists and grow it by extension instead of forking it.
 Write the interface down first; it is the specification, and the
 implementation follows it.
 
-```typescript
+`typescript
 // Contract first, implementation after
 interface TaskAPI {
   // Creates a task, returns it with server-generated fields filled in
@@ -73,13 +73,13 @@ interface TaskAPI {
   // Idempotent delete: succeeds even if already gone
   deleteTask(id: string): Promise<void>;
 }
-```
+`
 
 ### 2. One error language everywhere
 
 Pick a single approach to errors and apply it without exception:
 
-```typescript
+`typescript
 // REST: status code plus a structured body, same shape every time
 interface APIError {
   error: {
@@ -97,7 +97,7 @@ interface APIError {
 // 409 → conflict (duplicate, version mismatch)
 // 422 → validation failed (semantically invalid)
 // 500 → server fault (never leak internal detail)
-```
+`
 
 **Never mix styles.** If one endpoint throws, another returns null and
 a third returns `{ error }`, consumers cannot predict anything.
@@ -107,7 +107,7 @@ a third returns `{ error }`, consumers cannot predict anything.
 Inside the system, trust your own code. Check data at the edges,
 where outside input arrives:
 
-```typescript
+`typescript
 // Check at the API boundary
 app.post('/api/tasks', async (req, res) => {
   const result = CreateTaskSchema.safeParse(req.body);
@@ -125,7 +125,7 @@ app.post('/api/tasks', async (req, res) => {
   const task = await taskService.create(result.data);
   return res.status(201).json(task);
 });
-```
+`
 
 Validation belongs at:
 
@@ -150,7 +150,7 @@ Validation does not belong:
 
 Grow an interface in ways existing consumers survive:
 
-```typescript
+`typescript
 // Good: new fields arrive optional
 interface CreateTaskInput {
   title: string;
@@ -165,7 +165,7 @@ interface CreateTaskInput {
   // description: string;  // removed — breaks existing consumers
   priority: number;         // was a string — breaks existing consumers
 }
-```
+`
 
 ### 5. Names people can guess
 
@@ -187,21 +187,21 @@ the belief that retrying is safe.
 **Tie the key to the intent, not to the attempt.** Retries of one
 intent must share a key; separate intents must not:
 
-```typescript
+`typescript
 crypto.randomUUID()                    // ✗ fresh per attempt — every retry charges again
 `${userId}:${amount}`                  // ✗ two genuine $50 charges collapse into one
 `${orderId}:${Date.now()}`             // ✗ a timestamp is just randomUUID() in a hat
 
 req.headers['idempotency-key']         // ✓ client mints once, reuses on retry
 `charge:v1:${orderId}`                 // ✓ derived from an immutable identifier
-```
+`
 
 The key originates with the client or the initiating event, never with
 the layer performing the retry.
 
 **Claim it atomically — check-then-act is a race:**
 
-```typescript
+`typescript
 // ✗ TOCTOU: two concurrent retries both see "not seen", both charge
 if (!(await db.exists(key))) {
   await chargeCard(amount);
@@ -226,7 +226,7 @@ try {
   throw e;
 }
 await db.update({ key, state: 'succeeded', response: result });
-```
+`
 
 The unique constraint is the mechanism itself. A store that cannot
 enforce uniqueness in a single operation cannot back this design.
@@ -235,13 +235,13 @@ enforce uniqueness in a single operation cannot back this design.
 a client bug. Fail loudly instead of handing the first response to a
 second, different request:
 
-```typescript
+`typescript
 if (existing.requestHash !== hash(req.body)) {
   return res.status(422).json({
     error: { code: 'IDEMPOTENCY_KEY_REUSED', message: 'Idempotency key reused with a different payload' },
   });
 }
-```
+`
 
 **Decide what a duplicate gets while the first attempt is still
 running** — the normal case in a retry storm:
@@ -272,7 +272,7 @@ waiting for its moment.
 
 ### Resources
 
-```
+`
 GET    /api/tasks              → list tasks (filters via query params)
 POST   /api/tasks              → create a task
 GET    /api/tasks/:id          → fetch one task
@@ -281,13 +281,13 @@ DELETE /api/tasks/:id          → delete a task
 
 GET    /api/tasks/:id/comments → list a task's comments (sub-resource)
 POST   /api/tasks/:id/comments → add a comment to a task
-```
+`
 
 ### Pagination
 
 Every list endpoint paginates:
 
-```typescript
+`typescript
 // Request
 GET /api/tasks?page=1&pageSize=20&sortBy=createdAt&sortOrder=desc
 
@@ -301,31 +301,31 @@ GET /api/tasks?page=1&pageSize=20&sortBy=createdAt&sortOrder=desc
     "totalPages": 8
   }
 }
-```
+`
 
 ### Filtering
 
 Filters travel as query parameters:
 
-```
+`
 GET /api/tasks?status=in_progress&assignee=user123&createdAfter=2025-01-01
-```
+`
 
 ### Partial updates with PATCH
 
 Accept a partial object and touch only what was supplied:
 
-```typescript
+`typescript
 // Only the title changes; everything else is preserved
 PATCH /api/tasks/123
 { "title": "Updated title" }
-```
+`
 
 ## TypeScript interface patterns
 
 ### Discriminated unions for variants
 
-```typescript
+`typescript
 // Good: each variant states exactly what it carries
 type TaskStatus =
   | { type: 'pending' }
@@ -342,11 +342,11 @@ function getStatusLabel(status: TaskStatus): string {
     case 'cancelled': return `Cancelled: ${status.reason}`;
   }
 }
-```
+`
 
 ### Separate what goes in from what comes out
 
-```typescript
+`typescript
 // Input: what the caller supplies
 interface CreateTaskInput {
   title: string;
@@ -362,17 +362,17 @@ interface Task {
   updatedAt: Date;
   createdBy: string;
 }
-```
+`
 
 ### Branded types for IDs
 
-```typescript
+`typescript
 type TaskId = string & { readonly __brand: 'TaskId' };
 type UserId = string & { readonly __brand: 'UserId' };
 
 // Stops a UserId being passed where a TaskId belongs
 function getTask(id: TaskId): Promise<Task> { ... }
-```
+`
 
 ## Excuses that do not hold
 

@@ -17,9 +17,9 @@ This skill reviews source files and reports where they fall short of the Web Int
 
 The rule set changes over time, so never work from memory. At the start of every review, fetch the current version with WebFetch:
 
-```
+`
 https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md
-```
+`
 
 That document carries both the rules themselves and the exact reporting format to follow.
 

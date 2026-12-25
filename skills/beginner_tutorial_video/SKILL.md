@@ -51,7 +51,7 @@
 
 ## Available connectors
 
-- [Elevenlabs](~/workspace/custom-connectors/custom.elevenlabs/CONNECTOR.md) — listing voices and generating speech through the registered API where that route allows the chosen voice.
+- Elevenlabs — listing voices and generating speech through the registered API where that route allows the chosen voice.
 - [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) — publishing an approved tutorial post or Reel where the connector supports the destination.
 - [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) — publishing an approved tutorial post or Reel.
 - [Threads](/opt/hatch/connectors/threads/CONNECTOR.md) — publishing an approved tutorial post.

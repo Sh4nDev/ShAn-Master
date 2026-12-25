@@ -32,7 +32,7 @@ the [Verification](#verification) list and state plainly what you couldn't run.
 
 ### Colocate each component's files
 
-```
+`
 src/components/
   TaskList/
     TaskList.tsx          # the component itself
@@ -40,13 +40,13 @@ src/components/
     TaskList.stories.tsx  # Storybook stories, if used
     use-task-list.ts      # custom hook, when state is complex
     types.ts              # component-specific types, when needed
-```
+`
 
 ### Patterns
 
 **Composition beats configuration:**
 
-```tsx
+`tsx
 // Composable
 <Card>
   <CardHeader>
@@ -64,11 +64,11 @@ src/components/
   bodyPadding="md"
   content={<TaskList tasks={tasks} />}
 />
-```
+`
 
 **One job per component:**
 
-```tsx
+`tsx
 export function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
   return (
     <li className="flex items-center gap-3 p-3">
@@ -80,11 +80,11 @@ export function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
     </li>
   );
 }
-```
+`
 
 **Fetching separate from presentation:**
 
-```tsx
+`tsx
 // Container: owns the data
 export function TaskListContainer() {
   const { tasks, isLoading, error, refetch, toggleTask, deleteTask } = useTasks();
@@ -104,20 +104,20 @@ export function TaskList({ tasks, onToggle, onDelete }: { tasks: Task[] } & Pick
     </ul>
   );
 }
-```
+`
 
 ## State management
 
 Pick the simplest tool that does the job:
 
-```
+`
 Local state (useState)           → component-specific UI state
 Lifted state                     → shared by 2–3 siblings
 Context                          → theme, auth, locale (read-heavy, write-rare)
 URL state (searchParams)         → filters, pagination, shareable UI state
 Server state (React Query, SWR)  → remote data with caching
 Global store (Zustand, Redux)    → complex client state, app-wide
-```
+`
 
 Prop drilling beyond 3 levels is a smell: when props pass through components that don't
 use them, introduce context or restructure the tree.
@@ -159,25 +159,25 @@ Generated UI has tells. Avoid every one:
 
 One consistent scale; no invented values:
 
-```css
+`css
 /* 0.25rem increments, or whatever scale the project uses */
 padding: 1rem;       /* 16px — on scale */
 gap: 0.75rem;        /* 12px — on scale */
 padding: 13px;       /* off scale — no */
 margin-top: 2.3rem;  /* off scale — no */
-```
+`
 
 ### Typography
 
 Respect the hierarchy:
 
-```
+`
 h1 → page title (one per page)
 h2 → section title
 h3 → subsection title
 body → default text
 small → secondary/helper text
-```
+`
 
 Never skip heading levels, and never borrow heading styles for non-heading content.
 
@@ -194,7 +194,7 @@ follow the [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/) exa
 
 ### Keyboard access
 
-```tsx
+`tsx
 <button onClick={handleClick}>Click me</button>        // focusable by default ✓
 <div onClick={handleClick}>Click me</div>               // not focusable ✗
 <div role="button" tabIndex={0} onClick={handleClick}    // workable, but prefer <button>
@@ -207,11 +207,11 @@ follow the [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/) exa
      }}>
   Click me
 </div>
-```
+`
 
 ### Labels
 
-```tsx
+`tsx
 // Interactive elements without visible text get a label
 <button aria-label="Close dialog"><XIcon /></button>
 
@@ -221,11 +221,11 @@ follow the [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/) exa
 
 // aria-label where no visible label exists
 <input aria-label="Search tasks" type="search" />
-```
+`
 
 ### Focus management
 
-```tsx
+`tsx
 function Dialog({ isOpen, onClose }: DialogProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -241,11 +241,11 @@ function Dialog({ isOpen, onClose }: DialogProps) {
     </dialog>
   );
 }
-```
+`
 
 ### Empty and error states that mean something
 
-```tsx
+`tsx
 function TaskList({ tasks, onCreateTask }: { tasks: Task[]; onCreateTask: () => void }) {
   if (tasks.length === 0) {
     return (
@@ -260,7 +260,7 @@ function TaskList({ tasks, onCreateTask }: { tasks: Task[]; onCreateTask: () => 
 
   return <ul role="list">...</ul>;
 }
-```
+`
 
 No blank screens, ever.
 
@@ -268,20 +268,20 @@ No blank screens, ever.
 
 Mobile first, then expand:
 
-```tsx
+`tsx
 <div className="
   grid grid-cols-1      /* mobile: one column */
   sm:grid-cols-2        /* small: two */
   lg:grid-cols-3        /* large: three */
   gap-4
 ">
-```
+`
 
 Test at 320px, 768px, 1024px and 1440px.
 
 ## Loading and transitions
 
-```tsx
+`tsx
 // Skeletons for content, not spinners
 function TaskListSkeleton() {
   return (
@@ -317,10 +317,10 @@ function useToggleTask() {
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['tasks'] }),
   });
 }
-```
+`
 
 Deeper accessibility requirements and testing tools:
-`references/shared/accessibility-checklist.md`.
+`accessibility checklist`.
 
 ## Excuses that don't hold
 

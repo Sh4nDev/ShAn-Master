@@ -134,10 +134,10 @@ Seventy performance rules for React and Next.js, grouped into eight categories a
 
 Each rule has its own file with the reasoning and code:
 
-```
+`
 rules/async-parallel.md
 rules/bundle-barrel-imports.md
-```
+`
 
 Inside a rule file you will find why it matters, an incorrect example with its explanation, a correct example with its explanation, and further context or references.
 

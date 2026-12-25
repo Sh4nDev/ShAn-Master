@@ -11,14 +11,14 @@ Review feedback deserves a technical answer, not an emotional performance. The w
 
 ## The loop for every comment
 
-```
+`
 1. READ      take in the whole feedback before reacting
 2. RESTATE   say the requirement back in your own words, or ask
 3. VERIFY    test it against what the codebase actually does
 4. JUDGE     is it sound for THIS codebase?
 5. REPLY     acknowledge technically, or push back with reasons
 6. CHANGE    one item at a time, testing as you go
-```
+`
 
 ## Replies that are off the table
 
@@ -32,13 +32,13 @@ Write instead: a restatement of the technical requirement, a clarifying question
 
 ## When part of the feedback is unclear
 
-```
+`
 IF anything is unclear:
   STOP — implement none of it yet
   ASK about the unclear items first
 
 WHY: the items may be connected; half-understanding produces the wrong change.
-```
+`
 
 Concretely: your human partner says "Fix 1-6" and you follow 1, 2, 3, and 6 but not 4 and 5. Doing the four you understand and asking about the rest later is the wrong move. The right one is a single sentence: "I understand items 1, 2, 3, 6. Need clarification on 4 and 5 before proceeding."
 
@@ -52,13 +52,13 @@ Their feedback is trusted: implement it once you understand it. Still ask when t
 
 Before touching anything, work through five checks:
 
-```
+`
 1. Is this technically correct for THIS codebase?
 2. Would it break behaviour that currently works?
 3. Why was it built the current way in the first place?
 4. Does it hold across every platform and version supported?
 5. Does the reviewer have the full context?
-```
+`
 
 If a suggestion looks wrong, say why in technical terms. If you cannot verify it easily, say exactly that: "I can't verify this without [X]. Should I [investigate/ask/proceed]?" And if it collides with a decision your human partner already made, stop and talk to them before doing anything.
 
@@ -66,19 +66,19 @@ Your human partner's standing rule for outside feedback: be sceptical, but check
 
 ## "Do it properly" meets YAGNI
 
-```
+`
 IF a reviewer asks for the proper, full implementation:
   grep the codebase for real usage first
 
   IF nothing uses it: "This endpoint isn't called. Remove it (YAGNI)?"
   IF it is used: build it properly
-```
+`
 
 As your human partner puts it: both you and the reviewer report to them, and a feature nobody needs does not get added.
 
 ## Order of work for multi-item feedback
 
-```
+`
 1. Clarify everything unclear FIRST
 2. Then implement in this order:
    - blocking problems (breakage, security)
@@ -86,7 +86,7 @@ As your human partner puts it: both you and the reviewer report to them, and a f
    - complex work (refactors, logic)
 3. Test each fix on its own
 4. Confirm nothing else regressed
-```
+`
 
 ## When to push back
 
